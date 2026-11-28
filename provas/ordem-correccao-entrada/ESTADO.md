@@ -10,7 +10,7 @@ arrancar `c067430`). Casa partilhada: `13 — Trabalho das cadeiras\correccao-en
 | 1b Entrar no protótipo | **FECHADO** (abaixo) — ver a nota sobre `prototipo-referencia\` |
 | 2 Correcção | **FECHADO** — commit `2cc1805` (abaixo) |
 | Sonda de privacidade | o run `46084161650` (sobre `0741984`) **chumbou**: 4 caminhos do PC nas provas (este ficheiro l. 4 e o `repo` por omissão de 3 ferramentas). Redigidos no commit seguinte. |
-| Prova (vídeo + fotos + CI) | a correr |
+| Prova (vídeo + fotos + CI) | **FECHADO** — commit `b016ab4`; CI verde (ver ESTADO-FINAL.md) |
 
 ---
 
