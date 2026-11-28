@@ -1,0 +1,12 @@
+== entrada-jogadora-paisagem.mp4  sha256 e89ba271ea3a8963fe343e592f8da1dbeeb9d8c9457dd03c2679406ee66d582a
+# comando: ffprobe -v error -show_entries format=duration,format_name:stream=codec_name,width,height,nb_frames -of compact <f>
+stream|codec_name=h264|width=640|height=360|nb_frames=907
+format|format_name=mov,mp4,m4a,3gp,3g2,mj2|duration=50.966667
+# caixas de topo (ffprobe -v trace): type:'ftyp' type:'moov' type:'mdat' 
+# ffmpeg -v error -i <f> -f null - : descodifica inteiro, 0 erros
+== entrada-mestre-retrato.mp4  sha256 689f53f779de31d502e06aea5f78b9c1db1cb63300c8f597c2731764bf94a6ac
+# comando: ffprobe -v error -show_entries format=duration,format_name:stream=codec_name,width,height,nb_frames -of compact <f>
+stream|codec_name=h264|width=360|height=640|nb_frames=933
+format|format_name=mov,mp4,m4a,3gp,3g2,mj2|duration=36.066667
+# caixas de topo (ffprobe -v trace): type:'ftyp' type:'moov' type:'mdat' 
+# ffmpeg -v error -i <f> -f null - : descodifica inteiro, 0 erros

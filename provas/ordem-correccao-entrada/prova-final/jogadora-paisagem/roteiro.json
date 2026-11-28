@@ -1,0 +1,594 @@
+{
+ "url": "http://127.0.0.1:8592/",
+ "ecran": [
+  640,
+  360,
+  3
+ ],
+ "passos": [
+  {
+   "passo": {
+    "consola": "^entrada: lobby ligado",
+    "ms": 120000
+   },
+   "consola": "entrada: lobby ligado"
+  },
+  {
+   "passo": {
+    "espera": 2500
+   }
+  },
+  {
+   "passo": {
+    "estado": "01-botoes"
+   },
+   "estado": {
+    "focado": "BODY",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-jogadora"
+   },
+   "xy": [
+    387,
+    320
+   ]
+  },
+  {
+   "passo": {
+    "espera": 900
+   }
+  },
+  {
+   "passo": {
+    "estado": "02-painel-jogadora"
+   },
+   "estado": {
+    "focado": "INPUT#ent-nome.ent-campo",
+    "teclado_abre": true,
+    "tipo": "text",
+    "valor_len": 0,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-nome"
+   },
+   "xy": [
+    320,
+    109
+   ]
+  },
+  {
+   "passo": {
+    "espera": 500
+   }
+  },
+  {
+   "passo": {
+    "estado": "03-nome-tocado"
+   },
+   "estado": {
+    "focado": "INPUT#ent-nome.ent-campo",
+    "teclado_abre": true,
+    "tipo": "text",
+    "valor_len": 0,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "inserir": "A"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "r"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "q"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "u"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "e"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "i"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "r"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": " "
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "d"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "e"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": " "
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "B"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "n"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "c"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "d"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "espera": 400
+   }
+  },
+  {
+   "passo": {
+    "estado": "04-nome-escrito"
+   },
+   "estado": {
+    "focado": "INPUT#ent-nome.ent-campo",
+    "teclado_abre": true,
+    "tipo": "text",
+    "valor_len": 19,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-senha"
+   },
+   "xy": [
+    320,
+    181
+   ]
+  },
+  {
+   "passo": {
+    "espera": 400
+   }
+  },
+  {
+   "passo": {
+    "inserir": "p"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "r"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "o"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "v"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "-"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "r"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "q"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "u"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "e"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "i"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "r"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "a"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "espera": 500
+   }
+  },
+  {
+   "passo": {
+    "estado": "05-senha-escrita"
+   },
+   "estado": {
+    "focado": "INPUT#ent-senha.ent-campo",
+    "teclado_abre": true,
+    "tipo": "password",
+    "valor_len": 14,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-entrar-jogadora"
+   },
+   "xy": [
+    320,
+    267
+   ]
+  },
+  {
+   "passo": {
+    "consola": "^rede: ROOM_SNAPSHOT seq=.*fase=combate",
+    "ms": 30000
+   },
+   "consola": "rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web"
+  },
+  {
+   "passo": {
+    "consola": "^entrada: escondida",
+    "ms": 30000
+   },
+   "consola": "entrada: escondida"
+  },
+  {
+   "passo": {
+    "espera": 5000
+   }
+  },
+  {
+   "passo": {
+    "estado": "06-arena"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  }
+ ],
+ "video": {
+  "quadros": 813,
+  "segundos": 48.65
+ },
+ "consola": [
+  {
+   "s": 1.84,
+   "texto": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+  },
+  {
+   "s": 2.08,
+   "texto": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+  },
+  {
+   "s": 2.32,
+   "texto": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  },
+  {
+   "s": 2.68,
+   "texto": "entrada: porta HTML presente"
+  },
+  {
+   "s": 6.67,
+   "texto": "[floresta] pronta em 3958 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"mad"
+  },
+  {
+   "s": 6.83,
+   "texto": "pronto"
+  },
+  {
+   "s": 6.89,
+   "texto": "pronto"
+  },
+  {
+   "s": 6.9,
+   "texto": "entrada: lobby ligado"
+  },
+  {
+   "s": 25.96,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 25.96,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 25.98,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 26.18,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 26.18,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 26.2,
+   "texto": "rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web"
+  },
+  {
+   "s": 26.31,
+   "texto": "[floresta] pronta em 92 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madei"
+  },
+  {
+   "s": 26.45,
+   "texto": "pronto"
+  },
+  {
+   "s": 29.74,
+   "texto": "entrada: escondida"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "janela": [
+  640,
+  360,
+  3
+ ],
+ "canvas": {
+  "css": [
+   0,
+   0,
+   640,
+   360
+  ],
+  "px": [
+   1920,
+   1080
+  ]
+ },
+ "focado": "BODY#",
+ "controlos": [
+  {
+   "tag": "BUTTON",
+   "id": "ent-mestre",
+   "cls": "ent-btn",
+   "tipo": "button",
+   "txt": "ENTRAR COMO MESTRE",
+   "caixa": [
+    192,
+    307,
+    123,
+    26
+   ],
+   "fonte": "9.27479px",
+   "cor": "rgb(236, 210, 138)",
+   "fundo": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "tag": "BUTTON",
+   "id": "ent-jogadora",
+   "cls": "ent-btn",
+   "tipo": "button",
+   "txt": "ENTRAR COMO JOGADORA",
+   "caixa": [
+    326,
+    307,
+    122,
+    26
+   ],
+   "fonte": "9.27479px",
+   "cor": "rgb(236, 210, 138)",
+   "fundo": "rgba(0, 0, 0, 0)"
+  }
+ ]
+}

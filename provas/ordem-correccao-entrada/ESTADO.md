@@ -100,3 +100,69 @@ em `provas/ordem-correccao-entrada/passo1b-prototipo/`.
 `JavaScriptBridge`. O que não se leva (decisão minha, para o coordenador confirmar): o Google (o jogo verdadeiro entra
 por PIN e nome+senha no servidor); «Configurações» (o jogo não tem as definições do protótipo — um botão sem função
 seria outra caixa de enfeite).
+
+---
+
+## Passo 2 — Correcção (commit `2cc1805`)
+
+**Construção (a do protótipo):** a porta da web é HTML por cima do `<canvas>`.
+- `rascunhos/cliente/web/entrada/` — `entrada.js` (monta a porta, `<input>` nativos, foca dentro do toque),
+  `entrada.css` (as regras do `entrada.css` do protótipo, com os números de linha citados), `video-loop.mp4` e
+  `loop-quadro0.webp` do protótipo. Carregada pelo `html/head_include` do preset Web; `focus_canvas_on_start=false`
+  (o canvas já não rouba o foco ao arrancar). O CI copia a pasta para o export (`f2-aparelhos.yml`).
+- `rascunhos/cliente/rede/entrada_web.gd` (autoload `EntradaWeb`) — a ponte `JavaScriptBridge`; esconde a porta
+  fora do lobby. Fora da web não faz nada: Windows, Android e os testes sem cabeça ficam com a caixa do Godot.
+- `lobby.gd` — na web esconde a caixa dele; os campos escritos na porta passam para os `LineEdit` escondidos, e a
+  validação (`ValidarEntrada`), as frases e a entrada (`Rede.entrar` / `Rede.entrar_mestre`) são as de sempre.
+  **Nenhuma mecânica do jogo mudou** — só a porta.
+- Um «Entrar» tocado antes de o motor acabar de carregar fica em espera («A preparar a mesa…») e sai quando o lobby
+  se regista (provado em `passo2-depois/cedo-retrato/`).
+- `prova-web.mjs` (CI) passa a entrar **por toque em 360×640 DPR 3 com `Input.insertText`** — o caminho do celular
+  — em vez do teclado físico do DevTools; e um passo novo chumba o job em qualquer falha da prova web (salvo a
+  repetibilidade ±10 % da V1.0, ressalva B1.3 do fecho-4dez, por decidir).
+
+**Fotos (antes da prova final):** `passo2-depois/` — Mestre retrato, Mestre paisagem, Mestre no PC 1280×720
+(rato + teclado físico: também entra), jogadora retrato até à arena, erros (PIN curto, PIN errado, Enter no nome
+salta para a senha, senha errada), entrar antes do motor.
+
+**Suites no PC** (`suites/resumo.txt`, sobre a árvore do passo 2): servidor 459/459, rodar_testes 333/333,
+abrir_mestre 67/67, pecas_mestre 337/337, hud_acoes 70/70, caixa_jogadora 70/70, caixa_janela 123/123, canário
+10/10, camera_segue 22/22 (guarda N de N), abrir_scripts 114/0 falhas, aparelhos_f2 e medir_mestre exit 0,
+validador verde.
+
+**Falhas de CI minhas, já corrigidas:** (1) Sonda `46084161650` / `46160941652` — caminhos do PC nas provas →
+redigidos em `52f3427` (Sonda `46161065160` success); (2) Testes `46160941657` / `46161065164`, job `retoma-pc` —
+esqueci-me de correr `retoma-i0004/actualizar-listas.py` depois de mudar `rascunhos/` → corrido no commit da prova.
+
+## Prova — vídeo + fotos (`prova-final/`)
+
+Chromium sem janela, ecrã de celular emulado (toque do CDP, DPR 3, `mobile:true`), servidor de mesa de verdade a
+servir o export web na mesma origem. O texto entra como o teclado do celular o insere (`Input.insertText`, letra a
+letra). O círculo de ouro no vídeo marca cada toque (posto pelo arnês, não faz parte do jogo).
+
+| Vídeo | Vista | Fluxo | Duração | ffprobe |
+|---|---|---|---|---|
+| `entrada-mestre-retrato.mp4` | 360×640 | tocar «Entrar como Mestre» → tocar no PIN (foco `INPUT#ent-pin`) → 8 dígitos (`valor_len 8`) → tocar «Entrar» → ecrã do Mestre | 36,1 s | h264, `ftyp moov mdat`, descodifica inteiro |
+| `entrada-jogadora-paisagem.mp4` | 640×360 | tocar «Entrar como Jogadora» → tocar no nome → «Arqueira de Bancada» → tocar na senha → senha → tocar «Entrar» → `ROOM_SNAPSHOT seq=5 fase=combate` → arena | 51,0 s | h264, `ftyp moov mdat`, descodifica inteiro |
+
+SHA-256 e o `ffprobe` inteiro em `prova-final/ffprobe.txt`; fotos de cada passo em `prova-final/<vídeo>/`, e o
+estado do elemento focado em cada passo no `roteiro.json` (o teclado do celular só abre com um `<input>` focado).
+
+**Critério de aceitação, ponto a ponto:**
+- *360×640 e 640×360: a caixa lê-se sem zoom* — painéis: título 11–13 px CSS, rótulos 13 px, campos 17 px, «Entrar»
+  15 px; placas em retrato 15–16 px. **Ressalva:** em paisagem 640×360 as placas «ENTRAR COMO …» têm letra de
+  **9,27 px CSS** (`prova-final/jogo-paisagem.json`) — **é exactamente o que o protótipo tem** (`proto-paisagem.json`:
+  9,27 px nas três placas; `1.45cqw` do palco). Segui o protótipo; se o Mestre achar pequeno, é um número a mudar.
+- *tocar no campo foca e os dígitos aparecem* — sim (vídeo do Mestre; `valor_len 8`).
+- *«Entrar como Mestre» completa com o PIN fixo* — sim (a porta sai, ecrã do Mestre).
+- *o fluxo da jogadora completa* — sim (ROOM_SNAPSHOT do combate, arena).
+- *vídeo abre e reproduz (moov)* — sim, os dois.
+
+## ACHADO para o coordenador (fora do âmbito desta ordem — não mexi)
+
+**O ecrã do Mestre, a seguir à porta, nasce minúsculo num celular em retrato** (`prova-final/mestre-retrato/05-ecra-do-mestre.jpg`,
+`folha-mestre.jpg`): é a mesma causa B do passo 1 (escala do Godot contada em px de aparelho com DPR 3), agora nas
+cenas do jogo. A ordem diz «é só a porta», por isso não lhe toquei — mas **se o Mestre voltar a ensaiar no celular
+em retrato, passa a porta e encontra isto**. Em paisagem (640×360) a arena da jogadora lê-se, apertada
+(`jogadora-paisagem/06-arena.jpg`). Recomendo uma ordem curta para a escala das cenas na web antes de 03/12, ou
+pedir ao Mestre que ensaie em paisagem.
