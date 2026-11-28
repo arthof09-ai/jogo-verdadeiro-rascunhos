@@ -5,10 +5,11 @@
 // «estado» grava o elemento focado (o teclado do celular só abre com um <input>/<textarea> focado) e o valor dele.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pathToFileURL } from 'node:url';
 
 const a = Object.fromEntries(process.argv.slice(2).map((x) => /^--([a-z-]+)(?:=(.*))?$/.exec(x)).filter(Boolean).map((m) => [m[1], m[2] ?? true]));
-const repo = a.repo || 'C:/Users/txcga/RPG_Local/jogo-verdadeiro/ordem-correccao-entrada-pc/repo';
+const repo = a.repo || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'); // ferramentas -> o repo
 const { abrirNavegador } = await import(pathToFileURL(path.join(repo, 'rascunhos/servidor/aparelhos/navegador.mjs')));
 const w = Number(a.w || 360), h = Number(a.h || 640), dpr = Number(a.dpr || 3);
 const passos = JSON.parse(readFileSync(a.passos, 'utf8'));

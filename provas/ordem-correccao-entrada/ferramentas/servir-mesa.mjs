@@ -2,10 +2,11 @@
 //   node servir-mesa.mjs --estatica=<build/web> --porta=8580 [--pin=90210777] [--combate] [--repo=<repo>]
 // --combate: um Mestre-bot abre o combate (para a jogadora passar à arena). Sem ele, a mesa espera o Mestre.
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pathToFileURL } from 'node:url';
 
 const a = Object.fromEntries(process.argv.slice(2).map((x) => /^--([a-z-]+)(?:=(.*))?$/.exec(x)).filter(Boolean).map((m) => [m[1], m[2] ?? true]));
-const repo = a.repo || 'C:/Users/txcga/RPG_Local/jogo-verdadeiro/ordem-correccao-entrada-pc/repo';
+const repo = a.repo || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..'); // ferramentas -> o repo
 const imp = (p) => import(pathToFileURL(path.join(repo, 'rascunhos/servidor', p)));
 const { criarServidor } = await imp('adaptadores/node/servidor-ws.js');
 const { criarMesaProva, JOGADORAS } = await imp('aparelhos/mesa-prova.mjs');

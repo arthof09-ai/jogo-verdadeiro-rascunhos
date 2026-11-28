@@ -1,15 +1,16 @@
 # ESTADO — ORDEM CORRECÇÃO DA ENTRADA (achado do ensaio de 27/11)
 
 Executor: conta 1 (Opus 5.5) · PC do cunhado · início 27/11/2026 ~20:20 · linha `fable/integracao-50`
-Sede local: `C:\Users\txcga\RPG_Local\jogo-verdadeiro\ordem-correccao-entrada-pc\` (clone novo em `repo\`; ponta ao
-arrancar `c067430`). Casa partilhada: esta pasta. Provas no repo: `provas/ordem-correccao-entrada/`.
+Sede local: `<sede>` (pasta da ordem no disco do PC; clone novo em `repo\`; ponta ao
+arrancar `c067430`). Casa partilhada: `13 — Trabalho das cadeiras\correccao-entrada\`. Provas no repo: `provas/ordem-correccao-entrada/`.
 
 | Passo | Estado |
 |---|---|
-| 1 Diagnóstico medido | **FECHADO** (abaixo) |
+| 1 Diagnóstico medido | **FECHADO** (abaixo) — commit `0741984` |
 | 1b Entrar no protótipo | **FECHADO** (abaixo) — ver a nota sobre `prototipo-referencia\` |
-| 2 Correcção | a correr |
-| Prova (vídeo + fotos + CI) | por fazer |
+| 2 Correcção | **FECHADO** — commit `2cc1805` (abaixo) |
+| Sonda de privacidade | o run `46084161650` (sobre `0741984`) **chumbou**: 4 caminhos do PC nas provas (este ficheiro l. 4 e o `repo` por omissão de 3 ferramentas). Redigidos no commit seguinte. |
+| Prova (vídeo + fotos + CI) | a correr |
 
 ---
 
