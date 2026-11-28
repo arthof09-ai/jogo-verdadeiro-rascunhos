@@ -20,7 +20,20 @@ export function acharChrome() {
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Lança o navegador e devolve {pagina, fechar}. `pagina` fala CDP com a primeira página (about:blank). */
-export async function abrirNavegador({ largura = 1280, altura = 720, gpu = false, registo = () => {} } = {}) {
+export async function abrirNavegador(opcoes = {}) {
+  // ORDEM CORRECÇÃO DO ECRÃ DO MESTRE (F2, 28/11/2026): no runner ubuntu-26.04 o Chrome às vezes não escrevia o
+  // DevToolsActivePort nos 10 s que se esperavam (runs 46162166752 e 46189828388: qr e web-chromium «o navegador não
+  // abriu o DevTools», com o mesmo Chrome 158 que passava minutos antes). Espera-se até 45 s, tenta-se uma 2.ª vez com
+  // um perfil novo e, se ainda falhar, o erro leva o fim do stderr do Chrome (antes ia para o lixo).
+  try {
+    return await lancar(opcoes);
+  } catch (e) {
+    (opcoes.registo ?? (() => {}))(`navegador: 1.ª tentativa falhou (${e.message.split('\n')[0]}); outra vez`);
+    return await lancar(opcoes);
+  }
+}
+
+async function lancar({ largura = 1280, altura = 720, gpu = false, registo = () => {} } = {}) {
   const perfil = mkdtempSync(path.join(tmpdir(), 'f2-chromium-'));
   const args = [
     '--headless=new', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
@@ -31,10 +44,19 @@ export async function abrirNavegador({ largura = 1280, altura = 720, gpu = false
   if (!gpu) args.splice(args.length - 1, 0, '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
   if (process.platform === 'linux') args.unshift('--no-sandbox');
   const proc = spawn(acharChrome(), args, { stdio: ['ignore', 'ignore', 'pipe'] });
-  proc.stderr.on('data', () => {});
+  let stderr = '';
+  proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-4000); });
+  let saiu = null;
+  proc.on('exit', (c, s) => { saiu = `saiu com ${c ?? s}`; });
   const ficheiroPorta = path.join(perfil, 'DevToolsActivePort');
-  for (let i = 0; i < 200 && !existsSync(ficheiroPorta); i++) await esperar(50);
-  if (!existsSync(ficheiroPorta)) throw new Error('o navegador não abriu o DevTools');
+  const t0 = Date.now();
+  while (!existsSync(ficheiroPorta) && saiu === null && Date.now() - t0 < 45000) await esperar(50);
+  if (!existsSync(ficheiroPorta)) {
+    proc.kill();
+    try { rmSync(perfil, { recursive: true, force: true }); } catch { /* nada */ }
+    throw new Error(`o navegador não abriu o DevTools (${saiu ?? 'sem resposta em 45 s'}); stderr do Chrome:\n${stderr.slice(-1500)}`);
+  }
+  registo(`navegador: DevTools em ${((Date.now() - t0) / 1000).toFixed(1)} s`);
   await esperar(100);
   const porta = Number(readFileSync(ficheiroPorta, 'utf8').split('\n')[0]);
   let alvos = [];

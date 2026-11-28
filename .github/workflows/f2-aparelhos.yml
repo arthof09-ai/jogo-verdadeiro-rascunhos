@@ -151,6 +151,27 @@ jobs:
             if (outras.length) { console.error("FALHA:", outras.join(" | ")); process.exit(1); }
             console.log("ok: entrada por toque e ROOM_SNAPSHOT", r.resultados.snapshot);
           ' "$RUNNER_TEMP/prova-web/prova-web.json"
+      # ORDEM CORRECÇÃO DO ECRÃ DO MESTRE (F2, 28/11/2026): o Mestre também entra na prova web, pelo PIN e pelo mesmo
+      # caminho de toque da jogadora (INPUT#ent-pin focado, Input.insertText, «Entrar»). Fail-closed como ela: sem a
+      # entrada do Mestre no relatório (a prova parou antes, ou o passo sumiu), ou com uma falha dele, o job chumba.
+      - name: A entrada do Mestre pelo PIN por toque na prova web (o ecrã do Mestre abre e lê-se em retrato)
+        if: always()
+        run: |
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const m = r.resultados && r.resultados.mestre;
+            const doMestre = (r.falhas || []).filter((f) => f.startsWith("Mestre"));
+            console.log("falhas do Mestre:", JSON.stringify(doMestre));
+            if (!m) doMestre.push("sem a entrada do Mestre no relatório");
+            else {
+              if (!/fase=combate/.test(m.vista || "")) doMestre.push("o ecrã do Mestre não recebeu a vista do combate");
+              if (!(m.textoMinCss >= 13)) doMestre.push("letra " + m.textoMinCss + " px CSS < 13");
+              if (!(m.toqueMinCss >= 43.99)) doMestre.push("toque " + m.toqueMinCss + " px CSS < 44");
+              if (!(m.folha && m.folha[2] >= 342)) doMestre.push("folha " + JSON.stringify(m.folha) + " sem a largura do ecrã");
+            }
+            if (doMestre.length) { console.error("FALHA:", doMestre.join(" | ")); process.exit(1); }
+            console.log("ok: o Mestre entrou pelo PIN por toque —", m.vista, "|", m.ecra);
+          ' "$RUNNER_TEMP/prova-web/prova-web.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

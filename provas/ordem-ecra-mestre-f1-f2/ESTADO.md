@@ -11,8 +11,8 @@ Sede: `<sede>/provas/ordem-ecra-mestre-f1-f2/`. Casa: `correccao-entrada\ecra-me
 
 | Passo | Estado |
 |---|---|
-| F1 Escala do ecrã do Mestre (retrato, web) | **FEITO no PC** — commit e CI abaixo |
-| F2 Passo de CI para o PIN | por fazer |
+| F1 Escala do ecrã do Mestre (retrato, web) | **FEITO** — `91fc803` + listas `9429af0`; CI abaixo |
+| F2 Passo de CI para o PIN | **FEITO no PC** — commit e CI abaixo |
 
 ---
 
@@ -81,6 +81,14 @@ medir_mestre «0 falha(s), 0 sem medida» e a linha `MESTRE-LARGURA … directo=
 hud_acoes 70/70, caixa_jogadora 70/70, caixa_janela 123/123, camera_segue 22/22, canário 10/10, aparelhos_f2 46/46,
 **ecra_mestre_retrato 54/54**, validador de mensagens 9 + 30 mensagens / 0 falhas. 0 erros de script em todas.
 
+### CI do F1 (`9429af0`)
+
+| Workflow | Run | Resultado |
+|---|---|---|
+| Testes dos rascunhos | `46189828353` | **success, 10/10 jobs** — no job `cliente`, o passo novo «Ecrã do Mestre em retrato na web»: 54 de 54 |
+| Sonda de privacidade | `46189828359` | **success** |
+| Aparelhos (F2) | `46189828388` | **failure** — só o job `qr`: «o navegador não abriu o DevTools» (o Chrome do runner não arrancou em 10 s); `web-chromium` success. Ver F2 (o arnês do navegador). |
+
 ### Para a conferência ver (observações, fora do critério; não mexi)
 
 1. **Paisagem 640×360**: a letra do ecrã do Mestre é 22 u = **7,3 px CSS** (o critério desta ordem é só o retrato;
@@ -90,3 +98,38 @@ hud_acoes 70/70, caixa_jogadora 70/70, caixa_janela 123/123, camera_segue 22/22,
 3. Com as abas escondidas, a câmara do tabuleiro enquadra as figuras debaixo da caixa da ordem; os nomes cruzam-se
    com ela (a caixa é translúcida; o Mestre pode desligá-la na aba Sala).
 4. O menu do «Gráficos» (aba Sala) tem as linhas com 44 px pelo tema, mas não foi aberto nem medido na prova.
+
+---
+
+## F2 — O Mestre entra pelo PIN na prova web do CI
+
+### O que muda
+
+- `rascunhos/servidor/aparelhos/prova-web.mjs`, passo 5 (novo): depois da jogadora e da medição V1.0, limpa o
+  armazenamento da origem (o token da jogadora entrava sozinho), volta ao celular 360×640 DPR 3 com toque, e entra
+  **como Mestre pelo mesmo caminho de toque**: tocar `#ent-mestre`, tocar `#ent-pin` (tem de focar `INPUT#ent-pin`),
+  o PIN por `Input.insertText` dígito a dígito, tocar `#ent-entrar-mestre`. Aceite: `mestre: MASTER_VIEW fase=combate`
+  e, do F1, `mestre: ecra retrato` com letra ≥ 13 px CSS, toque ≥ 44 px CSS e folha ≥ 342 de 360 px. Qualquer paragem
+  fica com nome próprio («Mestre: a entrada parou: …»).
+- `.github/workflows/f2-aparelhos.yml`, job `web-chromium`: passo novo «A entrada do Mestre pelo PIN por toque na prova
+  web» — **fail-closed** como o da jogadora: chumba se o relatório não tiver `resultados.mestre` (a prova parou antes
+  ou o passo sumiu), se houver uma falha «Mestre…», ou se a vista/letra/toque/folha não baterem. O passo da jogadora,
+  que já chumbava qualquer falha fora da ±10 % da V1.0, também apanha as do Mestre.
+- `rascunhos/servidor/aparelhos/navegador.mjs` (arnês): o Chrome do runner às vezes não escrevia o `DevToolsActivePort`
+  nos 10 s esperados — chumbou `qr` + `web-chromium` em `46162166752` (`f00be55`, o ESTADO-FINAL da ordem anterior) e
+  `qr` em `46189828388` (`9429af0`), com o mesmo Chrome 158.0.8127.36 e a mesma imagem ubuntu-26.04 da run verde
+  `46161590270`. Agora espera até 45 s, tenta uma 2.ª vez com perfil novo, e o erro traz o fim do stderr do Chrome.
+  Não muda o que as provas conferem.
+
+### Prova no PC (`f2/`)
+
+| Corrida | Resultado | Os dois passos do CI (o `node -e` do yml, aplicado ao relatório) |
+|---|---|---|
+| export desta ordem, `--medir --repetir-medicao` (como no CI) | **PROVA WEB OK**, 22 ok / 0 falhas (14 da jogadora + V1.0, 8 do Mestre) — `prova-web-pc-completa.json` | — |
+| export desta ordem, versão final do script | **PROVA WEB OK** (jogadora 6 + Mestre 8) — `prova-web-pc-normal.json` | jogadora **exit 0**; Mestre **exit 0** («o Mestre entrou pelo PIN por toque — mestre: MASTER_VIEW fase=combate \| … texto_min_css=14.0 … toque_min_css=44.0 … folha=[0, 230, 360, 410]») |
+| **o mesmo export com a regressão do PIN** (`mutacao-pin.diff`: a porta manda um PIN vazio ao jogo) | **PROVA WEB FALHOU (1)**: «Mestre: a entrada parou: a consola não mostrou /^mestre: MASTER_VIEW / em 30 s» — `prova-web-pc-pin-mutado.json`, foto `pw-mutado-web-98-mestre-onde-parou.jpg` | jogadora **exit 1**; Mestre **exit 1** («… \| sem a entrada do Mestre no relatório») |
+
+Fotos da corrida completa: `prova-web-pc-web-04-mestre-pin.jpg` (PIN escrito) e `prova-web-pc-web-05-ecra-do-mestre.jpg`.
+
+Suites no PC depois do F2: servidor **459/459** (`suites/servidor.log`); `foto-qr.mjs` com o navegador novo escreve a
+página do QR; as suites do cliente não mudaram desde o F1 (o F2 não toca no cliente).

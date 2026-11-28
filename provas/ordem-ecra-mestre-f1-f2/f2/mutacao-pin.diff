@@ -1,0 +1,4 @@
+129c129
+<       pedir('mestre', ['', '', campoPin.value]);
+---
+>       pedir('mestre', ['', '', '']); // MUTACAO F2: o PIN não chega ao jogo

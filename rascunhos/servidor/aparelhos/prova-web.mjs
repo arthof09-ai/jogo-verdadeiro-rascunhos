@@ -9,6 +9,8 @@
 //     Aceite: «rede: ROOM_SNAPSHOT seq=…» na consola (o snapshot do combate chegou ao aparelho) e a porta fora da frente.
 //  4. Com --medir: abre /?medir=1 e espera o JSON da V1.0 (1 minuto) na consola e no servidor (POST /medicao, 204).
 //     Com --repetir-medicao, mede duas vezes e compara (±10 %). --gpu: a GPU da máquina em vez do SwiftShader (no PC).
+//  5. A entrada do MESTRE pelo PIN, pelo mesmo caminho de toque (360×640, DPR 3): o ecrã do Mestre recebe a vista do
+//     combate e, em retrato, tem a letra ≥ 13 px CSS, o toque ≥ 44 px CSS e a folha a toda a largura (F1/F2).
 // Capturas PNG e o relatório JSON vão para --saida. Sai com 0 se tudo passa.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -134,6 +136,54 @@ try {
       for (const c of ['fps_mediana', 'fps_p5', 'chamadas_mediana']) {
         conferir(perto(m1[c], m2[c]), `repetir dá o mesmo ±10 %: ${c} ${m1[c]} → ${m2[c]}`);
       }
+    }
+  }
+
+  // 5. A entrada do MESTRE pelo PIN, como num celular em retrato (ORDEM CORRECÇÃO DO ECRÃ DO MESTRE, F2, 28/11/2026):
+  //    o mesmo caminho de toque da jogadora — tocar «Entrar como Mestre», tocar no PIN (tem de focar INPUT#ent-pin),
+  //    o PIN como o teclado do celular o insere, tocar «Entrar». Aceite: o ecrã do Mestre recebe a MASTER_VIEW do
+  //    combate e, em retrato, mede-se a si próprio (F1): a menor letra ≥ 13 px CSS, o menor toque ≥ 44 px CSS e a
+  //    folha com a largura do ecrã. Sem o armazenamento da origem (o token da jogadora entrava sozinho).
+  const desdeMestre = p.consola.length;
+  try {
+    await p.enviar('Storage.clearDataForOrigin', { origin: origem, storageTypes: 'all' });
+    await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true });
+    await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+    await p.navegar(origem + '/');
+    await p.esperarConsola(/^entrada: lobby ligado/, 90000, desdeMestre);
+    await new Promise((r) => setTimeout(r, 1500));
+    await tocar('#ent-mestre');
+    await tocar('#ent-pin');
+    const fPin = await focado();
+    conferir(fPin === 'INPUT#ent-pin', `Mestre: tocar no PIN foca o <input> (o teclado do celular abre): ${fPin}`);
+    for (const d of PIN) await p.enviar('Input.insertText', { text: d });
+    const pinLen = await avaliar('document.querySelector("#ent-pin").value.length');
+    conferir(pinLen === PIN.length, `Mestre: o PIN escrito chega ao campo (${pinLen} de ${PIN.length} dígitos)`);
+    writeFileSync(path.join(saida, 'web-04-mestre-pin.png'), await p.captura());
+    await tocar('#ent-entrar-mestre');
+    const vistaM = await p.esperarConsola(/^mestre: MASTER_VIEW /, 30000, desdeMestre);
+    conferir(/fase=combate/.test(vistaM.texto), `Mestre: o ecrã do Mestre recebeu a vista do combate («${vistaM.texto}»)`);
+    const ecra = await p.esperarConsola(/^mestre: ecra retrato /, 30000, desdeMestre);
+    const num = (re) => Number((re.exec(ecra.texto) || [])[1]);
+    const textoMin = num(/texto_min_css=([\d.]+)/);
+    const toqueMin = num(/toque_min_css=([\d.]+)/);
+    const folha = (/folha=\[([^\]]*)\]/.exec(ecra.texto) || [, ''])[1].split(',').map(Number);
+    relatorio.resultados.mestre = { vista: vistaM.texto, ecra: ecra.texto, textoMinCss: textoMin, toqueMinCss: toqueMin, folha };
+    conferir(textoMin >= 13, `Mestre em retrato: nenhum texto abaixo de 13 px CSS (menor ${textoMin})`);
+    conferir(toqueMin >= 44 - 0.01, `Mestre em retrato: botões/abas com ≥ 44 px CSS (menor ${toqueMin})`);
+    conferir(folha[2] >= 360 * 0.95, `Mestre em retrato: a folha usa a largura do ecrã (${folha[2]} de 360 px CSS)`);
+    await new Promise((r) => setTimeout(r, 1500));
+    writeFileSync(path.join(saida, 'web-05-ecra-do-mestre.png'), await p.captura());
+    const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
+    conferir(portaForaM, 'Mestre: no ecrã do Mestre, a porta HTML saiu da frente');
+    const errosM = p.consola.slice(desdeMestre).filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));
+    conferir(errosM.length === 0, `Mestre: 0 erros de script na consola (${errosM.length})`);
+  } catch (e) {
+    conferir(false, 'Mestre: a entrada parou: ' + e.message);
+    try {
+      writeFileSync(path.join(saida, 'web-98-mestre-onde-parou.png'), await p.captura());
+    } catch {
+      /* sem captura */
     }
   }
 } catch (e) {
