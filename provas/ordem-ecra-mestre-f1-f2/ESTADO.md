@@ -12,7 +12,7 @@ Sede: `<sede>/provas/ordem-ecra-mestre-f1-f2/`. Casa: `correccao-entrada\ecra-me
 | Passo | Estado |
 |---|---|
 | F1 Escala do ecrã do Mestre (retrato, web) | **FEITO** — `91fc803` + listas `9429af0`; CI abaixo |
-| F2 Passo de CI para o PIN | **FEITO no PC** — commit e CI abaixo |
+| F2 Passo de CI para o PIN | **FEITO** — `c016a6c` + listas `61ad397`; CI verde abaixo |
 
 ---
 
@@ -133,3 +133,11 @@ Fotos da corrida completa: `prova-web-pc-web-04-mestre-pin.jpg` (PIN escrito) e 
 
 Suites no PC depois do F2: servidor **459/459** (`suites/servidor.log`); `foto-qr.mjs` com o navegador novo escreve a
 página do QR; as suites do cliente não mudaram desde o F1 (o F2 não toca no cliente).
+
+### CI do F2 (`61ad397`) — os três verdes
+
+| Workflow | Run | Resultado |
+|---|---|---|
+| Testes dos rascunhos | `46190635073` | **success, 10/10 jobs** (com o passo do F1: 54/54) |
+| Aparelhos (F2) | `46190635097` | **success, 6/6 jobs** — `web-chromium`: «A porta e a entrada por toque…» success (`falhas do relatório: []`) e **«A entrada do Mestre pelo PIN por toque na prova web» success** (`falhas do Mestre: []`; «ok: o Mestre entrou pelo PIN por toque — mestre: MASTER_VIEW fase=combate \| mestre: ecra retrato texto_min_css=14.0 … toque_min_css=44.0 … folha=[0, 230, 360, 410]»); o arnês: «navegador: DevTools em 6.2 s»; `qr` success |
+| Sonda de privacidade | `46190635101` | **success** |
