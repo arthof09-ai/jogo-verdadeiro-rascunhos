@@ -1,0 +1,192 @@
+{
+ "url": "http://127.0.0.1:8585/",
+ "ecran": [
+  360,
+  640,
+  3
+ ],
+ "passos": [
+  {
+   "passo": {
+    "espera": 2500
+   }
+  },
+  {
+   "passo": {
+    "estado": "01-porta-cedo"
+   },
+   "estado": {
+    "focado": "BODY",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-jogadora"
+   },
+   "xy": [
+    180,
+    593
+   ]
+  },
+  {
+   "passo": {
+    "espera": 300
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-nome"
+   },
+   "xy": [
+    180,
+    260
+   ]
+  },
+  {
+   "passo": {
+    "inserir": "Batedora de Bancada"
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-senha"
+   },
+   "xy": [
+    180,
+    332
+   ]
+  },
+  {
+   "passo": {
+    "inserir": "prova-batedora"
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-entrar-jogadora"
+   },
+   "xy": [
+    180,
+    418
+   ]
+  },
+  {
+   "passo": {
+    "espera": 600
+   }
+  },
+  {
+   "passo": {
+    "estado": "02-entrar-antes-do-motor"
+   },
+   "estado": {
+    "focado": "BUTTON#ent-entrar-jogadora.ent-accao",
+    "teclado_abre": false,
+    "tipo": "submit",
+    "valor_len": 0,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "consola": "^rede: ROOM_SNAPSHOT seq=",
+    "ms": 240000
+   },
+   "consola": "rede: ROOM_SNAPSHOT seq=1 fase=lobby plataforma=Web"
+  },
+  {
+   "passo": {
+    "espera": 1500
+   }
+  },
+  {
+   "passo": {
+    "estado": "03-na-mesa"
+   },
+   "estado": {
+    "focado": "BODY",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  }
+ ],
+ "consola": [
+  {
+   "s": 5.39,
+   "texto": "entrada: entrar em espera (o jogo ainda carrega)"
+  },
+  {
+   "s": 33.94,
+   "texto": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+  },
+  {
+   "s": 34.16,
+   "texto": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+  },
+  {
+   "s": 34.4,
+   "texto": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  },
+  {
+   "s": 34.91,
+   "texto": "entrada: porta HTML presente"
+  },
+  {
+   "s": 39.11,
+   "texto": "[floresta] pronta em 4162 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"mad"
+  },
+  {
+   "s": 39.25,
+   "texto": "pronto"
+  },
+  {
+   "s": 39.3,
+   "texto": "pronto"
+  },
+  {
+   "s": 39.3,
+   "texto": "entrada: lobby ligado"
+  },
+  {
+   "s": 39.31,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 39.31,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 39.32,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 39.49,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 39.52,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 39.52,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 39.55,
+   "texto": "rede: ROOM_SNAPSHOT seq=1 fase=lobby plataforma=Web"
+  }
+ ]
+}

@@ -24,6 +24,8 @@ Rede="*res://rede/rede.gd"
 Estado="*res://estado/estado.gd"
 ; Ordem PLANO-2-F2 (V1.0): o link de medição (?medir=1 / -- --medir). Sem o pedido, não faz nada.
 Medicao="*res://medicao/medicao.gd"
+; Ordem CORRECÇÃO DA ENTRADA (27/11): a ponte com a porta HTML da web (web/entrada). Fora da web não faz nada.
+EntradaWeb="*res://rede/entrada_web.gd"
 
 [display]
 

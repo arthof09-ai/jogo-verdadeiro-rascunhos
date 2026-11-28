@@ -1,0 +1,7 @@
+[{"espera":1200},{"estado":"01-porta-antes-do-motor"},
+ {"tocar":"#ent-jogadora"},{"espera":500},{"estado":"02-painel-jogadora"},
+ {"tocar":"#ent-nome"},{"espera":300},{"estado":"03-nome-tocado"},
+ {"inserir":"Arqueira de Bancada"},{"espera":300},{"estado":"04-nome-escrito"},
+ {"tocar":"#ent-senha"},{"espera":300},{"inserir":"prova-arqueira"},{"espera":300},{"estado":"05-senha-escrita"},
+ {"tocar":"#ent-entrar-jogadora"},{"espera":400},{"estado":"06-entrar-tocado"},
+ {"consola":"^rede: ROOM_SNAPSHOT seq=","ms":90000},{"espera":5000},{"estado":"07-arena"}]

@@ -4,8 +4,9 @@
 //
 //  1. A mesa de prova (servidor de verdade) serve o export web e o ws://…/ws na MESMA origem; o Mestre-bot abre o combate.
 //  2. O Chromium abre http://127.0.0.1:<porta>/ : o export tem de dizer «pronto» na consola em ≤ 30 s.
-//  3. A entrada pelo lobby, como uma jogadora: o nome, Tab, a senha, Enter (o teclado de verdade, pelo CDP).
-//     Aceite: «rede: ROOM_SNAPSHOT seq=…» na consola (o snapshot do combate chegou ao aparelho).
+//  3. A entrada pela porta HTML, como uma jogadora num celular (360×640, DPR 3, toque): tocar «Entrar como Jogadora»,
+//     tocar no nome (tem de focar um <input>), o texto como o teclado do celular o insere, a senha, tocar «Entrar».
+//     Aceite: «rede: ROOM_SNAPSHOT seq=…» na consola (o snapshot do combate chegou ao aparelho) e a porta fora da frente.
 //  4. Com --medir: abre /?medir=1 e espera o JSON da V1.0 (1 minuto) na consola e no servidor (POST /medicao, 204).
 //     Com --repetir-medicao, mede duas vezes e compara (±10 %). --gpu: a GPU da máquina em vez do SwiftShader (no PC).
 // Capturas PNG e o relatório JSON vão para --saida. Sai com 0 se tudo passa.
@@ -65,17 +66,45 @@ try {
   await new Promise((r) => setTimeout(r, 1500));
   writeFileSync(path.join(saida, 'web-01-pronto-lobby.png'), await p.captura());
 
-  // 3. A entrada como jogadora: o teclado de verdade.
+  // 3. A entrada como jogadora, como num celular (ORDEM CORRECÇÃO DA ENTRADA, 27/11): ecrã 360×640 com DPR 3 e
+  //    toque; a porta HTML (web/entrada) com <input> nativos; o texto entra como o teclado do celular o insere
+  //    (Input.insertText, sem keydown). Antes escrevia-se pelo teclado físico do DevTools — o caminho que no
+  //    celular não existe, e por isso o CI passava com a caixa morta ao toque.
+  await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true });
+  await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await new Promise((r) => setTimeout(r, 800));
+  const avaliar = async (expr) => (await p.enviar('Runtime.evaluate', { returnByValue: true, expression: expr })).result.value;
+  const tocar = async (sel) => {
+    const c = await avaliar(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const b = e.getBoundingClientRect(); return b.width > 0 ? [b.x + b.width / 2, b.y + b.height / 2] : null; })()`);
+    if (!c) throw new Error(`a porta não mostra ${sel}`);
+    await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: c[0], y: c[1] }] });
+    await new Promise((r) => setTimeout(r, 60));
+    await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await new Promise((r) => setTimeout(r, 250));
+  };
+  const focado = () => avaliar('(() => { const e = document.activeElement; return e ? e.tagName + "#" + e.id : ""; })()');
   const j = JOGADORAS[1];
-  await p.escrever(j.nome);
-  await p.tecla('Tab', 9);
-  await p.escrever(j.senha);
-  await p.tecla('Enter', 13);
+  await tocar('#ent-jogadora');
+  await tocar('#ent-nome');
+  const fNome = await focado();
+  conferir(fNome === 'INPUT#ent-nome', `tocar no nome foca um <input> (o teclado do celular abre): ${fNome}`);
+  await p.enviar('Input.insertText', { text: j.nome });
+  await tocar('#ent-senha');
+  await p.enviar('Input.insertText', { text: j.senha });
+  const nomeEscrito = await avaliar('document.querySelector("#ent-nome").value');
+  conferir(nomeEscrito === j.nome, `o nome escrito aparece no campo («${nomeEscrito}»)`);
+  writeFileSync(path.join(saida, 'web-01b-porta-escrita.png'), await p.captura());
+  await tocar('#ent-entrar-jogadora');
   const snap = await p.esperarConsola(/^rede: ROOM_SNAPSHOT seq=/, 30000);
   relatorio.resultados.snapshot = snap.texto;
   conferir(/fase=combate/.test(snap.texto), `a web recebeu o ROOM_SNAPSHOT do combate («${snap.texto}»)`);
   await new Promise((r) => setTimeout(r, 4000));
   writeFileSync(path.join(saida, 'web-02-arena-na-mesa.png'), await p.captura());
+  const portaFora = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
+  conferir(portaFora, 'na arena, a porta HTML saiu da frente (o toque é do jogo)');
+  // A medição V1.0 é a de sempre: o ecrã do navegador sem a emulação do celular.
+  await p.enviar('Emulation.clearDeviceMetricsOverride');
+  await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: false });
   const erros = p.consola.filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));
   conferir(erros.length === 0, `0 erros de script na consola (${erros.length})`);
 

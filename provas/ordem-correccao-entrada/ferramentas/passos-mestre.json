@@ -1,0 +1,6 @@
+[{"consola":"^entrada: lobby ligado","ms":90000},{"espera":1500},{"estado":"01-botoes"},
+ {"tocar":"#ent-mestre"},{"espera":500},{"estado":"02-painel-mestre"},
+ {"tocar":"#ent-pin"},{"espera":300},{"estado":"03-pin-tocado"},
+ {"inserir":"90210777"},{"espera":300},{"estado":"04-pin-escrito"},
+ {"tocar":"#ent-entrar-mestre"},{"espera":300},
+ {"consola":"^entrada: escondida","ms":30000},{"espera":4000},{"estado":"05-ecra-do-mestre"}]

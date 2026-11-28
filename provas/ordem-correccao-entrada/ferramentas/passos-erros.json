@@ -1,0 +1,6 @@
+[{"consola":"^entrada: lobby ligado","ms":90000},{"espera":800},
+ {"tocar":"#ent-mestre"},{"espera":300},{"inserir":"123"},{"espera":300},{"tocar":"#ent-entrar-mestre"},{"espera":800},{"estado":"01-pin-curto"},
+ {"tocar":"#ent-pin"},{"inserir":"99999999"},{"tocar":"#ent-entrar-mestre"},{"espera":2500},{"estado":"02-pin-errado"},
+ {"tocar":"#ent-painel-mestre .ent-fechar"},{"espera":400},{"tocar":"#ent-jogadora"},{"espera":300},
+ {"tocar":"#ent-nome"},{"inserir":"Arqueira de Bancada"},{"tecla":"Enter"},{"espera":300},{"estado":"03-enter-no-nome"},
+ {"inserir":"errada"},{"tecla":"Enter"},{"espera":2500},{"estado":"04-senha-errada"}]

@@ -1,0 +1,3 @@
+[{"consola":"^entrada: lobby ligado","ms":90000},{"espera":800},{"estado":"01-pc-botoes"},
+ {"clicar":"#ent-mestre"},{"espera":300},{"escrever":"90210777"},{"espera":300},{"estado":"02-pc-pin-escrito"},
+ {"tecla":"Enter"},{"consola":"^entrada: escondida","ms":30000},{"espera":3000},{"estado":"03-pc-ecra-do-mestre"}]

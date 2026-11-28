@@ -1,0 +1,4 @@
+[{"espera":2500},{"estado":"01-porta-cedo"},
+ {"tocar":"#ent-jogadora"},{"espera":300},{"tocar":"#ent-nome"},{"inserir":"Batedora de Bancada"},{"tocar":"#ent-senha"},{"inserir":"prova-batedora"},
+ {"tocar":"#ent-entrar-jogadora"},{"espera":600},{"estado":"02-entrar-antes-do-motor"},
+ {"consola":"^rede: ROOM_SNAPSHOT seq=","ms":240000},{"espera":1500},{"estado":"03-na-mesa"}]

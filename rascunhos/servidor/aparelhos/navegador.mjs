@@ -104,6 +104,8 @@ async function ligarCdp(url, registo) {
   const pagina = {
     consola,
     enviar,
+    /** Ouve todas as mensagens do CDP (ex.: Page.screencastFrame para gravar vídeo). */
+    ouvir: (fn) => ouvintes.push(fn),
     fechar: () => ws.close(),
     /** Espera uma linha da consola que case `re`, depois do índice `desde`. Devolve {t, texto, indice}. */
     async esperarConsola(re, ms, desde = 0) {

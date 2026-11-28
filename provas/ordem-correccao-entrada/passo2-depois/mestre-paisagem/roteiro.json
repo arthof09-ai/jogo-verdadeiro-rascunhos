@@ -1,0 +1,225 @@
+{
+ "url": "http://127.0.0.1:8582/",
+ "ecran": [
+  640,
+  360,
+  3
+ ],
+ "passos": [
+  {
+   "passo": {
+    "consola": "^entrada: lobby ligado",
+    "ms": 90000
+   },
+   "consola": "entrada: lobby ligado"
+  },
+  {
+   "passo": {
+    "espera": 1500
+   }
+  },
+  {
+   "passo": {
+    "estado": "01-botoes"
+   },
+   "estado": {
+    "focado": "BODY",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-mestre"
+   },
+   "xy": [
+    253,
+    320
+   ]
+  },
+  {
+   "passo": {
+    "espera": 500
+   }
+  },
+  {
+   "passo": {
+    "estado": "02-painel-mestre"
+   },
+   "estado": {
+    "focado": "INPUT#ent-pin.ent-campo",
+    "teclado_abre": true,
+    "tipo": "password",
+    "valor_len": 0,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-pin"
+   },
+   "xy": [
+    320,
+    108
+   ]
+  },
+  {
+   "passo": {
+    "espera": 300
+   }
+  },
+  {
+   "passo": {
+    "estado": "03-pin-tocado"
+   },
+   "estado": {
+    "focado": "INPUT#ent-pin.ent-campo",
+    "teclado_abre": true,
+    "tipo": "password",
+    "valor_len": 0,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "inserir": "90210777"
+   }
+  },
+  {
+   "passo": {
+    "espera": 300
+   }
+  },
+  {
+   "passo": {
+    "estado": "04-pin-escrito"
+   },
+   "estado": {
+    "focado": "INPUT#ent-pin.ent-campo",
+    "teclado_abre": true,
+    "tipo": "password",
+    "valor_len": 8,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-entrar-mestre"
+   },
+   "xy": [
+    320,
+    194
+   ]
+  },
+  {
+   "passo": {
+    "espera": 300
+   }
+  },
+  {
+   "passo": {
+    "consola": "^entrada: escondida",
+    "ms": 30000
+   },
+   "consola": "entrada: escondida"
+  },
+  {
+   "passo": {
+    "espera": 4000
+   }
+  },
+  {
+   "passo": {
+    "estado": "05-ecra-do-mestre"
+   },
+   "estado": {
+    "focado": "BODY",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     640,
+     360
+    ]
+   }
+  }
+ ],
+ "consola": [
+  {
+   "s": 2.28,
+   "texto": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+  },
+  {
+   "s": 2.49,
+   "texto": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+  },
+  {
+   "s": 2.72,
+   "texto": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  },
+  {
+   "s": 3.08,
+   "texto": "entrada: porta HTML presente"
+  },
+  {
+   "s": 7.08,
+   "texto": "[floresta] pronta em 3961 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"mad"
+  },
+  {
+   "s": 7.25,
+   "texto": "pronto"
+  },
+  {
+   "s": 7.3,
+   "texto": "pronto"
+  },
+  {
+   "s": 7.3,
+   "texto": "entrada: lobby ligado"
+  },
+  {
+   "s": 16.31,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 16.31,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 16.32,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 16.48,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 16.48,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 16.71,
+   "texto": "[floresta] pronta em 66 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madei"
+  },
+  {
+   "s": 17.08,
+   "texto": "rede: ROOM_SNAPSHOT seq=0 fase=lobby plataforma=Web"
+  },
+  {
+   "s": 18.47,
+   "texto": "entrada: escondida"
+  }
+ ]
+}

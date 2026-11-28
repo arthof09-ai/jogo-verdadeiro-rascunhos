@@ -1,0 +1,171 @@
+/* ORDEM CORRECÇÃO DA ENTRADA (achado do ensaio de 27/11/2026) — a porta do jogo verdadeiro na web.
+   A entrada é HTML por cima do <canvas> do Godot, como no protótipo (jogo-t1, REF_133, gh-pages 410dd02):
+   campos <input> nativos (o teclado do celular abre ao toque) e a linguagem do protótipo — a arte a ecrã inteiro com o
+   título pintado, as placas de ouro, os painéis escuros com moldura de ouro. As regras e as medidas vêm do
+   entrada.css do protótipo (as linhas citadas ficam com os mesmos números); o que muda está marcado «JOGO:».
+   Âncoras da palavra do Mestre (spec da CAIXA, 21/11): --ouro #c9a227, --pergaminho #f3e9d2, painel rgba(16,12,8,.55). */
+
+:root {
+  --ouro: #c9a227; --ouro-claro: #ffe9a8; --ouro-vivo: #ffd94d;
+  --pergaminho: #f3e9d2; --pergaminho-fraco: #cbbd93;
+}
+
+#entrada-fora, #entrada { display: none; }
+html.entrada-visivel #entrada-fora, html.entrada-visivel #entrada { display: block; }
+#entrada [hidden] { display: none !important; }
+
+/* fora do palco (paisagem): a mesma cena, desfocada e escurecida (protótipo l. 274–278) */
+#entrada-fora {
+  position: fixed; inset: 0; z-index: 199; overflow: hidden; background: #070303;
+}
+#entrada-fora::before {
+  content: ""; position: absolute; inset: 0;
+  background: url('loop-quadro0.webp') center / cover no-repeat #070303;
+  filter: blur(14px) brightness(.45); transform: scale(1.07);
+}
+
+#entrada {
+  position: fixed; inset: 0; z-index: 200; overflow: hidden;
+  background: url('loop-quadro0.webp') center / cover no-repeat #0a0505;
+  color: var(--pergaminho);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+#entrada * { box-sizing: border-box; }
+
+/* o loop do protótipo (video-loop.mp4, 8 s) é o fundo animado atrás das placas (protótipo l. 398–401, 411–413) */
+.ent-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; background: transparent; z-index: 1; pointer-events: none;
+}
+
+/* o título é o pintado da arte: a placa de texto fica só para leitores de ecrã (protótipo l. 292–295) */
+.ent-placa {
+  position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; margin: 0;
+}
+
+/* ---------- as placas de ouro (protótipo l. 56–74, o mesmo SVG) ---------- */
+.ent-btn {
+  position: absolute; z-index: 2; min-height: 44px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 69' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232b1f11'/%3E%3Cstop offset='.45' stop-color='%23130d07'/%3E%3Cstop offset='1' stop-color='%2321170c'/%3E%3C/linearGradient%3E%3CradialGradient id='r' cx='.5' cy='.5' r='.5'%3E%3Cstop offset='0' stop-color='%23ffbe5a' stop-opacity='.14'/%3E%3Cstop offset='1' stop-color='%23ffbe5a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpolygon points='16,2 304,2 318,34.5 304,67 16,67 2,34.5' fill='url(%23g)' stroke='%23d9b45f' stroke-width='2.5'/%3E%3Cpolygon points='21,7.5 299,7.5 311,34.5 299,61.5 21,61.5 9,34.5' fill='url(%23r)' stroke='%23a37f33' stroke-width='1'/%3E%3Cellipse cx='160' cy='3' rx='55' ry='2.6' fill='%23ffe9b0' opacity='.75'/%3E%3Cellipse cx='160' cy='66' rx='55' ry='2.6' fill='%23ffdf9a' opacity='.45'/%3E%3Cpolygon points='3,34.5 9,28.5 15,34.5 9,40.5' fill='%23e8c877'/%3E%3Cpolygon points='317,34.5 311,28.5 305,34.5 311,40.5' fill='%23e8c877'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  border: none; border-radius: 0;
+  color: #ecd28a;
+  font-family: Georgia, 'DejaVu Serif', 'Noto Serif', serif; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .02em;
+  font-size: clamp(13px, 2.4vh, 19px);
+  cursor: pointer; text-align: center; padding: 6px 10px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55));
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .9), 0 0 12px rgba(201, 162, 39, .30);
+  white-space: nowrap; touch-action: manipulation;
+}
+.ent-btn:active { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .55)) brightness(1.28); }
+.ent-btn > span { display: block; transform: scaleX(.64); }
+#ent-mestre > span { transform: scaleX(.58); }
+.ent-btn::after { content: ""; position: absolute; inset: -8px 0; }
+
+/* a linha de erro por cima das placas (protótipo l. 246–251) */
+.ent-erro-entrada {
+  position: absolute; z-index: 2; left: 29.5%; width: 41%; bottom: 13.5%;
+  min-height: 18px; margin: 0; text-align: center;
+  font-size: 13px; color: #f0a596;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .95), 0 0 18px rgba(0, 0, 0, .8);
+}
+
+/* ---------- painéis (protótipo l. 114–145, 167–182) ---------- */
+.ent-painel {
+  position: absolute; z-index: 2; left: 31%; width: 38%; top: 34%;
+  max-height: 62%; overflow-y: auto; scroll-padding-top: 56px;
+  background: rgba(16, 12, 7, .94); border: 1px solid rgba(201, 162, 39, .8);
+  border-radius: 10px; padding: 16px 18px 14px; margin: 0;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, .6);
+  scrollbar-width: thin; scrollbar-color: rgba(201, 162, 39, .7) rgba(10, 8, 5, .6);
+}
+.ent-painel h2 {
+  font-family: Georgia, 'DejaVu Serif', 'Noto Serif', serif; font-size: 13px; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--ouro);
+  margin: 0; text-align: left;
+}
+.ent-cabecalho {
+  position: sticky; top: -16px; z-index: 3;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin: -16px -18px 10px; padding: 16px 18px 4px;
+  background: #100c07; border-radius: 10px 10px 0 0; min-height: 40px;
+}
+.ent-cabecalho.compacto h2 { font-size: 11px; } /* protótipo l. 174: o cabeçalho do painel do Mestre */
+.ent-cabecalho h2 { padding-top: 9px; }
+.ent-fechar {
+  position: relative; flex: none; width: 32px; height: 32px; margin-left: 8px; cursor: pointer;
+  border: 1px solid rgba(201, 162, 39, .8); border-radius: 8px;
+  background: rgba(28, 21, 12, .85); color: var(--ouro-claro, #e8c877);
+  font-size: 13px; font-weight: 700; line-height: 1; padding: 0;
+}
+.ent-fechar::after { content: ""; position: absolute; inset: -6px; }
+.ent-painel label.cl { display: block; font-size: 13px; line-height: 16px; margin-top: 6px; color: var(--pergaminho); }
+.ent-campo {
+  display: block; width: 100%; height: 46px; margin: 4px 0 3px;
+  background: rgba(10, 8, 5, .9); color: #fff8e5;
+  border: 1px solid rgba(201, 162, 39, .8); border-radius: 8px;
+  font-size: 17px; padding: 0 12px; font-family: inherit;
+  -webkit-appearance: none; appearance: none;
+}
+.ent-campo:focus { outline: 2px solid var(--ouro-vivo); outline-offset: -2px; }
+.ent-campo::placeholder { color: rgba(243, 233, 210, .38); }
+.ent-erro { min-height: 36px; margin: 2px 0; font-size: 13px; color: #f0a596; }
+.ent-erro.neutro { color: var(--pergaminho-fraco); }
+.ent-accao {
+  display: block; width: 100%; height: 44px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(201, 162, 39, .8);
+  background: var(--ouro); color: #1c1508; font-size: 15px; font-weight: 800; font-family: inherit;
+  touch-action: manipulation;
+}
+.ent-accao:active { filter: brightness(1.15); }
+.ent-ligacao {
+  display: block; margin: 8px auto 0; background: none; border: none; cursor: pointer;
+  color: var(--ouro-claro); font-size: 14px; font-weight: 700; font-family: inherit;
+  text-decoration: underline; padding: 13px 6px; min-height: 44px; line-height: 18px;
+}
+.ent-texto { font-size: 15px; line-height: 1.45; color: var(--pergaminho); margin: 6px 0 4px; text-align: center; }
+#entrada.teclado .ent-painel { top: 8px; }
+
+/* ---------- PAISAGEM: o palco 1672:941 centrado (protótipo l. 272–315) ---------- */
+@media (orientation: landscape) {
+  #entrada {
+    inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: min(100vw, 177.68vh); aspect-ratio: 1672 / 941; max-height: 100vh;
+    width: min(100dvw, 177.68dvh); max-height: 100dvh;
+    background-size: 100% 100%;
+    box-shadow: 0 0 60px rgba(0, 0, 0, .85);
+    container-type: size;
+  }
+  .ent-btn { top: 85.23%; bottom: auto; height: 7.33%; min-height: 0; font-size: 1.45cqw; padding: 2px 1.6cqw; }
+  /* JOGO: duas placas (sem Configurações — ver o ESTADO), centradas com a folga do protótipo (1,67 %) */
+  #ent-mestre { left: 30.0%; width: 19.20%; }
+  #ent-jogadora { left: 50.87%; width: 19.14%; }
+  .ent-erro-entrada { left: 27%; width: 46%; bottom: 16.6%; }
+  .ent-painel { left: 30%; width: 40%; top: 25%; max-height: 73.5%; padding: 10px 16px; }
+  .ent-cabecalho { top: -13px; margin: -13px -16px 6px; padding: 13px 16px 2px; }
+}
+/* celular deitado: o palco é baixo — o painel aproveita a altura (protótipo l. 746–747) */
+@media (orientation: landscape) and (max-height: 560px) {
+  .ent-painel { top: 4%; max-height: 92%; }
+}
+
+/* ---------- RETRATO (protótipo l. 340–388) ---------- */
+@media (orientation: portrait) {
+  #entrada-fora { display: none !important; }
+  #entrada {
+    background:
+      linear-gradient(rgba(4, 3, 2, .30), rgba(4, 3, 2, 0) 26%, rgba(4, 3, 2, 0) 68%, rgba(4, 3, 2, .42)),
+      url('loop-quadro0.webp') center / cover no-repeat #0a0505;
+  }
+  .ent-btn { min-height: 46px; }
+  #ent-mestre, #ent-jogadora { left: 15%; width: 70%; }
+  #ent-jogadora { font-size: 16px; }
+  /* JOGO: a escada do vivo com duas placas — Mestre por cima, Jogadora por baixo (a ordem do protótipo) */
+  #ent-jogadora { bottom: calc(2.5% + 8px); }
+  #ent-mestre { bottom: calc(2.5% + 64px); }
+  .ent-erro-entrada { left: 10%; width: 80%; bottom: calc(2.5% + 124px); }
+  .ent-painel { left: 8%; width: 84%; top: 24%; max-height: 70%; }
+}

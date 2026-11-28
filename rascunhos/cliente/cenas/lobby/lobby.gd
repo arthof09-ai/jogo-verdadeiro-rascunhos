@@ -60,10 +60,17 @@ var _dica_pin: Label
 var _sb_fora: StyleBoxFlat
 var _modo_mestre := false
 var _saindo := false
+## Ordem CORRECÇÃO DA ENTRADA (27/11): na web a porta é HTML (web/entrada, <input> nativos, o aspecto do protótipo);
+## esta caixa fica escondida e só valida e entra pelo que a porta lhe passa (rede/entrada_web.gd).
+var _html := false
 
 
 func _ready() -> void:
 	_montar()
+	_html = EntradaWeb.ativa()
+	if _html:
+		_painel.visible = false
+		EntradaWeb.mostrar(true)
 	get_viewport().size_changed.connect(_ao_redimensionar)
 	_ao_redimensionar()
 	Rede.ligacao_mudou.connect(_ao_ligacao)
@@ -80,8 +87,58 @@ func _ready() -> void:
 	_atualizar()
 	_verificar_fase()
 	# Ordem PLANO-2-F2 (JV3.4): quem chega pelo QR ou pelo link escreve logo o nome (Tab → senha → Enter entra).
-	_focar_nome.call_deferred()
+	if _html:
+		_registar_html.call_deferred()  # depois do Rede.iniciar(): um «Entrar» em espera na porta só sai agora
+	else:
+		_focar_nome.call_deferred()
 	print("pronto")  # o CI (JV0.2) espera esta linha no console
+
+
+## A porta HTML chama estas funções (args do JS). Os campos escritos lá passam para os LineEdit escondidos daqui, para
+## a validação (ValidarEntrada), as dicas e a entrada serem as de sempre.
+func _registar_html() -> void:
+	EntradaWeb.registar("entrar", func(_a: Array) -> void: _ao_entrar())
+	EntradaWeb.registar("mestre", func(_a: Array) -> void: _ao_entrar_mestre())
+	EntradaWeb.registar("modo", func(a: Array) -> void: _alternar_mestre(a.size() > 0 and bool(a[0])))
+	EntradaWeb.registar("sair", func(_a: Array) -> void: _ao_sair())
+	EntradaWeb.registar("campos", _campos_html)  # a última: a porta despeja o pedido em espera ao recebê-la
+	_publicar()
+
+
+func _campos_html(a: Array) -> void:
+	if a.size() < 3:
+		return
+	_campo_nome.text = str(a[0])
+	_campo_senha.text = str(a[1])
+	_campo_pin.text = str(a[2])
+	_validar_campos()
+	_publicar()
+
+
+## O estado da entrada para a porta HTML (só na web, com a porta presente).
+func estado_entrada() -> Dictionary:
+	var vista := "formulario"
+	if Rede.a_ligar():
+		vista = "ligando"
+	elif Rede.na_mesa():
+		vista = "na_mesa"
+	return {
+		"vista": vista,
+		"texto": _estado.text,
+		"aviso": _aviso.text,
+		"modo_mestre": _modo_mestre,
+		"papel": Rede.papel,
+		"dicas": {
+			"nome": ValidarEntrada.dica_nome(_campo_nome.text),
+			"senha": ValidarEntrada.dica_senha(_campo_senha.text),
+			"pin": ValidarEntrada.dica_pin(_campo_pin.text),
+		},
+	}
+
+
+func _publicar() -> void:
+	if _html and not _saindo:
+		EntradaWeb.estado(estado_entrada())
 
 
 func _focar_nome() -> void:
@@ -289,6 +346,7 @@ func _atualizar() -> void:
 	else:
 		_estado.text = "Entre com o nome da sua personagem e a senha."
 	_validar_campos()
+	_publicar()
 
 
 func _verificar_fase() -> void:
@@ -347,6 +405,7 @@ func _ao_entrada_recusada(codigo: String, texto: String) -> void:
 func _ao_erro(codigo: String, _texto: String) -> void:
 	if codigo == "versao":
 		_aviso.text = "Há uma versão nova do jogo. Atualize a página."
+		_publicar()
 	# Os outros erros não aparecem: nada técnico na tela.
 
 

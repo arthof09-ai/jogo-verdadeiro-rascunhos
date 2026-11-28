@@ -80,11 +80,15 @@ jobs:
             timeout 900 "$GODOT" --headless --path . "$modo" "$p" > "$RUNNER_TEMP/export-$p.log" 2>&1 || { tail -40 "$RUNNER_TEMP/export-$p.log"; exit 1; }
             ! grep -E "SCRIPT ERROR|Parse Error" "$RUNNER_TEMP/export-$p.log"
           done
+          # Ordem CORRECÇÃO DA ENTRADA (27/11): a porta HTML da web (o head_include do preset Web carrega-a).
+          cp -r web/entrada ../../build/web/
           ls -la ../../build/*
       - name: Conferir os exports (tamanhos, manifesto do APK, ABIs)
         run: |
           test -s build/web/index.html && test -s build/web/index.wasm && test -s build/web/index.pck
           grep -q 'GODOT_THREADS_ENABLED = false' build/web/index.html  # sem threads: não precisa de COOP/COEP
+          grep -q 'entrada/entrada.js' build/web/index.html && test -s build/web/entrada/entrada.js && test -s build/web/entrada/entrada.css
+          test -s build/web/entrada/video-loop.mp4 && test -s build/web/entrada/loop-quadro0.webp
           test -s build/windows/Assimilacao.exe && test -s build/windows/Assimilacao.console.exe
           test -s build/android/assimilacao.apk
           AAPT=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
@@ -135,6 +139,18 @@ jobs:
           google-chrome --version
           node aparelhos/prova-web.mjs --estatica=../../build/web --saida="$RUNNER_TEMP/prova-web" --medir --repetir-medicao 2>&1 \
             | grep -vE "^\[ *[0-9.]+ s\] \[consola\] (WARNING|   at)"
+      - name: A porta e a entrada por toque na prova web (todas as falhas menos a repetibilidade ±10 % da V1.0)
+        # O passo de cima não propaga o exit (o grep do fim; ressalva B1.3 do fecho-4dez, por decidir). Aqui confere-se
+        # o relatório: qualquer falha que não seja «repetir dá o mesmo ±10 %» chumba o job.
+        run: |
+          node -e '
+            const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const outras = (r.falhas || []).filter((f) => !f.startsWith("repetir dá o mesmo ±10 %"));
+            console.log("falhas do relatório:", JSON.stringify(r.falhas || []));
+            if (!r.resultados || !r.resultados.snapshot) outras.push("sem ROOM_SNAPSHOT");
+            if (outras.length) { console.error("FALHA:", outras.join(" | ")); process.exit(1); }
+            console.log("ok: entrada por toque e ROOM_SNAPSHOT", r.resultados.snapshot);
+          ' "$RUNNER_TEMP/prova-web/prova-web.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

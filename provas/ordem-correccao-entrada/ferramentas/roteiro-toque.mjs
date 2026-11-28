@@ -18,8 +18,10 @@ const t0 = Date.now();
 const log = (t) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1).padStart(6)} s] ${t}`);
 const nav = await abrirNavegador({ largura: w, altura: h, gpu: Boolean(a.gpu), registo: log });
 const p = nav.pagina;
-await p.enviar('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: true });
-await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+if (!a.pc) {
+  await p.enviar('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: dpr, mobile: true });
+  await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+}
 const relatorio = { url: a.url, ecran: [w, h, dpr], passos: [] };
 let falhou = false;
 const avaliar = async (expr) => (await p.enviar('Runtime.evaluate', { returnByValue: true, expression: expr })).result.value;
@@ -28,6 +30,29 @@ const tocar = async (x, y) => {
   await esperar(60);
   await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
 };
+// --video=<pasta>: grava o ecrã (Page.startScreencast) e marca cada toque com um círculo de ouro (só no vídeo:
+// o marcador é posto pelo arnês, não faz parte do jogo). Os fotogramas e a lista de durações vão para <pasta>.
+const quadros = [];
+if (a.video) {
+  mkdirSync(a.video, { recursive: true });
+  await p.enviar('Page.addScriptToEvaluateOnNewDocument', { source: `addEventListener('touchstart', (e) => { for (const t of e.changedTouches) {
+    const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:99999;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #ffd94d;background:rgba(255,217,77,.35);left:' + t.clientX + 'px;top:' + t.clientY + 'px;transition:opacity .6s';
+    document.documentElement.appendChild(d); setTimeout(() => { d.style.opacity = 0; }, 350); setTimeout(() => d.remove(), 1000); } }, true);` });
+  p.ouvir((m) => {
+    if (m.method !== 'Page.screencastFrame') return;
+    const n = String(quadros.length).padStart(5, '0');
+    writeFileSync(path.join(a.video, `q${n}.jpg`), Buffer.from(m.params.data, 'base64'));
+    quadros.push({ f: `q${n}.jpg`, t: m.params.metadata.timestamp });
+    p.enviar('Page.screencastFrameAck', { sessionId: m.params.sessionId }).catch(() => {});
+  });
+  await p.enviar('Page.startScreencast', { format: 'jpeg', quality: 85, maxWidth: w >= h ? 1280 : 720, maxHeight: w >= h ? 720 : 1280 });
+}
+if (a.lento) {
+  // rede lenta (Mbit/s): o motor (~128 MB) demora a chegar — prova a porta antes de o jogo estar pronto
+  await p.enviar('Network.enable');
+  const bps = Number(a.lento) * 1e6 / 8;
+  await p.enviar('Network.emulateNetworkConditions', { offline: false, latency: 40, downloadThroughput: bps, uploadThroughput: bps });
+}
 await p.navegar(a.url);
 try {
   for (const s of passos) {
@@ -41,6 +66,13 @@ try {
       await tocar(c[0], c[1]);
     }
     if (s.tocarXY) await tocar(s.tocarXY[0], s.tocarXY[1]);
+    if (s.clicar) { // --pc: o rato
+      const c = await avaliar(`(() => { const e = document.querySelector(${JSON.stringify(s.clicar)}); if (!e) return null; const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2]; })()`);
+      if (!c) throw new Error('não há ' + s.clicar);
+      r.xy = c.map(Math.round);
+      await p.clicar(c[0], c[1]);
+    }
+    if (s.escrever != null) await p.escrever(s.escrever); // --pc: o teclado físico (keydown tecla a tecla)
     if (s.inserir != null) await p.enviar('Input.insertText', { text: s.inserir });
     if (s.tecla) await p.tecla(s.tecla, s.tecla === 'Enter' ? 13 : 9);
     if (s.consola) r.consola = (await p.esperarConsola(new RegExp(s.consola), s.ms || 30000)).texto;
@@ -58,6 +90,14 @@ try {
   relatorio.erro = e.message;
   log('PAROU: ' + e.message);
   writeFileSync(path.join(a.saida, 'onde-parou.png'), await p.captura());
+}
+if (a.video && quadros.length) {
+  try { await p.enviar('Page.stopScreencast'); } catch {}
+  // a lista do concat do ffmpeg: cada fotograma dura até ao seguinte (o último 1 s)
+  const NL = String.fromCharCode(10);
+  const linhas = quadros.map((q, i) => `file '${q.f}'` + NL + `duration ${(i + 1 < quadros.length ? Math.max(0.001, quadros[i + 1].t - q.t) : 1).toFixed(3)}`);
+  writeFileSync(path.join(a.video, 'lista.txt'), linhas.join(NL) + NL + `file '${quadros.at(-1).f}'` + NL);
+  relatorio.video = { quadros: quadros.length, segundos: Number((quadros.at(-1).t - quadros[0].t).toFixed(2)) };
 }
 relatorio.consola = p.consola.map((c) => ({ s: Number(((c.t - t0) / 1000).toFixed(2)), texto: c.texto.slice(0, 300) }));
 writeFileSync(path.join(a.saida, 'roteiro.json'), JSON.stringify(relatorio, null, 1));
