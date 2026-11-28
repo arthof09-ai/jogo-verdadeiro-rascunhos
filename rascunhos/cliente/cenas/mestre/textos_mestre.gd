@@ -62,6 +62,10 @@ const ABA_REGISTO := "Registo da batalha"
 ## Nome curto na barra das abas (o título inteiro aparece dentro da aba): a barra nunca se corta.
 const ABA_REGISTO_CURTA := "Registo"
 const ABA_SALA := "Sala"
+## ORDEM CORRECÇÃO DO ECRÃ DO MESTRE NA WEB (F1): o botão que encolhe a folha, em retrato na web (os glifos ◂ ▸ não
+## existem na letra do jogo e saíam como um quadrado).
+const FOLHA_ESCONDER := "Esconder as abas"
+const FOLHA_MOSTRAR := "Mostrar as abas"
 const EXPORTAR_REGISTO := "Exportar registo"
 const REGISTO_EXPORTADO := "Registo exportado: %s"
 const PAUSAR := "Pausar"

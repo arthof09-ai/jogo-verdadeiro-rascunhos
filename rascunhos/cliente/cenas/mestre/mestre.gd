@@ -58,6 +58,24 @@ const TENTATIVAS_VISTA_MAX := 40
 ## O nome da falha ao fim do tecto (vai ao registo do Godot; o alerta do Mestre é Textos.ALERTA["vista_sem_pedido"]).
 const FALHA_VISTA := "vista_sem_pedido"
 
+## ORDEM CORRECÇÃO DO ECRÃ DO MESTRE NA WEB (F1, 28/11/2026). Num celular em retrato (web), o ecrã nascia numa faixa de
+## ~197 de 360 px CSS com letra de 4–5 px: o mínimo de 13 px era contado em px de APARELHO (DPR 3 → 4,3 px CSS) e a
+## folha ficava ao lado do tabuleiro. Só na web e só em retrato: a letra e os toques contam-se em px CSS e a folha
+## passa para baixo do tabuleiro, a toda a largura. Paisagem, Windows, Android e os testes sem cabeça ficam iguais.
+## A letra de base (px CSS) do ecrã do Mestre em retrato na web.
+const RETRATO_TEXTO_CSS := 15.0
+## O mínimo de qualquer texto do ecrã do Mestre em retrato na web (px CSS) — o critério da ordem.
+const RETRATO_TEXTO_MIN_CSS := 13.0
+## A área de toque mínima (px CSS) dos botões, abas e campos em retrato na web — o critério da ordem.
+const RETRATO_TOQUE_CSS := 44.0
+## A parte de cima do ecrã que fica para o tabuleiro em retrato (a folha fica com o resto, a toda a largura).
+const RETRATO_FRACAO_TABULEIRO := 0.36
+## Em retrato a folha é ~3× mais larga do que a coluna 1 de 14 letras: o mesmo texto cabe em menos linhas.
+const RETRATO_LINHAS_TITULO := 1
+const RETRATO_LINHAS_CARTAO := 3
+const RETRATO_LINHAS_ALERTA := 3
+const RETRATO_LINHAS_LIGACAO := 2
+
 ## Ficou recusado (papel que não é o do Mestre). Os testes lêem-no.
 var recusado := false
 ## Por onde saem os comandos: (tipo, campos, revision) -> id. Os testes trocam-no por uma captura.
@@ -88,6 +106,13 @@ static var _aviso_visto_sessao := false
 
 var _fonte := FONTE_BASE
 var _escala := 1.0
+## F1: o devicePixelRatio da página (só na web; 0 = fora da web). Os testes sem cabeça põem-no para simular a web.
+var dpr_web := 0.0
+## F1: o ecrã está no arranjo de retrato da web (os testes lêem-no).
+var retrato_web := false
+## F1: px CSS por unidade do ecrã (só com dpr_web > 0).
+var _px_css := 0.0
+var _ultima_medida_impressa := ""
 var _tema := Theme.new()
 var _encolhida := false
 var _em_voo := {}  # id do comando -> true
@@ -112,7 +137,8 @@ var _aba_agir: AbaAgir
 ## o «Cancelar» gasta-a (cancelou_mover) e qualquer outro desarme apaga-a (desarmou_mover, D-AUD-01-CORRECCOES-2).
 var _colocar_guardado := ""
 var _folha: PanelContainer
-var _colunas: HBoxContainer
+## F1: BoxContainer (horizontal como antes; vertical só no retrato da web — o HBoxContainer não deixa mudar).
+var _colunas: BoxContainer
 var _col1: VBoxContainer
 var _titulo_cartao: Label
 var _texto_cartao: Label
@@ -208,6 +234,9 @@ func _ready() -> void:
 	Rede.erro_recebido.connect(_ao_erro)  # ORDEM-D-AUD-16-SEGUIMENTO-B (B-1): a PARADA por versão não fica calada
 	Estado.opcoes_mudaram.connect(func(): _aba_agir.atualizar())
 	get_viewport().size_changed.connect(_ao_redimensionar)
+	_ler_dpr_web()
+	# F1: os botões que nascem depois (listas das abas, «Escolher outra») também ficam do tamanho do dedo em retrato.
+	get_tree().node_added.connect(_ao_no_novo)
 	_ao_redimensionar()
 	if not Rede.ultima_vista_mestre.is_empty():
 		aplicar_vista(Rede.ultima_vista_mestre)
@@ -400,6 +429,9 @@ func _desenhar_fim() -> void:
 
 func aplicar_vista(msg: Dictionary) -> void:
 	_fechar_falha({})  # a vista chega depois dos eventos da transacção: uma falha crítica sem `desgraca` fecha-se aqui
+	if vista.is_empty() and OS.has_feature("web"):
+		# F2: a prova web do CI espera esta linha para saber que o Mestre entrou pelo PIN e o ecrã dele abriu.
+		print("mestre: MASTER_VIEW fase=%s" % str(msg.get("fase", "")))
 	vista = msg
 	mortes = Modelo.mortes_da_vista(msg)
 	_arena.aplicar_vista(msg)
@@ -1189,7 +1221,8 @@ func _montar() -> void:
 	_folha = PanelContainer.new()
 	_folha.name = "Folha"
 	add_child(_folha)
-	_colunas = HBoxContainer.new()
+	_colunas = BoxContainer.new()
+	_colunas.name = "Colunas"
 	_folha.add_child(_colunas)
 
 	# Coluna 1: fixa, nunca rola.
@@ -1422,43 +1455,78 @@ func _ao_redimensionar() -> void:
 	_escala = minf(janela.x / LARGURA_BASE, janela.y / ALTURA_BASE)
 	if _escala <= 0.0:
 		_escala = 1.0
+	var area := get_viewport_rect().size
+	# F1: na web, o retrato tem o arranjo dele (letra e toques em px CSS; a folha por baixo do tabuleiro).
+	if OS.has_feature("web"):
+		_ler_dpr_web()
+	retrato_web = dpr_web > 0.0 and area.y > area.x
+	_px_css = _escala / dpr_web if dpr_web > 0.0 else 0.0
 	# canvas_items + expand: 1 unidade = _escala px reais. Garante ≥ 13 px reais (como o HUD).
 	_fonte = maxi(FONTE_BASE, ceili(FONTE_MIN_PX_REAIS / _escala))
+	if retrato_web:
+		_fonte = maxi(_fonte, ceili(RETRATO_TEXTO_CSS / _px_css))
 	_tema.default_font_size = _fonte
-	var area := get_viewport_rect().size
+	_aplicar_tema_toque()
+	_aplicar_abas_toque()
 	var largura_col1 := float(_fonte) * 14.0
-	_col1.custom_minimum_size = Vector2(largura_col1, 0.0)
+	_col1.custom_minimum_size = Vector2(0.0 if retrato_web else largura_col1, 0.0)
+	_colunas.vertical = retrato_web
+	var l_titulo := RETRATO_LINHAS_TITULO if retrato_web else LINHAS_TITULO
+	var l_cartao := RETRATO_LINHAS_CARTAO if retrato_web else LINHAS_CARTAO
+	_titulo_cartao.max_lines_visible = l_titulo
+	_texto_cartao.max_lines_visible = l_cartao
+	_alerta.max_lines_visible = RETRATO_LINHAS_ALERTA if retrato_web else LINHAS_ALERTA
+	_ligacao.max_lines_visible = RETRATO_LINHAS_LIGACAO if retrato_web else LINHAS_LIGACAO
 	for b in _botoes:
-		b.custom_minimum_size = Vector2(0.0, _fonte * 2.2)
+		b.custom_minimum_size = Vector2(0.0, maxf(_fonte * 2.2, _toque_unidades()))
 	var fonte_res := get_theme_default_font()
 	var altura_linha := fonte_res.get_height(_fonte) if fonte_res != null else float(_fonte) * 1.4
-	_doca.custom_minimum_size = Vector2(0.0, ceilf(altura_linha * (LINHAS_TITULO + LINHAS_CARTAO) + float(_fonte) * 0.5))
+	_doca.custom_minimum_size = Vector2(0.0, ceilf(altura_linha * (l_titulo + l_cartao) + float(_fonte) * 0.5))
 	var margem := float(_fonte) * 0.5
-	var largura_folha := area.x * (1.0 - FRACAO_TABULEIRO)
-	if _encolhida:
-		largura_folha = largura_col1 + margem * 2.0
-	# A barra das abas nunca se corta: a folha alarga o que for preciso (o tabuleiro encolhe).
-	if not _encolhida:
-		_abas_medidas = _abas.get_tab_bar().get_minimum_size().x
-		var largura_abas := _abas_medidas + float(_fonte)
-		largura_folha = maxf(largura_folha, largura_col1 + largura_abas + margem * 3.0)
-		largura_folha = minf(largura_folha, area.x * 0.85)
-	largura_folha = maxf(largura_folha, largura_col1 + margem * 2.0)
-	_folha.position = Vector2(area.x - largura_folha, 0.0)
-	_folha.size = Vector2(largura_folha, area.y)
 	(_colunas.get_child(1) as Control).visible = not _encolhida
-	_encolher.text = "▸" if _encolhida else "◂"
-	_tabuleiro.position = Vector2.ZERO
-	_tabuleiro.size = Vector2(area.x - largura_folha, area.y)
-	_livre.ajustar(Rect2(_tabuleiro.position, _tabuleiro.size), _escala)
-	_caixa.ajustar(_fonte)
+	_encolher.text = (Textos.FOLHA_MOSTRAR if _encolhida else Textos.FOLHA_ESCONDER) if retrato_web else ("▸" if _encolhida else "◂")
+	_ajustar_toques(self)
+	# O rectângulo do tabuleiro (o que sobra da folha).
+	var tab := Rect2()
+	if retrato_web:
+		# Retrato: tabuleiro em cima, folha por baixo a toda a largura. Encolhida, a folha fica só com a coluna 1.
+		var alto_folha := area.y * (1.0 - RETRATO_FRACAO_TABULEIRO)
+		if _encolhida:
+			alto_folha = _folha.get_combined_minimum_size().y
+		alto_folha = clampf(alto_folha, _folha.get_combined_minimum_size().y, area.y * 0.85)
+		_abas_medidas = _abas.get_tab_bar().get_minimum_size().x
+		_folha.position = Vector2(0.0, area.y - alto_folha)
+		_folha.size = Vector2(area.x, alto_folha)
+		tab = Rect2(Vector2.ZERO, Vector2(area.x, area.y - alto_folha))
+	else:
+		var largura_folha := area.x * (1.0 - FRACAO_TABULEIRO)
+		if _encolhida:
+			largura_folha = largura_col1 + margem * 2.0
+		# A barra das abas nunca se corta: a folha alarga o que for preciso (o tabuleiro encolhe).
+		if not _encolhida:
+			_abas_medidas = _abas.get_tab_bar().get_minimum_size().x
+			var largura_abas := _abas_medidas + float(_fonte)
+			largura_folha = maxf(largura_folha, largura_col1 + largura_abas + margem * 3.0)
+			largura_folha = minf(largura_folha, area.x * 0.85)
+		largura_folha = maxf(largura_folha, largura_col1 + margem * 2.0)
+		_folha.position = Vector2(area.x - largura_folha, 0.0)
+		_folha.size = Vector2(largura_folha, area.y)
+		tab = Rect2(Vector2.ZERO, Vector2(area.x - largura_folha, area.y))
+	_tabuleiro.position = tab.position
+	_tabuleiro.size = tab.size
+	# Os controlos da câmara livre estão em «px do site»: em retrato na web, px CSS.
+	_livre.ajustar(Rect2(_tabuleiro.position, _tabuleiro.size), _px_css if retrato_web else _escala)
+	_caixa.ajustar(_fonte_caixa())
+	_arrumar_cabeca_caixa()
+	# F1: os nomes das figuras no tabuleiro com a letra mínima (o SubViewport conta em unidades do ecrã).
+	_arena.nome_min_px = (RETRATO_TEXTO_MIN_CSS + 1.0) / _px_css if retrato_web else 0.0
 	_desenhar_ordem()
 	_aviso_primeira.position = Vector2(margem * 2.0, margem * 2.0)
-	_aviso_primeira.custom_minimum_size = Vector2(minf(area.x - largura_folha - margem * 4.0, float(_fonte) * 18.0), 0.0)
+	_aviso_primeira.custom_minimum_size = Vector2(minf(tab.size.x - margem * 4.0, float(_fonte) * 18.0), 0.0)
 	_aviso_primeira.size = _aviso_primeira.custom_minimum_size
 	# Ordem 34 (N32-1): o bloco dos avisos por cima do tabuleiro; a lista rola até metade da altura.
 	if _bloco_avisos:
-		var largura_bloco := maxf(minf(area.x - largura_folha - margem * 4.0, float(_fonte) * 24.0), float(_fonte) * 10.0)
+		var largura_bloco := maxf(minf(tab.size.x - margem * 4.0, float(_fonte) * 24.0), float(_fonte) * 10.0)
 		var n_linhas := maxi(_bloco_texto.text.count("\n") + 1, 1)
 		var alto := minf(altura_linha * float(n_linhas) * 1.3 + float(_fonte) * 0.5, area.y * 0.5)
 		_bloco_rolar.custom_minimum_size = Vector2(largura_bloco - margem * 2.0, alto)
@@ -1471,6 +1539,232 @@ func _ao_redimensionar() -> void:
 	else:
 		_repassar = true
 		_ao_redimensionar.call_deferred()
+	if retrato_web and OS.has_feature("web") and not _medida_agendada:
+		_medida_agendada = true
+		get_tree().create_timer(0.5).timeout.connect(_imprimir_medida)
+
+
+# ---------------------------------------------------------------- F1: o retrato da web (letra e toque em px CSS)
+
+var _medida_agendada := false
+var _tema_toque_px := -1.0
+
+
+## Na web, o devicePixelRatio da página (o Godot conta em px de aparelho; o critério da ordem é em px CSS).
+func _ler_dpr_web() -> void:
+	if not OS.has_feature("web"):
+		return
+	var v = JavaScriptBridge.eval("window.devicePixelRatio || 1", true)
+	dpr_web = maxf(float(v) if (v is float or v is int) else 1.0, 0.5)
+
+
+## A área de toque mínima em unidades do ecrã (0 fora do retrato da web).
+func _toque_unidades() -> float:
+	return ceilf(RETRATO_TOQUE_CSS / _px_css) if retrato_web else 0.0
+
+
+## A letra da caixa da ordem: a menor letra dela é LETRA_NOME (0,75) da que recebe; em retrato na web, essa menor
+## também tem de dar ≥ 13 px CSS.
+func _fonte_caixa() -> int:
+	if not retrato_web:
+		return _fonte
+	return maxi(_fonte, ceili((RETRATO_TEXTO_MIN_CSS + 0.5) / (_px_css * CaixaOrdem.LETRA_NOME)))
+
+
+## As abas e as listas dos menus (o «Gráficos») do tamanho do dedo em retrato na web; fora dele, as do tema de sempre.
+func _aplicar_tema_toque() -> void:
+	var toque := _toque_unidades()
+	if is_equal_approx(toque, _tema_toque_px):
+		return
+	_tema_toque_px = toque
+	var padrao := ThemeDB.get_default_theme()
+	for nome in ["tab_selected", "tab_unselected", "tab_hovered", "tab_disabled", "tab_focus"]:
+		if toque <= 0.0:
+			if _tema.has_stylebox(nome, "TabContainer"):
+				_tema.clear_stylebox(nome, "TabContainer")
+			continue
+		var sb: StyleBox = padrao.get_stylebox(nome, "TabContainer").duplicate()
+		var alto_letra := (get_theme_default_font().get_height(_fonte) if get_theme_default_font() else _fonte * 1.4)
+		var v := maxf(sb.content_margin_top, ceilf((toque - alto_letra) * 0.5))
+		sb.content_margin_top = v
+		sb.content_margin_bottom = v
+		sb.content_margin_left = maxf(sb.content_margin_left, ceilf(5.0 / _px_css))
+		sb.content_margin_right = maxf(sb.content_margin_right, ceilf(5.0 / _px_css))
+		_tema.set_stylebox(nome, "TabContainer", sb)
+	if toque <= 0.0:
+		if _tema.has_constant("v_separation", "PopupMenu"):
+			_tema.clear_constant("v_separation", "PopupMenu")
+	else:
+		var alto := get_theme_default_font().get_height(_fonte) if get_theme_default_font() else _fonte * 1.4
+		_tema.set_constant("v_separation", "PopupMenu", int(ceilf(maxf(0.0, toque - alto))))
+
+
+## F1: a cabeça da caixa da ordem («Ordem de turnos · dinâmica (pelas acções) [Modo iniciativa]») numa linha passava
+## dos 360 px. Em retrato na web, o «· dinâmica…» desce para a linha de baixo da cabeça (e parte em linhas, se for
+## preciso); fora dele volta ao sítio de sempre. Só se muda de lugar: a caixa (hud/caixa_ordem.gd, também do HUD da
+## jogadora) não muda.
+func _arrumar_cabeca_caixa() -> void:
+	var modo := _caixa.find_child("Modo", true, false) as Label
+	var cabeca := _caixa.find_child("Cabeca", true, false) as Control
+	if modo == null or cabeca == null:
+		return
+	var col := cabeca.get_parent()
+	if retrato_web and modo.get_parent() == cabeca:
+		cabeca.remove_child(modo)
+		col.add_child(modo)
+		col.move_child(modo, cabeca.get_index() + 1)
+		modo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	elif not retrato_web and modo.get_parent() != cabeca:
+		modo.get_parent().remove_child(modo)
+		cabeca.add_child(modo)
+		cabeca.move_child(modo, 1)
+		modo.autowrap_mode = TextServer.AUTOWRAP_OFF
+
+
+## As abas curtas («Agir», «Sala», «Mesa») ficavam mais estreitas do que o dedo e as 6 já quase enchem os 360 px: em
+## retrato na web, só as que não chegam a 44 px CSS ganham espaços inquebráveis dos dois lados do título. Fora do
+## retrato, os títulos de sempre.
+func _aplicar_abas_toque() -> void:
+	var toque := _toque_unidades()
+	var barra := _abas.get_tab_bar()
+	var fonte := barra.get_theme_font("font")
+	var tam := barra.get_theme_font_size("font_size")
+	var sb := barra.get_theme_stylebox("tab_unselected")
+	var lados := (sb.content_margin_left + sb.content_margin_right) if sb != null else 0.0
+	for i in _abas.get_tab_count():
+		var no := _abas.get_tab_control(i)
+		if not no.has_meta("f1_titulo"):
+			no.set_meta("f1_titulo", _abas.get_tab_title(i))
+		var titulo: String = no.get_meta("f1_titulo")
+		if toque > 0.0 and fonte != null:
+			while fonte.get_string_size(titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x + lados < toque:
+				titulo = " " + titulo + " "
+		if _abas.get_tab_title(i) != titulo:
+			_abas.set_tab_title(i, titulo)
+
+
+## Botões, campos e escolhas do ecrã do Mestre com ≥ 44 px CSS de lado em retrato na web; fora dele, o tamanho que
+## tinham. Os da câmara livre medem-se sozinhos (`_livre.ajustar`), os 3 do cartão também (acima).
+func _ajustar_toques(no: Node) -> void:
+	if no == _livre or no == _retratos:
+		return
+	if no is Control and (no is BaseButton or no is LineEdit) and not (no is Button and _botoes.has(no)):
+		_ajustar_toque(no as Control)
+	for c in no.get_children():
+		_ajustar_toques(c)
+
+
+func _ajustar_toque(c: Control) -> void:
+	var toque := _toque_unidades()
+	if toque > 0.0:
+		if not c.has_meta("f1_minimo"):
+			c.set_meta("f1_minimo", c.custom_minimum_size)
+		var orig: Vector2 = c.get_meta("f1_minimo")
+		c.custom_minimum_size = Vector2(maxf(orig.x, toque), maxf(orig.y, toque))
+	elif c.has_meta("f1_minimo"):
+		c.custom_minimum_size = c.get_meta("f1_minimo")
+		c.remove_meta("f1_minimo")
+
+
+func _ao_no_novo(n: Node) -> void:
+	if not retrato_web or not (n is BaseButton or n is LineEdit) or (n is Button and _botoes.has(n)):
+		return
+	if not is_ancestor_of(n) or (_livre != null and _livre.is_ancestor_of(n)):
+		return
+	_ajustar_toque.call_deferred(n)
+
+
+## F1: a medida do critério, em px CSS, de tudo o que está à vista no ecrã do Mestre: a menor letra de texto não vazio
+## e o menor lado de botão/aba/campo. Usada pelos testes e impressa na consola na web (a prova do CI lê-a).
+func medir_ecra() -> Dictionary:
+	var dpr := dpr_web if dpr_web > 0.0 else 1.0
+	var r := {"retrato_web": retrato_web, "dpr": dpr, "texto_min_css": INF, "texto_min_no": "", "toque_min_css": INF,
+		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": ""}
+	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
+	_medir_no(self, k, r)
+	# Os nomes das figuras (Label3D no tabuleiro): a letra no ecrã = font_size × pixel_size × px do viewport por metro.
+	var cam := _arena.get_viewport().get_camera_3d()
+	for no in _arena.find_children("Rotulo", "Label3D", true, false):
+		var l := no as Label3D
+		if cam == null or not l.is_visible_in_tree() or l.text.strip_edges() == "" or cam.is_position_behind(l.global_position):
+			continue
+		var p := cam.unproject_position(l.global_position)
+		if not Rect2(Vector2.ZERO, Vector2(_arena.get_viewport().size)).has_point(p):
+			continue
+		var px_por_m := cam.unproject_position(l.global_position + cam.global_basis.y).distance_to(p)
+		var css := float(l.font_size) * l.pixel_size * px_por_m * k
+		r["n_textos"] += 1
+		if css < r["texto_min_css"]:
+			r["texto_min_css"] = css
+			r["texto_min_no"] = "nome 3D «%s»" % l.text
+	var fr := _folha.get_global_rect()
+	var tr := _tabuleiro.get_global_rect()
+	r["folha"] = [roundi(fr.position.x * k), roundi(fr.position.y * k), roundi(fr.size.x * k), roundi(fr.size.y * k)]
+	r["tabuleiro"] = [roundi(tr.position.x * k), roundi(tr.position.y * k), roundi(tr.size.x * k), roundi(tr.size.y * k)]
+	return r
+
+
+func _medir_no(no: Node, k: float, r: Dictionary) -> void:
+	if no is CanvasItem and not (no as CanvasItem).is_visible_in_tree():
+		return
+	if no is Control:
+		var c := no as Control
+		var esc := c.get_global_transform().get_scale().y
+		var texto := ""
+		var tam := 0
+		if c is Label:
+			texto = (c as Label).text
+			tam = c.get_theme_font_size("font_size")
+		elif c is Button:
+			texto = (c as Button).text
+			tam = c.get_theme_font_size("font_size")
+		elif c is LineEdit:
+			texto = (c as LineEdit).text + (c as LineEdit).placeholder_text
+			tam = c.get_theme_font_size("font_size")
+		elif c is TabBar:
+			texto = "abas"
+			tam = c.get_theme_font_size("font_size")
+		if (texto.strip_edges() != "" and tam > 0) or c is BaseButton:
+			# Nada que se lê ou se toca passa da borda direita do ecrã.
+			var fora := (c.get_global_rect().end.x - get_viewport_rect().size.x) * k
+			if fora > r["fora_css"]:
+				r["fora_css"] = fora
+				r["fora_no"] = str(get_path_to(c))
+		if texto.strip_edges() != "" and tam > 0:
+			var css := float(tam) * esc * k
+			r["n_textos"] += 1
+			if css < r["texto_min_css"]:
+				r["texto_min_css"] = css
+				r["texto_min_no"] = str(get_path_to(c))
+		if c is BaseButton or c is LineEdit:
+			var lado := minf(c.size.x, c.size.y) * esc * k
+			r["n_toques"] += 1
+			if lado < r["toque_min_css"]:
+				r["toque_min_css"] = lado
+				r["toque_min_no"] = str(get_path_to(c))
+		if c is TabBar:
+			var tb := c as TabBar
+			for i in tb.tab_count:
+				var rr := tb.get_tab_rect(i)
+				var lado_aba := minf(rr.size.x, rr.size.y) * esc * k
+				r["n_toques"] += 1
+				if lado_aba < r["toque_min_css"]:
+					r["toque_min_css"] = lado_aba
+					r["toque_min_no"] = "%s[aba %d]" % [get_path_to(c), i]
+	for f in no.get_children(true):
+		_medir_no(f, k, r)
+
+
+func _imprimir_medida() -> void:
+	_medida_agendada = false
+	if not is_inside_tree() or not retrato_web:
+		return
+	var m := medir_ecra()
+	var linha := "mestre: ecra retrato texto_min_css=%.1f (%s) toque_min_css=%.1f (%s) folha=%s tabuleiro=%s" % [
+		m["texto_min_css"], m["texto_min_no"], m["toque_min_css"], m["toque_min_no"], m["folha"], m["tabuleiro"]]
+	if linha != _ultima_medida_impressa:
+		_ultima_medida_impressa = linha
+		print(linha)
 
 
 ## ORDEM-D-AUD-14-LARGURA: a barra das abas mudou de tamanho mínimo (a letra nova chegou-lhe, ou uma aba mudou de
@@ -1555,6 +1849,8 @@ func _posicionar_caixa() -> void:
 	# Ordem CAIXA-EXPANDE: a vista expandida (rato por cima / toque) cresce para a direita e para baixo, por cima do
 	# resto, até ao fundo do ecrã (depois a lista rola).
 	var fundo := get_viewport_rect().size.y - margem
+	if retrato_web:
+		fundo = _tabuleiro.position.y + _tabuleiro.size.y - margem  # F1: em retrato a folha está por baixo
 	_caixa.limitar_altura(maxf(1.0, fundo - y))
 	_caixa.size = _caixa.get_combined_minimum_size()
 	var de_andar := [_livre.manipulo, _livre.sobe_botao, _livre.desce_botao, _livre.vel_caixa]

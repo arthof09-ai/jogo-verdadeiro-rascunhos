@@ -1,0 +1,77 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+  ok    a fixture do servidor lê-se
+== retrato na web: 1080×1920 px de aparelho, DPR 3 (= 360×640 px CSS) ==
+[floresta] pronta em 1821 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":1821,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+  ok    a cena reconhece o retrato da web
+  MEDIDA ao abrir (aviso da 1.ª entrada): texto mín 15.0 px CSS (CamaraLivre/Entrar), toque mín 44.0 px CSS (CamaraLivre/Entrar), 6 textos, 9 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    ao abrir (aviso da 1.ª entrada): nenhum texto abaixo de 13 px CSS (menor 15.0: CamaraLivre/Entrar)
+  ok    ao abrir (aviso da 1.ª entrada): botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    ao abrir (aviso da 1.ª entrada): nada passa da borda do ecrã (0.0 px CSS fora: )
+  ok    a folha usa a largura do ecrã: 360 de 360 px CSS (antes ~197)
+  ok    o tabuleiro fica em cima e a folha por baixo, sem se taparem ([0, 0, 360, 230] / [0, 230, 360, 410])
+  ok    o tabuleiro continua a ver-se: 230 px CSS de altura
+  ok    as 6 abas cabem na largura (350 de 360 px CSS)
+  MEDIDA aba «Figuras»: texto mín 14.0 px CSS (nome 3D «Lobo Teste 1 (Lobo 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 17 textos, 9 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    aba «Figuras»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Lobo Teste 1 (Lobo 1)»)
+  ok    aba «Figuras»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    aba «Figuras»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA aba « Agir »: texto mín 14.0 px CSS (nome 3D «Lobo Teste 1 (Lobo 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 14 textos, 9 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    aba « Agir »: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Lobo Teste 1 (Lobo 1)»)
+  ok    aba « Agir »: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    aba « Agir »: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA aba «Mesa»: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 21 textos, 16 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    aba «Mesa»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    aba «Mesa»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    aba «Mesa»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA aba «Ambiente»: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 31 textos, 19 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    aba «Ambiente»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    aba «Ambiente»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    aba «Ambiente»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA aba «Registo»: texto mín 14.0 px CSS (nome 3D «Lobo Teste 1 (Lobo 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 28 textos, 18 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    aba «Registo»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Lobo Teste 1 (Lobo 1)»)
+  ok    aba «Registo»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    aba «Registo»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA aba « Sala »: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 26 textos, 20 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    aba « Sala »: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    aba « Sala »: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    aba « Sala »: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA cartão «desgraca»: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 20 textos, 11 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    cartão «desgraca»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    cartão «desgraca»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    cartão «desgraca»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA cartão «ia»: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 21 textos, 12 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    cartão «ia»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    cartão «ia»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    cartão «ia»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA cartão «dados»: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 20 textos, 11 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    cartão «dados»: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    cartão «dados»: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    cartão «dados»: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA «Escolher outra» aberto: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 23 textos, 13 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    «Escolher outra» aberto: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    «Escolher outra» aberto: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    «Escolher outra» aberto: nada passa da borda do ecrã (0.0 px CSS fora: )
+  MEDIDA caixa da ordem ligada: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 20 textos, 11 toques, folha [0, 230, 360, 410], tabuleiro [0, 0, 360, 230]
+  ok    caixa da ordem ligada: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    caixa da ordem ligada: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    caixa da ordem ligada: nada passa da borda do ecrã (0.0 px CSS fora: )
+  ok    a caixa da ordem fica dentro do tabuleiro, sem tapar a folha ([P: (80.0, 349.3333), S: (1391.0, 580.0)] em [P: (0.0, 0.0), S: (1920.0, 1228.68)])
+  ok    o «modo» da caixa lê-se em linhas largas (1375 de 1920 u)
+  MEDIDA folha encolhida: texto mín 14.0 px CSS (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»), toque mín 44.0 px CSS (CamaraLivre/Entrar), 15 textos, 5 toques, folha [0, 352, 360, 288], tabuleiro [0, 0, 360, 352]
+  ok    folha encolhida: nenhum texto abaixo de 13 px CSS (menor 14.0: nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»)
+  ok    folha encolhida: botões/abas/campos com ≥ 44 px CSS (menor 44.0: CamaraLivre/Entrar)
+  ok    folha encolhida: nada passa da borda do ecrã (0.0 px CSS fora: )
+  ok    encolhida, o tabuleiro cresce (230 → 352 px CSS)
+== paisagem na web (1920×1080, DPR 3): o ecrã fica como antes ==
+  ok    em paisagem não é o arranjo de retrato
+[floresta] pronta em 53 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":53,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+  ok    paisagem na web: os títulos das abas de sempre (["Figuras", "Agir", "Mesa", "Ambiente", "Registo", "Sala"])
+  ok    paisagem na web: a mesma letra de antes (22 = 22)
+  ok    paisagem na web: folha à direita e tabuleiro iguais aos de fora da web ([P: (1037.0, 0.0), S: (883.0, 1080.0)] / [P: (1037.0, 0.0), S: (883.0, 1080.0)])
+== fora da web em retrato (Windows/Android/testes, dpr 0): o arranjo de sempre ==
+  ok    sem web não há arranjo de retrato
+  ok    a folha continua à direita, em coluna
+
+54 de 54 verificações passaram.

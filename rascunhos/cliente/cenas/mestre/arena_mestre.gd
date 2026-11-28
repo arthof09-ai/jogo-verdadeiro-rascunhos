@@ -180,13 +180,41 @@ func _process(_delta: float) -> void:
 			MarcadorAlvo.seguir(m, _nos.get(str(m.get_meta("alvo_id", ""))))
 
 
+## ORDEM CORRECÇÃO DO ECRÃ DO MESTRE NA WEB (F1): a letra mínima dos nomes das figuras, em px DESTE viewport (o
+## SubViewport do tabuleiro); 0 = sem mínimo (como sempre). Só o ecrã do Mestre em retrato na web a põe: lá, os nomes
+## com o tamanho de sempre (0,48 m) saíam com ~4 px CSS. O nome cresce até ao mínimo; nunca fica menor do que era.
+var nome_min_px := 0.0
+const PIXEL_SIZE_NOME := 0.01
+
+
 ## Arruma os nomes das figuras no ecrã (sobe os de trás que tocavam noutro). Devolve as caixas no ecrã.
 func arrumar_nomes() -> Array[Rect2]:
 	var rotulos: Array = []
+	var cam := get_viewport().get_camera_3d() if is_inside_tree() else null
 	for no in _nos.values():
 		if is_instance_valid(no) and (no as Node).has_node("Rotulo"):
-			rotulos.append((no as Node).get_node("Rotulo"))
-	return NomesSemSobrepor.arrumar(rotulos, get_viewport().get_camera_3d() if is_inside_tree() else null)
+			var l := (no as Node).get_node("Rotulo") as Label3D
+			_tamanho_nome(l, cam)
+			rotulos.append(l)
+	var caixas := NomesSemSobrepor.arrumar(rotulos, cam)
+	if nome_min_px > 0.0:
+		# O nome que subiu para não tocar noutro ficou mais longe da câmara: mede-se outra vez onde ficou.
+		for l in rotulos:
+			_tamanho_nome(l, cam)
+	return caixas
+
+
+## F1: o pixel_size do nome para a letra dele ter pelo menos `nome_min_px` no ecrã (a câmara mexe-se: a cada quadro).
+func _tamanho_nome(l: Label3D, cam: Camera3D) -> void:
+	var ps := PIXEL_SIZE_NOME
+	if nome_min_px > 0.0 and cam != null and l.is_inside_tree():
+		var ancora := l.global_position
+		if not cam.is_position_behind(ancora):
+			var px_por_m := cam.unproject_position(ancora + cam.global_basis.y).distance_to(cam.unproject_position(ancora))
+			if px_por_m > 0.001:
+				ps = maxf(ps, nome_min_px / (float(l.font_size) * px_por_m))
+	if not is_equal_approx(l.pixel_size, ps):
+		l.pixel_size = ps
 
 
 func construir_grelha(w: int, h: int, c: float) -> void:

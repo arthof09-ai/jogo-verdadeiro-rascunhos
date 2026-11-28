@@ -146,6 +146,15 @@ jobs:
           # até 1600×900 (como no 93853dd). O «tr» normaliza o CRLF antes dos grep (F3 da CAIXA-JANELA-CI).
           tr -d '\r' < "$RUNNER_TEMP/medir_mestre.gd.log" | grep -xF "ecrã do Mestre: 0 falha(s), 0 sem medida"
           tr -d '\r' < "$RUNNER_TEMP/medir_mestre.gd.log" | grep -xF "  MEDIDA MESTRE-LARGURA (1600, 900) directo=864 px depois de (800, 450)=864 px"
+      # ORDEM CORRECÇÃO DO ECRÃ DO MESTRE NA WEB (F1, 28/11/2026): o ecrã do Mestre num celular em retrato (1080×1920 px
+      # de aparelho, DPR 3 = 360×640 px CSS): a folha a toda a largura, nenhum texto abaixo de 13 px CSS, botões/abas/
+      # campos com ≥ 44 px CSS, nada fora do ecrã; paisagem e fora da web como antes.
+      - name: Ecrã do Mestre em retrato na web (F1 — 360×640 CSS, letra ≥ 13 px, toque ≥ 44 px)
+        if: always()
+        run: |
+          set -o pipefail
+          timeout 180 "$GODOT" --headless --path . -s res://testes/ecra_mestre_retrato.gd 2>&1 | tee "$RUNNER_TEMP/ecra_mestre_retrato.gd.log"
+          ! grep -E "SCRIPT ERROR|Parse Error|Compile Error" "$RUNNER_TEMP/ecra_mestre_retrato.gd.log"
       # ORDEM-D-AUD-14-SEGUIMENTO-MUTACAO (B1, sentença 805, achado 1): a prova de que o teste da largura dispara deixa de
       # ser só da cópia de trabalho do PC. Como a mutação das células da caixa_janela: tira-se a correcção do 7c65fb8 na
       # cópia de trabalho (sem commit), o medir_mestre.gd tem de dar as 4 falhas do bloco da D-AUD-14, e o ficheiro volta.

@@ -1,0 +1,6 @@
+== ecra-mestre-retrato.mp4  sha256 c6fb3277f44f9120381d99e8e54ce8b3271b3d72ac66415c77bfcf608e0c120a
+# comando: ffprobe -v error -show_entries format=duration,format_name:stream=codec_name,width,height,nb_frames -of compact <f>
+stream|codec_name=h264|width=720|height=1280|nb_frames=1301
+format|format_name=mov,mp4,m4a,3gp,3g2,mj2|duration=44.933333
+# caixas de topo (ffprobe -v trace): type:'ftyp' type:'moov' type:'free' type:'mdat' 
+# ffmpeg -v error -i <f> -f null - : descodifica inteiro, 0 erros

@@ -1,0 +1,353 @@
+[
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 6,
+   "n_toques": 9,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 15.0014654795329,
+   "texto_min_no": "CamaraLivre/Entrar",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "ao abrir (aviso da 1.ª entrada)"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 17,
+   "n_toques": 9,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671538191,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "aba «Figuras»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 14,
+   "n_toques": 9,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671538191,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "aba « Agir »"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 21,
+   "n_toques": 16,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "aba «Mesa»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 31,
+   "n_toques": 19,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "aba «Ambiente»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 28,
+   "n_toques": 18,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671538191,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "aba «Registo»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 26,
+   "n_toques": 20,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "aba « Sala »"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 20,
+   "n_toques": 11,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "cartão «desgraca»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 21,
+   "n_toques": 12,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "cartão «ia»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 20,
+   "n_toques": 11,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "cartão «dados»"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 23,
+   "n_toques": 13,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "«Escolher outra» aberto"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 20,
+   "n_toques": 11,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0013671209495,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "caixa da ordem ligada"
+ },
+ {
+  "medida": {
+   "dpr": 3.0,
+   "folha": [
+    0,
+    352,
+    360,
+    288
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "n_textos": 15,
+   "n_toques": 5,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    352
+   ],
+   "texto_min_css": 13.9964481662335,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar"
+  },
+  "onde": "folha encolhida"
+ }
+]
