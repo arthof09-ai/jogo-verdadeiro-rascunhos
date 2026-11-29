@@ -185,6 +185,12 @@ func _process(_delta: float) -> void:
 ## com o tamanho de sempre (0,48 m) saíam com ~4 px CSS. O nome cresce até ao mínimo; nunca fica menor do que era.
 var nome_min_px := 0.0
 const PIXEL_SIZE_NOME := 0.01
+## FU-1 (28/11/2026): as caixas 2D que o ecrã do Mestre põe por cima do tabuleiro (a caixa da ordem, «Entrar na
+## câmera livre», os controlos da câmara livre, os avisos), em px DESTE viewport. Os nomes desviam-se delas e ficam
+## dentro do viewport (`nomes_dentro`); o que não cabe esconde-se nesse quadro. Vazias e false = como sempre (só o
+## retrato da web as põe).
+var obstaculos_nomes: Array = []
+var nomes_dentro := false
 
 
 ## Arruma os nomes das figuras no ecrã (sobe os de trás que tocavam noutro). Devolve as caixas no ecrã.
@@ -196,11 +202,14 @@ func arrumar_nomes() -> Array[Rect2]:
 			var l := (no as Node).get_node("Rotulo") as Label3D
 			_tamanho_nome(l, cam)
 			rotulos.append(l)
-	var caixas := NomesSemSobrepor.arrumar(rotulos, cam)
+	var caixas := NomesSemSobrepor.arrumar(rotulos, cam, obstaculos_nomes, nomes_dentro)
 	if nome_min_px > 0.0:
 		# O nome que subiu para não tocar noutro ficou mais longe da câmara: mede-se outra vez onde ficou.
 		for l in rotulos:
 			_tamanho_nome(l, cam)
+		# FU-1: com as caixas do ecrã, arruma-se outra vez com a letra que ficou (a folga contra as caixas é de 4 px).
+		if nomes_dentro or not obstaculos_nomes.is_empty():
+			caixas = NomesSemSobrepor.arrumar(rotulos, cam, obstaculos_nomes, nomes_dentro)
 	return caixas
 
 

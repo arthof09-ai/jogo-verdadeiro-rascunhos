@@ -147,9 +147,6 @@ func ajustar(r: Rect2, escala: float) -> void:
 		l.size = Vector2(h, h)
 	desce_botao.position = Vector2(size.x - m - h, size.y - m - h)
 	sobe_botao.position = Vector2(size.x - m - h, desce_botao.position.y - _u(14.0) - h)
-	var tam_vel := vel_caixa.get_combined_minimum_size()
-	vel_caixa.size = tam_vel
-	vel_caixa.position = Vector2(size.x - m - tam_vel.x, sobe_botao.position.y - _u(14.0) - tam_vel.y)
 	for b in [entrar_botao, sair_botao]:
 		(b as Button).custom_minimum_size = Vector2(0.0, _u(TOQUE_MIN_PX))
 		(b as Button).size = (b as Button).get_combined_minimum_size()
@@ -160,6 +157,17 @@ func ajustar(r: Rect2, escala: float) -> void:
 	dica.size = Vector2(largura_dica, 0.0)
 	dica.size = Vector2(largura_dica, dica.get_combined_minimum_size().y)
 	dica.position = Vector2((size.x - largura_dica) * 0.5, sair_botao.position.y + sair_botao.size.y + _u(10.0))
+	# FU-1/F1 (28/11/2026): o 1×/2×/4× também com o toque mínimo de 44 px reais (antes, só a altura do texto: 18,75
+	# px CSS em retrato). Por cima do ▲ se lá couber sem tocar no «Voltar» nem na dica; senão, à esquerda do ▲.
+	for b in vel_botoes:
+		b.custom_minimum_size = Vector2(_u(TOQUE_MIN_PX), _u(TOQUE_MIN_PX))
+	var tam_vel := vel_caixa.get_combined_minimum_size()
+	vel_caixa.size = tam_vel
+	vel_caixa.position = Vector2(size.x - m - tam_vel.x, sobe_botao.position.y - _u(14.0) - tam_vel.y)
+	var em_cima := Rect2(vel_caixa.position, tam_vel)
+	var topo := Rect2(sair_botao.position, sair_botao.size).merge(Rect2(dica.position, dica.size))
+	if em_cima.intersects(topo.grow(_u(6.0))):
+		vel_caixa.position = Vector2(sobe_botao.position.x - _u(14.0) - tam_vel.x, sobe_botao.position.y + h - tam_vel.y)
 
 
 ## Px reais → unidades do ecrã.

@@ -166,8 +166,13 @@ jobs:
             else {
               if (!/fase=combate/.test(m.vista || "")) doMestre.push("o ecrã do Mestre não recebeu a vista do combate");
               if (!(m.textoMinCss >= 13)) doMestre.push("letra " + m.textoMinCss + " px CSS < 13");
-              if (!(m.toqueMinCss >= 43.99)) doMestre.push("toque " + m.toqueMinCss + " px CSS < 44");
+              if (!(m.toqueMinCss >= 44)) doMestre.push("toque " + m.toqueMinCss + " px CSS < 44");
+              // a folha ≥ 95 % de 360 px CSS é o critério declarado (como no teste sem cabeça)
               if (!(m.folha && m.folha[2] >= 342)) doMestre.push("folha " + JSON.stringify(m.folha) + " sem a largura do ecrã");
+              // FU-2: o fora mede os glifos (texto que passa da borda ou do contentor, nomes 3D incluídos)
+              if (!(m.foraCss <= 0.5)) doMestre.push("texto fora da borda: " + m.foraCss + " px CSS");
+              // FU-1: nenhum nome de figura cruza uma caixa por cima do tabuleiro
+              if (!(m.nomesSobreCaixas === 0 && m.nNomes > 0)) doMestre.push("nomes 3D sobre caixas: " + m.nomesSobreCaixas + " de " + m.nNomes);
             }
             if (doMestre.length) { console.error("FALHA:", doMestre.join(" | ")); process.exit(1); }
             console.log("ok: o Mestre entrou pelo PIN por toque —", m.vista, "|", m.ecra);

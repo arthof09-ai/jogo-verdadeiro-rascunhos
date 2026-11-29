@@ -11,11 +11,19 @@ extends SceneTree
 ##   com o «Escolher outra» aberto, com a folha encolhida e com a caixa da ordem;
 ## - todos os botões, abas e campos à vista com ≥ 44 px CSS de lado;
 ## - em paisagem (1920×1080, DPR 3) e fora da web (dpr 0) o ecrã fica como antes: folha à direita, a letra de sempre.
+## ORDEM FU-1 + FU-2 (28/11/2026), além disso:
+## - FU-1: nenhum nome 3D à vista cruza uma caixa por cima do tabuleiro (a caixa da ordem, «Entrar na câmera livre», os
+##   controlos da câmara livre), com as abas visíveis e escondidas, em vários enquadramentos da câmara; a cabeça da
+##   caixa com intervalo entre «Ordem de turnos» e «Modo iniciativa», tudo dentro da caixa;
+## - FU-2: o `fora` mede os glifos (e os nomes 3D); a fila da aba Mesa com o «Procurar» inteiro e com folga;
+## - FU-8: os limiares exactos (13,00 e 44,00 px CSS); a folha ≥ 95 % de 360 é o critério declarado;
+## - FU-9: o menu «Gráficos» aberto e medido; a borda de baixo conta no `fora`;
+## - FU-11: retrato → paisagem → retrato volta igual; um título de aba mudado durante o jogo não volta ao velho.
 ## Código de saída 0 se tudo passa, 1 se algo falha.
 
 const CENA := "res://cenas/mestre/mestre.tscn"
 const TEXTO_MIN_CSS := 13.0
-const TOQUE_MIN_CSS := 44.0
+const TOQUE_MIN_CSS := 44.0  # FU-8: exacto (antes 44 − 0,01)
 
 var _total := 0
 var _falhas := 0
@@ -78,14 +86,16 @@ func _criterio(c: Node, onde: String) -> void:
 	await _quadros(4)
 	var m: Dictionary = c.medir_ecra()
 	_medidas.append({"onde": onde, "medida": m})
-	print("  MEDIDA %s: texto mín %.1f px CSS (%s), toque mín %.1f px CSS (%s), %d textos, %d toques, folha %s, tabuleiro %s" % [
+	print("  MEDIDA %s: texto mín %.4f px CSS (%s), toque mín %.4f px CSS (%s), %d textos, %d toques, folha %s, tabuleiro %s, fora %.2f (%s), nomes 3D %d (sobre caixas %d)" % [
 		onde, m["texto_min_css"], m["texto_min_no"], m["toque_min_css"], m["toque_min_no"], m["n_textos"], m["n_toques"],
-		m["folha"], m["tabuleiro"]])
+		m["folha"], m["tabuleiro"], m["fora_css"], m["fora_no"], m["n_nomes"], m["nomes_sobre_caixas"]])
 	_ok(m["n_textos"] > 0 and m["texto_min_css"] >= TEXTO_MIN_CSS,
-		"%s: nenhum texto abaixo de %d px CSS (menor %.1f: %s)" % [onde, TEXTO_MIN_CSS, m["texto_min_css"], m["texto_min_no"]])
-	_ok(m["n_toques"] > 0 and m["toque_min_css"] >= TOQUE_MIN_CSS - 0.01,
-		"%s: botões/abas/campos com ≥ %d px CSS (menor %.1f: %s)" % [onde, TOQUE_MIN_CSS, m["toque_min_css"], m["toque_min_no"]])
-	_ok(m["fora_css"] <= 0.5, "%s: nada passa da borda do ecrã (%.1f px CSS fora: %s)" % [onde, m["fora_css"], m["fora_no"]])
+		"%s: nenhum texto abaixo de %.2f px CSS (menor %.4f: %s)" % [onde, TEXTO_MIN_CSS, m["texto_min_css"], m["texto_min_no"]])
+	_ok(m["n_toques"] > 0 and m["toque_min_css"] >= TOQUE_MIN_CSS,
+		"%s: botões/abas/campos com ≥ %.2f px CSS (menor %.4f: %s)" % [onde, TOQUE_MIN_CSS, m["toque_min_css"], m["toque_min_no"]])
+	_ok(m["fora_css"] <= 0.5, "%s: nenhum texto (glifos) passa da borda do ecrã nem do contentor (%.2f px CSS fora: %s)" % [onde, m["fora_css"], m["fora_no"]])
+	_ok(m["nomes_sobre_caixas"] == 0, "%s: nenhum nome 3D cruza uma caixa por cima do tabuleiro (%d de %d: %s)" % [
+		onde, m["nomes_sobre_caixas"], m["n_nomes"], m["nome_sobre_caixa"]])
 
 
 func _correr() -> void:
@@ -143,11 +153,17 @@ func _correr() -> void:
 		_ok(modo.size.x >= rt.size.x * 0.5, "o «modo» da caixa lê-se em linhas largas (%.0f de %.0f u)" % [modo.size.x, rt.size.x])
 	else:
 		_ok(false, "a caixa da ordem devia ver-se no combate da fixture")
+	await _nomes_e_caixas(c, "abas visíveis")
+	await _fila_mesa(c)
+	await _menu_graficos(c)
 	c._alternar_folha()
 	await _criterio(c, "folha encolhida")
 	m = c.medir_ecra()
 	_ok(m["tabuleiro"][3] > tab[3], "encolhida, o tabuleiro cresce (%d → %d px CSS)" % [tab[3], m["tabuleiro"][3]])
+	await _nomes_e_caixas(c, "abas escondidas")
 	c._alternar_folha()
+	await _titulo_mudado(c)
+	await _ida_e_volta(c)
 
 	print("== paisagem na web (1920×1080, DPR 3): o ecrã fica como antes ==")
 	await _tamanho(Vector2i(1920, 1080))
@@ -191,6 +207,187 @@ func _correr() -> void:
 		f.store_string(JSON.stringify(_medidas, " ") + "\n")
 		f.close()
 	_fim()
+
+
+## FU-1: os nomes 3D e as caixas por cima do tabuleiro, em vários enquadramentos da câmara (`estado`: abas visíveis ou
+## escondidas). Em cada um: nenhum nome à vista cruza uma caixa, nenhum passa do tabuleiro, nada fora do ecrã.
+func _nomes_e_caixas(c: Node, estado: String) -> void:
+	c.ligar_caixa(true)
+	await _quadros(2)
+	_ok(c._caixa.visible, "%s: a caixa da ordem vê-se no combate" % estado)
+	_cabeca_caixa(c, estado)
+	var a = c._arena
+	var cam = a.camera
+	var centro := Vector3.ZERO
+	for no in a._nos.values():
+		centro += (no as Node3D).global_position
+	centro /= maxf(1.0, float(a._nos.size()))
+	var enquadramentos := [
+		["câmara do jogo (por omissão)", func(): pass],
+		["fixa nas figuras, zoom 1,0", func(): cam.definir_modo(cam.Modo.FIXA); cam.focar(centro); cam.definir_zoom(1.0)],
+		["fixa nas figuras, zoom 2,0", func(): cam.definir_modo(cam.Modo.FIXA); cam.focar(centro); cam.definir_zoom(2.0)],
+		["fixa nas figuras, zoom 3,0", func(): cam.definir_modo(cam.Modo.FIXA); cam.focar(centro); cam.definir_zoom(3.0)],
+		["360° rodada", func(): cam.definir_modo(cam.Modo.LIVRE_360); cam.focar(centro); cam.definir_zoom(2.0); cam._orbitar(Vector2(400.0, 0.0))],
+		["panorama", func(): cam.definir_modo(cam.Modo.PANORAMA)],
+	]
+	var com_nomes := 0
+	for e in enquadramentos:
+		(e[1] as Callable).call()
+		cam._saltar()
+		await _quadros(4)
+		await _criterio(c, "%s, %s" % [estado, e[0]])
+		var m: Dictionary = c.medir_ecra()
+		if m["n_nomes"] > 0:
+			com_nomes += 1
+		_medidas.append({"onde": "%s, %s: nomes" % [estado, e[0]], "nomes": m["nomes"], "ocultos": _ocultos(a)})
+	_ok(com_nomes >= 4, "%s: os nomes das figuras vêem-se em %d de %d enquadramentos (não se escondem todos)" % [estado, com_nomes, enquadramentos.size()])
+	# A câmara livre: «Entrar» sai, entram «Voltar», a dica, o manípulo, subir/descer e as velocidades.
+	c._livre.entrar()
+	await _quadros(4)
+	c._desenhar_ordem()
+	await _criterio(c, "%s, câmara livre" % estado)
+	c._livre.sair()
+	await _quadros(2)
+	cam.definir_modo(cam.Modo.FIXA)
+	cam.repor_zoom()
+	cam._saltar()
+	await _quadros(3)
+
+
+func _ocultos(a) -> int:
+	var n := 0
+	for no in a._nos.values():
+		var l := (no as Node).get_node("Rotulo") as Label3D
+		if l.has_meta("nome_oculto_por_caixa"):
+			n += 1
+	return n
+
+
+## FU-1: a cabeça da caixa — «Ordem de turnos» e «Modo iniciativa» com intervalo (≥ 0,5 letra), sem se tocarem, e
+## tudo (glifos incluídos) dentro da caixa.
+func _cabeca_caixa(c: Node, estado: String) -> void:
+	var titulo := c._caixa.find_child("Titulo", true, false) as Label
+	var botao := c._caixa.find_child("ModoIniciativa", true, false) as Button
+	if titulo == null or botao == null or not botao.visible:
+		_ok(false, "%s: a cabeça da caixa tem o título e o «Modo iniciativa»" % estado)
+		return
+	var rt: Rect2 = c._glifos(titulo, titulo.text, titulo.get_theme_font_size("font_size"))
+	var rb: Rect2 = botao.get_global_rect()
+	var gb: Rect2 = c._glifos(botao, botao.text, botao.get_theme_font_size("font_size"))
+	var rc: Rect2 = c._caixa.get_global_rect()
+	var folga := rb.position.x - rt.end.x
+	var letra := float(titulo.get_theme_font_size("font_size"))
+	_ok(folga >= letra * 0.5, "%s: «Ordem de turnos» e «Modo iniciativa» com intervalo (%.0f u, ≥ %.0f)" % [estado, folga, letra * 0.5])
+	_ok(rc.encloses(rt) and rc.encloses(rb) and rb.encloses(gb),
+		"%s: a cabeça cabe na caixa e o texto do botão no botão (caixa %s, título %s, botão %s, texto %s)" % [estado, rc, rt, rb, gb])
+
+
+## FU-2: a fila da aba Mesa — o «Procurar» inteiro, com folga de cada lado, dentro da aba (a que rola).
+func _fila_mesa(c: Node) -> void:
+	for i in c._abas.get_tab_count():
+		if c._abas.get_tab_control(i).name == "Mesa":
+			c._abas.current_tab = i
+	await _criterio(c, "aba Mesa (a fila de procurar)")
+	var b := c._aba_mesa.find_child("Procurar", true, false) as Button
+	var rolar := c._abas.get_current_tab_control() as Control
+	var tam := b.get_theme_font_size("font_size")
+	var g: Rect2 = c._glifos(b, b.text, tam)
+	var rb := b.get_global_rect()
+	var vis := rolar.get_global_rect()
+	var k: float = c.get_viewport().get_final_transform().get_scale().y / 3.0
+	var esq := (g.position.x - rb.position.x) * k
+	var dir := (rb.end.x - g.end.x) * k
+	print("  MEDIDA «Procurar»: botão %s, texto %s, folga %.2f / %.2f px CSS, aba à vista até %.2f px CSS" % [
+		rb, g, esq, dir, vis.end.x * k])
+	_medidas.append({"onde": "aba Mesa: «Procurar»", "botao_css": [rb.position.x * k, rb.size.x * k], "texto_css": [g.position.x * k, g.size.x * k],
+		"folga_css": [esq, dir], "aba_fim_css": vis.end.x * k})
+	_ok(esq >= float(tam) * k * 0.4 and dir >= float(tam) * k * 0.4,
+		"«Procurar» com folga de cada lado (%.2f / %.2f px CSS, ≥ %.2f)" % [esq, dir, float(tam) * k * 0.4])
+	_ok(rb.end.x <= vis.end.x + 0.01, "«Procurar» inteiro dentro da aba (acaba em %.2f de %.2f px CSS)" % [rb.end.x * k, vis.end.x * k])
+	c._abas.current_tab = 0
+
+
+## FU-9: o menu «Gráficos» (aba Sala) aberto e medido: linhas com ≥ 44 px CSS, letra ≥ 13 px CSS, dentro do ecrã.
+func _menu_graficos(c: Node) -> void:
+	for i in c._abas.get_tab_count():
+		if c._abas.get_tab_control(i).name == "Sala":
+			c._abas.current_tab = i
+	await _quadros(2)
+	var g := c._graficos as OptionButton
+	g.show_popup()
+	await _quadros(4)
+	var pm := g.get_popup()
+	var k: float = c.get_viewport().get_final_transform().get_scale().y / 3.0
+	var n := pm.item_count
+	var fonte := pm.get_theme_font_size("font_size")
+	var sb := pm.get_theme_stylebox("panel")
+	var margens := (sb.get_margin(SIDE_TOP) + sb.get_margin(SIDE_BOTTOM)) if sb != null else 0.0
+	# A janela do menu está embutida no ecrã: posição e tamanho vêm nas unidades do ecrã que a embute (as mesmas dos
+	# controlos: 1920 de largo em retrato), tal como a letra — tudo × k dá px CSS.
+	var px_css := k
+	var linha_css := (float(pm.size.y) - margens) / maxf(1.0, float(n)) * px_css
+	var letra_css := float(fonte) * k
+	var r := Rect2(Vector2(pm.position), Vector2(pm.size))
+	var ecra: Rect2 = c.get_viewport().get_visible_rect()
+	print("  MEDIDA menu «Gráficos»: %d linhas, janela %s u (%s px CSS), linha %.2f px CSS, letra %d u = %.2f px CSS, v_separation %d" % [
+		n, r, Rect2(r.position * px_css, r.size * px_css), linha_css, fonte, letra_css, pm.get_theme_constant("v_separation")])
+	_medidas.append({"onde": "menu «Gráficos» aberto", "linhas": n, "janela_css": [r.position.x * px_css, r.position.y * px_css, r.size.x * px_css, r.size.y * px_css],
+		"linha_css": linha_css, "letra_css": letra_css})
+	_ok(pm.visible and n >= 2, "o menu «Gráficos» abre (%d linhas)" % n)
+	_ok(linha_css >= TOQUE_MIN_CSS, "menu «Gráficos»: cada linha com ≥ 44 px CSS (%.2f)" % linha_css)
+	_ok(letra_css >= TEXTO_MIN_CSS, "menu «Gráficos»: letra ≥ 13 px CSS (%.2f)" % letra_css)
+	_ok(ecra.encloses(r), "menu «Gráficos»: dentro do ecrã (%s em %s)" % [r, ecra])
+	pm.hide()
+	await _quadros(2)
+	c._abas.current_tab = 0
+
+
+## FU-11: um título de aba mudado durante o jogo não volta ao velho no arranjo seguinte.
+func _titulo_mudado(c: Node) -> void:
+	var i := -1
+	for j in c._abas.get_tab_count():
+		if c._abas.get_tab_control(j).name == "Sala":
+			i = j
+	c._abas.set_tab_title(i, "Sala nova")
+	c._ao_redimensionar()
+	await _quadros(3)
+	var t: String = c._abas.get_tab_title(i)
+	_ok(t.replace(" ", "").strip_edges() == "Sala nova", "um título mudado durante o jogo fica («%s»)" % t)
+	c._abas.set_tab_title(i, "Sala")
+	c._ao_redimensionar()
+	await _quadros(3)
+	t = c._abas.get_tab_title(i)
+	_ok(t.replace(" ", "").strip_edges() == "Sala" and t.length() > 4, "e voltar ao de antes também, com a folga do dedo («%s»)" % t)
+
+
+## FU-11: retrato → paisagem → retrato volta ao mesmo arranjo do retrato.
+func _ida_e_volta(c: Node) -> void:
+	c._ao_redimensionar()
+	await _quadros(4)
+	var antes := _arranjo(c)
+	await _tamanho(Vector2i(1920, 1080))
+	c._ao_redimensionar()
+	await _quadros(4)
+	_ok(not c.retrato_web and c._folha.position.y == 0.0, "ida e volta: em paisagem, a folha à direita")
+	var modo := c._caixa.find_child("Modo", true, false) as Label
+	_ok(modo.get_parent().name == "Cabeca", "ida e volta: em paisagem, o «modo» volta à cabeça da caixa")
+	await _tamanho(Vector2i(1080, 1920))
+	c._ao_redimensionar()
+	await _quadros(4)
+	var depois := _arranjo(c)
+	_ok(antes == depois, "retrato → paisagem → retrato: o mesmo arranjo (%s / %s)" % [antes, depois])
+	await _criterio(c, "retrato depois de paisagem")
+
+
+func _arranjo(c: Node) -> Dictionary:
+	var titulos: Array = []
+	for i in c._abas.get_tab_count():
+		titulos.append(c._abas.get_tab_title(i))
+	var m: Dictionary = c.medir_ecra()
+	var modo := c._caixa.find_child("Modo", true, false) as Label
+	return {"retrato": c.retrato_web, "fonte": c._fonte, "folha": m["folha"], "tabuleiro": m["tabuleiro"], "titulos": titulos,
+		"texto_min": snappedf(m["texto_min_css"], 0.0001), "toque_min": snappedf(m["toque_min_css"], 0.0001),
+		"modo_na_cabeca": modo.get_parent().name == "Cabeca", "separacao": (c._caixa.find_child("Cabeca", true, false) as Control).get_theme_constant("separation")}
 
 
 func _fim() -> void:

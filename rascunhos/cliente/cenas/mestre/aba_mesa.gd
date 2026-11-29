@@ -47,6 +47,33 @@ var _colocar_esquema: Button
 var _limpar_esquema: Button
 
 
+var _botao_procurar: Button
+
+
+## FU-2 (ECRÃ DO MESTRE, 28/11/2026): em retrato na web, a fila «Nome da criatura ou do NPC · 0/64 · Procurar» dava
+## ao botão só a largura justa do texto, encostado à borda da aba (o «r» cortava-se no celular). Ligado, o botão
+## ganha meia letra de folga de cada lado (o campo, que estica, encolhe o que for preciso); desligado, o de sempre.
+func folga_procurar(ligar: bool, letra: int) -> void:
+	if _botao_procurar == null:
+		return
+	for estado in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+		if not ligar:
+			if _botao_procurar.has_theme_stylebox_override(estado):
+				_botao_procurar.remove_theme_stylebox_override(estado)
+			continue
+		var sb := _botao_procurar.get_theme_stylebox(estado)
+		if sb == null:
+			continue
+		if _botao_procurar.has_theme_stylebox_override(estado):
+			_botao_procurar.remove_theme_stylebox_override(estado)
+			sb = _botao_procurar.get_theme_stylebox(estado)
+		var com := sb.duplicate() as StyleBox
+		var lado := maxf(com.content_margin_left, ceilf(float(letra) * 0.5))
+		com.content_margin_left = lado
+		com.content_margin_right = maxf(com.content_margin_right, lado)
+		_botao_procurar.add_theme_stylebox_override(estado, com)
+
+
 func montar(m) -> void:
 	mestre = m
 	var linha := HBoxContainer.new()
@@ -64,9 +91,11 @@ func montar(m) -> void:
 	linha.add_child(_contador)
 	_contar()
 	var b := Button.new()
+	b.name = "Procurar"
 	b.text = Textos.PROCURAR
 	b.pressed.connect(procurar)
 	linha.add_child(b)
+	_botao_procurar = b
 	_lista_res = VBoxContainer.new()
 	_lista_res.name = "Resultados"
 	add_child(_lista_res)

@@ -28,6 +28,7 @@ const AbaAgir := preload("res://cenas/mestre/aba_agir.gd")
 const OrdemTurnos := preload("res://hud/ordem_turnos.gd")
 const CaixaOrdem := preload("res://hud/caixa_ordem.gd")
 const Retratos := preload("res://hud/retratos.gd")
+const NomesSemSobrepor := preload("res://cenas/comum/nomes_sem_sobrepor.gd")
 const CAIXA_LIGADA := "Caixa da ordem: ligada"
 const CAIXA_DESLIGADA := "Caixa da ordem: desligada"
 ## Ordem 52: a escolha do perfil gráfico das definições — a MESMA da ⚙ da jogadora (o mesmo ficheiro, a mesma chave,
@@ -271,6 +272,7 @@ func _process(delta: float) -> void:
 		_espera_vista -= delta
 		if _espera_vista < 0.0:
 			_tentar_vista()
+	_dar_caixas_aos_nomes()
 
 
 ## Ordem 35 (trabalho 2): o pedido que não saiu (`false`: o limite de 10 envios/s do aparelho, ou fora da mesa) volta
@@ -1486,6 +1488,7 @@ func _ao_redimensionar() -> void:
 	(_colunas.get_child(1) as Control).visible = not _encolhida
 	_encolher.text = (Textos.FOLHA_MOSTRAR if _encolhida else Textos.FOLHA_ESCONDER) if retrato_web else ("▸" if _encolhida else "◂")
 	_ajustar_toques(self)
+	_aba_mesa.folga_procurar(retrato_web, _fonte)  # FU-2
 	# O rectângulo do tabuleiro (o que sobra da folha).
 	var tab := Rect2()
 	if retrato_web:
@@ -1609,6 +1612,12 @@ func _arrumar_cabeca_caixa() -> void:
 	if modo == null or cabeca == null:
 		return
 	var col := cabeca.get_parent()
+	# FU-1: «Ordem de turnos» e «Modo iniciativa» colavam-se («turnosModo»): em retrato na web, meia letra de
+	# intervalo entre os dois; fora dele, o intervalo do tema de sempre.
+	if retrato_web:
+		cabeca.add_theme_constant_override("separation", maxi(4, int(round(_fonte_caixa() * 0.6))))
+	elif cabeca.has_theme_constant_override("separation"):
+		cabeca.remove_theme_constant_override("separation")
 	if retrato_web and modo.get_parent() == cabeca:
 		cabeca.remove_child(modo)
 		col.add_child(modo)
@@ -1633,13 +1642,17 @@ func _aplicar_abas_toque() -> void:
 	var lados := (sb.content_margin_left + sb.content_margin_right) if sb != null else 0.0
 	for i in _abas.get_tab_count():
 		var no := _abas.get_tab_control(i)
-		if not no.has_meta("f1_titulo"):
-			no.set_meta("f1_titulo", _abas.get_tab_title(i))
+		# FU-11: o título de sempre fica em meta, e também o que se pôs; se o título à vista já não é nenhum dos dois,
+		# alguém o mudou durante o jogo — esse passa a ser o de sempre (antes, repunha-se o título velho por cima).
+		var atual := _abas.get_tab_title(i)
+		if not no.has_meta("f1_titulo") or (atual != str(no.get_meta("f1_titulo")) and atual != str(no.get_meta("f1_posto", ""))):
+			no.set_meta("f1_titulo", atual)
 		var titulo: String = no.get_meta("f1_titulo")
 		if toque > 0.0 and fonte != null:
 			while fonte.get_string_size(titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x + lados < toque:
 				titulo = " " + titulo + " "
-		if _abas.get_tab_title(i) != titulo:
+		no.set_meta("f1_posto", titulo)
+		if atual != titulo:
 			_abas.set_tab_title(i, titulo)
 
 
@@ -1671,40 +1684,177 @@ func _ao_no_novo(n: Node) -> void:
 		return
 	if not is_ancestor_of(n) or (_livre != null and _livre.is_ancestor_of(n)):
 		return
+	# FU-11: como em `_ajustar_toques`, os nós dos retratos (fora do ecrã, só fazem as imagens da caixa) não contam.
+	if _retratos != null and _retratos.is_ancestor_of(n):
+		return
 	_ajustar_toque.call_deferred(n)
+
+
+## FU-1: as caixas 2D que estão à vista por cima do tabuleiro (unidades do ecrã): a caixa da ordem, os controlos da
+## câmara livre, o aviso da 1.ª entrada e o bloco dos avisos.
+func caixas_sobre_tabuleiro() -> Array[Rect2]:
+	var r: Array[Rect2] = []
+	if _livre == null:
+		return r
+	var nos: Array = [_caixa, _aviso_primeira, _bloco_avisos, _livre.entrar_botao, _livre.sair_botao, _livre.dica,
+		_livre.manipulo, _livre.sobe_botao, _livre.desce_botao, _livre.vel_caixa]
+	for n in nos:
+		var c := n as Control
+		if c != null and is_instance_valid(c) and c.is_visible_in_tree():
+			r.append(c.get_global_rect())
+	return r
+
+
+## FU-1: em retrato na web, os nomes das figuras desviam-se das caixas por cima do tabuleiro e ficam dentro dele
+## (arena_mestre.gd / nomes_sem_sobrepor.gd); fora dele, como sempre. A cada quadro (as caixas e a câmara mexem-se).
+func _dar_caixas_aos_nomes() -> void:
+	if _arena == null or _tabuleiro == null:
+		return
+	if not retrato_web:
+		if _arena.nomes_dentro or not _arena.obstaculos_nomes.is_empty():
+			_arena.obstaculos_nomes = []
+			_arena.nomes_dentro = false
+		return
+	var tr := _tabuleiro.get_global_rect()
+	var sv := _arena.get_viewport() as SubViewport
+	if sv == null or tr.size.x <= 0.0 or tr.size.y <= 0.0:
+		return
+	var esc := Vector2(sv.size) / tr.size
+	var obs: Array = []
+	for g in caixas_sobre_tabuleiro():
+		var o := g.intersection(tr)
+		if o.has_area():
+			obs.append(Rect2((o.position - tr.position) * esc, o.size * esc))
+	_arena.obstaculos_nomes = obs
+	_arena.nomes_dentro = true
+
+
+## FU-1: os nomes das figuras que estão à vista, com a caixa do texto no ecrã (unidades do ecrã, não px do tabuleiro).
+func nomes_no_ecra() -> Array:
+	var r: Array = []
+	if _arena == null or _tabuleiro == null:
+		return r
+	var cam := _arena.get_viewport().get_camera_3d()
+	var tr := _tabuleiro.get_global_rect()
+	var sv := _arena.get_viewport() as SubViewport
+	if cam == null or sv == null or sv.size.x <= 0 or sv.size.y <= 0:
+		return r
+	var esc := tr.size / Vector2(sv.size)
+	for no in _arena.find_children("Rotulo", "Label3D", true, false):
+		var l := no as Label3D
+		var cx := NomesSemSobrepor.caixa_no_ecra(l, cam)
+		if not cx.has_area():
+			continue
+		var g := Rect2(tr.position + cx.position * esc, cx.size * esc)
+		if not g.intersects(tr):
+			continue
+		r.append({"texto": l.text, "rect": g, "no": l})
+	return r
 
 
 ## F1: a medida do critério, em px CSS, de tudo o que está à vista no ecrã do Mestre: a menor letra de texto não vazio
 ## e o menor lado de botão/aba/campo. Usada pelos testes e impressa na consola na web (a prova do CI lê-a).
+## FU-2: o `fora` mede a extensão do TEXTO (os glifos, com a letra e o alinhamento do controlo), não só o rectângulo
+## do controlo: o que passa de uma das quatro bordas do ecrã ou, pelos lados, do contentor que o corta (ex.: a aba que
+## rola — por baixo rola-se), e os nomes 3D que passam do tabuleiro. FU-1: `nomes_sobre_caixas` conta os nomes 3D à
+## vista que cruzam uma caixa por cima do tabuleiro (tem de ser 0).
 func medir_ecra() -> Dictionary:
 	var dpr := dpr_web if dpr_web > 0.0 else 1.0
 	var r := {"retrato_web": retrato_web, "dpr": dpr, "texto_min_css": INF, "texto_min_no": "", "toque_min_css": INF,
-		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": ""}
+		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": "",
+		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": []}
 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
-	_medir_no(self, k, r)
+	_medir_no(self, k, r, get_viewport_rect(), false)
 	# Os nomes das figuras (Label3D no tabuleiro): a letra no ecrã = font_size × pixel_size × px do viewport por metro.
 	var cam := _arena.get_viewport().get_camera_3d()
-	for no in _arena.find_children("Rotulo", "Label3D", true, false):
-		var l := no as Label3D
-		if cam == null or not l.is_visible_in_tree() or l.text.strip_edges() == "" or cam.is_position_behind(l.global_position):
-			continue
+	var tr := _tabuleiro.get_global_rect()
+	var esc_sv := tr.size.y / maxf(1.0, float(_arena.get_viewport().size.y))
+	var caixas := caixas_sobre_tabuleiro()
+	for item in nomes_no_ecra():
+		var l: Label3D = item["no"]
+		var g: Rect2 = item["rect"]
 		var p := cam.unproject_position(l.global_position)
-		if not Rect2(Vector2.ZERO, Vector2(_arena.get_viewport().size)).has_point(p):
-			continue
 		var px_por_m := cam.unproject_position(l.global_position + cam.global_basis.y).distance_to(p)
-		var css := float(l.font_size) * l.pixel_size * px_por_m * k
+		var css := float(l.font_size) * l.pixel_size * px_por_m * esc_sv * k
 		r["n_textos"] += 1
+		r["n_nomes"] += 1
+		r["nomes"].append({"texto": l.text, "css": [snappedf(g.position.x * k, 0.01), snappedf(g.position.y * k, 0.01),
+			snappedf(g.size.x * k, 0.01), snappedf(g.size.y * k, 0.01)]})
 		if css < r["texto_min_css"]:
 			r["texto_min_css"] = css
 			r["texto_min_no"] = "nome 3D «%s»" % l.text
+		_contar_fora(g, tr.intersection(get_viewport_rect()), k, "nome 3D «%s»" % l.text, r)
+		for cx in caixas:
+			if g.intersects(cx):
+				r["nomes_sobre_caixas"] += 1
+				r["nome_sobre_caixa"] = "nome 3D «%s» %s × caixa %s" % [l.text, g, cx]
+				break
 	var fr := _folha.get_global_rect()
-	var tr := _tabuleiro.get_global_rect()
 	r["folha"] = [roundi(fr.position.x * k), roundi(fr.position.y * k), roundi(fr.size.x * k), roundi(fr.size.y * k)]
 	r["tabuleiro"] = [roundi(tr.position.x * k), roundi(tr.position.y * k), roundi(tr.size.x * k), roundi(tr.size.y * k)]
 	return r
 
 
-func _medir_no(no: Node, k: float, r: Dictionary) -> void:
+## FU-2: quanto o rectângulo `g` (unidades do ecrã) passa para fora de `vis` (a área à vista: o ecrã cortado pelos
+## contentores que cortam o que têm dentro), em px CSS. As quatro bordas, menos em cima e em baixo quando `rola`: o
+## que está dentro de uma lista que rola na vertical vê-se a rolar (FU-9: a borda de baixo do ecrã conta no resto).
+func _contar_fora(g: Rect2, vis: Rect2, k: float, nome: String, r: Dictionary, rola := false) -> void:
+	var f := maxf(vis.position.x - g.position.x, g.end.x - vis.end.x)
+	if not rola:
+		f = maxf(f, maxf(vis.position.y - g.position.y, g.end.y - vis.end.y))
+	f *= k
+	if f > r["fora_css"]:
+		r["fora_css"] = f
+		r["fora_no"] = nome
+
+
+## FU-2: o rectângulo dos glifos do texto de um Label/Button numa linha (unidades do ecrã): a largura do texto com a
+## letra do controlo, posta pelo alinhamento dentro da área de conteúdo. O texto que se corta ou parte em linhas
+## dentro do controlo (clip_text, reticências, autowrap) fica dentro do controlo.
+func _glifos(c: Control, texto: String, tam: int) -> Rect2:
+	var g := c.get_global_rect()
+	var esc := c.get_global_transform().get_scale()
+	var fonte := c.get_theme_font("font")
+	if fonte == null or texto == "":
+		return g
+	var largura := 0.0
+	for linha in texto.split("\n"):
+		largura = maxf(largura, fonte.get_string_size(linha, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x)
+	var esq := 0.0
+	var dir := 0.0
+	var alinh := HORIZONTAL_ALIGNMENT_LEFT
+	if c is Label:
+		var l := c as Label
+		if l.autowrap_mode != TextServer.AUTOWRAP_OFF or l.clip_text or l.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING:
+			return g
+		alinh = l.horizontal_alignment
+		var sb := l.get_theme_stylebox("normal")
+		if sb != null:
+			esq = sb.get_margin(SIDE_LEFT)
+			dir = sb.get_margin(SIDE_RIGHT)
+	elif c is Button:
+		var b := c as Button
+		if b.clip_text or b.text_overrun_behavior != TextServer.OVERRUN_NO_TRIMMING or b.autowrap_mode != TextServer.AUTOWRAP_OFF:
+			return g
+		alinh = b.alignment
+		var sb := b.get_theme_stylebox("normal")
+		if sb != null:
+			esq = sb.get_margin(SIDE_LEFT)
+			dir = sb.get_margin(SIDE_RIGHT)
+		if b.icon != null:
+			esq += float(b.icon.get_width()) + float(b.get_theme_constant("h_separation"))
+	else:
+		return g
+	var dentro := c.size.x - esq - dir
+	var x := esq
+	if alinh == HORIZONTAL_ALIGNMENT_CENTER:
+		x = esq + (dentro - largura) * 0.5
+	elif alinh == HORIZONTAL_ALIGNMENT_RIGHT:
+		x = c.size.x - dir - largura
+	return Rect2(g.position.x + x * esc.x, g.position.y, largura * esc.x, g.size.y)
+
+
+func _medir_no(no: Node, k: float, r: Dictionary, vis: Rect2, rola: bool) -> void:
 	if no is CanvasItem and not (no as CanvasItem).is_visible_in_tree():
 		return
 	if no is Control:
@@ -1725,11 +1875,17 @@ func _medir_no(no: Node, k: float, r: Dictionary) -> void:
 			texto = "abas"
 			tam = c.get_theme_font_size("font_size")
 		if (texto.strip_edges() != "" and tam > 0) or c is BaseButton:
-			# Nada que se lê ou se toca passa da borda direita do ecrã.
-			var fora := (c.get_global_rect().end.x - get_viewport_rect().size.x) * k
-			if fora > r["fora_css"]:
-				r["fora_css"] = fora
-				r["fora_no"] = str(get_path_to(c))
+			# Nada que se lê ou se toca passa da borda do ecrã nem do contentor que o corta: o rectângulo do controlo e
+			# (FU-2) a extensão dos glifos do texto.
+			var nome := str(get_path_to(c))
+			_contar_fora(c.get_global_rect(), vis, k, nome, r, rola)
+			if texto.strip_edges() != "" and tam > 0 and (c is Label or c is Button):
+				_contar_fora(_glifos(c, texto, tam), vis, k, nome + " (texto)", r, rola)
+			if c is TabBar:
+				var tb := c as TabBar
+				for i in tb.tab_count:
+					var rr := tb.get_tab_rect(i)
+					_contar_fora(Rect2(c.get_global_rect().position + rr.position * esc, rr.size * esc), vis, k, "%s[aba %d]" % [nome, i], r, rola)
 		if texto.strip_edges() != "" and tam > 0:
 			var css := float(tam) * esc * k
 			r["n_textos"] += 1
@@ -1751,8 +1907,14 @@ func _medir_no(no: Node, k: float, r: Dictionary) -> void:
 				if lado_aba < r["toque_min_css"]:
 					r["toque_min_css"] = lado_aba
 					r["toque_min_no"] = "%s[aba %d]" % [get_path_to(c), i]
+		# O contentor que corta o que tem dentro (ex.: a aba que rola) estreita a área à vista dos filhos; a lista que
+		# rola na vertical deixa de contar em cima e em baixo.
+		if c.clip_contents and not (c is SubViewportContainer):
+			vis = vis.intersection(c.get_global_rect())
+			if c is ScrollContainer and (c as ScrollContainer).vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
+				rola = true
 	for f in no.get_children(true):
-		_medir_no(f, k, r)
+		_medir_no(f, k, r, vis, rola)
 
 
 func _imprimir_medida() -> void:
@@ -1760,8 +1922,13 @@ func _imprimir_medida() -> void:
 	if not is_inside_tree() or not retrato_web:
 		return
 	var m := medir_ecra()
-	var linha := "mestre: ecra retrato texto_min_css=%.1f (%s) toque_min_css=%.1f (%s) folha=%s tabuleiro=%s" % [
-		m["texto_min_css"], m["texto_min_no"], m["toque_min_css"], m["toque_min_no"], m["folha"], m["tabuleiro"]]
+	# FU-8: os mínimos com 2 casas, arredondados PARA BAIXO (com 1 casa e arredondado, 13,9964 saía «14.0»; assim sai
+	# «13.99» e o CI nunca lê um mínimo maior do que o medido); o `fora`, para cima. FU-2 / FU-1: o `fora` (glifos) e
+	# os nomes 3D que cruzam uma caixa, para o passo do CI os ler.
+	var linha := "mestre: ecra retrato texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d/%d" % [
+		floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
+		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
+		m["nomes_sobre_caixas"], m["n_nomes"]]
 	if linha != _ultima_medida_impressa:
 		_ultima_medida_impressa = linha
 		print(linha)

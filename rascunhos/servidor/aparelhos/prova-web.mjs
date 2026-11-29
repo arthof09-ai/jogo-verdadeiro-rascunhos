@@ -168,10 +168,21 @@ try {
     const textoMin = num(/texto_min_css=([\d.]+)/);
     const toqueMin = num(/toque_min_css=([\d.]+)/);
     const folha = (/folha=\[([^\]]*)\]/.exec(ecra.texto) || [, ''])[1].split(',').map(Number);
-    relatorio.resultados.mestre = { vista: vistaM.texto, ecra: ecra.texto, textoMinCss: textoMin, toqueMinCss: toqueMin, folha };
+    // FU-2 / FU-1 (28/11/2026): o `fora` mede os glifos (o texto que passa da borda ou do contentor que o corta, nomes
+    // 3D incluídos) e `nomes_sobre_caixas` conta os nomes das figuras que cruzam uma caixa por cima do tabuleiro.
+    const foraCss = num(/fora_css=([\d.]+)/);
+    const sobre = /nomes_sobre_caixas=(\d+)\/(\d+)/.exec(ecra.texto) || [];
+    const nomesSobre = Number(sobre[1]);
+    const nNomes = Number(sobre[2]);
+    relatorio.resultados.mestre = { vista: vistaM.texto, ecra: ecra.texto, textoMinCss: textoMin, toqueMinCss: toqueMin, folha,
+      foraCss, nomesSobreCaixas: nomesSobre, nNomes };
+    // FU-8: os limiares exactos — letra ≥ 13,00 e toque ≥ 44,00 px CSS (a consola dá 2 casas); a folha ≥ 95 % de 360
+    // (342 px CSS) é o critério declarado.
     conferir(textoMin >= 13, `Mestre em retrato: nenhum texto abaixo de 13 px CSS (menor ${textoMin})`);
-    conferir(toqueMin >= 44 - 0.01, `Mestre em retrato: botões/abas com ≥ 44 px CSS (menor ${toqueMin})`);
+    conferir(toqueMin >= 44, `Mestre em retrato: botões/abas com ≥ 44 px CSS (menor ${toqueMin})`);
     conferir(folha[2] >= 360 * 0.95, `Mestre em retrato: a folha usa a largura do ecrã (${folha[2]} de 360 px CSS)`);
+    conferir(foraCss <= 0.5, `Mestre em retrato: nenhum texto (glifos) passa da borda ou do contentor (${foraCss} px CSS fora)`);
+    conferir(nomesSobre === 0 && nNomes > 0, `Mestre em retrato: nenhum nome de figura cruza uma caixa (${nomesSobre} de ${nNomes})`);
     await new Promise((r) => setTimeout(r, 1500));
     writeFileSync(path.join(saida, 'web-05-ecra-do-mestre.png'), await p.captura());
     const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
