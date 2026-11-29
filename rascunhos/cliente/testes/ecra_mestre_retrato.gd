@@ -24,6 +24,7 @@ extends SceneTree
 const CENA := "res://cenas/mestre/mestre.tscn"
 const TEXTO_MIN_CSS := 13.0
 const TOQUE_MIN_CSS := 44.0  # FU-8: exacto (antes 44 − 0,01)
+const FORA_MAX_CSS := 0.0  # R4 (FU-1 volta 2): exacto (antes 0,5, sem estar declarado)
 
 var _total := 0
 var _falhas := 0
@@ -84,6 +85,8 @@ func _tamanho(tam: Vector2i) -> bool:
 func _criterio(c: Node, onde: String) -> void:
 	c._ao_redimensionar()
 	await _quadros(4)
+	if not c._arena.camara_livre_ativa():
+		await _assentar(c._arena.camera)  # FU-1 volta 2: o enquadramento das figuras assenta antes de medir
 	var m: Dictionary = c.medir_ecra()
 	_medidas.append({"onde": onde, "medida": m})
 	print("  MEDIDA %s: texto mín %.4f px CSS (%s), toque mín %.4f px CSS (%s), %d textos, %d toques, folha %s, tabuleiro %s, fora %.2f (%s), nomes 3D %d (sobre caixas %d)" % [
@@ -93,9 +96,18 @@ func _criterio(c: Node, onde: String) -> void:
 		"%s: nenhum texto abaixo de %.2f px CSS (menor %.4f: %s)" % [onde, TEXTO_MIN_CSS, m["texto_min_css"], m["texto_min_no"]])
 	_ok(m["n_toques"] > 0 and m["toque_min_css"] >= TOQUE_MIN_CSS,
 		"%s: botões/abas/campos com ≥ %.2f px CSS (menor %.4f: %s)" % [onde, TOQUE_MIN_CSS, m["toque_min_css"], m["toque_min_no"]])
-	_ok(m["fora_css"] <= 0.5, "%s: nenhum texto (glifos) passa da borda do ecrã nem do contentor (%.2f px CSS fora: %s)" % [onde, m["fora_css"], m["fora_no"]])
+	# R4 (FU-1 volta 2): 0,0 px CSS exactos (a 1.ª volta tolerava 0,5 sem o declarar).
+	_ok(m["fora_css"] <= FORA_MAX_CSS, "%s: nenhum texto (glifos) passa da borda do ecrã nem do contentor (%.2f px CSS fora: %s)" % [onde, m["fora_css"], m["fora_no"]])
 	_ok(m["nomes_sobre_caixas"] == 0, "%s: nenhum nome 3D cruza uma caixa por cima do tabuleiro (%d de %d: %s)" % [
 		onde, m["nomes_sobre_caixas"], m["n_nomes"], m["nome_sobre_caixa"]])
+	# R3 (FU-1 volta 2): os glifos desenhados — nenhuma letra que a letra do jogo não tenha (sai um quadrado na web).
+	_ok((m["glifos_em_falta"] as Array).is_empty(), "%s: todos os glifos existem na letra do jogo (em falta: %s)" % [onde, m["glifos_em_falta"]])
+	# FU-1 volta 2: nunca um nome escondido em silêncio — com 1 ou mais escondidos, o indicador vê-se; e as contas
+	# fecham sobre o TOTAL de nomes da cena (vistos + escondidos + fora do tabuleiro).
+	var esc: Array = m["nomes_escondidos"]
+	_ok((esc.size() > 0) == m["aviso_nomes"], "%s: nomes escondidos %d, indicador %s (nunca em silêncio)" % [onde, esc.size(), "à vista" if m["aviso_nomes"] else "apagado"])
+	_ok(m["n_nomes"] + esc.size() + (m["nomes_fora_do_tabuleiro"] as Array).size() == m["n_nomes_total"],
+		"%s: as contas dos nomes fecham sobre o total (%d vistos + %d escondidos + %d fora = %d)" % [onde, m["n_nomes"], esc.size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), m["n_nomes_total"]])
 
 
 func _correr() -> void:
@@ -153,7 +165,15 @@ func _correr() -> void:
 		await _criterio(c, "caixa da ordem ligada")
 		var rc := Rect2(c._caixa.position, c._caixa.size)
 		var rt := Rect2(c._tabuleiro.position, c._tabuleiro.size)
-		_ok(rt.encloses(rc), "a caixa da ordem fica dentro do tabuleiro, sem tapar a folha (%s em %s)" % [rc, rt])
+		# FU-1 volta 2: em retrato a caixa sai de cima do tabuleiro (tapava 271×109 dos 360×230 px CSS e escondia 2 dos 4
+		# nomes) e fica numa faixa no topo da folha, sem tapar nada da folha.
+		var rf := Rect2(c._folha.position, c._folha.size)
+		var tapa: Array = []
+		for f in c._colunas.get_children():
+			if (f as Control).is_visible_in_tree() and (f as Control).get_global_rect().intersects(rc):
+				tapa.append(str(f.name))
+		_ok(not rt.intersects(rc) and rf.encloses(rc) and tapa.is_empty(),
+			"a caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa %s, tabuleiro %s, folha %s, tapa %s)" % [rc, rt, rf, tapa])
 		var modo := c._caixa.find_child("Modo", true, false) as Label
 		_ok(modo.size.x >= rt.size.x * 0.5, "o «modo» da caixa lê-se em linhas largas (%.0f de %.0f u)" % [modo.size.x, rt.size.x])
 	else:
@@ -219,6 +239,19 @@ func _correr() -> void:
 func _nomes_e_caixas(c: Node, estado: String) -> void:
 	c.ligar_caixa(true)
 	await _quadros(2)
+	# FU-1 volta 2: com um cartão aberto (a doca com 4 linhas e os botões dele), a folha cresce e o tabuleiro encolhe:
+	# mede-se e regista-se assim, só com o critério de nunca esconder em silêncio. Os enquadramentos medem-se depois
+	# sem cartão (como na captura 04a do export: «Nada por decidir.»).
+	if not c.cartao.is_empty():
+		await _criterio(c, "%s, com um cartão aberto" % estado)
+		var mc: Dictionary = c.medir_ecra()
+		_medidas.append({"onde": "%s, com um cartão aberto: nomes" % estado, "vistos": mc["n_nomes"], "total": mc["n_nomes_total"],
+			"colados": mc["n_nomes_colados"], "escondidos": mc["nomes_escondidos"], "fora": mc["nomes_fora_do_tabuleiro"], "tabuleiro": mc["tabuleiro"]})
+		print("  MEDIDA %s, com um cartão aberto: tabuleiro %s, nomes à vista %d de %d, colados %d, escondidos %s (indicador %s)" % [
+			estado, mc["tabuleiro"], mc["n_nomes"], mc["n_nomes_total"], mc["n_nomes_colados"], mc["nomes_escondidos"], mc["aviso_nomes"]])
+		c.cartao = {}
+		c._desenhar_cartao()
+		await _quadros(4)
 	_ok(c._caixa.visible, "%s: a caixa da ordem vê-se no combate" % estado)
 	_cabeca_caixa(c, estado)
 	var a = c._arena
@@ -235,25 +268,23 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 		["360° rodada", func(): cam.definir_modo(cam.Modo.LIVRE_360); cam.focar(centro); cam.definir_zoom(2.0); cam._orbitar(Vector2(400.0, 0.0))],
 		["panorama", func(): cam.definir_modo(cam.Modo.PANORAMA)],
 	]
-	var com_nomes := 0
 	for e in enquadramentos:
 		(e[1] as Callable).call()
-		cam._saltar()
-		await _quadros(4)
+		await _assentar(cam)
 		await _criterio(c, "%s, %s" % [estado, e[0]])
 		var m: Dictionary = c.medir_ecra()
-		if m["n_nomes"] > 0:
-			com_nomes += 1
-		_medidas.append({"onde": "%s, %s: nomes" % [estado, e[0]], "nomes": m["nomes"], "ocultos": _ocultos(a)})
-	_ok(com_nomes >= 4, "%s: os nomes das figuras vêem-se em %d de %d enquadramentos (não se escondem todos)" % [estado, com_nomes, enquadramentos.size()])
+		_medidas.append({"onde": "%s, %s: nomes" % [estado, e[0]], "nomes": m["nomes"], "vistos": m["n_nomes"], "total": m["n_nomes_total"],
+			"colados": m["n_nomes_colados"], "escondidos": m["nomes_escondidos"], "fora": m["nomes_fora_do_tabuleiro"], "ocultos": _ocultos(a)})
+		_nomes_todos(m, "%s, %s" % [estado, e[0]], e == enquadramentos[0])
 	# A câmara livre: «Entrar» sai, entram «Voltar», a dica, o manípulo, subir/descer e as velocidades.
 	c._livre.entrar()
 	await _quadros(4)
 	c._desenhar_ordem()
 	await _criterio(c, "%s, câmara livre" % estado)
+	_nomes_todos(c.medir_ecra(), "%s, câmara livre" % estado, false)
 	# FU-1: nenhum controlo da câmara livre por cima de outro (a dica, o «Voltar», o manípulo, ▲, ▼ e o 1×/2×/4×).
 	var lv = c._livre
-	var ctl := {"Voltar": lv.sair_botao, "dica": lv.dica, "manípulo": lv.manipulo, "▲": lv.sobe_botao, "▼": lv.desce_botao, "1×/2×/4×": lv.vel_caixa}
+	var ctl := {"Voltar": lv.sair_botao, "dica": lv.dica, "manípulo": lv.manipulo, "+ (subir)": lv.sobe_botao, "− (descer)": lv.desce_botao, "1×/2×/4×": lv.vel_caixa}
 	var cruzados: Array = []
 	var nomes_ctl: Array = ctl.keys()
 	for i in nomes_ctl.size():
@@ -269,6 +300,42 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 	cam.repor_zoom()
 	cam._saltar()
 	await _quadros(3)
+
+
+## FU-1 volta 2: o critério dos nomes, com o denominador = TOTAL de nomes da cena (nunca só os à vista):
+## - câmara do jogo (os 6 enquadramentos): NENHUM nome escondido por uma caixa; todos à vista, menos os das figuras que
+##   a própria câmara não apanha (o pé fora do tabuleiro: ex. zoom 3,0 nas figuras deixa o Lobo de fora);
+## - por omissão, além disso: todos à vista e todos colados às suas figuras (por cima delas, sem desvio);
+## - câmara livre (manípulo, ▲▼, 1×/2×/4×, dica e «Voltar» por cima do tabuleiro): pelo menos os que a 1.ª volta da FU-1
+##   mostrava (NOMES_FU1_V1) e os escondidos com o indicador à vista (o `_criterio` confere o indicador sempre).
+const NOMES_FU1_V1 := {"abas visíveis, câmara livre": 0, "abas escondidas, câmara livre": 3}
+
+
+func _nomes_todos(m: Dictionary, onde: String, por_omissao: bool) -> void:
+	var esc: Array = m["nomes_escondidos"]
+	var fora: Array = m["nomes_fora_do_tabuleiro"]
+	print("  NOMES %s: à vista %d de %d, colados %d, escondidos %s, figura fora da câmara %s, indicador %s" % [
+		onde, m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], esc, fora, "sim" if m["aviso_nomes"] else "não"])
+	_ok(m["n_nomes_total"] >= 4, "%s: o total de nomes da cena conta-se (%d)" % [onde, m["n_nomes_total"]])
+	if NOMES_FU1_V1.has(onde):
+		_ok(m["n_nomes"] >= NOMES_FU1_V1[onde] and (esc.is_empty() or m["aviso_nomes"]),
+			"%s: nomes à vista %d de %d (a 1.ª volta mostrava %d); escondidos %s com o indicador à vista" % [onde, m["n_nomes"], m["n_nomes_total"], NOMES_FU1_V1[onde], esc])
+		return
+	_ok(esc.is_empty(), "%s: nenhum nome escondido por uma caixa (%s)" % [onde, esc])
+	_ok(m["n_nomes"] + fora.size() == m["n_nomes_total"],
+		"%s: todos os nomes à vista menos os das figuras fora da câmara — %d de %d (fora %s)" % [onde, m["n_nomes"], m["n_nomes_total"], fora])
+	if por_omissao:
+		_ok(m["n_nomes"] == m["n_nomes_total"], "%s: TODOS os nomes à vista — %d de %d" % [onde, m["n_nomes"], m["n_nomes_total"]])
+		_ok(m["n_nomes_colados"] == m["n_nomes_total"],
+			"%s: todos os nomes colados às suas figuras — %d de %d (desviados %s)" % [onde, m["n_nomes_colados"], m["n_nomes_total"], m["nomes_descolados"]])
+
+
+## FU-1 volta 2: a câmara assenta (sem cabeça os quadros são muito curtos: a câmara suaviza por tempo, não por
+## quadro) — salta para o alvo a cada passo, e o enquadramento das figuras (metade da falta por quadro) acaba.
+func _assentar(cam) -> void:
+	for i in 12:
+		cam._saltar()
+		await _quadros(3)
 
 
 func _ocultos(a) -> int:
@@ -381,6 +448,7 @@ func _titulo_mudado(c: Node) -> void:
 func _ida_e_volta(c: Node) -> void:
 	c._ao_redimensionar()
 	await _quadros(4)
+	await _assentar(c._arena.camera)
 	var antes := _arranjo(c)
 	await _tamanho(Vector2i(1920, 1080))
 	c._ao_redimensionar()
@@ -391,9 +459,25 @@ func _ida_e_volta(c: Node) -> void:
 	await _tamanho(Vector2i(1080, 1920))
 	c._ao_redimensionar()
 	await _quadros(4)
+	await _assentar(c._arena.camera)
 	var depois := _arranjo(c)
-	_ok(antes == depois, "retrato → paisagem → retrato: o mesmo arranjo (%s / %s)" % [antes, depois])
+	_ok(_mesmo_arranjo(antes, depois), "retrato → paisagem → retrato: o mesmo arranjo (%s / %s)" % [antes, depois])
 	await _criterio(c, "retrato depois de paisagem")
+
+
+## R9 (FU-1 volta 2): o mesmo arranjo com tolerância nos números (as letras a ±0,01 px CSS), não igualdade exacta de
+## floats; o resto (títulos, folha, tabuleiro, letra, a cabeça da caixa) igual.
+const TOL_ARRANJO_CSS := 0.01
+
+
+func _mesmo_arranjo(a: Dictionary, b: Dictionary) -> bool:
+	for chave in a.keys():
+		if a[chave] is float:
+			if absf(float(a[chave]) - float(b.get(chave, INF))) > TOL_ARRANJO_CSS:
+				return false
+		elif a[chave] != b.get(chave):
+			return false
+	return a.size() == b.size()
 
 
 func _arranjo(c: Node) -> Dictionary:

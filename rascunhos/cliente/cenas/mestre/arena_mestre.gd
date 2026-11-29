@@ -190,6 +190,8 @@ const PIXEL_SIZE_NOME := 0.01
 ## dentro do viewport (`nomes_dentro`); o que não cabe esconde-se nesse quadro. Vazias e false = como sempre (só o
 ## retrato da web as põe).
 var obstaculos_nomes: Array = []
+## FU-1 volta 2: a câmara livre entra a olhar para o meio das figuras (o ecrã do Mestre em retrato na web liga-o).
+var livre_olha_figuras := false
 var nomes_dentro := false
 
 
@@ -439,7 +441,14 @@ func entrar_camara_livre() -> void:
 	camera.set_process_unhandled_input(false)
 	var tam := Vector2(largura * casa_m, altura * casa_m)
 	var meio := origem + tam * 0.5
-	camara_livre.entrar(Vector3(meio.x, altura_chao(meio.x, meio.y), meio.y), tam)
+	var alvo := Vector3.INF
+	# FU-1 volta 2: o ecrã do Mestre em retrato pede para a câmara livre entrar a olhar para o meio das figuras.
+	if livre_olha_figuras and not _nos.is_empty():
+		var soma := Vector3.ZERO
+		for no in _nos.values():
+			soma += (no as Node3D).global_position
+		alvo = soma / float(_nos.size())
+	camara_livre.entrar(Vector3(meio.x, altura_chao(meio.x, meio.y), meio.y), tam, alvo)
 
 
 ## Volta à câmara do jogo, tal como estava.

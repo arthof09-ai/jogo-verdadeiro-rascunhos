@@ -42,6 +42,14 @@ var foco := Vector3.ZERO
 var rumo := 0.0
 var inclinacao := 55.0
 
+## FU-1 volta 2 (ecrã do Mestre em retrato na web, 29/11/2026): onde, no ecrã, fica o ponto para onde a câmara olha
+## (coordenadas normalizadas −1..1, y para baixo; zero = o meio, como sempre). Só nos modos Fixa e 360° (o Panorama
+## enquadra a arena inteira). O Mestre põe-no para as figuras e os nomes caírem na parte do tabuleiro sem controlos.
+var desvio_ecra := Vector2.ZERO
+## FU-1 volta 2: o Mestre arrastou ou rodou a câmara desde que escolheu o modo (o enquadramento das figuras pára de
+## a seguir até ele voltar a escolher um modo).
+var mexida := false
+
 var _centro := Vector3.ZERO
 var _tamanho := Vector2(30.0, 30.0)
 var _dist_panorama := 40.0
@@ -97,6 +105,7 @@ func focar(p: Vector3) -> void:
 
 func definir_modo(m: int) -> void:
 	modo = m
+	mexida = false
 	match m:
 		Modo.FIXA:
 			rumo = rumo_fixa_graus
@@ -158,6 +167,12 @@ func _posicionar(alvo: Vector3, rumo_g: float, incl_g: float, dist: float) -> vo
 		return
 	var desvio: Vector3 = Basis(Vector3.UP, deg_to_rad(rumo_g)) * (Basis(Vector3.RIGHT, -deg_to_rad(incl_g)) * Vector3(0.0, 0.0, dist))
 	look_at_from_position(alvo + desvio, alvo, Vector3.UP)
+	# FU-1 volta 2: o foco desce/vai para o lado no ecrã (deslocando a câmara no plano dela, sem rodar).
+	var meia := dist * tan(deg_to_rad(fov) * 0.5)
+	var d := desvio_ecra if modo != Modo.PANORAMA else Vector2.ZERO
+	var vp := get_viewport().get_visible_rect().size if get_viewport() != null else Vector2.ONE
+	v_offset = d.y * meia
+	h_offset = -d.x * meia * (vp.x / maxf(1.0, vp.y))
 
 
 func _chao(x: float, z: float) -> float:
@@ -306,11 +321,14 @@ func _deslocar(rel: Vector2) -> void:
 	var frente := Vector3(-b.z.x, 0.0, -b.z.z).normalized()
 	var k := _dist_alvo() * 0.0014
 	foco += (-direita * rel.x + frente * rel.y) * k
+	if not rel.is_zero_approx():
+		mexida = true
 	_limitar()
 
 
 func _orbitar(rel: Vector2) -> void:
 	if modo != Modo.LIVRE_360:
 		return
+	mexida = true
 	rumo = fmod(rumo - rel.x * sensibilidade_orbita, 360.0)
 	inclinacao = clampf(inclinacao + rel.y * sensibilidade_orbita * 0.6, inclinacao_min_graus, inclinacao_max_graus)

@@ -56,12 +56,15 @@ func _init() -> void:
 
 
 ## Entra: à beira sul da arena (z maior), olhos a 1,6, a olhar para o centro (desenho v2 §5 do site).
-func entrar(centro: Vector3, tamanho: Vector2) -> void:
+## FU-1 volta 2 (29/11/2026): `alvo` (opcional): o ponto para onde a câmara olha ao entrar (o ecrã do Mestre em retrato
+## dá o meio das figuras); sem ele, o meio da arena, como sempre.
+func entrar(centro: Vector3, tamanho: Vector2, alvo := Vector3.INF) -> void:
 	_min = Vector2(centro.x - tamanho.x * 0.5 - FOLGA_BORDA, centro.z - tamanho.y * 0.5 - FOLGA_BORDA)
 	_max = Vector2(centro.x + tamanho.x * 0.5 + FOLGA_BORDA, centro.z + tamanho.y * 0.5 + FOLGA_BORDA)
 	var zs := centro.z + tamanho.y * 0.5
 	position = Vector3(centro.x, chao(centro.x, zs) + OLHOS_M, zs)
-	var d := Vector3(centro.x - position.x, chao(centro.x, centro.z) + OLHAR_ALVO_Y - position.y, centro.z - position.z).normalized()
+	var olhar := centro if not alvo.is_finite() else alvo
+	var d := Vector3(olhar.x - position.x, chao(olhar.x, olhar.z) + OLHAR_ALVO_Y - position.y, olhar.z - position.z).normalized()
 	pitch = asin(clampf(d.y, -1.0, 1.0))
 	yaw = atan2(-d.x, -d.z)
 	joy = Vector2.ZERO

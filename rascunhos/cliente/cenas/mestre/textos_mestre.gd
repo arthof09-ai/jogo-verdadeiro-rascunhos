@@ -87,7 +87,8 @@ const RAIOS := "Raios: %s"
 const RAIOS_LIGADOS := "ligados"
 const RAIOS_DESLIGADOS := "desligados"
 const RAIOS_SEM_CHUVA := "ligados, mas sem chuva não caem"
-const RAIO_PENDENTE := "⚡ Raio à espera: cai no começo da rodada seguinte."
+## R3 (FU-1 volta 2): sem o «⚡» (a letra do jogo não o tem: saía um quadrado na web).
+const RAIO_PENDENTE := "Raio à espera: cai no começo da rodada seguinte."
 const CASAS_A_ARDER := "Casas a arder: %s"
 const CASA_COMBUSTIVEL := "(%d,%d) mais %d"
 const A_ARDER := "A arder: %s"
@@ -99,7 +100,7 @@ const HORA_MENOS := "−1 h"
 const HORA_MAIS := "+1 h"
 const LIGAR_RAIOS := "Ligar os raios"
 const DESLIGAR_RAIOS := "Desligar os raios"
-const RAIO_AGORA := "⚡ Raio agora"
+const RAIO_AGORA := "Raio agora"  # R3 (FU-1 volta 2): sem o «⚡»
 ## A frase do site ao pedir o raio (ambPedirRaioManual): só no ecrã do Mestre.
 const RAIO_PEDIDO := "A tempestade junta-se — o raio cai no começo da rodada seguinte."
 const RAIO_CANCELADO := "Sem chuva ou sem raios: o raio pedido já não cai."
@@ -233,7 +234,8 @@ const LIGACAO := {
 	"versao": "Ligação parada: há uma versão nova do jogo. Atualize a página.",
 }
 ## Ordem 60: na folha (aba Figuras), a figura que o mapa não deixa pôr de pé (a recusa do pé, Ordem 58).
-const NAO_DE_PE := " · ✕ não está de pé: %s (o mapa bloqueia a casa)"
+## R3 (FU-1 volta 2): sem o «✕» (a letra do jogo não o tem).
+const NAO_DE_PE := " · não está de pé: %s (o mapa bloqueia a casa)"
 const ALERTA := {
 	"bloqueio_join": "Muitas entradas erradas (%s).",
 	"segunda_ligacao": "%s abriu outra ligação.",
@@ -277,12 +279,15 @@ const CORPO := "corpo quebrado"
 # ---------------------------------------------------------------- câmara livre (decisão 10, ordem 6; site REF_29)
 # Os textos do site (jogo.js, na forma «você» da REF_30). Só no ecrã do Mestre.
 const CAMARA_LIVRE_ENTRAR := "Entrar na câmera livre"
-const CAMARA_LIVRE_SAIR := "⟲ Voltar à câmera do jogo"
-const CAMARA_LIVRE_DICA := "Arraste na tela para olhar · manípulo ou WASD para andar · ▲▼ para subir e descer"
+## R3 (FU-1 volta 2, 29/11/2026): a letra do jogo (Open Sans SemiBold, sem letras de recurso na web) não tem «⟲», «▲»
+## nem «▼» — saíam quadrados no celular. Sem o «⟲»; subir e descer com «+» e «−» (a letra tem os dois). O teste mede os
+## glifos desenhados (mestre.gd `_glifos_em_falta`).
+const CAMARA_LIVRE_SAIR := "Voltar à câmera do jogo"
+const CAMARA_LIVRE_DICA := "Arraste na tela para olhar · manípulo ou WASD para andar · + e − para subir e descer"
 ## FU-1 (28/11/2026): a dica num tabuleiro apertado (o retrato do celular), numa linha que não toca nos controlos.
 const CAMARA_LIVRE_DICA_CURTA := "Arraste na tela para olhar"
-const CAMARA_LIVRE_SUBIR := "▲"
-const CAMARA_LIVRE_DESCER := "▼"
+const CAMARA_LIVRE_SUBIR := "+"
+const CAMARA_LIVRE_DESCER := "−"
 
 # ---------------------------------------------------------------- aviso da primeira entrada (emenda 2)
 ## Ordem 34 (N32-1, sentença da bancada): o bloco dos avisos que o Mestre perdeu (um bloco, um toque para fechar).

@@ -123,6 +123,10 @@ var _espera_vista := -1.0
 ## Ordem 49 (A): pedidos da vista que não saíram, seguidos, desde o último pedido novo (o tecto é TENTATIVAS_VISTA_MAX).
 var _vista_nao_saiu := 0
 var _repassar := false
+## FU-1 volta 2 (29/11/2026): em retrato na web, a altura (unidades) da faixa no topo da folha onde fica a caixa da
+## ordem (0 = caixa apagada). A caixa saiu de cima do tabuleiro: as figuras e os nomes ficam com o tabuleiro todo.
+var _reserva_caixa := 0.0
+var _doca_sem_cartao := false
 ## ORDEM-D-AUD-14-LARGURA: o mínimo da barra das abas com que a folha foi medida da última vez (-1 = ainda não medida).
 ## A barra só sabe a letra nova um pouco depois de o tema mudar; quando o mínimo dela muda, a folha volta a medir-se.
 var _abas_medidas := -1.0
@@ -201,6 +205,13 @@ var _retratos: Retratos
 var _b_caixa: Button
 var _lista_escolha: VBoxContainer
 var _aviso_primeira: PanelContainer
+## FU-1 volta 2 (29/11/2026): o indicador dos nomes de figuras escondidos por não caberem entre as caixas do ecrã (em
+## retrato na web). Nunca se esconde um nome em silêncio: com 1 ou mais escondidos, isto vê-se no canto de baixo do
+## tabuleiro e diz quantos.
+var _aviso_nomes: PanelContainer
+var _aviso_nomes_texto: Label
+const AVISO_NOMES_1 := "+1 nome escondido"
+const AVISO_NOMES_N := "+%d nomes escondidos"
 ## Ordem 34 (N32-1): o bloco dos avisos de quando o Mestre estava fora (um bloco, um toque para fechar).
 var _bloco_avisos: PanelContainer
 var _bloco_rolar: ScrollContainer
@@ -975,6 +986,20 @@ func _desenhar_cartao() -> void:
 	_fila.text = Textos.FILA % (abertos - 1) if abertos > 1 else ""
 	_fila.visible = abertos > 1
 	_sala.text = Modelo.linha_sala(vista) if not vista.is_empty() else ""
+	# FU-1 volta 2: em retrato a doca muda de altura com e sem cartão: a folha mede-se outra vez.
+	if retrato_web and _sem_cartao() != _doca_sem_cartao and not _remedir_pendente:
+		_remedir_pendente = true
+		_remedir_folha.call_deferred()
+
+
+## FU-1 volta 2: a doca não tem cartão (só o título «Nada por decidir.», sem linhas nem botões).
+func _sem_cartao() -> bool:
+	if _texto_cartao == null or _texto_cartao.text.strip_edges() != "":
+		return false
+	for b in _botoes:
+		if b.visible:
+			return false
+	return true
 
 
 func _desenhar_figuras() -> void:
@@ -1014,6 +1039,8 @@ func _juntar_alerta(texto: String) -> void:
 		return
 	alertas.append(texto)
 	_alerta.text = Textos.ALERTAS % alertas.size() + "\n" + texto
+	if retrato_web and not _alerta.visible:
+		_alerta.visible = true  # FU-1 volta 2: o alerta vazio não ocupava linha em retrato
 
 
 ## Ordem 34 (N32-1): o alerta ao vivo. Confirma-se ao servidor pelo id (sai da fila); o mesmo id outra vez (a ligação
@@ -1224,6 +1251,9 @@ func _montar() -> void:
 	_folha = PanelContainer.new()
 	_folha.name = "Folha"
 	add_child(_folha)
+	# FU-1 volta 2 (29/11/2026): em retrato a caixa da ordem vive numa faixa no topo da folha (fora do tabuleiro): tem de
+	# se desenhar por cima da folha. Em paisagem não se tocam (a caixa fica no tabuleiro).
+	move_child(_folha, _caixa.get_index())
 	_colunas = BoxContainer.new()
 	_colunas.name = "Colunas"
 	_folha.add_child(_colunas)
@@ -1344,6 +1374,17 @@ func _montar() -> void:
 	_aviso_primeira.add_child(caixa)
 	_rotulo(caixa, "AvisoTexto").text = Textos.AVISO_PRIMEIRA
 	_botao(caixa, Textos.ENTENDIDO, _aviso_entendido)
+
+	# FU-1 volta 2: o indicador dos nomes escondidos (só se vê com 1 ou mais).
+	_aviso_nomes = PanelContainer.new()
+	_aviso_nomes.name = "AvisoNomes"
+	_aviso_nomes.visible = false
+	_aviso_nomes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_aviso_nomes)
+	_aviso_nomes_texto = Label.new()
+	_aviso_nomes_texto.name = "AvisoNomesTexto"
+	_aviso_nomes_texto.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_aviso_nomes.add_child(_aviso_nomes_texto)
 
 	# Ordem 34 (N32-1): o bloco dos avisos de quando o Mestre estava fora — um bloco só, a rolar se for comprido, e um
 	# toque («Fechar») para o fechar.
@@ -1486,6 +1527,17 @@ func _ao_redimensionar() -> void:
 	var fonte_res := get_theme_default_font()
 	var altura_linha := fonte_res.get_height(_fonte) if fonte_res != null else float(_fonte) * 1.4
 	_doca.custom_minimum_size = Vector2(0.0, ceilf(altura_linha * (l_titulo + l_cartao) + float(_fonte) * 0.5))
+	# FU-1 volta 2 (29/11/2026): em retrato a caixa da ordem ocupa uma faixa no topo da folha; para as abas não ficarem
+	# sem espaço, a doca sem cartão («Nada por decidir.») fica com uma linha (não as 4 do cartão) e o alerta vazio
+	# não ocupa a linha dele. Com um cartão, a doca volta às 4 linhas.
+	_doca_sem_cartao = retrato_web and _sem_cartao()
+	if _doca_sem_cartao:
+		_doca.custom_minimum_size = Vector2(0.0, ceilf(altura_linha * l_titulo + float(_fonte) * 0.5))
+	_alerta.visible = not retrato_web or _alerta.text.strip_edges() != ""
+	# FU-1 volta 2: em retrato as abas ficam sempre com pelo menos 2 linhas à vista por baixo da barra (com um cartão
+	# e a faixa da caixa, a folha cresce e o tabuleiro encolhe, em vez de a aba ficar com altura 0).
+	var barra_min := _abas.get_tab_bar().get_minimum_size().y
+	(_colunas.get_child(1) as Control).custom_minimum_size = Vector2(0.0, ceilf(barra_min + altura_linha * 2.2)) if retrato_web else Vector2.ZERO
 	var margem := float(_fonte) * 0.5
 	(_colunas.get_child(1) as Control).visible = not _encolhida
 	_encolher.text = (Textos.FOLHA_MOSTRAR if _encolhida else Textos.FOLHA_ESCONDER) if retrato_web else ("▸" if _encolhida else "◂")
@@ -1495,6 +1547,8 @@ func _ao_redimensionar() -> void:
 	var tab := Rect2()
 	if retrato_web:
 		# Retrato: tabuleiro em cima, folha por baixo a toda a largura. Encolhida, a folha fica só com a coluna 1.
+		# FU-1 volta 2: as margens da folha (e a faixa da caixa da ordem) antes de medir o mínimo dela.
+		_margem_folha_retrato(true)
 		var alto_folha := area.y * (1.0 - RETRATO_FRACAO_TABULEIRO)
 		if _encolhida:
 			alto_folha = _folha.get_combined_minimum_size().y
@@ -1727,19 +1781,149 @@ func _dar_caixas_aos_nomes() -> void:
 		if _arena.nomes_dentro or not _arena.obstaculos_nomes.is_empty():
 			_arena.obstaculos_nomes = []
 			_arena.nomes_dentro = false
+		if _arena.camera != null and _arena.camera.desvio_ecra != Vector2.ZERO:
+			_arena.camera.desvio_ecra = Vector2.ZERO
+		if _aviso_nomes != null and _aviso_nomes.visible:
+			_aviso_nomes.visible = false
+		_arena.livre_olha_figuras = false
 		return
 	var tr := _tabuleiro.get_global_rect()
 	var sv := _arena.get_viewport() as SubViewport
 	if sv == null or tr.size.x <= 0.0 or tr.size.y <= 0.0:
 		return
+	_enquadrar_figuras_retrato(tr)
 	var esc := Vector2(sv.size) / tr.size
 	var obs: Array = []
-	for g in caixas_sobre_tabuleiro():
+	# O sítio do indicador dos nomes escondidos fica sempre reservado (à vista ou não): assim os nomes não mudam de
+	# sítio quando ele aparece (sem isto, um nome podia ficar debaixo dele no quadro em que aparecia).
+	var gs: Array[Rect2] = caixas_sobre_tabuleiro()
+	gs.append(_sitio_aviso_nomes(tr))
+	for g in gs:
 		var o := g.intersection(tr)
 		if o.has_area():
 			obs.append(Rect2((o.position - tr.position) * esc, o.size * esc))
 	_arena.obstaculos_nomes = obs
 	_arena.nomes_dentro = true
+	_arena.livre_olha_figuras = true
+	_indicar_nomes_escondidos(tr)
+
+
+## FU-1 volta 2: quantos nomes de figuras estão escondidos agora por não caberem entre as caixas (o meta que
+## nomes_sem_sobrepor.gd põe).
+func nomes_escondidos() -> Array:
+	var r: Array = []
+	if _arena == null:
+		return r
+	for no in _arena._nos.values():
+		var l := (no as Node).get_node_or_null("Rotulo") as Label3D if is_instance_valid(no) else null
+		if l != null and l.has_meta(NomesSemSobrepor.META_OCULTO):
+			r.append(l.text)
+	return r
+
+
+## FU-1 volta 2: o indicador no canto de baixo, à esquerda, do tabuleiro — à vista enquanto houver nomes escondidos.
+func _indicar_nomes_escondidos(tr: Rect2) -> void:
+	var n := nomes_escondidos().size()
+	var ver := retrato_web and n > 0
+	if not ver:
+		if _aviso_nomes.visible:
+			_aviso_nomes.visible = false
+		return
+	var texto := AVISO_NOMES_1 if n == 1 else AVISO_NOMES_N % n
+	if _aviso_nomes_texto.text != texto:
+		_aviso_nomes_texto.text = texto
+	var r := _sitio_aviso_nomes(tr)
+	_aviso_nomes.size = r.size
+	_aviso_nomes.position = r.position
+	_aviso_nomes.visible = true
+
+
+## FU-1 volta 2: o sítio do indicador — no canto de cima, à direita, do tabuleiro: na fila do «Entrar na câmera livre»
+## (a câmara do jogo enquadra as figuras e os nomes por baixo dela); na câmara livre, por baixo dos controlos de cima.
+## O tamanho é o do texto mais comprido que pode ter (o sítio não muda com o número).
+func _sitio_aviso_nomes(tr: Rect2) -> Rect2:
+	var margem := float(_fonte) * 0.5
+	var fonte := _aviso_nomes_texto.get_theme_font("font")
+	var letra := _aviso_nomes_texto.get_theme_font_size("font_size")
+	var tam := fonte.get_string_size(AVISO_NOMES_N % 99, HORIZONTAL_ALIGNMENT_LEFT, -1, letra) if fonte != null else Vector2(float(_fonte) * 12.0, float(_fonte) * 1.4)
+	tam.y = maxf(tam.y, fonte.get_height(letra) if fonte != null else 0.0)
+	var sb := _aviso_nomes.get_theme_stylebox("panel")
+	if sb != null:
+		tam += sb.get_minimum_size()
+	tam = tam.ceil()
+	var y := tr.position.y + margem * 2.0
+	if _livre.entrar_botao != null and _livre.entrar_botao.is_visible_in_tree():
+		var e := _livre.entrar_botao.get_global_rect()
+		y = e.position.y + maxf(0.0, (e.size.y - tam.y) * 0.5)
+	else:
+		for n in [_livre.sair_botao, _livre.dica]:
+			var c := n as Control
+			if c != null and c.is_visible_in_tree():
+				y = maxf(y, c.get_global_rect().end.y + margem)
+	return Rect2(Vector2(tr.end.x - tam.x - margem * 2.0, y), tam)
+
+
+## FU-1 volta 2 (29/11/2026): em retrato na web, a câmara do jogo (Fixa, enquanto o Mestre não a arrastar nem rodar)
+## olha para o meio das figuras colocadas e desloca a imagem na vertical até o conjunto das figuras e dos nomes (os
+## nomes sobem uns por cima dos outros quando as figuras estão juntas) ficar ao meio da zona livre do tabuleiro (por
+## baixo do «Entrar na câmera livre»). Mexida pelo Mestre, fica onde ele a pôs (com o último desvio); escolher um modo
+## volta a enquadrar as figuras. Antes (FU-1 da 1.ª volta) a câmara olhava para o meio da grelha e a caixa da ordem
+## tapava o resto: 2 dos 4 nomes da fixture escondiam-se.
+func _enquadrar_figuras_retrato(tr: Rect2) -> void:
+	var cam = _arena.camera
+	if cam == null or cam.mexida or cam.modo == cam.Modo.PANORAMA or _arena.camara_livre_ativa():
+		return
+	var sv := _arena.get_viewport() as SubViewport
+	var cam_ativa := _arena.get_viewport().get_camera_3d()
+	if sv == null or cam_ativa != cam or tr.size.y <= 0.0:
+		return
+	var topo := 0.0
+	for n in [_livre.entrar_botao, _livre.sair_botao, _livre.dica]:
+		var c := n as Control
+		if c != null and c.is_visible_in_tree():
+			topo = maxf(topo, c.get_global_rect().end.y - tr.position.y + float(_fonte) * 0.5)
+	topo = clampf(topo, 0.0, tr.size.y * 0.5)
+	var caixa := AABB()
+	var n_fig := 0
+	var esc := tr.size / Vector2(sv.size)
+	var conjunto := Rect2()
+	var tem_conjunto := false
+	for no in _arena._nos.values():
+		var f := no as Node3D
+		if f == null or not is_instance_valid(f) or not f.is_visible_in_tree():
+			continue
+		caixa = AABB(f.global_position, Vector3.ZERO) if n_fig == 0 else caixa.expand(f.global_position)
+		n_fig += 1
+		var pontos: Array[Vector2] = []
+		if not cam.is_position_behind(f.global_position):
+			pontos.append(cam.unproject_position(f.global_position) * esc)
+		var l := f.get_node_or_null("Rotulo") as Label3D
+		if l != null:
+			var cx := NomesSemSobrepor.caixa_no_ecra(l, cam)
+			if cx.has_area():
+				pontos.append(cx.position * esc)
+				pontos.append(cx.end * esc)
+			elif not cam.is_position_behind(l.global_position):
+				pontos.append(cam.unproject_position(l.global_position) * esc)
+		for pt in pontos:
+			conjunto = Rect2(pt, Vector2.ZERO) if not tem_conjunto else conjunto.expand(pt)
+			tem_conjunto = true
+	if n_fig == 0 or not tem_conjunto:
+		return
+	var meio := caixa.get_center()
+	if not Vector2(cam.foco.x, cam.foco.z).is_equal_approx(Vector2(meio.x, meio.z)):
+		cam.focar(meio)
+	# Quanto falta (px do ecrã) para o conjunto ficar ao meio da zona livre; metade por quadro (sem saltos).
+	var falta := (topo + tr.size.y) * 0.5 - conjunto.get_center().y
+	# E na horizontal: o conjunto ao meio da largura (um nome comprido por cima de uma figura perto da borda era
+	# empurrado para dentro — deixava de estar por cima da figura).
+	var falta_x := tr.size.x * 0.5 - conjunto.get_center().x
+	if absf(falta) < 0.5 and absf(falta_x) < 0.5:
+		return
+	var d: Vector2 = cam.desvio_ecra
+	d.y = clampf(d.y + 0.5 * falta / (tr.size.y * 0.5), -0.9, 0.9)
+	d.x = clampf(d.x + 0.5 * falta_x / (tr.size.x * 0.5), -0.9, 0.9)
+	cam.desvio_ecra = d
 
 
 ## FU-1: os nomes das figuras que estão à vista, com a caixa do texto no ecrã (unidades do ecrã, não px do tabuleiro).
@@ -1775,14 +1959,24 @@ func medir_ecra() -> Dictionary:
 	var dpr := dpr_web if dpr_web > 0.0 else 1.0
 	var r := {"retrato_web": retrato_web, "dpr": dpr, "texto_min_css": INF, "texto_min_no": "", "toque_min_css": INF,
 		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": "",
-		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": []}
+		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
+		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
+		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": []}
 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
 	_medir_no(self, k, r, get_viewport_rect(), false)
 	# Os nomes das figuras (Label3D no tabuleiro): a letra no ecrã = font_size × pixel_size × px do viewport por metro.
 	var cam := _arena.get_viewport().get_camera_3d()
 	var tr := _tabuleiro.get_global_rect()
 	var esc_sv := tr.size.y / maxf(1.0, float(_arena.get_viewport().size.y))
-	var caixas := caixas_sobre_tabuleiro()
+	var caixas: Array[Rect2] = []
+	var com_aviso := caixas_sobre_tabuleiro()
+	if _aviso_nomes != null and _aviso_nomes.is_visible_in_tree():
+		com_aviso.append(_aviso_nomes.get_global_rect())
+	for g0 in com_aviso:
+		# FU-1 volta 2: só a parte de cada caixa que está POR CIMA do tabuleiro (a caixa da ordem em retrato está na folha).
+		var g1 := g0.intersection(tr)
+		if g1.has_area():
+			caixas.append(g1)
 	for item in nomes_no_ecra():
 		var l: Label3D = item["no"]
 		var g: Rect2 = item["rect"]
@@ -1796,12 +1990,38 @@ func medir_ecra() -> Dictionary:
 		if css < r["texto_min_css"]:
 			r["texto_min_css"] = css
 			r["texto_min_no"] = "nome 3D «%s»" % l.text
+		_glifos_em_falta(l.font if l.font != null else ThemeDB.fallback_font, l.text, "nome 3D", r)
 		_contar_fora(g, tr.intersection(get_viewport_rect()), k, "nome 3D «%s»" % l.text, r)
 		for cx in caixas:
 			if g.intersects(cx):
 				r["nomes_sobre_caixas"] += 1
 				r["nome_sobre_caixa"] = "nome 3D «%s» %s × caixa %s" % [l.text, g, cx]
 				break
+	# FU-1 volta 2 (29/11/2026): o denominador é o TOTAL de nomes da cena (todas as figuras com nome), não só os que se
+	# vêem — a 1.ª volta contava só os à vista e um nome bastava para passar. Cada nome é: à vista (e então colado à
+	# figura ou desviado), escondido por não caber entre as caixas (o meta) ou fora do tabuleiro (a câmara não o
+	# apanha). «Colado»: por cima da sua figura, sem desvio para o lado nem para baixo (subir por cima do nome da figura
+	# da frente é o arranjo de sempre).
+	var vistos := {}
+	for item in nomes_no_ecra():
+		vistos[item["no"]] = item["rect"]
+	for no in _arena._nos.values():
+		if not is_instance_valid(no):
+			continue
+		var l := (no as Node).get_node_or_null("Rotulo") as Label3D
+		if l == null or l.text.strip_edges() == "" or not (no as Node3D).is_visible_in_tree():
+			continue
+		r["n_nomes_total"] += 1
+		if vistos.has(l):
+			if absf(l.offset.x) < 0.5 and l.offset.y > -0.5:
+				r["n_nomes_colados"] += 1
+			else:
+				r["nomes_descolados"].append(l.text)
+		elif l.has_meta(NomesSemSobrepor.META_OCULTO):
+			r["nomes_escondidos"].append(l.text)
+		else:
+			r["nomes_fora_do_tabuleiro"].append(l.text)
+	r["aviso_nomes"] = _aviso_nomes != null and _aviso_nomes.is_visible_in_tree()
 	var fr := _folha.get_global_rect()
 	r["folha"] = [roundi(fr.position.x * k), roundi(fr.position.y * k), roundi(fr.size.x * k), roundi(fr.size.y * k)]
 	r["tabuleiro"] = [roundi(tr.position.x * k), roundi(tr.position.y * k), roundi(tr.size.x * k), roundi(tr.size.y * k)]
@@ -1867,6 +2087,29 @@ func _glifos(c: Control, texto: String, tam: int) -> Rect2:
 	return Rect2(g.position.x + x * esc.x, g.position.y, largura * esc.x, g.size.y)
 
 
+## R3 (FU-1 volta 2): junta a `r["glifos_em_falta"]` cada letra de `texto` que a `fonte` (e as letras de recurso dela)
+## não tem.
+func _glifos_em_falta(fonte: Font, texto: String, nome: String, r: Dictionary) -> void:
+	if fonte == null:
+		return
+	for i in texto.length():
+		var ch := texto.unicode_at(i)
+		if ch <= 32 or ch == 0xA0:
+			continue
+		if not _tem_glifo(fonte, ch, 0):
+			r["glifos_em_falta"].append("%s «%s» (U+%04X)" % [nome, String.chr(ch), ch])
+
+
+static func _tem_glifo(fonte: Font, ch: int, fundo: int) -> bool:
+	if fonte.has_char(ch):
+		return true
+	if fundo < 4:
+		for f in fonte.fallbacks:
+			if f != null and _tem_glifo(f, ch, fundo + 1):
+				return true
+	return false
+
+
 ## FU-2: a folga mínima, em px CSS, entre o glifo de um texto numa linha e a borda à vista (ecrã, contentor que
 ## corta, barra de rolar).
 const FOLGA_GLIFO_CSS := 2.0
@@ -1910,6 +2153,10 @@ func _medir_no(no: Node, k: float, r: Dictionary, vis: Rect2, rola: bool) -> voi
 				for i in tb.tab_count:
 					var rr := tb.get_tab_rect(i)
 					_contar_fora(Rect2(c.get_global_rect().position + rr.position * esc, rr.size * esc), vis, k, "%s[aba %d]" % [nome, i], r, rola)
+		if texto.strip_edges() != "" and tam > 0 and (c is Label or c is Button or c is LineEdit):
+			# R3 (FU-1 volta 2): os glifos DESENHADOS — cada letra do texto tem de existir na letra do controlo (ou numa
+			# das letras de recurso dela); na web não há letras do sistema e o que falta sai um quadrado.
+			_glifos_em_falta(c.get_theme_font("font"), texto, str(get_path_to(c)), r)
 		if texto.strip_edges() != "" and tam > 0:
 			var css := float(tam) * esc * k
 			r["n_textos"] += 1
@@ -1956,10 +2203,12 @@ func _imprimir_medida() -> void:
 	# FU-8: os mínimos com 2 casas, arredondados PARA BAIXO (com 1 casa e arredondado, 13,9964 saía «14.0»; assim sai
 	# «13.99» e o CI nunca lê um mínimo maior do que o medido); o `fora`, para cima. FU-2 / FU-1: o `fora` (glifos) e
 	# os nomes 3D que cruzam uma caixa, para o passo do CI os ler.
-	var linha := "mestre: ecra retrato texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d/%d" % [
+	# FU-1 volta 2: os nomes contam-se sobre o TOTAL da cena (vistos/total, colados/total, escondidos com indicador).
+	var linha := "mestre: ecra retrato texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d aviso_nomes=%s glifos_em_falta=%d" % [
 		floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
 		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
-		m["nomes_sobre_caixas"], m["n_nomes"]]
+		m["nomes_sobre_caixas"], m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], m["n_nomes_total"],
+		(m["nomes_escondidos"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size()]
 	# FU-2: com a aba à vista (as filas das abas só se medem quando se vêem) e, numa linha à parte, o centro de cada
 	# aba em px CSS — a prova web do CI toca na «Mesa» por aí e lê a medida dela.
 	if not _encolhida and _abas.get_current_tab_control() != null:
@@ -1991,13 +2240,17 @@ func _margem_folha_retrato(ligar: bool) -> void:
 	var lado := 4.0 / _px_css if _px_css > 0.0 else 0.0
 	if _folha.has_theme_stylebox_override("panel"):
 		var atual := _folha.get_theme_stylebox("panel")
-		if is_equal_approx(atual.content_margin_left, lado):
+		if atual.get_meta("lado", -1.0) == lado and atual.get_meta("reserva", -1.0) == _reserva_caixa:
 			return
 		_folha.remove_theme_stylebox_override("panel")
 	var sb := _folha.get_theme_stylebox("panel")
 	var com: StyleBox = sb.duplicate() if sb != null else StyleBoxEmpty.new()
 	com.content_margin_left = maxf(com.content_margin_left, lado)
 	com.content_margin_right = maxf(com.content_margin_right, lado)
+	# FU-1 volta 2: a faixa da caixa da ordem no topo da folha (o conteúdo da folha começa por baixo dela).
+	com.content_margin_top = maxf(com.content_margin_top, 0.0) + _reserva_caixa
+	com.set_meta("lado", lado)
+	com.set_meta("reserva", _reserva_caixa)
 	_folha.add_theme_stylebox_override("panel", com)
 
 
@@ -2095,6 +2348,9 @@ func _posicionar_caixa() -> void:
 	if _caixa == null or _livre == null:
 		return
 	var margem := float(_fonte) * 0.5
+	if retrato_web:
+		_posicionar_caixa_retrato(margem)
+		return
 	var y := margem * 2.0
 	for n in [_livre.entrar_botao, _livre.sair_botao, _livre.dica]:
 		var c := n as Control
@@ -2134,12 +2390,38 @@ func _posicionar_caixa() -> void:
 			return
 
 
+## FU-1 volta 2 (29/11/2026): em retrato na web a caixa da ordem sai de cima do tabuleiro (tapava 271×109 dos 360×230
+## px CSS do tabuleiro e escondia 2 dos 4 nomes da fixture) e fica numa faixa no topo da folha, a toda a largura menos
+## as margens. A expandida cresce para baixo, por cima da folha, até ao fundo do ecrã (a lista rola por dentro).
+func _posicionar_caixa_retrato(margem: float) -> void:
+	var area := get_viewport_rect().size
+	var topo := _tabuleiro.position.y + _tabuleiro.size.y + margem
+	_caixa.position = Vector2(margem * 2.0, topo)
+	_caixa.limitar_largura(maxf(1.0, area.x - margem * 4.0))
+	_caixa.limitar_altura(maxf(1.0, area.y - margem - topo))
+	_caixa.size = _caixa.get_combined_minimum_size()
+	_reservar_faixa_caixa(_caixa.tamanho_compacto().y + margem * 2.0)
+
+
+## FU-1 volta 2: a faixa da caixa no topo da folha muda de altura → a folha (e o tabuleiro) voltam a medir-se.
+func _reservar_faixa_caixa(alto: float) -> void:
+	if not retrato_web:
+		alto = 0.0
+	if is_equal_approx(alto, _reserva_caixa):
+		return
+	_reserva_caixa = alto
+	if not _remedir_pendente:
+		_remedir_pendente = true
+		_remedir_folha.call_deferred()
+
+
 func _desenhar_ordem() -> void:
 	if _caixa == null:
 		return
 	var fase := str(vista.get("fase", ""))
 	_caixa.visible = caixa_ligada and (fase == "combate" or fase == "pausa")
 	if not _caixa.visible:
+		_reservar_faixa_caixa(0.0)
 		return
 	var figs := {}
 	var nomes := {}
