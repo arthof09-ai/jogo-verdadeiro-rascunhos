@@ -1,5 +1,15 @@
 # ESTADO — ORDEM CORRECÇÃO DO ECRÃ DO MESTRE NA WEB (F1) + CI DO PIN (F2)
 
+> **Errata (FU-6/FU-7, 28/11/2026, ordem FU-1+FU-2, sentença 870):** (1) o menor texto medido foi **13,9964 px CSS**
+> (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)», folha encolhida — `medidas-retrato.json`), não 14,0: a consola dava 1 casa
+> arredondada; continua acima dos 13 do critério. (2) Retirado o «o resto ≥ 14,4»: a tabela por texto não foi
+> publicada. (3) O que desceu para a linha de baixo da cabeça da caixa foi o «· dinâmica (pelas acções)», não o botão
+> «Modo iniciativa» (esse ficou colado a «Ordem de turnos»: «turnosModo»). (4) Os nomes cruzavam a caixa também com as
+> abas **visíveis** (o estado por omissão), não só com elas escondidas. (5) `folha-video-retrato.jpg` é uma **montagem de
+> 10 miniaturas** tiradas do mp4, não um fotograma. (6) Os JSONs de `f2/` citam agora o `index.pck` (`9c891f15…`); o
+> campo `video` dos roteiros vem do mp4 entregue (1301 quadros / 44,93 s), e o da paisagem diz que não houve vídeo.
+> Correcções desses defeitos e provas: `../ordem-ecra-mestre-fu1-fu2/`.
+
 Executor: conta 1 (Opus 5.5), PC do cunhado, linha `fable/integracao-50`. Início: 28/11/2026.
 Sede: `<sede>/provas/ordem-ecra-mestre-f1-f2/`. Casa: `correccao-entrada\ecra-mestre-f1-f2\` (espelho byte-idêntico).
 
@@ -52,7 +62,7 @@ Sede: `<sede>/provas/ordem-ecra-mestre-f1-f2/`. Casa: `correccao-entrada\ecra-me
 
 1080×1920 px de aparelho com `dpr_web = 3` (= 360×640 CSS), fixture real do servidor (combate + 3 cartões):
 **54/54**. Em cada uma das 6 abas, com o aviso da 1.ª entrada, com cada cartão (desgraça, IA, dados), com o «Escolher
-outra», com a caixa da ordem e com a folha encolhida: **menor letra 14,0 px CSS** (os nomes 3D; o resto ≥ 14,4),
+outra», com a caixa da ordem e com a folha encolhida: **menor letra 13,9964 px CSS** (nome 3D, folha encolhida; errata 1–2),
 **menor toque 44,0 px CSS**, nada fora do ecrã; folha **360 de 360 px CSS** (antes ~197); a caixa dentro do tabuleiro.
 Paisagem web (1920×1080, DPR 3) e retrato fora da web: o arranjo e a letra de antes. Medidas: `medidas-retrato.json`.
 
@@ -63,7 +73,7 @@ HTML como o teclado do celular o escreve (`Input.insertText`). O círculo de our
 
 | Vídeo | Fluxo | ffprobe |
 |---|---|---|
-| `ecra-mestre-retrato.mp4` (720×1280, 44,9 s) | porta → «Entrar como Mestre» → PIN (`INPUT#ent-pin`, 8 dígitos) → «Entrar» → **ecrã do Mestre legível** → abas Sala, Mesa, Agir, Figuras → «Esconder as abas» → **arena do combate** (tabuleiro 440 px) → «Mostrar as abas» | h264, `ftyp moov free mdat` (moov antes do mdat), descodifica inteiro, 0 erros — `ffprobe.txt`; `folha-video-retrato.jpg` tirada do próprio mp4 |
+| `ecra-mestre-retrato.mp4` (720×1280, 44,9 s) | porta → «Entrar como Mestre» → PIN (`INPUT#ent-pin`, 8 dígitos) → «Entrar» → **ecrã do Mestre legível** → abas Sala, Mesa, Agir, Figuras → «Esconder as abas» → **arena do combate** (tabuleiro 440 px) → «Mostrar as abas» | h264, `ftyp moov free mdat` (moov antes do mdat), descodifica inteiro, 0 erros — `ffprobe.txt`; `folha-video-retrato.jpg` = montagem de 10 miniaturas tiradas do próprio mp4 (errata 5) |
 
 A consola do export, em retrato, no combate: `mestre: ecra retrato texto_min_css=14.0 (nome 3D «Arqueira de Bancada»)
 toque_min_css=44.0 folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230]` — a mesma medida do teste sem cabeça.
@@ -95,7 +105,7 @@ hud_acoes 70/70, caixa_jogadora 70/70, caixa_janela 123/123, camera_segue 22/22,
    a conferência viu a paisagem legível). Se se quiser ≥ 13 px também em paisagem, é a mesma conta com outro arranjo.
 2. **Aba Mesa → «Nome da criatura ou do NPC»** é um `LineEdit` do Godot: na web, é a causa A da porta (o teclado do
    celular não escreve lá). Afecta o Mestre que procura fichas pelo celular. Não é escala; fica para uma ordem própria.
-3. Com as abas escondidas, a câmara do tabuleiro enquadra as figuras debaixo da caixa da ordem; os nomes cruzam-se
+3. Com as abas visíveis (por omissão) e com as abas escondidas (errata 4), a câmara do tabuleiro enquadra as figuras debaixo da caixa da ordem; os nomes cruzam-se
    com ela (a caixa é translúcida; o Mestre pode desligá-la na aba Sala).
 4. O menu do «Gráficos» (aba Sala) tem as linhas com 44 px pelo tema, mas não foi aberto nem medido na prova.
 

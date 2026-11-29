@@ -1,0 +1,8 @@
+[A porta e a entrada por toque na prova w] pw-final: exit 0 | falhas do relatório: []
+ok: entrada por toque e ROOM_SNAPSHOT rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web
+[A porta e a entrada por toque na prova w] pw-mut2: exit 1 | falhas do relatório: ["Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (1.25 px CSS fora)"]
+FALHA: Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (1.25 px CSS fora)
+[A entrada do Mestre pelo PIN por toque n] pw-final: exit 0 | : []
+ok: o Mestre entrou pelo PIN por toque — mestre: MASTER_VIEW fase=combate | mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Figuras
+[A entrada do Mestre pelo PIN por toque n] pw-mut2: exit 1 | has do Mestre: ["Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (1.25 px CSS fora)"]
+FALHA: Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (1.25 px CSS fora) | aba Mesa: texto fora 1.25 px CSS

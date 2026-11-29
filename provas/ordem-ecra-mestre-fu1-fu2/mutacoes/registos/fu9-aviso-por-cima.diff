@@ -1,0 +1,11 @@
+--- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu9-aviso-por-cima.cenas_mestre_mestre.gd.orig	2026-11-28 23:21:37.398026800 -0300
++++ cenas/mestre/mestre.gd	2026-11-28 23:21:37.422825700 -0300
+@@ -1537,7 +1537,7 @@
+ 	var abaixo_entrar := margem * 2.0
+ 	if _livre != null and _livre.entrar_botao != null and _livre.entrar_botao.visible:
+ 		abaixo_entrar = maxf(abaixo_entrar, _livre.position.y + _livre.entrar_botao.position.y + _livre.entrar_botao.size.y + margem)
+-	_aviso_primeira.position = Vector2(margem * 2.0, abaixo_entrar)
++	_aviso_primeira.position = Vector2(margem * 2.0, margem * 2.0)
+ 	_aviso_primeira.custom_minimum_size = Vector2(minf(tab.size.x - margem * 4.0, float(_fonte) * 18.0), 0.0)
+ 	_aviso_primeira.size = _aviso_primeira.custom_minimum_size
+ 	# Ordem 34 (N32-1): o bloco dos avisos por cima do tabuleiro; a lista rola até metade da altura.

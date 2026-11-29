@@ -1,0 +1,20 @@
+--- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu1-altura-do-mundo.cenas_comum_nomes_sem_sobrepor.gd.orig	2026-11-28 23:20:58.333736200 -0300
++++ cenas/comum/nomes_sem_sobrepor.gd	2026-11-28 23:20:58.349592200 -0300
+@@ -110,7 +110,7 @@
+ 				cabe = cabe and not caixa.grow(FOLGA_PX * 0.5).intersects((o as Rect2).grow(FOLGA_PX * 0.5))
+ 			if dentro and area.size.y > 0.0:
+ 				cabe = cabe and caixa.position.y >= area.position.y and caixa.end.y <= area.end.y
+-			l.position.y = float(it["base"])
++			l.position.y = float(it["base"]) + (y0 - caixa.position.y) / float(it["px_cima"])
+ 			if not cabe:
+ 				l.visible = false
+ 				l.set_meta(META_OCULTO, true)
+@@ -119,7 +119,7 @@
+ 			# do mundo não serve aqui — com a câmara inclinada, descer o nome uns metros quase não o mexe no ecrã
+ 			# (ficava debaixo do chão e por cima da caixa na mesma).
+ 			var desvio := caixa.position - (it["caixa"] as Rect2).position
+-			if l.pixel_size > 0.0:
++			if false:
+ 				l.offset = Vector2(desvio.x / (l.pixel_size * float(it["px_dir"])), -desvio.y / (l.pixel_size * float(it["px_cam_cima"])))
+ 			postas.append(caixa)
+ 			continue

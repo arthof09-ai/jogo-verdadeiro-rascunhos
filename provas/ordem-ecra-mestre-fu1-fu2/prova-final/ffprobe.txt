@@ -1,0 +1,7 @@
+== ecra-mestre-retrato-fu1fu2.mp4  sha256 48c1a2f7c7fa9d5874c07240eb25929cfe706c6caefd54a2e96c347475b86005
+# comando: ffprobe -v error -show_entries format=duration,format_name:stream=codec_name,width,height,nb_frames -of compact <f>
+stream|codec_name=h264|width=720|height=1280|nb_frames=1963
+format|format_name=mov,mp4,m4a,3gp,3g2,mj2|duration=65.433333
+# caixas de topo (ffprobe -v trace): type:'ftyp' type:'moov' type:'free' type:'mdat' 
+# ffmpeg -v error -i <f> -f null - : 0 linhas de erro
+# folha-video-retrato-fu1fu2.jpg: MONTAGEM de 10 miniaturas (216 px de largo, 5×2) tiradas do mp4 a intervalos iguais (fps=10/65,43) — não é um fotograma

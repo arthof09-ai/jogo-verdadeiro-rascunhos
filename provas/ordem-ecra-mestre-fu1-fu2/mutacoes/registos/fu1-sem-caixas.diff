@@ -1,0 +1,10 @@
+--- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu1-sem-caixas.cenas_mestre_mestre.gd.orig	2026-11-28 23:20:53.101236900 -0300
++++ cenas/mestre/mestre.gd	2026-11-28 23:20:53.115466800 -0300
+@@ -1721,6 +1721,7 @@
+ ## FU-1: em retrato na web, os nomes das figuras desviam-se das caixas por cima do tabuleiro e ficam dentro dele
+ ## (arena_mestre.gd / nomes_sem_sobrepor.gd); fora dele, como sempre. A cada quadro (as caixas e a câmara mexem-se).
+ func _dar_caixas_aos_nomes() -> void:
++	return
+ 	if _arena == null or _tabuleiro == null:
+ 		return
+ 	if not retrato_web:

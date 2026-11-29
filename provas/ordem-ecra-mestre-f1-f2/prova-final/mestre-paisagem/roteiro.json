@@ -280,5 +280,11 @@
    "s": 25.7,
    "texto": "entrada: escondida"
   }
- ]
+ ],
+ "video": {
+  "fonte": "nenhum",
+  "mp4": null,
+  "nota": "esta corrida só tirou fotografias; não gravou vídeo",
+  "screencast": null
+ }
 }

@@ -1,0 +1,29 @@
+--- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu2-defeito-original.cenas_mestre_aba_mesa.gd.orig	2026-11-28 23:21:19.154041000 -0300
++++ cenas/mestre/aba_mesa.gd	2026-11-28 23:21:19.183282100 -0300
+@@ -54,7 +54,7 @@
+ ## ao botão só a largura justa do texto, encostado à borda da aba (o «r» cortava-se no celular). Ligado, o botão
+ ## ganha meia letra de folga de cada lado (o campo, que estica, encolhe o que for preciso); desligado, o de sempre.
+ func folga_procurar(ligar: bool, letra: int) -> void:
+-	if _botao_procurar == null:
++	if true:
+ 		return
+ 	for estado in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+ 		if not ligar:
+--- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu2-defeito-original.cenas_mestre_mestre.gd.orig	2026-11-28 23:21:19.262888100 -0300
++++ cenas/mestre/mestre.gd	2026-11-28 23:21:19.289815700 -0300
+@@ -1984,6 +1984,7 @@
+ 
+ ## FU-2: a margem interior da folha em retrato (4 px CSS de cada lado); desligada, o painel do tema de sempre.
+ func _margem_folha_retrato(ligar: bool) -> void:
++	return
+ 	if not ligar:
+ 		if _folha.has_theme_stylebox_override("panel"):
+ 			_folha.remove_theme_stylebox_override("panel")
+@@ -2004,6 +2005,7 @@
+ ## FU-2: o conteúdo das listas que rolam na folha (as abas, o «Escolher outra») acaba 6 px CSS antes da borda
+ ## direita, onde a barra de rolar se desenha; desligada, o painel do tema de sempre.
+ func _margem_rolagem_retrato(ligar: bool) -> void:
++	return
+ 	var lado := 6.0 / _px_css if (ligar and _px_css > 0.0) else 0.0
+ 	for no in _folha.find_children("*", "ScrollContainer", true, false):
+ 		var sc := no as ScrollContainer

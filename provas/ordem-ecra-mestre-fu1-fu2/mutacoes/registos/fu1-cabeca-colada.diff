@@ -1,0 +1,11 @@
+--- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu1-cabeca-colada.cenas_mestre_mestre.gd.orig	2026-11-28 23:21:03.753597000 -0300
++++ cenas/mestre/mestre.gd	2026-11-28 23:21:03.771691000 -0300
+@@ -1628,7 +1628,7 @@
+ 	# FU-1: «Ordem de turnos» e «Modo iniciativa» colavam-se («turnosModo»): em retrato na web, meia letra de
+ 	# intervalo entre os dois; fora dele, o intervalo do tema de sempre.
+ 	if retrato_web:
+-		cabeca.add_theme_constant_override("separation", maxi(4, int(round(_fonte_caixa() * 0.6))))
++		cabeca.add_theme_constant_override("separation", 0)
+ 	elif cabeca.has_theme_constant_override("separation"):
+ 		cabeca.remove_theme_constant_override("separation")
+ 	if retrato_web and modo.get_parent() == cabeca:

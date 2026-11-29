@@ -1,5 +1,15 @@
 # ESTADO-FINAL — ORDEM CORRECÇÃO DO ECRÃ DO MESTRE NA WEB (F1) + CI DO PIN (F2)
 
+> **Errata (FU-6/FU-7, 28/11/2026, ordem FU-1+FU-2, sentença 870):** (1) o menor texto medido foi **13,9964 px CSS**
+> (nome 3D «Orc Verdadeiro Teste 1 (Orc 1)», folha encolhida — `medidas-retrato.json`), não 14,0: a consola dava 1 casa
+> arredondada; continua acima dos 13 do critério. (2) Retirado o «o resto ≥ 14,4»: a tabela por texto não foi
+> publicada. (3) O que desceu para a linha de baixo da cabeça da caixa foi o «· dinâmica (pelas acções)», não o botão
+> «Modo iniciativa» (esse ficou colado a «Ordem de turnos»: «turnosModo»). (4) Os nomes cruzavam a caixa também com as
+> abas **visíveis** (o estado por omissão), não só com elas escondidas. (5) `folha-video-retrato.jpg` é uma **montagem de
+> 10 miniaturas** tiradas do mp4, não um fotograma. (6) Os JSONs de `f2/` citam agora o `index.pck` (`9c891f15…`); o
+> campo `video` dos roteiros vem do mp4 entregue (1301 quadros / 44,93 s), e o da paisagem diz que não houve vídeo.
+> Correcções desses defeitos e provas: `../ordem-ecra-mestre-fu1-fu2/`.
+
 Executor: conta 1 (Opus 5.5), PC do cunhado, linha `fable/integracao-50`. Fecho: 28/11/2026.
 Origem: sentença da conferência CORRECÇÃO DA ENTRADA (APROVADO COM RESSALVAS 870). Pormenor e provas: `ESTADO.md`.
 Sede: `provas/ordem-ecra-mestre-f1-f2/`; casa: `correccao-entrada\ecra-mestre-f1-f2\` (byte-idênticas).
@@ -11,15 +21,15 @@ aparelho (DPR 3 → 4,3 px CSS) — e a folha sempre ao lado do tabuleiro (a fai
 
 **Correcção, só na web e só em retrato** (paisagem, Windows, Android e testes iguais; nenhuma mecânica; arena da
 jogadora e porta intactas): letra e toque contados em px CSS; folha por baixo do tabuleiro, a toda a largura; abas,
-botões e campos com ≥ 44 px CSS; «Esconder/Mostrar as abas»; caixa da ordem com o «modo» noutra linha e presa ao
+botões e campos com ≥ 44 px CSS; «Esconder/Mostrar as abas»; caixa da ordem com o «· dinâmica (pelas acções)» noutra linha (errata 3) e presa ao
 tabuleiro; nomes das figuras com ≥ 14 px CSS no ecrã.
 
 | Critério | Medido | Prova |
 |---|---|---|
 | usa a largura do ecrã em 360×640 | folha **360 de 360 px CSS** (antes ~197) | `ecra_mestre_retrato.gd`; consola do export `folha=[0, 230, 360, 410]` |
-| nenhum texto < 13 px CSS | **menor 14,0 px CSS** (nomes 3D; o resto ≥ 14,4) em 6 abas, 3 cartões, escolha, aviso, caixa, folha encolhida | teste 54/54 (PC e CI); consola do export; `medidas-retrato.json` |
+| nenhum texto < 13 px CSS | **menor 13,9964 px CSS** (nome 3D, folha encolhida; errata 1–2) em 6 abas, 3 cartões, escolha, aviso, caixa, folha encolhida | teste 54/54 (PC e CI); consola do export; `medidas-retrato.json` |
 | área de toque ≥ 44 px CSS | **menor 44,0 px CSS** (botões, abas, campos) | idem |
-| vídeo do fluxo em retrato (PIN → ecrã do Mestre → arena) | `prova-final/ecra-mestre-retrato.mp4`, 720×1280, 44,9 s | ffprobe: h264, `ftyp moov free mdat`, descodifica inteiro, 0 erros; `folha-video-retrato.jpg` tirada do mp4 |
+| vídeo do fluxo em retrato (PIN → ecrã do Mestre → arena) | `prova-final/ecra-mestre-retrato.mp4`, 720×1280, 44,9 s | ffprobe: h264, `ftyp moov free mdat`, descodifica inteiro, 0 erros; `folha-video-retrato.jpg` = montagem de 10 miniaturas tiradas do mp4 (errata 5) |
 | capturas em retrato e paisagem | `prova-final/mestre-retrato/01–09`, `mestre-paisagem/01–04` | paisagem com o arranjo de antes |
 
 ## F2 — o PIN com guarda no CI
@@ -55,6 +65,6 @@ apanhada (4 falhas D-AUD-14), prova web no PC OK (jogadora + V1.0 + Mestre).
    conferência viu-o legível). Decidir se também se quer ≥ 13 px em paisagem.
 3. **Achado — aba Mesa, «Nome da criatura ou do NPC»:** é um `LineEdit` do Godot; na web é a causa A da porta (o
    teclado do celular não escreve lá). Não é escala; pede ordem própria antes de o Mestre procurar fichas no celular.
-4. Com as abas escondidas, os nomes das figuras cruzam-se com a caixa da ordem (translúcida; desliga-se na aba Sala).
+4. Com as abas visíveis (por omissão) e com as abas escondidas (errata 4), os nomes das figuras cruzam-se com a caixa da ordem (translúcida; desliga-se na aba Sala).
 5. O glifo «◂/▸» do botão de encolher não existe na letra do jogo (quadrado) — em retrato passou a texto; em
    paisagem continua o quadrado (não mexi).

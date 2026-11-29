@@ -39,4 +39,4 @@ else:
 with open(roteiro, 'w', encoding='utf-8', newline='\n') as f:
     json.dump(d, f, ensure_ascii=False, indent=1)
     f.write('\n')
-print(roteiro, '→', json.dumps(d['video'], ensure_ascii=False))
+print(roteiro, '->', json.dumps(d['video']))

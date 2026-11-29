@@ -1,0 +1,689 @@
+{
+ "url": "http://127.0.0.1:8597/",
+ "ecran": [
+  360,
+  640,
+  3
+ ],
+ "passos": [
+  {
+   "passo": {
+    "consola": "^entrada: lobby ligado",
+    "ms": 120000
+   },
+   "consola": "entrada: lobby ligado"
+  },
+  {
+   "passo": {
+    "espera": 2500
+   }
+  },
+  {
+   "passo": {
+    "estado": "01-porta"
+   },
+   "estado": {
+    "focado": "BODY",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-mestre"
+   },
+   "xy": [
+    180,
+    537
+   ]
+  },
+  {
+   "passo": {
+    "espera": 900
+   }
+  },
+  {
+   "passo": {
+    "estado": "02-painel-mestre"
+   },
+   "estado": {
+    "focado": "INPUT#ent-pin.ent-campo",
+    "teclado_abre": true,
+    "tipo": "password",
+    "valor_len": 0,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-pin"
+   },
+   "xy": [
+    180,
+    260
+   ]
+  },
+  {
+   "passo": {
+    "espera": 500
+   }
+  },
+  {
+   "passo": {
+    "inserir": "9"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "0"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "2"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "1"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "0"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "7"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "7"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "inserir": "7"
+   }
+  },
+  {
+   "passo": {
+    "espera": 110
+   }
+  },
+  {
+   "passo": {
+    "espera": 500
+   }
+  },
+  {
+   "passo": {
+    "estado": "03-pin-escrito"
+   },
+   "estado": {
+    "focado": "INPUT#ent-pin.ent-campo",
+    "teclado_abre": true,
+    "tipo": "password",
+    "valor_len": 8,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocar": "#ent-entrar-mestre"
+   },
+   "xy": [
+    180,
+    346
+   ]
+  },
+  {
+   "passo": {
+    "consola": "^mestre: MASTER_VIEW",
+    "ms": 30000
+   },
+   "consola": "mestre: MASTER_VIEW fase=combate"
+  },
+  {
+   "passo": {
+    "consola": "^mestre: ecra retrato",
+    "ms": 30000
+   },
+   "consola": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Figuras"
+  },
+  {
+   "passo": {
+    "espera": 2500
+   }
+  },
+  {
+   "passo": {
+    "estado": "04a-abas-visiveis-camara-do-jogo"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     180,
+     408
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 2500
+   }
+  },
+  {
+   "passo": {
+    "estado": "08a-abas-escondidas-camara-do-jogo"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "pinca": [
+     300,
+     300,
+     40,
+     140,
+     14
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1800
+   }
+  },
+  {
+   "passo": {
+    "estado": "08b-abas-escondidas-pinca-aproximada"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "arrastar": [
+     300,
+     320,
+     200,
+     250,
+     14
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1800
+   }
+  },
+  {
+   "passo": {
+    "estado": "08c-abas-escondidas-arrastada"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     180,
+     618
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 2500
+   }
+  },
+  {
+   "passo": {
+    "estado": "04b-abas-visiveis-depois-de-mostrar"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "arrastar": [
+     340,
+     220,
+     340,
+     80,
+     16
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1800
+   }
+  },
+  {
+   "passo": {
+    "estado": "04c-abas-visiveis-arrastada"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "pinca": [
+     300,
+     205,
+     40,
+     150,
+     16
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1800
+   }
+  },
+  {
+   "passo": {
+    "estado": "04d-abas-visiveis-pinca-aproximada"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "pinca": [
+     300,
+     205,
+     150,
+     30,
+     16
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1800
+   }
+  },
+  {
+   "passo": {
+    "estado": "04e-abas-visiveis-pinca-afastada"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     95,
+     36
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 2000
+   }
+  },
+  {
+   "passo": {
+    "estado": "04f-abas-visiveis-camara-livre"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     180,
+     30
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 2000
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     327,
+     453
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1500
+   }
+  },
+  {
+   "passo": {
+    "estado": "05-aba-sala"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     135,
+     453
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1500
+   }
+  },
+  {
+   "passo": {
+    "estado": "06-aba-mesa"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     87,
+     453
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1500
+   }
+  },
+  {
+   "passo": {
+    "estado": "07-aba-agir"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  },
+  {
+   "passo": {
+    "tocarXY": [
+     33,
+     453
+    ]
+   }
+  },
+  {
+   "passo": {
+    "espera": 1500
+   }
+  },
+  {
+   "passo": {
+    "estado": "09-aba-figuras"
+   },
+   "estado": {
+    "focado": "CANVAS#canvas",
+    "teclado_abre": false,
+    "valor_len": null,
+    "janela": [
+     360,
+     640
+    ]
+   }
+  }
+ ],
+ "video": {
+  "fonte": "ffprobe",
+  "mp4": "ecra-mestre-retrato-fu1fu2.mp4",
+  "sha256": "48c1a2f7c7fa9d5874c07240eb25929cfe706c6caefd54a2e96c347475b86005",
+  "codec": "h264",
+  "largura": 720,
+  "altura": 1280,
+  "quadros": 1963,
+  "segundos": 65.43,
+  "screencast": {
+   "quadros": 2809,
+   "segundos": 63.55
+  }
+ },
+ "consola": [
+  {
+   "s": 1.12,
+   "texto": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+  },
+  {
+   "s": 3.38,
+   "texto": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+  },
+  {
+   "s": 3.58,
+   "texto": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  },
+  {
+   "s": 4.07,
+   "texto": "entrada: porta HTML presente"
+  },
+  {
+   "s": 8.04,
+   "texto": "[floresta] pronta em 3928 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"mad"
+  },
+  {
+   "s": 8.17,
+   "texto": "pronto"
+  },
+  {
+   "s": 8.2,
+   "texto": "pronto"
+  },
+  {
+   "s": 8.2,
+   "texto": "entrada: lobby ligado"
+  },
+  {
+   "s": 16.13,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 16.13,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 16.15,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 16.17,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 16.17,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 16.17,
+   "texto": "rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web"
+  },
+  {
+   "s": 16.37,
+   "texto": "[floresta] pronta em 47 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madei"
+  },
+  {
+   "s": 16.53,
+   "texto": "mestre: MASTER_VIEW fase=combate"
+  },
+  {
+   "s": 23.78,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Figuras"
+  },
+  {
+   "s": 23.78,
+   "texto": "mestre: abas_css Figuras=37,453 Agir=92,453 Mesa=139,453 Ambiente=204,453 Registo=276,453 Sala=331,453"
+  },
+  {
+   "s": 23.89,
+   "texto": "entrada: escondida"
+  },
+  {
+   "s": 27.34,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 440, 360, 200] tabuleiro=[0, 0, 360, 440] fora_css=0.00 () nomes_sobre_caixas=0/3"
+  },
+  {
+   "s": 38.02,
+   "texto": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/0 aba=Figuras"
+  },
+  {
+   "s": 56.31,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Sala"
+  },
+  {
+   "s": 58.35,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Mesa"
+  },
+  {
+   "s": 60.39,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Agir"
+  },
+  {
+   "s": 62.47,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0/2 aba=Figuras"
+  }
+ ]
+}

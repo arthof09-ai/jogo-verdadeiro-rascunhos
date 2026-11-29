@@ -362,8 +362,18 @@
   }
  ],
  "video": {
-  "quadros": 1632,
-  "segundos": 42.48
+  "fonte": "ffprobe",
+  "mp4": "ecra-mestre-retrato.mp4",
+  "sha256": "c6fb3277f44f9120381d99e8e54ce8b3271b3d72ac66415c77bfcf608e0c120a",
+  "codec": "h264",
+  "largura": 720,
+  "altura": 1280,
+  "quadros": 1301,
+  "segundos": 44.93,
+  "screencast": {
+   "quadros": 1632,
+   "segundos": 42.48
+  }
  },
  "consola": [
   {

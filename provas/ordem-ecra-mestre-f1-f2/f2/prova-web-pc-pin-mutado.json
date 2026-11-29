@@ -1,4 +1,10 @@
 {
+ "export": {
+  "index_pck_sha256": "9c891f15a5a40739bf3d81d68a1bef2d55e2c8e5a934b7c2845990245d586971",
+  "pasta": "<casa>/fable-mapa/build-ecra-mestre-f1/web/",
+  "commit": "91fc803 (F1) + c016a6c (F2, só servidor)",
+  "nota": "FU-6: o MESMO index.pck; a mutação (f2/mutacao-pin.diff) é na porta HTML entrada/entrada.js, fora do pck"
+ },
  "formato": "prova-web/1",
  "origem": "http://127.0.0.1:61931",
  "resultados": {
