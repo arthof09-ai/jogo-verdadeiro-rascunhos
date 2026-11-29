@@ -246,6 +246,18 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 	await _quadros(4)
 	c._desenhar_ordem()
 	await _criterio(c, "%s, câmara livre" % estado)
+	# FU-1: nenhum controlo da câmara livre por cima de outro (a dica, o «Voltar», o manípulo, ▲, ▼ e o 1×/2×/4×).
+	var lv = c._livre
+	var ctl := {"Voltar": lv.sair_botao, "dica": lv.dica, "manípulo": lv.manipulo, "▲": lv.sobe_botao, "▼": lv.desce_botao, "1×/2×/4×": lv.vel_caixa}
+	var cruzados: Array = []
+	var nomes_ctl: Array = ctl.keys()
+	for i in nomes_ctl.size():
+		for j in range(i + 1, nomes_ctl.size()):
+			var ra: Rect2 = (ctl[nomes_ctl[i]] as Control).get_global_rect()
+			var rb: Rect2 = (ctl[nomes_ctl[j]] as Control).get_global_rect()
+			if ra.intersects(rb):
+				cruzados.append("%s × %s" % [nomes_ctl[i], nomes_ctl[j]])
+	_ok(cruzados.is_empty(), "%s, câmara livre: nenhum controlo por cima de outro (%s; dica «%s»)" % [estado, ", ".join(cruzados) if not cruzados.is_empty() else "nenhum", lv.dica.text])
 	c._livre.sair()
 	await _quadros(2)
 	cam.definir_modo(cam.Modo.FIXA)

@@ -2,7 +2,7 @@
 // Node ≥ 22). Serve às provas da web: o «pronto» do export (JV0.2), o ROOM_SNAPSHOT pela entrada do lobby (JV2.1b) e a
 // medição V1.0. O executável vem de $CHROME, ou do sítio habitual (Linux: google-chrome / chromium; Windows: Chrome ou
 // Edge).
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -33,6 +33,19 @@ export async function abrirNavegador(opcoes = {}) {
   }
 }
 
+/** FU-11: mata o Chrome e todos os filhos (o `proc.kill()` só matava o principal; no Windows os filhos ficavam órfãos). */
+export function matarArvore(proc) {
+  if (!proc || proc.pid == null || proc.exitCode !== null) {
+    try { proc?.kill(); } catch { /* já saiu */ }
+    return;
+  }
+  if (process.platform === 'win32') {
+    spawnSync('taskkill', ['/pid', String(proc.pid), '/T', '/F'], { stdio: 'ignore' });
+  } else {
+    try { process.kill(-proc.pid, 'SIGKILL'); } catch { try { proc.kill('SIGKILL'); } catch { /* já saiu */ } }
+  }
+}
+
 async function lancar({ largura = 1280, altura = 720, gpu = false, registo = () => {} } = {}) {
   const perfil = mkdtempSync(path.join(tmpdir(), 'f2-chromium-'));
   const args = [
@@ -43,7 +56,9 @@ async function lancar({ largura = 1280, altura = 720, gpu = false, registo = () 
   // WebGL2 sem GPU: o SwiftShader (no CI não há GPU). Com gpu=true (só no PC), a GPU de verdade da máquina.
   if (!gpu) args.splice(args.length - 1, 0, '--use-angle=swiftshader', '--enable-unsafe-swiftshader');
   if (process.platform === 'linux') args.unshift('--no-sandbox');
-  const proc = spawn(acharChrome(), args, { stdio: ['ignore', 'ignore', 'pipe'] });
+  // FU-11 (28/11/2026): grupo de processos próprio fora do Windows, para se matar a árvore inteira (os renderers e o
+  // processo da GPU não ficam órfãos quando a 1.ª tentativa falha ou no fim).
+  const proc = spawn(acharChrome(), args, { stdio: ['ignore', 'ignore', 'pipe'], detached: process.platform !== 'win32' });
   let stderr = '';
   proc.stderr.on('data', (d) => { stderr = (stderr + d).slice(-4000); });
   let saiu = null;
@@ -52,7 +67,8 @@ async function lancar({ largura = 1280, altura = 720, gpu = false, registo = () 
   const t0 = Date.now();
   while (!existsSync(ficheiroPorta) && saiu === null && Date.now() - t0 < 45000) await esperar(50);
   if (!existsSync(ficheiroPorta)) {
-    proc.kill();
+    matarArvore(proc);
+    await esperar(300);
     try { rmSync(perfil, { recursive: true, force: true }); } catch { /* nada */ }
     throw new Error(`o navegador não abriu o DevTools (${saiu ?? 'sem resposta em 45 s'}); stderr do Chrome:\n${stderr.slice(-1500)}`);
   }
@@ -74,7 +90,7 @@ async function lancar({ largura = 1280, altura = 720, gpu = false, registo = () 
       } catch {
         /* já fechada */
       }
-      proc.kill();
+      matarArvore(proc);
       await esperar(500);
       try {
         rmSync(perfil, { recursive: true, force: true });

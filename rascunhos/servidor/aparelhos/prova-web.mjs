@@ -185,6 +185,25 @@ try {
     conferir(nomesSobre === 0 && nNomes > 0, `Mestre em retrato: nenhum nome de figura cruza uma caixa (${nomesSobre} de ${nNomes})`);
     await new Promise((r) => setTimeout(r, 1500));
     writeFileSync(path.join(saida, 'web-05-ecra-do-mestre.png'), await p.captura());
+    // FU-2 (28/11/2026): a fila da aba Mesa («Nome da criatura ou do NPC · 0/64 · Procurar», que deixava o «Procurar»
+    // cortado). As filas de uma aba só se medem com ela à vista: toca-se na «Mesa» pelo centro que o ecrã imprime
+    // («mestre: abas_css … Mesa=x,y») e lê-se a medida que ele imprime com «aba=Mesa».
+    const abasCss = await p.esperarConsola(/^mestre: abas_css /, 15000, desdeMestre);
+    const cMesa = / Mesa=(\d+),(\d+)/.exec(abasCss.texto);
+    if (!cMesa) throw new Error('a consola não deu o centro da aba Mesa: ' + abasCss.texto);
+    const desdeMesa = p.consola.length;
+    await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Number(cMesa[1]), y: Number(cMesa[2]) }] });
+    await new Promise((r) => setTimeout(r, 60));
+    await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const ecraMesa = await p.esperarConsola(/^mestre: ecra retrato .* aba=Mesa(\s|$)/, 15000, desdeMesa);
+    const numMesa = (re) => Number((re.exec(ecraMesa.texto) || [])[1]);
+    const mesa = { ecra: ecraMesa.texto, textoMinCss: numMesa(/texto_min_css=([\d.]+)/), toqueMinCss: numMesa(/toque_min_css=([\d.]+)/),
+      foraCss: numMesa(/fora_css=([\d.]+)/) };
+    relatorio.resultados.mestre.mesa = mesa;
+    conferir(mesa.foraCss <= 0.5, `Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${mesa.foraCss} px CSS fora)`);
+    conferir(mesa.textoMinCss >= 13 && mesa.toqueMinCss >= 44, `Mestre em retrato, aba Mesa: letra ≥ 13 e toque ≥ 44 px CSS (${mesa.textoMinCss} / ${mesa.toqueMinCss})`);
+    await new Promise((r) => setTimeout(r, 800));
+    writeFileSync(path.join(saida, 'web-06-mestre-aba-mesa.png'), await p.captura());
     const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
     conferir(portaForaM, 'Mestre: no ecrã do Mestre, a porta HTML saiu da frente');
     const errosM = p.consola.slice(desdeMestre).filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));

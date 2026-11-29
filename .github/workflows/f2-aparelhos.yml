@@ -173,6 +173,9 @@ jobs:
               if (!(m.foraCss <= 0.5)) doMestre.push("texto fora da borda: " + m.foraCss + " px CSS");
               // FU-1: nenhum nome de figura cruza uma caixa por cima do tabuleiro
               if (!(m.nomesSobreCaixas === 0 && m.nNomes > 0)) doMestre.push("nomes 3D sobre caixas: " + m.nomesSobreCaixas + " de " + m.nNomes);
+              // FU-2: a fila da aba Mesa (o «Procurar») medida com a aba à vista
+              if (!m.mesa) doMestre.push("sem a medida da aba Mesa");
+              else if (!(m.mesa.foraCss <= 0.5)) doMestre.push("aba Mesa: texto fora " + m.mesa.foraCss + " px CSS");
             }
             if (doMestre.length) { console.error("FALHA:", doMestre.join(" | ")); process.exit(1); }
             console.log("ok: o Mestre entrou pelo PIN por toque —", m.vista, "|", m.ecra);

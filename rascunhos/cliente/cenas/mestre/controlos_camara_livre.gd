@@ -152,22 +152,47 @@ func ajustar(r: Rect2, escala: float) -> void:
 		(b as Button).size = (b as Button).get_combined_minimum_size()
 	entrar_botao.position = Vector2(_u(14.0), _u(14.0))
 	sair_botao.position = Vector2(maxf(_u(14.0), (size.x - sair_botao.size.x) * 0.5), _u(14.0))
-	var largura_dica := maxf(_u(120.0), size.x - _u(28.0))
-	dica.custom_minimum_size = Vector2(largura_dica, 0.0)
-	dica.size = Vector2(largura_dica, 0.0)
-	dica.size = Vector2(largura_dica, dica.get_combined_minimum_size().y)
-	dica.position = Vector2((size.x - largura_dica) * 0.5, sair_botao.position.y + sair_botao.size.y + _u(10.0))
-	# FU-1/F1 (28/11/2026): o 1×/2×/4× também com o toque mínimo de 44 px reais (antes, só a altura do texto: 18,75
-	# px CSS em retrato). Por cima do ▲ se lá couber sem tocar no «Voltar» nem na dica; senão, à esquerda do ▲.
+	# FU-1 (28/11/2026): nenhum controlo da câmara livre por cima de outro. Num tabuleiro apertado (o retrato do
+	# celular: 360×230 px CSS) a dica inteira (2 linhas a toda a largura) tocava no ▲ e no manípulo, e o 1×/2×/4× com
+	# 44 px tocava na dica: aí a dica encurta-se para uma linha que acaba antes do ▲, e o 1×/2×/4× desce para a esquerda
+	# do ▼. Num tabuleiro largo, o arranjo de sempre (a dica inteira por baixo do «Voltar», o 1×/2×/4× por cima do ▲).
 	for b in vel_botoes:
 		b.custom_minimum_size = Vector2(_u(TOQUE_MIN_PX), _u(TOQUE_MIN_PX))
 	var tam_vel := vel_caixa.get_combined_minimum_size()
 	vel_caixa.size = tam_vel
-	vel_caixa.position = Vector2(size.x - m - tam_vel.x, sobe_botao.position.y - _u(14.0) - tam_vel.y)
-	var em_cima := Rect2(vel_caixa.position, tam_vel)
-	var topo := Rect2(sair_botao.position, sair_botao.size).merge(Rect2(dica.position, dica.size))
-	if em_cima.intersects(topo.grow(_u(6.0))):
-		vel_caixa.position = Vector2(sobe_botao.position.x - _u(14.0) - tam_vel.x, sobe_botao.position.y + h - tam_vel.y)
+	var y_dica := sair_botao.position.y + sair_botao.size.y + _u(10.0)
+	var folga := _u(6.0)
+	var largura_dica := maxf(_u(120.0), size.x - _u(28.0))
+	dica.text = Textos.CAMARA_LIVRE_DICA
+	var r_dica := Rect2(Vector2((size.x - largura_dica) * 0.5, y_dica), Vector2(largura_dica, _alto_dica(largura_dica)))
+	var r_vel := Rect2(Vector2(size.x - m - tam_vel.x, sobe_botao.position.y - _u(14.0) - tam_vel.y), tam_vel)
+	var outros := [Rect2(manipulo.position, manipulo.size), Rect2(sobe_botao.position, sobe_botao.size)]
+	var apertado := r_vel.intersects(r_dica.grow(folga)) or r_vel.intersects(Rect2(sair_botao.position, sair_botao.size).grow(folga))
+	for o in outros:
+		apertado = apertado or r_dica.intersects((o as Rect2).grow(folga))
+	if apertado:
+		dica.text = Textos.CAMARA_LIVRE_DICA_CURTA
+		var x0 := _u(14.0)
+		largura_dica = maxf(_u(120.0), sobe_botao.position.x - _u(10.0) - x0)
+		r_dica = Rect2(Vector2(x0, y_dica), Vector2(largura_dica, _alto_dica(largura_dica)))
+		r_vel = Rect2(Vector2(desce_botao.position.x - _u(14.0) - tam_vel.x, desce_botao.position.y + h - tam_vel.y), tam_vel)
+	dica.custom_minimum_size = Vector2(largura_dica, 0.0)
+	dica.size = r_dica.size
+	dica.position = r_dica.position
+	vel_caixa.position = r_vel.position
+
+
+## A altura da dica com a largura `largura`, medida pela letra (a do Label que parte em linhas só se actualiza no
+## quadro seguinte).
+func _alto_dica(largura: float) -> float:
+	var fonte := dica.get_theme_font("font")
+	var sb := dica.get_theme_stylebox("normal")
+	if fonte == null:
+		return dica.get_combined_minimum_size().y
+	var lados := (sb.get_margin(SIDE_LEFT) + sb.get_margin(SIDE_RIGHT)) if sb != null else 0.0
+	var cima_baixo := (sb.get_margin(SIDE_TOP) + sb.get_margin(SIDE_BOTTOM)) if sb != null else 0.0
+	return ceilf(fonte.get_multiline_string_size(dica.text, HORIZONTAL_ALIGNMENT_CENTER, largura - lados,
+		dica.get_theme_font_size("font_size")).y + cima_baixo)
 
 
 ## Px reais → unidades do ecrã.

@@ -279,6 +279,8 @@ const CORPO := "corpo quebrado"
 const CAMARA_LIVRE_ENTRAR := "Entrar na câmera livre"
 const CAMARA_LIVRE_SAIR := "⟲ Voltar à câmera do jogo"
 const CAMARA_LIVRE_DICA := "Arraste na tela para olhar · manípulo ou WASD para andar · ▲▼ para subir e descer"
+## FU-1 (28/11/2026): a dica num tabuleiro apertado (o retrato do celular), numa linha que não toca nos controlos.
+const CAMARA_LIVRE_DICA_CURTA := "Arraste na tela para olhar"
 const CAMARA_LIVRE_SUBIR := "▲"
 const CAMARA_LIVRE_DESCER := "▼"
 

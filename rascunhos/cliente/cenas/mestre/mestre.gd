@@ -114,6 +114,7 @@ var retrato_web := false
 ## F1: px CSS por unidade do ecrã (só com dpr_web > 0).
 var _px_css := 0.0
 var _ultima_medida_impressa := ""
+var _ultimas_abas_impressas := ""
 var _tema := Theme.new()
 var _encolhida := false
 var _em_voo := {}  # id do comando -> true
@@ -1276,6 +1277,7 @@ func _montar() -> void:
 	_colunas.add_child(col2)
 	_abas = TabContainer.new()
 	_abas.name = "Abas"
+	_abas.tab_changed.connect(_ao_mudar_aba)
 	_abas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_abas.clip_tabs = false
 	col2.add_child(_abas)
@@ -1498,10 +1500,16 @@ func _ao_redimensionar() -> void:
 			alto_folha = _folha.get_combined_minimum_size().y
 		alto_folha = clampf(alto_folha, _folha.get_combined_minimum_size().y, area.y * 0.85)
 		_abas_medidas = _abas.get_tab_bar().get_minimum_size().x
+		# FU-2 (28/11/2026): o texto não encosta às bordas do ecrã (o «Escolher outra» começava em x = 0 e o «limpo»
+		# do Ambiente acabava a 0,75 px CSS da direita): a folha ganha 4 px CSS por dentro, de cada lado.
+		_margem_folha_retrato(true)
+		_margem_rolagem_retrato(true)
 		_folha.position = Vector2(0.0, area.y - alto_folha)
 		_folha.size = Vector2(area.x, alto_folha)
 		tab = Rect2(Vector2.ZERO, Vector2(area.x, area.y - alto_folha))
 	else:
+		_margem_folha_retrato(false)
+		_margem_rolagem_retrato(false)
 		var largura_folha := area.x * (1.0 - FRACAO_TABULEIRO)
 		if _encolhida:
 			largura_folha = largura_col1 + margem * 2.0
@@ -1854,6 +1862,11 @@ func _glifos(c: Control, texto: String, tam: int) -> Rect2:
 	return Rect2(g.position.x + x * esc.x, g.position.y, largura * esc.x, g.size.y)
 
 
+## FU-2: a folga mínima, em px CSS, entre o glifo de um texto numa linha e a borda à vista (ecrã, contentor que
+## corta, barra de rolar).
+const FOLGA_GLIFO_CSS := 2.0
+
+
 func _medir_no(no: Node, k: float, r: Dictionary, vis: Rect2, rola: bool) -> void:
 	if no is CanvasItem and not (no as CanvasItem).is_visible_in_tree():
 		return
@@ -1880,7 +1893,13 @@ func _medir_no(no: Node, k: float, r: Dictionary, vis: Rect2, rola: bool) -> voi
 			var nome := str(get_path_to(c))
 			_contar_fora(c.get_global_rect(), vis, k, nome, r, rola)
 			if texto.strip_edges() != "" and tam > 0 and (c is Label or c is Button):
-				_contar_fora(_glifos(c, texto, tam), vis, k, nome + " (texto)", r, rola)
+				# O fim do glifo medido (texto numa linha, não cortado pelo próprio controlo) não pode chegar a menos de
+				# FOLGA_GLIFO_CSS da borda à vista: encostado, o último glifo corta-se no celular (o «r» do «Procurar»
+				# na captura 06 da F1 acabava exactamente na borda). O começo da linha pode encostar (alinhado à esquerda).
+				var gl := _glifos(c, texto, tam)
+				if gl != c.get_global_rect():
+					gl = gl.grow_side(SIDE_RIGHT, FOLGA_GLIFO_CSS / k)
+				_contar_fora(gl, vis, k, nome + " (texto)", r, rola)
 			if c is TabBar:
 				var tb := c as TabBar
 				for i in tb.tab_count:
@@ -1913,6 +1932,13 @@ func _medir_no(no: Node, k: float, r: Dictionary, vis: Rect2, rola: bool) -> voi
 			vis = vis.intersection(c.get_global_rect())
 			if c is ScrollContainer and (c as ScrollContainer).vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
 				rola = true
+				# FU-2: a barra de rolar à vista é desenhada por cima da borda direita (o «r» do «Procurar» acabava
+				# debaixo dela, na captura 06 da F1): o que lá fica não se lê.
+				var vb := (c as ScrollContainer).get_v_scroll_bar()
+				if vb != null and vb.visible:
+					var bx := vb.get_global_rect().position.x
+					if bx > vis.position.x and bx < vis.end.x:
+						vis.size.x = bx - vis.position.x
 	for f in no.get_children(true):
 		_medir_no(f, k, r, vis, rola)
 
@@ -1929,9 +1955,69 @@ func _imprimir_medida() -> void:
 		floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
 		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
 		m["nomes_sobre_caixas"], m["n_nomes"]]
+	# FU-2: com a aba à vista (as filas das abas só se medem quando se vêem) e, numa linha à parte, o centro de cada
+	# aba em px CSS — a prova web do CI toca na «Mesa» por aí e lê a medida dela.
+	if not _encolhida and _abas.get_current_tab_control() != null:
+		linha += " aba=%s" % _abas.get_current_tab_control().name
 	if linha != _ultima_medida_impressa:
 		_ultima_medida_impressa = linha
 		print(linha)
+	var k := get_viewport().get_final_transform().get_scale().y / (dpr_web if dpr_web > 0.0 else 1.0)
+	var barra := _abas.get_tab_bar()
+	var centros: Array = []
+	if not _encolhida and barra != null and barra.is_visible_in_tree():
+		var esc := barra.get_global_transform().get_scale().x
+		for i in barra.tab_count:
+			var rr := barra.get_tab_rect(i)
+			var c := barra.get_global_rect().position + (rr.position + rr.size * 0.5) * esc
+			centros.append("%s=%d,%d" % [_abas.get_tab_control(i).name, roundi(c.x * k), roundi(c.y * k)])
+	var linha_abas := "mestre: abas_css " + " ".join(centros)
+	if not centros.is_empty() and linha_abas != _ultimas_abas_impressas:
+		_ultimas_abas_impressas = linha_abas
+		print(linha_abas)
+
+
+## FU-2: a margem interior da folha em retrato (4 px CSS de cada lado); desligada, o painel do tema de sempre.
+func _margem_folha_retrato(ligar: bool) -> void:
+	if not ligar:
+		if _folha.has_theme_stylebox_override("panel"):
+			_folha.remove_theme_stylebox_override("panel")
+		return
+	var lado := 4.0 / _px_css if _px_css > 0.0 else 0.0
+	if _folha.has_theme_stylebox_override("panel"):
+		var atual := _folha.get_theme_stylebox("panel")
+		if is_equal_approx(atual.content_margin_left, lado):
+			return
+		_folha.remove_theme_stylebox_override("panel")
+	var sb := _folha.get_theme_stylebox("panel")
+	var com: StyleBox = sb.duplicate() if sb != null else StyleBoxEmpty.new()
+	com.content_margin_left = maxf(com.content_margin_left, lado)
+	com.content_margin_right = maxf(com.content_margin_right, lado)
+	_folha.add_theme_stylebox_override("panel", com)
+
+
+## FU-2: o conteúdo das listas que rolam na folha (as abas, o «Escolher outra») acaba 6 px CSS antes da borda
+## direita, onde a barra de rolar se desenha; desligada, o painel do tema de sempre.
+func _margem_rolagem_retrato(ligar: bool) -> void:
+	var lado := 6.0 / _px_css if (ligar and _px_css > 0.0) else 0.0
+	for no in _folha.find_children("*", "ScrollContainer", true, false):
+		var sc := no as ScrollContainer
+		if lado <= 0.0:
+			if sc.has_theme_stylebox_override("panel"):
+				sc.remove_theme_stylebox_override("panel")
+			continue
+		if sc.has_theme_stylebox_override("panel") and is_equal_approx(sc.get_theme_stylebox("panel").content_margin_right, lado):
+			continue
+		var sb := StyleBoxEmpty.new()
+		sb.content_margin_right = lado
+		sc.add_theme_stylebox_override("panel", sb)
+
+
+## FU-2: mudar de aba em retrato na web volta a imprimir a medida (com a aba à vista).
+func _ao_mudar_aba(_i: int) -> void:
+	if retrato_web and OS.has_feature("web") and not _medida_agendada:
+		_medida_agendada = true
+		get_tree().create_timer(0.5).timeout.connect(_imprimir_medida)
 
 
 ## ORDEM-D-AUD-14-LARGURA: a barra das abas mudou de tamanho mínimo (a letra nova chegou-lhe, ou uma aba mudou de
