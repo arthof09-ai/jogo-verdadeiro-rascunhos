@@ -1,4 +1,4 @@
---- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu2-defeito-original.cenas_mestre_aba_mesa.gd.orig	2026-11-28 23:21:19.154041000 -0300
+--- a/(cópia antes da mutação)	2026-11-28 23:21:19.154041000 -0300
 +++ cenas/mestre/aba_mesa.gd	2026-11-28 23:21:19.183282100 -0300
 @@ -54,7 +54,7 @@
  ## ao botão só a largura justa do texto, encostado à borda da aba (o «r» cortava-se no celular). Ligado, o botão
@@ -9,7 +9,7 @@
  		return
  	for estado in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
  		if not ligar:
---- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu2-defeito-original.cenas_mestre_mestre.gd.orig	2026-11-28 23:21:19.262888100 -0300
+--- a/(cópia antes da mutação)	2026-11-28 23:21:19.262888100 -0300
 +++ cenas/mestre/mestre.gd	2026-11-28 23:21:19.289815700 -0300
 @@ -1984,6 +1984,7 @@
  

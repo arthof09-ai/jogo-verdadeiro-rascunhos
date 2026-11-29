@@ -1,4 +1,4 @@
---- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu1-altura-do-mundo.cenas_comum_nomes_sem_sobrepor.gd.orig	2026-11-28 23:20:58.333736200 -0300
+--- a/(cópia antes da mutação)	2026-11-28 23:20:58.333736200 -0300
 +++ cenas/comum/nomes_sem_sobrepor.gd	2026-11-28 23:20:58.349592200 -0300
 @@ -110,7 +110,7 @@
  				cabe = cabe and not caixa.grow(FOLGA_PX * 0.5).intersects((o as Rect2).grow(FOLGA_PX * 0.5))

@@ -1,4 +1,4 @@
---- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu9-aviso-por-cima.cenas_mestre_mestre.gd.orig	2026-11-28 23:21:37.398026800 -0300
+--- a/(cópia antes da mutação)	2026-11-28 23:21:37.398026800 -0300
 +++ cenas/mestre/mestre.gd	2026-11-28 23:21:37.422825700 -0300
 @@ -1537,7 +1537,7 @@
  	var abaixo_entrar := margem * 2.0

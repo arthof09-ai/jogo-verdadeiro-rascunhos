@@ -1,4 +1,4 @@
---- /c/Users/txcga/fable-mapa/_tmp/fu/mut3/fu1-cabeca-colada.cenas_mestre_mestre.gd.orig	2026-11-28 23:21:03.753597000 -0300
+--- a/(cópia antes da mutação)	2026-11-28 23:21:03.753597000 -0300
 +++ cenas/mestre/mestre.gd	2026-11-28 23:21:03.771691000 -0300
 @@ -1628,7 +1628,7 @@
  	# FU-1: «Ordem de turnos» e «Modo iniciativa» colavam-se («turnosModo»): em retrato na web, meia letra de

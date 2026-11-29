@@ -19,7 +19,7 @@ correr() {
   done
   for f in "${ficheiros[@]}"; do
     local copia="$OUT/$nome.$(echo "$f" | tr '/' '_').orig"
-    diff -u "$copia" "$f" >> "$OUT/$nome.diff"
+    diff -u --label "a/$f" --label "b/$f" "$copia" "$f" >> "$OUT/$nome.diff"
   done
   if [ ! -s "$OUT/$nome.diff" ]; then echo "$nome: a mutação não mudou nada"; fi
   timeout 300 "$G" --headless --path . -s res://testes/ecra_mestre_retrato.gd > "$OUT/$nome.log" 2>&1
