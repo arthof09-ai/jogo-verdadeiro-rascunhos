@@ -1532,7 +1532,12 @@ func _ao_redimensionar() -> void:
 	# F1: os nomes das figuras no tabuleiro com a letra mínima (o SubViewport conta em unidades do ecrã).
 	_arena.nome_min_px = (RETRATO_TEXTO_MIN_CSS + 1.0) / _px_css if retrato_web else 0.0
 	_desenhar_ordem()
-	_aviso_primeira.position = Vector2(margem * 2.0, margem * 2.0)
+	# FU-9 (28/11/2026): o aviso ficava por cima do «Entrar na câmera livre» (texto sobre texto, foto 10 desta ordem):
+	# desce para debaixo dele.
+	var abaixo_entrar := margem * 2.0
+	if _livre != null and _livre.entrar_botao != null and _livre.entrar_botao.visible:
+		abaixo_entrar = maxf(abaixo_entrar, _livre.position.y + _livre.entrar_botao.position.y + _livre.entrar_botao.size.y + margem)
+	_aviso_primeira.position = Vector2(margem * 2.0, abaixo_entrar)
 	_aviso_primeira.custom_minimum_size = Vector2(minf(tab.size.x - margem * 4.0, float(_fonte) * 18.0), 0.0)
 	_aviso_primeira.size = _aviso_primeira.custom_minimum_size
 	# Ordem 34 (N32-1): o bloco dos avisos por cima do tabuleiro; a lista rola até metade da altura.

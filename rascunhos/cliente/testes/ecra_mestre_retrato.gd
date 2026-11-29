@@ -116,6 +116,11 @@ func _correr() -> void:
 	var c := await _abrir(3.0)
 	_ok(c.retrato_web, "a cena reconhece o retrato da web")
 	await _criterio(c, "ao abrir (aviso da 1.ª entrada)")
+	# FU-9: o aviso da 1.ª entrada não fica por cima do «Entrar na câmera livre» (texto sobre texto na foto do export).
+	var r_aviso: Rect2 = c._aviso_primeira.get_global_rect()
+	var r_entrar: Rect2 = c._livre.entrar_botao.get_global_rect()
+	_ok(c._aviso_primeira.visible and not r_aviso.intersects(r_entrar) and c._tabuleiro.get_global_rect().encloses(r_aviso),
+		"o aviso da 1.ª entrada à vista, dentro do tabuleiro e sem tapar o «Entrar na câmera livre» (aviso %s, botão %s)" % [r_aviso, r_entrar])
 	c._aviso_entendido()
 	_receber(fx["mestre"]["vista"])
 	await _quadros(3)

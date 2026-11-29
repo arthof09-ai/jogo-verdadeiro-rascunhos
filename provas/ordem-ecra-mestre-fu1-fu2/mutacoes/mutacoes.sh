@@ -50,4 +50,6 @@ correr fu2-defeito-original $A "$SEM_FOLGA" $M "$SEM_MARGENS"
 # FU-2: o defeito original com o `fora` só pelos rectângulos (sem os glifos): não se vê — os glifos é que o apanham.
 correr fu2-defeito-original-so-rectangulos $A "$SEM_FOLGA" $M "$SEM_MARGENS
 $SO_RECTANGULOS"
+# FU-9: o aviso da 1.ª entrada de volta ao canto (por cima do «Entrar na câmera livre»).
+correr fu9-aviso-por-cima $M 's/^	_aviso_primeira.position = Vector2(margem \* 2.0, abaixo_entrar)$/	_aviso_primeira.position = Vector2(margem * 2.0, margem * 2.0)/'
 git status --short -- . | grep -v '^??' || echo "cópia de trabalho do cliente igual ao commit"

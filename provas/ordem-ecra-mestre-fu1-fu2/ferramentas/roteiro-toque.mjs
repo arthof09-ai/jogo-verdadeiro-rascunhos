@@ -3,7 +3,8 @@
 // passos: [{"espera":ms} | {"foto":"nome"} | {"tocar":"#selector"} | {"tocarXY":[x,y]} | {"inserir":"texto"} (o que o
 //  teclado do celular faz: Input.insertText, sem keydown) | {"tecla":"Enter"} | {"consola":"regex","ms":n} | {"estado":"nome"}
 //  | {"arrastar":[x0,y0,x1,y1,passos]} (um dedo) | {"pinca":[cx,cy,d0,d1,passos]} (dois dedos na horizontal, distância
-//  d0 → d1 px CSS)] — FU-1 (28/11/2026): mudar o enquadramento da câmara por toque, como o Mestre no celular.
+//  d0 → d1 px CSS) | {"roda":[x,y,dy]} (a roda do rato: rola uma lista)] — FU-1/FU-9 (28/11/2026): mudar o enquadramento
+//  da câmara por toque, como o Mestre no celular, e rolar a aba Sala até ao «Gráficos».
 // «estado» grava o elemento focado (o teclado do celular só abre com um <input>/<textarea> focado) e o valor dele.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -79,6 +80,7 @@ try {
       await esperar(30);
       await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     }
+    if (s.roda) await p.enviar('Input.dispatchMouseEvent', { type: 'mouseWheel', x: s.roda[0], y: s.roda[1], deltaX: 0, deltaY: s.roda[2] });
     if (s.pinca) {
       const [cx, cy, d0, d1, n = 12] = s.pinca;
       const pts = (d) => [{ x: cx - d / 2, y: cy, id: 0 }, { x: cx + d / 2, y: cy, id: 1 }];
