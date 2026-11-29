@@ -170,40 +170,81 @@ try {
     const folha = (/folha=\[([^\]]*)\]/.exec(ecra.texto) || [, ''])[1].split(',').map(Number);
     // FU-2 / FU-1 (28/11/2026): o `fora` mede os glifos (o texto que passa da borda ou do contentor que o corta, nomes
     // 3D incluídos) e `nomes_sobre_caixas` conta os nomes das figuras que cruzam uma caixa por cima do tabuleiro.
-    const foraCss = num(/fora_css=([\d.]+)/);
-    const sobre = /nomes_sobre_caixas=(\d+)\/(\d+)/.exec(ecra.texto) || [];
-    const nomesSobre = Number(sobre[1]);
-    const nNomes = Number(sobre[2]);
-    relatorio.resultados.mestre = { vista: vistaM.texto, ecra: ecra.texto, textoMinCss: textoMin, toqueMinCss: toqueMin, folha,
-      foraCss, nomesSobreCaixas: nomesSobre, nNomes };
+    // FU-1 volta 2 (29/11/2026): os nomes contam-se sobre o TOTAL da cena (`nomes_vistos=v/t`, `nomes_colados=c/t`,
+    // `nomes_escondidos=n` com o indicador `aviso_nomes`), e `glifos_em_falta` conta as letras que a letra do jogo não
+    // tem (R3). R4: o `fora` é 0,0 exactos (a 1.ª volta tolerava 0,5 sem o declarar).
+    const ler = (texto) => {
+      const n = (re) => Number((re.exec(texto) || [])[1]);
+      const par = (re) => { const m = re.exec(texto) || []; return [Number(m[1]), Number(m[2])]; };
+      return {
+        ecra: texto, textoMinCss: n(/texto_min_css=([\d.]+)/), toqueMinCss: n(/toque_min_css=([\d.]+)/),
+        folha: (/folha=\[([^\]]*)\]/.exec(texto) || [, ''])[1].split(',').map(Number), foraCss: n(/fora_css=([\d.]+)/),
+        nomesSobreCaixas: n(/nomes_sobre_caixas=(\d+)/), vistos: par(/nomes_vistos=(\d+)\/(\d+)/),
+        colados: par(/nomes_colados=(\d+)\/(\d+)/), escondidos: n(/nomes_escondidos=(\d+)/),
+        aviso: (/aviso_nomes=(\w+)/.exec(texto) || [])[1], glifos: n(/glifos_em_falta=(\d+)/),
+        aba: (/ aba=(\S+)/.exec(texto) || [])[1] || null, estado: (/ estado=(\S+)/.exec(texto) || [])[1] || null,
+      };
+    };
+    // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
+    // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
+    const criterio = (onde, m, todos) => {
+      conferir(m.textoMinCss >= 13 && m.toqueMinCss >= 44, `Mestre em retrato, ${onde}: letra ≥ 13 e toque ≥ 44 px CSS (${m.textoMinCss} / ${m.toqueMinCss})`);
+      conferir(m.foraCss === 0, `Mestre em retrato, ${onde}: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${m.foraCss} px CSS fora)`);
+      conferir(m.nomesSobreCaixas === 0, `Mestre em retrato, ${onde}: nenhum nome de figura cruza uma caixa (${m.nomesSobreCaixas})`);
+      conferir(m.glifos === 0, `Mestre em retrato, ${onde}: todas as letras existem na letra do jogo (${m.glifos} em falta)`);
+      conferir(m.escondidos === 0 || m.aviso === 'sim', `Mestre em retrato, ${onde}: nenhum nome escondido em silêncio (${m.escondidos} escondidos, indicador ${m.aviso})`);
+      if (todos) {
+        conferir(m.vistos[1] > 0 && m.vistos[0] === m.vistos[1], `Mestre em retrato, ${onde}: todos os nomes das figuras à vista (${m.vistos[0]} de ${m.vistos[1]})`);
+        conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `Mestre em retrato, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);
+      }
+    };
+    const m0 = ler(ecra.texto);
+    relatorio.resultados.mestre = { vista: vistaM.texto, ...m0, nomesSobreCaixas: m0.nomesSobreCaixas, nNomes: m0.vistos[0],
+      nTotal: m0.vistos[1], estados: [] };
     // FU-8: os limiares exactos — letra ≥ 13,00 e toque ≥ 44,00 px CSS (a consola dá 2 casas); a folha ≥ 95 % de 360
     // (342 px CSS) é o critério declarado.
-    conferir(textoMin >= 13, `Mestre em retrato: nenhum texto abaixo de 13 px CSS (menor ${textoMin})`);
-    conferir(toqueMin >= 44, `Mestre em retrato: botões/abas com ≥ 44 px CSS (menor ${toqueMin})`);
     conferir(folha[2] >= 360 * 0.95, `Mestre em retrato: a folha usa a largura do ecrã (${folha[2]} de 360 px CSS)`);
-    conferir(foraCss <= 0.5, `Mestre em retrato: nenhum texto (glifos) passa da borda ou do contentor (${foraCss} px CSS fora)`);
-    conferir(nomesSobre === 0 && nNomes > 0, `Mestre em retrato: nenhum nome de figura cruza uma caixa (${nomesSobre} de ${nNomes})`);
+    criterio('ao entrar (câmara do jogo, abas visíveis)', m0, true);
     await new Promise((r) => setTimeout(r, 1500));
     writeFileSync(path.join(saida, 'web-05-ecra-do-mestre.png'), await p.captura());
-    // FU-2 (28/11/2026): a fila da aba Mesa («Nome da criatura ou do NPC · 0/64 · Procurar», que deixava o «Procurar»
-    // cortado). As filas de uma aba só se medem com ela à vista: toca-se na «Mesa» pelo centro que o ecrã imprime
-    // («mestre: abas_css … Mesa=x,y») e lê-se a medida que ele imprime com «aba=Mesa».
-    const abasCss = await p.esperarConsola(/^mestre: abas_css /, 15000, desdeMestre);
-    const cMesa = / Mesa=(\d+),(\d+)/.exec(abasCss.texto);
-    if (!cMesa) throw new Error('a consola não deu o centro da aba Mesa: ' + abasCss.texto);
-    const desdeMesa = p.consola.length;
-    await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Number(cMesa[1]), y: Number(cMesa[2]) }] });
-    await new Promise((r) => setTimeout(r, 60));
-    await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    const ecraMesa = await p.esperarConsola(/^mestre: ecra retrato .* aba=Mesa(\s|$)/, 15000, desdeMesa);
-    const numMesa = (re) => Number((re.exec(ecraMesa.texto) || [])[1]);
-    const mesa = { ecra: ecraMesa.texto, textoMinCss: numMesa(/texto_min_css=([\d.]+)/), toqueMinCss: numMesa(/toque_min_css=([\d.]+)/),
-      foraCss: numMesa(/fora_css=([\d.]+)/) };
-    relatorio.resultados.mestre.mesa = mesa;
-    conferir(mesa.foraCss <= 0.5, `Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${mesa.foraCss} px CSS fora)`);
-    conferir(mesa.textoMinCss >= 13 && mesa.toqueMinCss >= 44, `Mestre em retrato, aba Mesa: letra ≥ 13 e toque ≥ 44 px CSS (${mesa.textoMinCss} / ${mesa.toqueMinCss})`);
-    await new Promise((r) => setTimeout(r, 800));
-    writeFileSync(path.join(saida, 'web-06-mestre-aba-mesa.png'), await p.captura());
+    // R5 (FU-1 volta 2): a guarda passa por TODAS as abas e estados que o navegador consegue alcançar: cada aba (as
+    // filas de uma aba só se medem com ela à vista), as abas escondidas e a câmara livre. Toca-se pelos centros que o
+    // ecrã imprime («mestre: abas_css … Mesa=x,y … Encolher=x,y Entrar=x,y») e lê-se a medida que ele imprime depois.
+    const centros = async (desde) => (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
+    const tocarEm = async (x, y) => {
+      await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      await new Promise((r) => setTimeout(r, 60));
+      await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    let linhaCentros = await centros(desdeMestre);
+    const tocarNome = async (nome, reMedida, onde, todos, foto) => {
+      const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(linhaCentros);
+      if (!c) throw new Error(`a consola não deu o centro de «${nome}»: ${linhaCentros}`);
+      const desde = p.consola.length;
+      await tocarEm(Number(c[1]), Number(c[2]));
+      const medida = await p.esperarConsola(reMedida, 15000, desde);
+      const m = ler(medida.texto);
+      relatorio.resultados.mestre.estados.push({ onde, ...m });
+      criterio(onde, m, todos);
+      try { linhaCentros = await centros(desde); } catch { /* o mesmo de antes */ }
+      if (foto) {
+        await new Promise((r) => setTimeout(r, 800));
+        writeFileSync(path.join(saida, foto), await p.captura());
+      }
+      return m;
+    };
+    const ABAS = ['Agir', 'Mesa', 'Ambiente', 'Registo', 'Sala', 'Figuras'];
+    for (const aba of ABAS) {
+      const m = await tocarNome(aba, new RegExp(`^mestre: ecra retrato .* aba=${aba}(\\s|$)`), `aba ${aba}`, false,
+        aba === 'Mesa' ? 'web-06-mestre-aba-mesa.png' : null);
+      if (aba === 'Mesa') relatorio.resultados.mestre.mesa = m;
+    }
+    await tocarNome('Encolher', /^mestre: ecra retrato .* estado=abas_escondidas/, 'abas escondidas (câmara do jogo)', true, 'web-07-mestre-abas-escondidas.png');
+    await tocarNome('Encolher', /^mestre: ecra retrato .* estado=abas_visiveis/, 'abas visíveis outra vez', true, null);
+    await tocarNome('Entrar', /^mestre: ecra retrato .* estado=camara_livre/, 'câmara livre', false, 'web-08-mestre-camara-livre.png');
+    await tocarNome('Voltar', /^mestre: ecra retrato .* estado=abas_visiveis/, 'de volta à câmara do jogo', false, null);
+    const vistos = relatorio.resultados.mestre.estados.map((e) => e.onde);
+    conferir(vistos.length === ABAS.length + 4, `Mestre em retrato: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
     const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
     conferir(portaForaM, 'Mestre: no ecrã do Mestre, a porta HTML saiu da frente');
     const errosM = p.consola.slice(desdeMestre).filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));

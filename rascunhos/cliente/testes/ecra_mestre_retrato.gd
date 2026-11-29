@@ -179,6 +179,7 @@ func _correr() -> void:
 	else:
 		_ok(false, "a caixa da ordem devia ver-se no combate da fixture")
 	await _nomes_e_caixas(c, "abas visíveis")
+	_margens(c)
 	await _fila_mesa(c)
 	await _menu_graficos(c)
 	c._alternar_folha()
@@ -366,6 +367,33 @@ func _cabeca_caixa(c: Node, estado: String) -> void:
 		"%s: a cabeça cabe na caixa e o texto do botão no botão (caixa %s, título %s, botão %s, texto %s)" % [estado, rc, rt, rb, gb])
 
 
+## R10 (FU-1 volta 2): as margens da FU-2 têm guarda — a folha com 4 px CSS por dentro de cada lado (o conteúdo não
+## encosta às bordas do ecrã) e as listas que rolam com 6 px CSS à direita (onde a barra se desenha). Medidas na
+## geometria (onde o conteúdo começa e acaba), não só no valor do estilo: uma mutação que as reverta chumba aqui.
+func _margens(c: Node) -> void:
+	var k: float = c.get_viewport().get_final_transform().get_scale().y / 3.0
+	var fr: Rect2 = c._folha.get_global_rect()
+	var cr: Rect2 = c._colunas.get_global_rect()
+	var esq := (cr.position.x - fr.position.x) * k
+	var dir := (fr.end.x - cr.end.x) * k
+	_medidas.append({"onde": "R10: margens da folha", "esq_css": esq, "dir_css": dir})
+	_ok(esq >= 4.0 - 0.01 and dir >= 4.0 - 0.01, "R10: a folha com ≥ 4 px CSS por dentro de cada lado (%.2f / %.2f)" % [esq, dir])
+	var listas := 0
+	var piores: Array = []
+	for no in c._folha.find_children("*", "ScrollContainer", true, false):
+		var sc := no as ScrollContainer
+		if not sc.is_visible_in_tree() or sc.get_child_count() == 0:
+			continue
+		var dentro := sc.get_child(0) as Control
+		if dentro == null:
+			continue
+		listas += 1
+		var folga := (sc.get_global_rect().end.x - dentro.get_global_rect().end.x) * k
+		if folga < 6.0 - 0.01:
+			piores.append("%s %.2f" % [sc.name, folga])
+	_ok(listas > 0 and piores.is_empty(), "R10: as listas que rolam acabam ≥ 6 px CSS antes da borda direita (%d listas; abaixo: %s)" % [listas, piores])
+
+
 ## FU-2: a fila da aba Mesa — o «Procurar» inteiro, com folga de cada lado, dentro da aba (a que rola).
 func _fila_mesa(c: Node) -> void:
 	for i in c._abas.get_tab_count():
@@ -421,6 +449,10 @@ func _menu_graficos(c: Node) -> void:
 	_ok(linha_css >= TOQUE_MIN_CSS, "menu «Gráficos»: cada linha com ≥ 44 px CSS (%.2f)" % linha_css)
 	_ok(letra_css >= TEXTO_MIN_CSS, "menu «Gráficos»: letra ≥ 13 px CSS (%.2f)" % letra_css)
 	_ok(ecra.encloses(r), "menu «Gráficos»: dentro do ecrã (%s em %s)" % [r, ecra])
+	# R2 (FU-1 volta 2): com margem na borda de baixo (antes acabava exactamente nela: 0 px).
+	var folga_baixo := (ecra.end.y - r.end.y) * px_css
+	_medidas.append({"onde": "menu «Gráficos»: folga à borda de baixo", "folga_css": folga_baixo})
+	_ok(folga_baixo >= c.MARGEM_MENU_CSS - 0.5, "menu «Gráficos»: %.2f px CSS de folga à borda de baixo (≥ %.0f)" % [folga_baixo, c.MARGEM_MENU_CSS])
 	pm.hide()
 	await _quadros(2)
 	c._abas.current_tab = 0

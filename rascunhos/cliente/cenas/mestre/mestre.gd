@@ -1247,6 +1247,8 @@ func _montar() -> void:
 	# A caixa fica por baixo dos controlos de cima do tabuleiro: ao entrar/sair da câmara livre, muda de sítio
 	# (em diferido: o «Entrar» muda antes dos outros controlos da câmara livre).
 	_livre.entrar_botao.visibility_changed.connect(_desenhar_ordem, CONNECT_DEFERRED)
+	# R5 (FU-1 volta 2): entrar/sair da câmara livre volta a imprimir a medida na web (a prova web mede esse estado).
+	_livre.entrar_botao.visibility_changed.connect(_ao_mudar_aba.bind(-1), CONNECT_DEFERRED)
 
 	_folha = PanelContainer.new()
 	_folha.name = "Folha"
@@ -1341,6 +1343,9 @@ func _montar() -> void:
 	_graficos.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_graficos.item_selected.connect(_ao_graficos)
 	linha_graficos.add_child(_graficos)
+	# R2 (FU-1 volta 2): em retrato o menu aberto acabava exactamente na borda de baixo do ecrã (0 px): sobe até ter
+	# MARGEM_MENU_CSS de folga.
+	_graficos.get_popup().visibility_changed.connect(_afastar_menu_da_borda.bind(_graficos.get_popup()), CONNECT_DEFERRED)
 	# Ordem 8 (item 8): mudar a escala a meio da batalha.
 	_escala_rotulo = _rotulo(sala, "EscalaAtual")
 	var linha_escala := HBoxContainer.new()
@@ -2213,6 +2218,8 @@ func _imprimir_medida() -> void:
 	# aba em px CSS — a prova web do CI toca na «Mesa» por aí e lê a medida dela.
 	if not _encolhida and _abas.get_current_tab_control() != null:
 		linha += " aba=%s" % _abas.get_current_tab_control().name
+	# R5 (FU-1 volta 2): o estado do ecrã, para a prova web medir cada um (abas visíveis/escondidas, câmara livre).
+	linha += " estado=%s" % ("camara_livre" if _arena.camara_livre_ativa() else ("abas_escondidas" if _encolhida else "abas_visiveis"))
 	if linha != _ultima_medida_impressa:
 		_ultima_medida_impressa = linha
 		print(linha)
@@ -2225,10 +2232,29 @@ func _imprimir_medida() -> void:
 			var rr := barra.get_tab_rect(i)
 			var c := barra.get_global_rect().position + (rr.position + rr.size * 0.5) * esc
 			centros.append("%s=%d,%d" % [_abas.get_tab_control(i).name, roundi(c.x * k), roundi(c.y * k)])
+	# R5 (FU-1 volta 2): os centros dos toques que mudam de estado — «Esconder/Mostrar as abas», «Entrar na câmera
+	# livre» e «Voltar à câmera do jogo» —, para a prova web passar por todos os estados.
+	for par in [["Encolher", _encolher], ["Entrar", _livre.entrar_botao], ["Voltar", _livre.sair_botao]]:
+		var b := par[1] as Control
+		if b != null and b.is_visible_in_tree():
+			var cb := b.get_global_rect().get_center()
+			centros.append("%s=%d,%d" % [par[0], roundi(cb.x * k), roundi(cb.y * k)])
 	var linha_abas := "mestre: abas_css " + " ".join(centros)
 	if not centros.is_empty() and linha_abas != _ultimas_abas_impressas:
 		_ultimas_abas_impressas = linha_abas
 		print(linha_abas)
+
+
+## R2 (FU-1 volta 2): a folga do menu aberto à borda de baixo do ecrã, em retrato na web (px CSS).
+const MARGEM_MENU_CSS := 8.0
+
+
+func _afastar_menu_da_borda(pm: Window) -> void:
+	if not retrato_web or not pm.visible or _px_css <= 0.0:
+		return
+	var limite := get_viewport_rect().size.y - MARGEM_MENU_CSS / _px_css
+	if float(pm.position.y + pm.size.y) > limite:
+		pm.position.y = maxi(0, floori(limite) - pm.size.y)
 
 
 ## FU-2: a margem interior da folha em retrato (4 px CSS de cada lado); desligada, o painel do tema de sempre.
