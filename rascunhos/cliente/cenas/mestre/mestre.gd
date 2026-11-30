@@ -292,6 +292,7 @@ func _process(delta: float) -> void:
 		if _espera_vista < 0.0:
 			_tentar_vista()
 	_dar_caixas_aos_nomes()
+	_contar_camara_parada()
 	# FU-1 volta 2: na web em retrato, a medida volta a imprimir-se a cada segundo se mudou (a pinça e o arrasto da
 	# câmara mudam os nomes sem nenhum evento do ecrã): cada foto da prova tem a medida dela na consola.
 	if web_css and OS.has_feature("web"):
@@ -299,6 +300,51 @@ func _process(delta: float) -> void:
 		if _relogio_medida >= 1.0:
 			_relogio_medida = 0.0
 			_imprimir_medida()
+
+
+## ORDEM PAISAGEM (29/11/2026): o ecrã está ASSENTE quando nada do que a medida dos nomes usa mexe há QUADROS_ASSENTE
+## quadros: a câmara à vista (posição, rotação, `h_offset`/`v_offset` — o reenquadramento das figuras mexe nestes sem
+## mover a câmara), o tamanho do tabuleiro e a posição/desvio de cada nome (1 mm / 1e-4 / 0,5 px). A medida da consola
+## diz-o («assente=sim/nao»): a prova web mede cada estado no ecrã assente. No SwiftShader do CI um quadro pode levar
+## segundos, e nenhuma espera por tempo chegava (o CI de a3dac82 leu «abas escondidas» a meio do reenquadramento:
+## 19,81 px fora e 2/3; a medida seguinte, 7,6 s depois, dava 3/3 e 0,00).
+const QUADROS_ASSENTE := 10
+var _assinatura_ultima: Array = []
+var _quadros_parada := 0
+
+
+func _contar_camara_parada() -> void:
+	var cam := _arena.get_viewport().get_camera_3d() if _arena != null and _arena.is_inside_tree() else null
+	if cam == null or _tabuleiro == null:
+		return
+	var t := cam.global_transform
+	var a: Array = [t.origin, t.basis.x, t.basis.y, t.basis.z, Vector2(cam.h_offset, cam.v_offset), _tabuleiro.size]
+	for no in _arena._nos.values():
+		var l := (no as Node).get_node_or_null("Rotulo") as Label3D if is_instance_valid(no) else null
+		if l != null:
+			a.append(Vector3(l.offset.x, l.offset.y, l.position.y * 1000.0))
+			a.append(l.visible)
+	var igual := a.size() == _assinatura_ultima.size()
+	if igual:
+		for i in a.size():
+			var x = a[i]
+			var y = _assinatura_ultima[i]
+			if x is bool:
+				igual = igual and x == y
+			elif i == 0:
+				igual = igual and (x as Vector3).distance_to(y) < 0.001
+			elif x is Vector3:
+				igual = igual and (x as Vector3).distance_to(y) < (0.0001 if i <= 3 else 0.5)
+			else:
+				igual = igual and (x as Vector2).distance_to(y) < (0.0001 if i == 4 else 0.5)
+			if not igual:
+				break
+	_quadros_parada = _quadros_parada + 1 if igual else 0
+	_assinatura_ultima = a
+
+
+func ecra_assente() -> bool:
+	return _quadros_parada >= QUADROS_ASSENTE
 
 
 ## Ordem 35 (trabalho 2): o pedido que não saiu (`false`: o limite de 10 envios/s do aparelho, ou fora da mesa) volta
@@ -2359,6 +2405,7 @@ func _imprimir_medida() -> void:
 		var kk := get_viewport().get_final_transform().get_scale().y / (dpr_web if dpr_web > 0.0 else 1.0)
 		linha += " rolagem=%d/%d" % [roundi(sc.scroll_vertical * kk), roundi(maxf(0.0, vb.max_value - vb.page) * kk)]
 	linha += " estado=%s" % ("camara_livre" if _arena.camara_livre_ativa() else ("abas_escondidas" if _encolhida else "abas_visiveis"))
+	linha += " assente=%s" % ("sim" if ecra_assente() else "nao")  # ORDEM PAISAGEM: a câmara parada (a prova mede assim)
 	if linha != _ultima_medida_impressa:
 		_ultima_medida_impressa = linha
 		print(linha)

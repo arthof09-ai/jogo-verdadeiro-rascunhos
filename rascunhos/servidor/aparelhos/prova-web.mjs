@@ -180,6 +180,7 @@ try {
         aviso: (/aviso_nomes=(\w+)/.exec(texto) || [])[1], glifos: n(/glifos_em_falta=(\d+)/),
         textosSobCaixa: n(/textos_sob_caixa=(\d+)/),
         aba: (/ aba=(\S+)/.exec(texto) || [])[1] || null, estado: (/ estado=(\S+)/.exec(texto) || [])[1] || null,
+        assente: (/ assente=(\w+)/.exec(texto) || [])[1] || null,
       };
     };
     const tocarEm = async (x, y) => {
@@ -190,23 +191,25 @@ try {
     const ABAS = ['Agir', 'Mesa', 'Ambiente', 'Registo', 'Sala', 'Figuras'];
     // ORDEM PAISAGEM (29/11/2026): a mesma bateria nas duas geometrias — retrato (360×640) e paisagem (640×360, o
     // celular deitado). `geo` é a palavra que o ecrã imprime («mestre: ecra retrato …» / «mestre: ecra paisagem …»);
-    // `fotos` dá o nome das capturas. `esperaMs` > 0: à entrada, espera-se pelo ecrã assente (ao rodar o aparelho).
+    // `fotos` dá o nome das capturas. `esperaMs`: já não se usa (a espera é pelo ecrã assente, `assente`).
     const bateria = async (geo, desde, fotos, esperaMs) => {
       const G = geo === 'retrato' ? 'Mestre em retrato' : 'Mestre em paisagem';
       const reGeo = (resto) => new RegExp(`^mestre: ecra ${geo} ${resto}`);
-      // ORDEM PAISAGEM (29/11/2026): «o ecrã assente» deixa de ser uma espera fixa (3,5 s: no SwiftShader do CI a
-      // câmara ainda reenquadrava às vezes — 0a3e846: «abas escondidas» 19,76 px fora e 2/3 nomes, a mesma transitória
-      // que a volta 2 viu). O ecrã reimprime a medida a cada segundo SE mudar: assente = nenhuma medida nova desta
-      // geometria há ASSENTE_MS, ao fim de pelo menos MIN_MS; tecto TECTO_MS (depois, lê-se a última, como antes).
-      const ASSENTE_MS = 2500, MIN_MS = 3500, TECTO_MS = 15000;
+      // ORDEM PAISAGEM (29/11/2026): «o ecrã assente» deixa de ser uma espera fixa (3,5 s). No SwiftShader do CI um quadro
+      // pode levar segundos: o CI de a3dac82 leu «abas escondidas» a meio do reenquadramento (19,81 px fora, 2/3), e a
+      // medida seguinte, 7,6 s depois, dava 3/3 e 0,00. Agora é o ECRÃ que diz quando está assente: a medida leva
+      // «assente=sim» quando a câmara à vista não mexe há 10 quadros (mestre.gd `ecra_assente`). Espera-se pela última
+      // medida desta geometria (e deste estado, `re`) com «assente=sim», no mínimo MIN_MS depois do toque; tecto
+      // TECTO_MS (depois, lê-se a última que houver, assente ou não — fica no relatório `assente`). O critério não muda.
+      const MIN_MS = 1500, TECTO_MS = 45000;
       const assente = async (desdeIdx, re) => {
         const t0 = Date.now();
         for (;;) {
           await new Promise((r) => setTimeout(r, 250));
-          const linhas = p.consola.slice(desdeIdx).filter((x) => re.test(x.texto));
-          const ultima = linhas.length ? linhas[linhas.length - 1].t : t0;
+          const linhas = p.consola.slice(desdeIdx).filter((x) => reGeo('').test(x.texto));
+          const ultima = linhas.length ? linhas[linhas.length - 1].texto : '';
           const agora = Date.now();
-          if (agora - t0 >= MIN_MS && agora - ultima >= ASSENTE_MS) return agora - t0;
+          if (agora - t0 >= MIN_MS && re.test(ultima) && / assente=sim/.test(ultima)) return agora - t0;
           if (agora - t0 >= TECTO_MS) return agora - t0;
         }
       };
@@ -231,7 +234,7 @@ try {
       // A entrada: a 1.ª medida desta geometria e, com o ecrã assente, a última — o critério é o ecrã assente (ao rodar,
       // a câmara reenquadra as figuras); a 1.ª fica no relatório (`transitoria`).
       const primeira = await p.esperarConsola(reGeo(''), 30000, desde);
-      const esperouEntrada = esperaMs > 0 ? await assente(desde, reGeo('')) : 0;
+      const esperouEntrada = await assente(desde, reGeo(''));
       const daGeo = p.consola.slice(desde).filter((x) => reGeo('').test(x.texto));
       const ecra = daGeo.length ? daGeo[daGeo.length - 1] : primeira;
       const m0 = ler(ecra.texto);
@@ -265,9 +268,9 @@ try {
         const primeiraM = await p.esperarConsola(reMedida, 15000, d);
         // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
         // figuras: no SwiftShader do CI viu-se 2/3 nomes e 19,72 px fora num quadro e 3/3 / 0,00 três segundos depois).
-        // O critério é o ecrã assente (`assente`, acima: nenhuma medida nova há 2,5 s, mínimo 3,5 s) e lê-se a última
+        // O critério é o ecrã assente (`assente`, acima: a medida do estado com «assente=sim») e lê-se a última
         // medida deste estado. A transitória fica no relatório (`transitoria`), e a espera em `esperouMs`.
-        const esperou = await assente(d, reGeo(''));
+        const esperou = await assente(d, reMedida);
         const doEstado = p.consola.slice(d).filter((x) => reMedida.test(x.texto));
         const medida = doEstado.length ? doEstado[doEstado.length - 1] : primeiraM;
         const m = ler(medida.texto);

@@ -1,4 +1,4 @@
 falhas do Mestre: []
-retrato: letra 14 / toque 44 px CSS, folha [0,230,360,410], 10 estados medidos
+retrato: letra 14.01 / toque 44 px CSS, folha [0,230,360,410], 10 estados medidos
 paisagem: letra 13.99 / toque 44 px CSS, folha [276,0,364,360], 10 estados medidos
-ok: o Mestre entrou pelo PIN por toque — mestre: MASTER_VIEW fase=combate | mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 aba=Figuras rolagem=0/2 estado=abas_visiveis
+ok: o Mestre entrou pelo PIN por toque — mestre: MASTER_VIEW fase=combate | mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim

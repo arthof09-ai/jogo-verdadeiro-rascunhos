@@ -87,7 +87,8 @@ desenhava os nomes arrumados para a câmara do quadro anterior. **Cura:** `arena
 (iguais aos da FU-1 volta 2), paisagem **14,0000 / 44,0000**, fora 0,00, 0 nomes sobre caixas, 0 textos sob a caixa.
 
 **No navegador** (export final `build-ecra-mestre-paisagem-final/web`, `index.pck` SHA-256
-`7e781f3ff35747a90e6da10358315cdc33cee675e209f63c4fbcb700388cc052`, mesa de prova com 3 figuras, `--gpu`):
+`89c4175b5b3f0172bdd0d91c9e96d1eab6d1a81b8b9351c9f635d353e4064f75` — o do fim do passo 3, que só acrescenta à medida o
+`assente=`; mesa de prova com 3 figuras, `--gpu`):
 **PROVA WEB OK**. Retrato: entrada 14,00 / 44,00, folha `[0, 230, 360, 410]`, 3/3 à vista e colados. Paisagem: entrada
 **13,99 / 44,00** (a consola arredonda para baixo; no teste sem cabeça a mesma letra mede 13,9966–14,0000), folha
 `[276, 0, 364, 360]`, 3/3 à vista e colados. Nos 20 estados: fora 0, 0 nomes sobre caixas, 0 textos sob a caixa. O
@@ -115,24 +116,32 @@ pecas_mestre 337/337, abrir_mestre 67/67, medir_mestre «0 falha(s), 0 sem medid
 caixa_jogadora 70/70, caixa_janela 123/123, camera_segue 22/22, canário 10/10, abrir_scripts 116 scripts 0 falhas,
 medir_painel_config «0 falha(s)», abrir_clareira 22/22, servidor **459/459**.
 
-**Exports** (ao lado dos anteriores, nenhum apagado): `build-ecra-mestre-paisagem-final/web` (`7e781f3f…`, o final),
+**Exports** (ao lado dos anteriores, nenhum apagado): `build-ecra-mestre-paisagem-final/web` (`89c4175b…`, o final),
 `-mutado-p1` (`b71860cf…`), `-mutado-p2` (`ae6ab90b…`), e dois intermédios que nenhuma prova final cita:
-`-intermedio-a5ebeebb` (o da 1.ª corrida, com a caixa a tapar) e `-intermedio-3b562f53` (antes da cura do intermitente).
+`-intermedio-a5ebeebb` (o da 1.ª corrida, com a caixa a tapar), `-intermedio-3b562f53` (antes da cura do intermitente),
+`-intermedio-7e781f3f` (antes do `assente=`) e `-intermedio-907a696f` (o `assente=` só com a câmara: ver abaixo).
 
-**Retoque da guarda web depois do CI de `0a3e846`.** Esse CI chumbou no **retrato** (código do passo 1, guarda ainda
-antiga) com «abas escondidas»: 19,76 px fora, 2/3 nomes, sem indicador. O mesmo código passou em `4b28fa1`. É a
-transitória do reenquadramento no SwiftShader lento do CI: a volta 2 viu «2/3 e 19,72 px» e pôs uma espera fixa de
-3,5 s. Agora a prova espera pelo **ecrã assente**: nenhuma medida nova da geometria durante 2,5 s, com um mínimo de
-3,5 s e um tecto de 15 s, e a espera fica no relatório (`esperouMs`). O critério não ganhou tolerância nenhuma. No PC,
-**sem `--gpu`** (SwiftShader, como o CI): **PROVA WEB OK**, passo do CI **exit 0**
-(`f2-guarda/prova-web-pc-swiftshader-assente.json`). As esperas foram de 3,6 a 4,9 s, e duas passaram dos 3,5 s
-antigos (abas escondidas 4,78 s, câmara livre 4,93 s).
+**Retoque da guarda web: medir no ecrã ASSENTE, que o próprio ecrã declara.** Os CI de `0a3e846`, `a3dac82` e
+`7d90671` (Aparelhos) chumbaram no **retrato**, «abas escondidas»: 19,7–19,8 px fora, 2/3 nomes, um nome com a figura
+fora da câmara sem indicador. `4b28fa1` passou com o mesmo código. Pelo relatório do CI de `a3dac82`
+(`f2-guarda/ci-a3dac82/prova-web.json`) é uma **transitória**: às 342,7 s a medida é má, e a seguinte, às 350,3 s, dá
+3/3 e 0,00. No SwiftShader do CI um quadro pode levar segundos, por isso nenhuma espera por tempo chega (a da volta 2
+eram 3,5 s fixos; uma regra «2,5 s sem medida nova» que tentei também não chegava). **Cura:** o ecrã declara quando
+está assente. A linha da consola leva `assente=sim` quando, há 10 quadros, nada do que a medida dos nomes usa mexe: a
+câmara (posição, rotação, `h_offset`/`v_offset`), o tamanho do tabuleiro e a posição, o desvio e a visibilidade de
+cada nome. A 1.ª versão olhava só para a posição da câmara e marcava `sim` a meio do reenquadramento, porque esconder
+as abas muda o tabuleiro e o `v_offset` sem mover a câmara (reproduzido no PC com SwiftShader: 19,71 px fora com
+`assente=sim`); foi alargada. A prova espera pela medida do estado com `assente=sim` (mínimo 1,5 s, tecto 45 s) e
+regista a espera (`esperouMs`) e o `assente` de cada estado. **O critério não ganhou tolerância nenhuma.** No PC **sem
+`--gpu`** (SwiftShader, como o CI): **PROVA WEB OK**, passo do CI **exit 0**
+(`f2-guarda/prova-web-pc-swiftshader-assente.json`). As esperas foram até 14,3 s (abas escondidas), e todos os estados
+foram lidos com `assente=sim`. Com `--gpu`: PROVA WEB OK, ~1,5 s por estado.
 
 ## Passo 3 — re-prova no navegador (feito)
 
-Export final (`7e781f3f…`), mesa de prova (`ferramentas/servir-mesa.mjs --combate`, porta 8592, 3 figuras),
+Export final (`89c4175b…`), mesa de prova (`ferramentas/servir-mesa.mjs --combate`, porta 8592, 3 figuras),
 `ferramentas/roteiro-toque.mjs` com toque do CDP e `--gpu`. Agora lê «ecra retrato» ou «ecra paisagem», e cada foto tem
-no `roteiro.json` a medida da consola que valia nela (campo `medida`). As fotos são JPG convertidos das capturas PNG.
+no `roteiro.json` a medida da consola que valia nela (campo `medida`; todas `assente=sim`). As fotos são JPG convertidos das capturas PNG.
 Retrato 360×640 (`prova-final/mestre-retrato/`, repetida) e paisagem 640×360 (`prova-final/mestre-paisagem/`), os
 mesmos passos (`passos-mestre-retrato.json` / `passos-mestre-paisagem.json`):
 
