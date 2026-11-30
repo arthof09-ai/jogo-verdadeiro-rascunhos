@@ -86,13 +86,15 @@ CI não vão no export.
 
 - **Teste sem cabeça:** **825/825** (suite, HEAD `0e60aff`). A cedência no teste, estado a estado, está em
   `suites/cedencia-no-teste.txt`.
-- **Guarda web, export `f61a754a…`:** SwiftShader **PROVA WEB OK**, exit=0; `--gpu` **PROVA WEB OK**, exit=0. São
+- **Guarda web, export `f61a754a…`, guarda final (`ecb5ece`, tecto de 120 s — ver o passo 4; as corridas com o tecto de
+  45 s deram o mesmo, e foram substituídas):** SwiftShader **PROVA WEB OK**, exit=0; `--gpu` **PROVA WEB OK**, exit=0. São
   **29 medidas que valem**: 11 em retrato, 11 em paisagem e 7 com cartão. Todas têm `assente=sim` e `fora` 0, e
   só 3 têm nomes descolados, todas na cedência (`f2-guarda/final-*/nomes-por-estado.txt`). Os desvios na cedência:
-  a «Arqueira de Bancada», (0,00; 42,37) px CSS para baixo, nos dois modos (36 a 42 px nas corridas intermédias,
-  e numa delas era o Lobo).
-- **Pinça na guarda:** SwiftShader com **18** medidas a meio (dedos afastados) e maior `fora` **0**; `--gpu` com 8
-  medidas e 0. O `fora` do rasto inteiro também é 0.
+  a «Arqueira de Bancada», (0,00; 42,36) a (0,00; 42,37) px CSS para baixo, nos dois modos. Nas corridas
+  intermédias foi de 35,55 a 42,37 px, e numa delas o descolado era o Lobo.
+- **Pinça na guarda:** SwiftShader com **16** medidas a meio (dedos afastados) e maior `fora` **0**; `--gpu` com 7
+  medidas e 0. O `fora` do rasto inteiro também é 0. As corridas com o tecto de 45 s deram 18 e 8 medidas, também
+  com 0.
 - **A pinça do 6,11, à letra:** o roteiro da volta 2 até à pinça (`ferramentas/passos-pinca-6-11-retrato.json`, os
   53 primeiros passos do `roteiro.json` da volta 2), corrido em `--gpu` com o export final (`pinca-6-11/`). O
   6,11 da volta 2 saiu a 36,86 s, depois da pinça `[300,300,40,140,14]` com as abas escondidas. Agora, nas janelas
@@ -115,7 +117,19 @@ CI não vão no export.
   canário 10/10, abrir_scripts 118 scripts 0 falhas, medir_painel_config «0 falha(s)», abrir_clareira 22/22,
   servidor 459/459. Todas com exit 0.
 
+## Passo 4 — o tecto da espera pelo ecrã assente (`ecb5ece`, listas `bf25e57`)
+
+O CI de `0e60aff` (Aparelhos `46407491379`) **chumbou** no web-chromium com 6 FALHAs, todas «a medida é a do ecrã
+assente (assente=nao)». Foi o follow-up 3 a morder. Os 6 estados foram lidos no tecto de 45 s, e o ecrã assentava
+depois: na consola desse run, a entrada em retrato assenta 48 s depois da 1.ª medida, e as abas escondidas 61 s
+depois. O runner dá poucos quadros por segundo (107 medidas em toda a corrida). O CI **verde** de `d456bec`, antes
+desta volta, já tinha passado uma medida destas sem dar por ela («abas escondidas», retrato, lida aos 45,07 s com
+`assente=nao`). Tudo em `ci/ci-assente-tecto.txt`. Correcção: o tecto passa de 45 s a **120 s**, e o job web-chromium
+de 45 para 75 min. O critério não muda. Os Aparelhos de `b0447dc` e `c92d943` correram com o tecto velho.
+
 ## Um tropeço meu (sem efeito nas provas)
 
-Guardei a prova do NUL numa pasta `nul/`. No Windows, `nul` é o dispositivo nulo: a pasta não se criou e o ficheiro
-foi para lado nenhum. O `git add` avisou. Refiz a saída na pasta `origem-do-nul/`.
+Guardei a prova do NUL numa pasta `nul/`. No Windows, `nul` é um nome reservado (o dispositivo nulo): o Git Bash
+criou a pasta, mas o git não a conseguia abrir («could not open directory»), e ela não entrou em nenhum commit.
+Lá dentro estava só a 1.ª saída do script, com as linhas fora de ordem. Refiz a saída em `origem-do-nul/` e apaguei
+a pasta `nul/`.
