@@ -163,3 +163,9 @@ sem indicador. A prova web do passo 2 tem também as fotos da **rotação** retr
 faixa da caixa da ordem (~127 px CSS) e a coluna 1 ficam com o resto dos 360 px. A aba Sala mostra o «Terminar batalha»
 e rola para o resto (`05-aba-sala.jpg`). Com um cartão aberto, a coluna 1 rola por dentro. Esconder as abas devolve
 largura ao tabuleiro (276 → 336 px CSS). Só emulação (Chromium): o ensaio no celular real fica para depois.
+
+## Fecho (retoma de 30/11, 01:30)
+
+O CI de `e55e656` (código final) ficou verde nos três: Testes `46339332479`, Aparelhos `46339332497`, Sonda
+`46339332487`. As suites do PC voltaram a correr no código final (com o `assente=` do passo 3), todas verdes
+(`suites/`). Resumo da ordem: `ESTADO-FINAL-PAISAGEM.md`.

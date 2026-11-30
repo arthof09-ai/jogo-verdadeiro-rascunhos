@@ -1,0 +1,91 @@
+# ESTADO-FINAL — ECRÃ DO MESTRE: PAISAGEM ≥ 13 px (ORDEM-PAISAGEM, decisão do Mestre 28/11 19:45)
+
+Executor: conta 1 (Opus 5.5), PC do cunhado, linha `fable/integracao-50`. Início: 29/11/2026, 21:40, depois de a
+FU-1 volta 2 fechar (`6344c00`, 21:32). Fecho: 30/11/2026, retoma das 01:30 (a corrida parou às 23:24 no limite de
+5 h, com o código e as provas já feitos e à espera do CI de `e55e656`). Uma só sessão neste clone. Sede:
+`provas/ordem-ecra-mestre-paisagem/`. Pormenor de cada passo: `ESTADO.md`.
+
+**Nenhuma mecânica mudou.** Desde `6344c00` mudaram só: o ecrã do Mestre (`mestre.gd`, `arena_mestre.gd`: só a ordem do
+`_process`; `controlos_camara_livre.gd`: onde se põe o «1×/2×/4×»), a câmara (`camera_mesa.gd`: afasta-se com o zoom
+por omissão em paisagem na web), o teste (`ecra_mestre_retrato.gd`), a prova web (`aparelhos/prova-web.mjs`) e o CI
+(`f2-aparelhos.yml`). Nenhum toque em `rede.gd`, `validar_entrada.gd` nem no servidor de jogo.
+
+## O que a ordem pedia, e o que está feito
+
+| Pedido | Feito | Prova |
+|---|---|---|
+| 1. Paisagem (640×360 CSS): menor letra **≥ 13 px CSS** (era 7,3), menor toque **≥ 44** — folha, abas, caixa da ordem e botões | Letra e toque em px CSS nas duas orientações (`web_css`). Em paisagem a folha fica à direita, a toda a altura, com a caixa da ordem na faixa do topo; a coluna 1 rola. Paisagem: **14,0000 / 44,0000** no teste sem cabeça, **13,99 / 44,00** no navegador e no CI | `ESTADO.md` passo 1; `suites/ecra_mestre_retrato.log`; `ci/aparelhos-46339332497-mestre.txt` |
+| 1. O retrato não pode piorar: folha 360/360, 13,9964 / 44,0043 mantidos | Retrato **14,0013 / 44,0043** no teste (iguais aos da FU-1 volta 2; o teste falha se descerem destes), folha `[0,230,360,410]` = **360/360** no navegador e no CI | idem |
+| 2. Guarda alargada às duas geometrias, com a medida de glifos do FU-2 | Teste sem cabeça: a bateria corre em retrato e em paisagem; `_minimos_por_geometria` falha se qualquer mínimo cair. Prova web e CI: 10 estados por geometria, fail-closed (sem a paisagem no relatório, chumba). Guarda nova `textos_sob_caixa` | `ESTADO.md` passo 2; mutações p1–p8 (todas chumbam) |
+| 3. Re-prova: paisagem (folha aberta, encolhida, abas visíveis e escondidas) e retrato repetido; nomes 3D × caixa continua desfeito | 14 fotos por geometria, cada uma com a medida da consola que valia nela (`assente=sim`). Em todas: `nomes_sobre_caixas=0`, `fora_css=0.00`, `textos_sob_caixa=0`, `glifos_em_falta=0` | `prova-final/mestre-paisagem/`, `prova-final/mestre-retrato/`, `roteiro.json` |
+
+## Medidas das duas geometrias
+
+**Teste sem cabeça** (`ecra_mestre_retrato.gd`, código final `e55e656`, **657/657**):
+
+| Geometria | Medidas | Menor letra (px CSS) | Menor toque (px CSS) | fora máx | nomes sobre caixas |
+|---|---|---|---|---|---|
+| retrato 360×640 | 31 | **14,0013** | **44,0043** | 0,00 | 0 |
+| paisagem 640×360 | 31 | **14,0000** | **44,0000** | 0,00 | 0 |
+
+**Navegador** (export final, mesa de prova com 3 figuras; o mesmo no PC e no CI):
+
+| Estado | Retrato: letra / toque · folha · nomes à vista / colados | Paisagem: letra / toque · folha · nomes à vista / colados |
+|---|---|---|
+| ao entrar, abas visíveis (folha aberta) | 14,00 / 44,00 · `[0,230,360,410]` · 3/3 / 3/3 | **13,99 / 44,00** · `[276,0,364,360]` · 3/3 / 3/3 |
+| abas escondidas (folha encolhida) | 14,00 / 44,00 · `[0,400,360,240]` · 3/3 / 3/3 | **14,00 / 44,00** · `[336,0,304,360]` · 3/3 / 3/3 |
+| 6 abas, abas outra vez, câmara livre, de volta | ≥ 14,00 / 44,00 | ≥ 13,99 / 44,00 |
+
+O 13,99 é a consola a arredondar para baixo um nome 3D de 13,9966–14,0000 px CSS (o teste sem cabeça mede a mesma
+letra). Em todos os 20 estados das duas geometrias: fora 0, 0 nomes sobre caixas, 0 textos sob a caixa, 0 glifos em
+falta, nenhum nome fora da vista sem indicador.
+
+## Suites no PC (código final `e55e656`, corridas na retoma de 30/11, `suites/`)
+
+ecra_mestre_retrato **657/657**, rodar_testes **333/333**, pecas_mestre **337/337**, abrir_mestre **67/67**,
+medir_mestre **«0 falha(s), 0 sem medida»**, aparelhos_f2 **46/46**, hud_acoes 70/70, caixa_jogadora 70/70,
+caixa_janela 123/123, camera_segue 22/22, canário 10/10, abrir_scripts 116 scripts 0 falhas, medir_painel_config
+«0 falha(s)», abrir_clareira 22/22, servidor **459/459**. Todas com exit 0 (`suites/resumo-cliente.txt`).
+Prova web no PC: **PROVA WEB OK** com `--gpu` e sem ele (SwiftShader, como o CI), e o passo do CI copiado à letra dá
+**exit 0** (`f2-guarda/passo-ci-mestre-final.txt`, `passo-ci-mestre-swiftshader-assente.txt`).
+
+## CI (`arthof09-ai/jogo-verdadeiro-rascunhos`, `fable/integracao-50`)
+
+| Commit | Testes dos rascunhos | Aparelhos (F2) | Sonda de privacidade |
+|---|---|---|---|
+| `0a3e846` passo 1 | `46332018378` **failure**: `retoma-pc`, as listas da retoma por refazer (refeitas em `4b28fa1`) | `46332018349` **failure**: a transitória (ver abaixo) | `46332018364` success |
+| `4b28fa1` listas | `46332059216` success | `46332059031` success | `46332059049` success |
+| `a3dac82` passo 2 + listas | `46335550191` success | `46335550301` **failure**: a transitória | `46335550159` success |
+| `7d90671` passo 3 + listas | `46336215200` success | `46336215107` **failure**: a transitória, ainda com a espera por tempo | `46336215167` success |
+| **`e55e656` (código final: `d74ac86`, `assente=sim`, + listas)** | **`46339332479` success** | **`46339332497` success**: «PROVA WEB OK», retrato «letra 14 / toque 44, folha [0,230,360,410], 10 estados medidos», paisagem «letra 13.99 / toque 44, folha [276,0,364,360], 10 estados medidos», «falhas do Mestre: []» | **`46339332487` success** |
+
+**A transitória:** os três chumbos dos Aparelhos foram no **retrato**, «abas escondidas», a ler a medida a meio do
+reenquadramento (no SwiftShader do CI um quadro pode levar segundos). A cura não ganhou tolerância nenhuma: o ecrã
+diz quando está assente (`assente=sim`: câmara, offsets, tabuleiro e nomes parados há 10 quadros) e a prova só lê a
+medida depois disso (`ESTADO.md`, fim do passo 2). O excerto do CI verde está em `ci/aparelhos-46339332497-mestre.txt`.
+
+O commit deste ESTADO-FINAL só traz documentos (este ficheiro, os registos das suites e o excerto do CI) e não se pode
+citar a si próprio; o CI dele vai no relatório da corrida.
+
+## Exports guardados (F9)
+
+Ao lado dos anteriores (`build-ecra-mestre-f1`, `-fu1fu2`, `-fu1v2`, `-fu1v2-final`, `-fu1v2-mutado-m1`, todos lá),
+**nenhum apagado**:
+
+- `<casa>/fable-mapa/build-ecra-mestre-paisagem-final/web/`: o final, `index.pck` SHA-256
+  `89c4175b5b3f0172bdd0d91c9e96d1eab6d1a81b8b9351c9f635d353e4064f75` (conferido na retoma). É o das provas.
+- `-mutado-p1/web` (`b71860cf…`) e `-mutado-p2/web` (`ae6ab90b…`): as mutações que a guarda web apanha.
+- `-intermedio-a5ebeebb`, `-intermedio-3b562f53`, `-intermedio-7e781f3f`, `-intermedio-907a696f`: intermédios que
+  nenhuma prova final cita (o que são está em `ESTADO.md`).
+
+## Para a conferência
+
+1. **Só emulação** (Chromium com o celular emulado). O ensaio no celular real fica para depois.
+2. **Custo da paisagem:** com as abas à vista, a área da aba fica com cerca de 2 linhas. A faixa da caixa da ordem
+   (~127 px CSS) e a coluna 1 ficam com o resto dos 360 px. A aba Sala mostra o «Terminar batalha» e rola para o resto
+   (`prova-final/mestre-paisagem/05-aba-sala.jpg`). Com um cartão aberto, a coluna 1 rola por dentro. Esconder as abas
+   devolve largura ao tabuleiro (276 → 336 px CSS).
+3. Em paisagem na web, com o zoom por omissão, a câmara afasta-se até 2× para os 4 nomes caberem colados no tabuleiro
+   estreito. O zoom do Mestre (pinça) não muda.
+4. A mesa de prova do navegador tem 3 figuras e a fixture do teste tem 4. Os números do navegador são «de 3».
+5. O intermitente da FU-1 volta 2 (zoom 3, abas escondidas) foi resolvido (8 de 8 corridas, `intermitente/`).
