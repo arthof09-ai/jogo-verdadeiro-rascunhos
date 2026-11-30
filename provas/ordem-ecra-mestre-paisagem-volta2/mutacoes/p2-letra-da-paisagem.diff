@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1601,7 +1601,7 @@
+ 	_px_css = _escala / dpr_web if dpr_web > 0.0 else 0.0
+ 	# canvas_items + expand: 1 unidade = _escala px reais. Garante ≥ 13 px reais (como o HUD).
+ 	_fonte = maxi(FONTE_BASE, ceili(FONTE_MIN_PX_REAIS / _escala))
+-	if web_css:
++	if retrato_web:  # MUTACAO p2
+ 		_fonte = maxi(_fonte, ceili(RETRATO_TEXTO_CSS / _px_css))
+ 	_tema.default_font_size = _fonte
+ 	_aplicar_tema_toque()

@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1327,7 +1327,7 @@
+ 	# parte em linhas (a caixa vazia: «A ordem forma-se à medida que as figuras agem.») só sabe quantas linhas tem um
+ 	# quadro depois de a largura mudar (ao rodar o celular): a faixa ficava com a altura velha (106 de 127 px CSS) e a
+ 	# caixa tapava o «Nada por decidir.». Quando o tamanho mínimo da caixa muda, a faixa volta a medir-se.
+-	_caixa.minimum_size_changed.connect(_ao_mudar_tamanho_caixa)
++	pass  # MUTACAO p5
+ 	add_child(_caixa)
+ 	# A caixa fica por baixo dos controlos de cima do tabuleiro: ao entrar/sair da câmara livre, muda de sítio
+ 	# (em diferido: o «Entrar» muda antes dos outros controlos da câmara livre).

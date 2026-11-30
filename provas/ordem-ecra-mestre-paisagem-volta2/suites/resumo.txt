@@ -1,0 +1,15 @@
+ecra_mestre_retrato exit=0 :: 795 de 795 verificações passaram.
+rodar_testes exit=0 :: 333 de 333 verificações passaram.
+pecas_mestre exit=0 :: 337 de 337 verificações passaram.
+abrir_mestre exit=0 :: 67 de 67 verificações passaram.
+medir_mestre exit=0 :: ecrã do Mestre: 0 falha(s), 0 sem medida
+aparelhos_f2 exit=0 :: == 46 de 46 ==
+hud_acoes exit=0 :: 70 de 70 verificações passaram.
+caixa_jogadora exit=0 :: 70 de 70 verificações passaram.
+caixa_janela exit=0 :: 123 de 123 verificações passaram.
+camera_segue exit=0 :: 22 de 22 verificações passaram.
+canario_privacidade exit=0 :: 10 de 10 verificações passaram.
+abrir_scripts exit=0 :: 118 scripts, 0 falhas
+medir_painel_config exit=0 :: painel ⚙: 0 falha(s), 0 sem medida
+abrir_clareira exit=0 :: 22 de 22 verificações passaram.
+servidor :: ℹ pass 459 ℹ fail 0 exit=0 

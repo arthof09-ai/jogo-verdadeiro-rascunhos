@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1660,7 +1660,7 @@
+ 		# a toda a altura, mas com as colunas uma por cima da outra (como no retrato): a letra de 15 px CSS e os toques de
+ 		# 44 px CSS não cabem lado a lado em 640 px. A folha tem a largura das 6 abas (nunca se cortam); encolhida, a
+ 		# da coluna 1. A caixa da ordem fica no tabuleiro e os nomes desviam-se dela (como as outras caixas: FU-1).
+-		_col1_rola(true)
++		_col1_rola(false)  # MUTACAO p4
+ 		_margem_folha_retrato(true)
+ 		_margem_rolagem_retrato(true)
+ 		_abas_medidas = _abas.get_tab_bar().get_minimum_size().x

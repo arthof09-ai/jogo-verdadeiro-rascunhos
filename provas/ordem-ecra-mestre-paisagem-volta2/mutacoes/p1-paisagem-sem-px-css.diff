@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1597,7 +1597,7 @@
+ 	retrato_web = dpr_web > 0.0 and area.y > area.x
+ 	# ORDEM PAISAGEM (29/11/2026): na web, a letra e o toque contam-se em px CSS nas DUAS orientações (em paisagem,
+ 	# 640×360 px CSS, a menor letra dava 7,3 px CSS). Só a geometria (folha por baixo / à direita) depende do retrato.
+-	web_css = dpr_web > 0.0
++	web_css = dpr_web > 0.0 and area.y > area.x  # MUTACAO p1
+ 	_px_css = _escala / dpr_web if dpr_web > 0.0 else 0.0
+ 	# canvas_items + expand: 1 unidade = _escala px reais. Garante ≥ 13 px reais (como o HUD).
+ 	_fonte = maxi(FONTE_BASE, ceili(FONTE_MIN_PX_REAIS / _escala))

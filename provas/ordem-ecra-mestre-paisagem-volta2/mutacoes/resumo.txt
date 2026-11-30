@@ -1,0 +1,47 @@
+# PAISAGEM VOLTA 2: mutações no código final (HEAD 61cb90b; o código do ecrã do Mestre é o de 9a6ef8c), uma de cada vez, só a linha mutada (ferramentas/mutacoes-p.sh)
+p1-paisagem-sem-px-css corrida 1 exit=1 :: 645 de 795 verificações passaram.
+  FALHA ida e volta: em paisagem na web, o «modo» fica por baixo da cabeça da caixa
+  FALHA paisagem, rodado do retrato com a caixa vazia: nenhum texto abaixo de 13.00 px CSS (menor 6.0000: CaixaOrdem/@VBoxContainer@11/Cabeca/Modo)
+  FALHA paisagem, rodado do retrato com a caixa vazia: botões/abas/campos com ≥ 44.00 px CSS (menor 11.3333: CaixaOrdem/@VBoxContainer@11/Cabeca/ModoIniciativa)
+  FALHA paisagem, rodado do retrato com a caixa vazia: todos os glifos existem na letra do jogo (em falta: ["Folha/Colunas/Coluna1/Encolher «◂» (U+25C2)"])
+reposto: sim
+p2-letra-da-paisagem corrida 1 exit=1 :: 761 de 795 verificações passaram.
+  FALHA paisagem, rodado do retrato com a caixa vazia: nenhum texto abaixo de 13.00 px CSS (menor 7.3333: CamaraLivre/Entrar)
+  FALHA paisagem, aba «   Figuras   »: nenhum texto abaixo de 13.00 px CSS (menor 7.3333: CamaraLivre/Entrar)
+  FALHA paisagem, aba «     Agir     »: nenhum texto abaixo de 13.00 px CSS (menor 7.3333: CamaraLivre/Entrar)
+  FALHA paisagem, aba «    Mesa    »: nenhum texto abaixo de 13.00 px CSS (menor 7.3333: CamaraLivre/Entrar)
+reposto: sim
+p3-caixa-de-volta-ao-tabuleiro-em-paisagem corrida 1 exit=1 :: 792 de 795 verificações passaram.
+  FALHA paisagem, a caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa [P: (45.0, 196.5), S: (821.0, 336.0)], tabuleiro [P: (0.0, 0.0), S: (828.5, 1080.0)], folha [P: (828.5, 0.0), S: (1091.5, 1080.0)], tapa [])
+  FALHA paisagem, abas visíveis, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 3 de 4 (desviados ["Heroína Teste"])
+  FALHA paisagem, cena nova rodada do retrato com a caixa vazia: a faixa acompanha a caixa (faixa 660.0 u, caixa 336.0 u + margens) e não tapa texto (0: )
+reposto: sim
+p4-coluna-1-sem-rolar corrida 1 exit=1 :: 756 de 795 verificações passaram.
+  FALHA paisagem, rodado do retrato com a caixa vazia: nenhum texto (glifos) passa da borda do ecrã nem do contentor (46.67 px CSS fora: CaixaOrdem/@VBoxContainer@11/Cabeca/ModoIniciativa (texto))
+  FALHA paisagem: o tabuleiro à esquerda e a folha à direita, sem se taparem ([0, 0, 640, 410] / [192, 0, 448, 386])
+  FALHA paisagem, aba «Figuras»: nenhum texto (glifos) passa da borda do ecrã nem do contentor (46.67 px CSS fora: CaixaOrdem/@VBoxContainer@11/Cabeca/ModoIniciativa (texto))
+  FALHA paisagem, aba « Agir »: nenhum texto (glifos) passa da borda do ecrã nem do contentor (46.67 px CSS fora: CaixaOrdem/@VBoxContainer@11/Cabeca/ModoIniciativa (texto))
+reposto: sim
+p5-faixa-sem-voltar-a-medir corrida 1 exit=1 :: 794 de 795 verificações passaram.
+  FALHA paisagem, cena nova rodada do retrato com a caixa vazia: a faixa acompanha a caixa (faixa 319.0 u, caixa 274.0 u + margens) e não tapa texto (1: Folha/Colunas/RolarColuna1/Coluna1/Doca/@VBoxContainer@139/TituloCartao × caixa [P: (873.5, 22.5), S: (82
+reposto: sim
+p6-camara-sem-afastar corrida 1 exit=1 :: 793 de 795 verificações passaram.
+  FALHA paisagem, abas visíveis, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 2 de 4 (desviados ["Orc Verdadeiro Teste 1 (Orc 1)", "Lobo Teste 1 (Lobo 1)"])
+  FALHA paisagem, abas escondidas, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 2 de 4 (desviados ["Orc Verdadeiro Teste 1 (Orc 1)", "Lobo Teste 1 (Lobo 1)"])
+reposto: sim
+p7-velocidades-sem-procurar-sitio corrida 1 exit=1 :: 794 de 795 verificações passaram.
+  FALHA paisagem, abas escondidas, câmara livre: nenhum controlo por cima de outro, nem o indicador dos nomes ocultos (manípulo × 1×/2×/4×; indicador à vista; dica «Arraste na tela para olhar»)
+reposto: sim
+p8-toque-da-paisagem-sem-px-css corrida 1 exit=1 :: 761 de 795 verificações passaram.
+  FALHA paisagem, rodado do retrato com a caixa vazia: botões/abas/campos com ≥ 44.00 px CSS (menor 23.6667: Folha/Colunas/RolarColuna1/Coluna1/Encolher)
+  FALHA paisagem, aba «Figuras»: botões/abas/campos com ≥ 44.00 px CSS (menor 23.6667: Folha/Colunas/RolarColuna1/Coluna1/Encolher)
+  FALHA paisagem, aba «Agir»: botões/abas/campos com ≥ 44.00 px CSS (menor 23.6667: Folha/Colunas/RolarColuna1/Coluna1/Encolher)
+  FALHA paisagem, aba «Mesa»: botões/abas/campos com ≥ 44.00 px CSS (menor 23.6667: Folha/Colunas/RolarColuna1/Coluna1/Encolher)
+reposto: sim
+v1-indicador-por-cima-do-zoom corrida 1 exit=1 :: 784 de 795 verificações passaram.
+  FALHA abas visíveis, câmara livre: o indicador dos nomes ocultos não cobre nenhum controlo (1×/2×/4×; indicador à vista)
+  FALHA abas visíveis, câmara livre: o sítio do indicador dos nomes ocultos ([140.48, 164.33, 135.2, 20.63] px CSS) não cobre nenhum controlo (1×/2×/4×)
+  FALHA abas visíveis, câmara livre: nenhum controlo por cima de outro, nem o indicador dos nomes ocultos (1×/2×/4× × indicador (sítio), 1×/2×/4× × indicador (à vista); indicador à vista; dica «Arraste na tela para olhar»)
+  FALHA abas escondidas, câmara livre: o sítio do indicador dos nomes ocultos ([204.33, 169.89, 135.2, 20.63] px CSS) não cobre nenhum controlo (1×/2×/4×)
+reposto: sim
+tudo reposto: o ecrã do Mestre é o do commit 61cb90b5883666081a22ce75b2a2d4cf7e0d6153

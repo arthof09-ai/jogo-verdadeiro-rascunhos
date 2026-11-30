@@ -1,0 +1,13 @@
+corrida 1 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 2 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 3 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 4 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 5 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 6 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 7 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 8 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 9 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 10 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 11 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+corrida 12 exit=0 :: 795 de 795 verificações passaram. :: zoom 3 abas escondidas: abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00;paisagem, abas escondidas, fixa nas figuras, zoom 3,0 fora 0.00; falhas de fora: 0
+exit=0

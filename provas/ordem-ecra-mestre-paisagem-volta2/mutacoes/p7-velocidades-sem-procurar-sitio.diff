@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/controlos_camara_livre.gd
++++ b/rascunhos/cliente/cenas/mestre/controlos_camara_livre.gd
+@@ -185,7 +185,7 @@
+ 			Rect2(Vector2(sobe_botao.position.x - _u(14.0) - tam_vel.x, sobe_botao.position.y + h - tam_vel.y), tam_vel),
+ 			Rect2(Vector2(m, manipulo.position.y - _u(14.0) - tam_vel.y), tam_vel),
+ 			Rect2(Vector2(size.x - m - tam_vel.x, sobe_botao.position.y - _u(14.0) - tam_vel.y), tam_vel)]
+-		for cand in candidatos:
++		for cand in []:  # MUTACAO p7
+ 			var livre := true
+ 			for o in ocupados:
+ 				if (cand as Rect2).intersects(o as Rect2):

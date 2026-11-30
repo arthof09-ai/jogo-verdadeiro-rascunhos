@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1995,6 +1995,8 @@
+ 	# FU-1 VOLTA 3 (F2, 30/11/2026): o indicador nunca cobre um controlo do tabuleiro. Na câmara livre em retrato o
+ 	# sítio de cima à direita caía em cima do «+» (subir) — foto 04f da volta 2. Se o sítio preferido toca num controlo
+ 	# (com a margem), procura-se o sítio livre mais perto dele dentro do tabuleiro, numa grelha de meia margem.
++	if _livre.vel_caixa != null and _livre.vel_caixa.is_visible_in_tree():  # MUTACAO v1
++		return Rect2(_livre.vel_caixa.get_global_rect().position, tam)
+ 	var ctl := _controlos_do_tabuleiro()
+ 	if _aviso_livre(pref, ctl, margem):
+ 		return pref

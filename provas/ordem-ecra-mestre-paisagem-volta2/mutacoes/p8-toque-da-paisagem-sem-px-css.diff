@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1751,7 +1751,7 @@
+ 
+ ## A área de toque mínima em unidades do ecrã (0 fora do retrato da web).
+ func _toque_unidades() -> float:
+-	return ceilf(RETRATO_TOQUE_CSS / _px_css) if web_css else 0.0
++	return ceilf(RETRATO_TOQUE_CSS / _px_css) if retrato_web else 0.0  # MUTACAO p8
+ 
+ 
+ ## A letra da caixa da ordem: a menor letra dela é LETRA_NOME (0,75) da que recebe; em retrato na web, essa menor

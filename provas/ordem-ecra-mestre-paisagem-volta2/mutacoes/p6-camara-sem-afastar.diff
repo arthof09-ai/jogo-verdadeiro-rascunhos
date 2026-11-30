@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -2123,7 +2123,7 @@
+ ## os das pontas eram empurrados para dentro (descolados das figuras). Com o zoom por omissão, a câmara afasta-se um
+ ## pouco até caberem (e volta a chegar-se quando sobra largura); com outro zoom (o Mestre fez pinça) ou no retrato, nada.
+ ## A largura conta-se sem o empurrão para dentro (o `offset` horizontal que nomes_sem_sobrepor.gd põe).
+-const AFASTAR_MAX := 2.0
++const AFASTAR_MAX := 1.0  # MUTACAO p6
+ 
+ 
+ func _afastar_para_os_nomes(tr: Rect2, esc: Vector2) -> void:
