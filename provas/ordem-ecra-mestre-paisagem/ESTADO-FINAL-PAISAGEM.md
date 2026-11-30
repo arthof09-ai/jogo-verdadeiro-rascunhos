@@ -70,7 +70,14 @@ medida depois disso (`ESTADO.md`, fim do passo 2). O excerto do CI verde está e
 não chegam num runner lento. O `web-chromium` passou para **30 min** (`f2-aparelhos.yml`, como o `exportar` e o
 `android`). A medida, os mínimos e a espera não mudaram.
 
-O commit desta versão do ESTADO-FINAL (o tecto + documentos) não se pode citar a si próprio. O CI dele vai no relatório
+| **`4d68cb8` (o tecto a 30 min + este ESTADO-FINAL)** | **`46356115735` success** | **`46356115633` success**: o `web-chromium` levou **15 min 16 s** (com o tecto antigo teria sido cancelado outra vez). Retrato «letra 14 / toque 44, folha [0,230,360,410], 10 estados medidos», paisagem «letra 13.99 / toque 44, folha [276,0,364,360], 10 estados medidos», «falhas do Mestre: []» | **`46356115631` success** |
+
+Nota sobre o `4d68cb8`: a consola da prova diz «PROVA WEB FALHOU (1)». A única falha é «repetir dá o mesmo ±10 %:
+fps_p5 0.4 → 0.6», a repetibilidade de fps da V1.0 no SwiftShader. O CI exclui-a de propósito desde antes desta ordem
+(`f2-aparelhos.yml`: «todas as falhas menos a repetibilidade ±10 % da V1.0»), e ela nada tem a ver com o ecrã do
+Mestre. No `e55e656` a lista de falhas veio vazia.
+
+O commit que acrescenta esta linha só traz este ficheiro e não se pode citar a si próprio. O CI dele vai no relatório
 da corrida.
 
 ## Exports guardados (F9)
