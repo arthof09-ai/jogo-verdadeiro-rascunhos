@@ -105,6 +105,8 @@ func _criterio(c: Node, onde: String) -> void:
 	_ok((m["glifos_em_falta"] as Array).is_empty(), "%s: todos os glifos existem na letra do jogo (em falta: %s)" % [onde, m["glifos_em_falta"]])
 	# ORDEM PAISAGEM: a caixa da ordem (na faixa do topo da folha) não tapa nenhum texto da folha.
 	_ok(m["textos_sob_caixa"] == 0, "%s: a caixa da ordem não tapa nenhum texto da folha (%d: %s)" % [onde, m["textos_sob_caixa"], m["texto_sob_caixa"]])
+	# FU-1 VOLTA 3 (F2): o indicador «+N nomes ocultos» nunca cobre um controlo do tabuleiro (cobria o «+» na câmara livre).
+	_ok(str(m["aviso_sobre"]) == "", "%s: o indicador dos nomes ocultos não cobre nenhum controlo (%s; indicador %s)" % [onde, m["aviso_sobre"] if str(m["aviso_sobre"]) != "" else "nenhum", "à vista" if m["aviso_nomes"] else "apagado"])
 	# FU-1 volta 2: nunca um nome escondido em silêncio — com 1 ou mais escondidos, o indicador vê-se; e as contas
 	# fecham sobre o TOTAL de nomes da cena (vistos + escondidos + fora do tabuleiro).
 	var esc: Array = m["nomes_escondidos"]
@@ -304,6 +306,12 @@ func _bateria(c: Node, fx: Dictionary, p: String) -> Array:
 		c._abrir_escolha()
 		await _quadros(2)
 		await _criterio(c, "%s«Escolher outra» aberto" % p)
+		# FU-1 VOLTA 3 (F5): a lista tapa por inteiro o que está por baixo dela (a coluna 2): fundo opaco e do tamanho dela.
+		var sbe: StyleBox = c._escolha.get_theme_stylebox("panel")
+		var opaco: bool = sbe is StyleBoxFlat and (sbe as StyleBoxFlat).draw_center and (sbe as StyleBoxFlat).bg_color.a >= 1.0
+		var re: Rect2 = c._escolha.get_global_rect()
+		var rp: Rect2 = (c._escolha.get_parent() as Control).get_global_rect()
+		_ok(opaco and re.encloses(rp), "%s«Escolher outra» aberto: a lista tapa por inteiro o que tem por baixo (fundo opaco %s, lista %s, coluna %s)" % [p, opaco, re, rp])
 		c._fechar_escolha()
 	c.ligar_caixa(true)
 	await _quadros(2)
@@ -371,6 +379,7 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 		c._desenhar_cartao()
 		await _quadros(4)
 	_ok(c._caixa.visible, "%s: a caixa da ordem vê-se no combate" % estado)
+	_nomes_por_cima(c, estado)
 	_cabeca_caixa(c, estado)
 	var a = c._arena
 	var cam = a.camera
@@ -505,6 +514,37 @@ func _camara_para(c: Node, onde: String) -> void:
 	_ok(fora_max <= FORA_MAX_CSS and contas_ok, "%s: depois de parar, de cada partida, fora %.2f px CSS e as contas dos nomes fecham com o indicador" % [onde, fora_max])
 	cam.desvio_ecra = d_teste
 	await _assentar(cam)
+
+
+## FU-1 VOLTA 3 (F3): os nomes das figuras desenham-se por cima de tudo o que o tabuleiro desenha por cima da relva
+## (anéis e sombras de contacto dos peões, anel da vez, destaques, contornos, fogo, marcas): a prioridade de desenho
+## do texto e do contorno de cada nome é maior do que a de qualquer material dessas camadas (o anel de outro peão
+## passava por cima das letras: fotos 04a/08a da volta 2). Sem cabeça não há imagem: confere-se a ordem de desenho.
+func _nomes_por_cima(c: Node, estado: String) -> void:
+	var a = c._arena
+	var camadas_max := -1000
+	var qual := ""
+	for mi in a.find_children("*", "GeometryInstance3D", true, false):
+		if mi is Label3D:
+			continue
+		var mats: Array = []
+		if (mi as GeometryInstance3D).material_override != null:
+			mats.append((mi as GeometryInstance3D).material_override)
+		if mi is MeshInstance3D and (mi as MeshInstance3D).mesh != null:
+			for i in (mi as MeshInstance3D).mesh.get_surface_count():
+				var sm = (mi as MeshInstance3D).get_active_material(i)
+				if sm != null:
+					mats.append(sm)
+		for mt in mats:
+			if (mt as Material).render_priority > camadas_max:
+				camadas_max = (mt as Material).render_priority
+				qual = str((mi as Node).get_path()).get_file()
+	var nomes_min := 1000
+	for no in a._nos.values():
+		var l := (no as Node).get_node_or_null("Rotulo") as Label3D
+		if l != null:
+			nomes_min = mini(nomes_min, mini(l.render_priority, l.outline_render_priority))
+	_ok(nomes_min > camadas_max, "%s: os nomes desenham-se por cima dos anéis e marcas do tabuleiro (prioridade dos nomes ≥ %d, das camadas ≤ %d: %s)" % [estado, nomes_min, camadas_max, qual])
 
 
 func _ocultos(a) -> int:

@@ -606,6 +606,10 @@ func _ao_toque(posicao: Vector2) -> void:
 		casa_tocada.emit(c)
 
 
+## FU-1 VOLTA 3 (F3): a prioridade de desenho dos nomes das figuras, acima de todas as camadas do tabuleiro (≤ 4).
+const PRIORIDADE_NOME := 10
+
+
 func _nova_figura(f: Dictionary) -> Node3D:
 	var no := Node3D.new()
 	no.name = "Figura_" + str(f.get("id", ""))
@@ -624,6 +628,11 @@ func _nova_figura(f: Dictionary) -> Node3D:
 	rotulo.font_size = 48
 	rotulo.pixel_size = 0.01
 	rotulo.outline_size = 8
+	# FU-1 VOLTA 3 (F3, 30/11/2026): o nome desenha-se DEPOIS dos anéis, sombras de contacto, destaques e marcas do
+	# tabuleiro (prioridades 0–4, `_material_sobre`): o anel de outro peão já não passa por cima das letras (fotos
+	# 04a/08a da volta 2: o anel laranja sobre o «Ba» de «Bancada»). O contorno das letras fica logo por baixo delas.
+	rotulo.render_priority = PRIORIDADE_NOME
+	rotulo.outline_render_priority = PRIORIDADE_NOME - 1
 	rotulo.position.y = float(marcador.get_meta("altura_m")) + 0.35
 	no.add_child(rotulo)
 	return no

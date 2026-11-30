@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1219,7 +1219,7 @@
+ 	sb.bg_color = (base as StyleBoxFlat).bg_color if base is StyleBoxFlat else Color(0.16, 0.16, 0.16)
+ 	sb.bg_color.a = 1.0
+ 	sb.draw_center = true
+-	_escolha.add_theme_stylebox_override("panel", sb)
++	pass
+ 
+ 
+ ## Q12: a segunda lista do «Escolher outra» → «Acerta um amigo»: os amigos elegíveis, do mais perto.

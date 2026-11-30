@@ -167,6 +167,21 @@ jobs:
               if (!/fase=combate/.test(m.vista || "")) doMestre.push("o ecrã do Mestre não recebeu a vista do combate");
               // ORDEM PAISAGEM (29/11/2026): a mesma conferência nas DUAS geometrias — retrato (360×640) e paisagem
               // (640×360, o celular deitado). Sem a paisagem no relatório, chumba (fail-closed como o resto).
+              // O critério de cada estado medido: fora 0, nenhum nome sobre caixas, glifos, caixa da ordem, nenhum nome
+              // fora da vista sem indicador, letra/toque; FU-1 VOLTA 3 (F5/R5): as contas dos nomes fecham sobre o total
+              // em TODOS os estados (à vista + escondidos + fora da câmara = total), e (F2) o indicador não cobre controlos.
+              const confereEstado = (g, o, e) => {
+                if (!(e.foraCss === 0)) doMestre.push(g + ", " + o + ": fora " + e.foraCss);
+                if (!(e.nomesSobreCaixas === 0)) doMestre.push(g + ", " + o + ": nomes sobre caixas " + e.nomesSobreCaixas);
+                if (!(e.glifos === 0)) doMestre.push(g + ", " + o + ": glifos em falta " + e.glifos);
+                if (!(e.textosSobCaixa === 0)) doMestre.push(g + ", " + o + ": textos debaixo da caixa " + e.textosSobCaixa);
+                if (!Number.isFinite(e.foraNomes)) doMestre.push(g + ", " + o + ": sem nomes_fora na consola");
+                else if (!(e.escondidos + e.foraNomes === 0 || e.aviso === "sim")) doMestre.push(g + ", " + o + ": nomes fora da vista sem indicador");
+                if (!(e.textoMinCss >= 13 && e.toqueMinCss >= 44)) doMestre.push(g + ", " + o + ": letra/toque " + e.textoMinCss + "/" + e.toqueMinCss);
+                const v = e.vistos || [];
+                if (!(v[1] > 0 && v[0] + e.escondidos + e.foraNomes === v[1] && e.colados && e.colados[1] === v[1])) doMestre.push(g + ", " + o + ": as contas dos nomes não fecham sobre o total " + JSON.stringify([v, e.escondidos, e.foraNomes]));
+                if (e.avisoSobre !== "nenhum") doMestre.push(g + ", " + o + ": o indicador dos nomes cobre um controlo (" + e.avisoSobre + ")");
+              };
               const confere = (g, x, retrato) => {
                 if (!x) { doMestre.push(g + ": sem a medida no relatório"); return; }
                 if (!(x.textoMinCss >= 13)) doMestre.push(g + ": letra " + x.textoMinCss + " px CSS < 13");
@@ -185,6 +200,7 @@ jobs:
                 if (!(x.nTotal > 0 && x.nNomes === x.nTotal)) doMestre.push(g + ": nomes à vista " + x.nNomes + " de " + x.nTotal);
                 if (!(x.colados && x.colados[0] === x.nTotal)) doMestre.push(g + ": nomes colados " + JSON.stringify(x.colados) + " de " + x.nTotal);
                 if (!(x.escondidos === 0)) doMestre.push(g + ": nomes escondidos: " + x.escondidos);
+                if (x.avisoSobre !== "nenhum") doMestre.push(g + ": o indicador dos nomes cobre um controlo (" + x.avisoSobre + ")");
                 // R3: nenhuma letra sem glifo na letra do jogo
                 if (!(x.glifos === 0)) doMestre.push(g + ": glifos em falta: " + x.glifos);
                 // ORDEM PAISAGEM: a caixa da ordem não tapa nenhum texto da folha
@@ -195,26 +211,32 @@ jobs:
                 // R5 (FU-1 volta 2): todas as abas e estados que o navegador alcança (6 abas, abas escondidas, voltar,
                 // câmara livre, voltar), cada um com fora 0, sem nomes sobre caixas, sem glifos em falta e sem nomes
                 // escondidos em silêncio; nas abas escondidas, todos os nomes à vista
-                const precisos = ["aba Agir", "aba Mesa", "aba Ambiente", "aba Registo", "aba Sala", "aba Figuras", "abas escondidas (câmara do jogo)", "câmara livre"];
+                const precisos = ["aba Agir", "aba Mesa", "aba Ambiente", "aba Registo", "aba Sala", "aba Figuras", "abas escondidas (câmara do jogo)", "abas visíveis outra vez", "câmara livre", "de volta à câmara do jogo"];
                 const est = x.estados || [];
-                for (const o of precisos) {
-                  const e = est.find((y) => y.onde === o);
-                  if (!e) { doMestre.push(g + ": sem a medida de «" + o + "»"); continue; }
-                  if (!(e.foraCss === 0)) doMestre.push(g + ", " + o + ": fora " + e.foraCss);
-                  if (!(e.nomesSobreCaixas === 0)) doMestre.push(g + ", " + o + ": nomes sobre caixas " + e.nomesSobreCaixas);
-                  if (!(e.glifos === 0)) doMestre.push(g + ", " + o + ": glifos em falta " + e.glifos);
-                  if (!(e.textosSobCaixa === 0)) doMestre.push(g + ", " + o + ": textos debaixo da caixa " + e.textosSobCaixa);
-                  // (retoma FU-1 volta 2): os nomes das figuras fora da câmara (nomes_fora) também levam o indicador
-                  if (!Number.isFinite(e.foraNomes)) doMestre.push(g + ", " + o + ": sem nomes_fora na consola");
-                  else if (!(e.escondidos + e.foraNomes === 0 || e.aviso === "sim")) doMestre.push(g + ", " + o + ": nomes fora da vista sem indicador");
-                  if (!(e.textoMinCss >= 13 && e.toqueMinCss >= 44)) doMestre.push(g + ", " + o + ": letra/toque " + e.textoMinCss + "/" + e.toqueMinCss);
-                }
+                for (const o of precisos) if (!est.find((y) => y.onde === o)) doMestre.push(g + ": sem a medida de «" + o + "»");
+                // FU-1 VOLTA 3 (F5/R5): o critério em TODOS os estados medidos (não só nos de cima), com os totais
+                for (const e of est) confereEstado(g, e.onde, e);
                 const esc = est.find((y) => y.onde === "abas escondidas (câmara do jogo)");
                 if (esc && !(esc.vistos && esc.vistos[0] === esc.vistos[1] && esc.vistos[1] > 0)) doMestre.push(g + ", abas escondidas: nomes à vista " + JSON.stringify(esc.vistos));
                 console.log(g + ": letra " + x.textoMinCss + " / toque " + x.toqueMinCss + " px CSS, folha " + JSON.stringify(f) + ", " + est.length + " estados medidos");
               };
               confere("retrato", m, true);
               confere("paisagem", m.paisagem, false);
+              // FU-1 VOLTA 3 (F5/R5): os cartões e o «Escolher outra» dentro da guarda web (pelo caminho de verdade da
+              // mesa: dados físicos → cartão de dados → falha crítica → cartão de desgraça → «Escolher outra»), em
+              // paisagem e de volta ao retrato. Fail-closed: sem estes 6 estados no relatório, chumba.
+              const c = m.cartoes || {};
+              const ce = c.estados || [];
+              const comCartao = { "cartão de dados": "dados", "cartão de desgraça": "desgraca", "«Escolher outra» aberto": "desgraca",
+                "retrato: «Escolher outra» aberto": "desgraca", "retrato: cartão de desgraça": "desgraca", "com o Lobo posto (sem cartão)": "nenhum" };
+              for (const [o, tipo] of Object.entries(comCartao)) {
+                const e = ce.find((y) => y.onde === o);
+                if (!e) { doMestre.push("cartões: sem a medida de «" + o + "»"); continue; }
+                if (e.cartao !== tipo) doMestre.push("cartões, " + o + ": cartão " + e.cartao + " (esperado " + tipo + ")");
+                if (/Escolher/.test(o) && e.escolha !== "aberta") doMestre.push("cartões, " + o + ": a lista do «Escolher outra» não está aberta");
+                confereEstado(o.startsWith("retrato") ? "retrato" : "paisagem", "cartões, " + o, e);
+              }
+              console.log("cartões: " + ce.length + " estados medidos (" + ce.map((y) => y.onde + " [" + y.cartao + "/" + y.escolha + "]").join(", ") + ")");
             }
             if (doMestre.length) { console.error("FALHA:", doMestre.join(" | ")); process.exit(1); }
             console.log("ok: o Mestre entrou pelo PIN por toque —", m.vista, "|", m.ecra);

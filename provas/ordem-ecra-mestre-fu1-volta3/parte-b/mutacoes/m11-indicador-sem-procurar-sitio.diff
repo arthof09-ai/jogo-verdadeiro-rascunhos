@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1976,7 +1976,7 @@
+ 	# sítio de cima à direita caía em cima do «+» (subir) — foto 04f da volta 2. Se o sítio preferido toca num controlo
+ 	# (com a margem), procura-se o sítio livre mais perto dele dentro do tabuleiro, numa grelha de meia margem.
+ 	var ctl := _controlos_do_tabuleiro()
+-	if _aviso_livre(pref, ctl, margem):
++	if true:
+ 		return pref
+ 	# A procura só se refaz quando o tabuleiro, o tamanho ou os controlos mudam (corre a cada quadro).
+ 	var chave := [tr, pref, ctl]

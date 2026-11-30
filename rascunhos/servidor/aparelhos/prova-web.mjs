@@ -17,7 +17,8 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { criarServidor } from '../adaptadores/node/servidor-ws.js';
 import { criarMesaProva, JOGADORAS } from './mesa-prova.mjs';
-import { BotMestre } from './bots.mjs';
+import { BotJogadora, BotMestre, uuidDeterminista } from './bots.mjs';
+import { criarMotorFalso } from '../testes/motor-falso.mjs';
 import { abrirNavegador } from './navegador.mjs';
 
 const a = Object.fromEntries(process.argv.slice(2).map((x) => /^--([a-z-]+)(?:=(.*))?$/.exec(x)).filter(Boolean).map((m) => [m[1], m[2] ?? true]));
@@ -33,7 +34,13 @@ const log = (t) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1).padStar
 const PIN = '13572468';
 const LIMITE_PRONTO_S = 30;
 
-const sala = criarMesaProva({ pin: PIN });
+// FU-1 VOLTA 3 (F5): o motor falso da mesa de prova (acerta sempre, 2 de dano), com uma diferença só desta prova: a
+// face 1 nos dados físicos é falha crítica — é assim que o cartão de desgraça (e o «Escolher outra») chega ao Mestre da
+// página pelo caminho de verdade da mesa. Mais nada nesta prova ataca com a face 1.
+const motorDaProva = criarMotorFalso({ dano: 2, resultado: (e) => (Array.isArray(e.contexto?.faces) && e.contexto.faces[0] === 1 ? 'falha_critica' : 'acerto') });
+// As casas onde o Mestre-bot tenta pôr o Lobo para a fase dos cartões (a Arqueira está em 11,4): a primeira livre.
+const CASAS_LOBO = [{ x: 13, y: 4 }, { x: 13, y: 5 }, { x: 12, y: 6 }, { x: 14, y: 4 }, { x: 13, y: 3 }, { x: 10, y: 7 }];
+const sala = criarMesaProva({ pin: PIN, motores: motorDaProva });
 const servidor = criarServidor({
   sala, pastaEstatica: path.resolve(a.estatica), medicoes, registo: (t) => log('[servidor] ' + t),
   urlsMesa: () => [`http://127.0.0.1:${servidor.address().port}/`],
@@ -44,7 +51,7 @@ const origem = `http://127.0.0.1:${porta}`;
 log(`mesa de prova em ${origem} (estática: o export web; ws na mesma origem)`);
 const mestre = new BotMestre({ url: `ws://127.0.0.1:${porta}/ws`, pin: PIN });
 await mestre.ligar();
-await mestre.abrirCombate();
+await mestre.abrirCombate({ disponiveis: ['lobo-bancada'] }); // F5: o Lobo fica à mão (só se põe na fase dos cartões)
 log('combate aberto pelo Mestre-bot');
 
 const relatorio = { formato: 'prova-web/1', origem, resultados: {} };
@@ -181,6 +188,9 @@ try {
         textosSobCaixa: n(/textos_sob_caixa=(\d+)/),
         aba: (/ aba=(\S+)/.exec(texto) || [])[1] || null, estado: (/ estado=(\S+)/.exec(texto) || [])[1] || null,
         assente: (/ assente=(\w+)/.exec(texto) || [])[1] || null,
+        // FU-1 VOLTA 3: o controlo que o indicador cobre (F2), o cartão aberto e a lista do «Escolher outra» (F5).
+        avisoSobre: (/ aviso_sobre=(nenhum|«[^»]*»)/.exec(texto) || [])[1] || null,
+        cartao: (/ cartao=(\S+)/.exec(texto) || [])[1] || null, escolha: (/ escolha=(\S+)/.exec(texto) || [])[1] || null,
       };
     };
     const tocarEm = async (x, y) => {
@@ -190,9 +200,10 @@ try {
     };
     const ABAS = ['Agir', 'Mesa', 'Ambiente', 'Registo', 'Sala', 'Figuras'];
     // ORDEM PAISAGEM (29/11/2026): a mesma bateria nas duas geometrias — retrato (360×640) e paisagem (640×360, o
-    // celular deitado). `geo` é a palavra que o ecrã imprime («mestre: ecra retrato …» / «mestre: ecra paisagem …»);
-    // `fotos` dá o nome das capturas. `esperaMs`: já não se usa (a espera é pelo ecrã assente, `assente`).
-    const bateria = async (geo, desde, fotos, esperaMs) => {
+    // celular deitado). `geo` é a palavra que o ecrã imprime («mestre: ecra retrato …» / «mestre: ecra paisagem …»).
+    // FU-1 VOLTA 3 (30/11/2026): as ferramentas de cada geometria (esperar o ecrã assente, o critério, tocar num centro
+    // que o ecrã imprime) saem da bateria para a fase dos cartões (abaixo) as usar também.
+    const ferramentas = (geo, desde) => {
       const G = geo === 'retrato' ? 'Mestre em retrato' : 'Mestre em paisagem';
       const reGeo = (resto) => new RegExp(`^mestre: ecra ${geo} ${resto}`);
       // ORDEM PAISAGEM (29/11/2026): «o ecrã assente» deixa de ser uma espera fixa (3,5 s). No SwiftShader do CI um quadro
@@ -213,6 +224,14 @@ try {
           if (agora - t0 >= TECTO_MS) return agora - t0;
         }
       };
+      // FU-1 VOLTA 3 (F6): a transitória regista-se como RASTO — todas as medidas que o ecrã imprimiu entre o toque e a
+      // medida assente que vale (o tempo, o `fora`, os nomes e o `assente` de cada uma), não só a 1.ª. O juiz viu
+      // `fora_css=6.11` a meio de uma pinça na consola crua: o relatório mostra o caminho todo até ao ecrã assente.
+      const rasto = (linhas, t0) => linhas.map((x) => {
+        const m = ler(x.texto);
+        return { s: Number(((x.t - t0) / 1000).toFixed(2)), foraCss: m.foraCss, vistos: m.vistos, colados: m.colados,
+          escondidos: m.escondidos, foraNomes: m.foraNomes, assente: m.assente, estado: m.estado, cartao: m.cartao };
+      });
       // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
       // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
       const criterio = (onde, m, todos) => {
@@ -226,21 +245,95 @@ try {
         // (retoma) os nomes das figuras que a câmara não apanha (`nomes_fora`) também precisam do indicador
         conferir(Number.isFinite(m.foraNomes), `${G}, ${onde}: a consola dá nomes_fora`);
         conferir(m.escondidos + m.foraNomes === 0 || m.aviso === 'sim', `${G}, ${onde}: nenhum nome fora da vista em silêncio (${m.escondidos} escondidos + ${m.foraNomes} com a figura fora da câmara, indicador ${m.aviso})`);
+        // FU-1 VOLTA 3 (F5/R5): os totais em TODOS os estados (a volta 2 exigia-os só em 3): o total da cena conta-se e
+        // as contas fecham — à vista + escondidos + com a figura fora da câmara = total.
+        conferir(m.vistos[1] > 0 && m.vistos[0] + m.escondidos + m.foraNomes === m.vistos[1] && m.colados[1] === m.vistos[1],
+          `${G}, ${onde}: as contas dos nomes fecham sobre o total (${m.vistos[0]} à vista + ${m.escondidos} escondidos + ${m.foraNomes} fora da câmara = ${m.vistos[1]})`);
+        // FU-1 VOLTA 3 (F2): o indicador «+N nomes ocultos» nunca cobre um controlo do tabuleiro.
+        conferir(m.avisoSobre === 'nenhum', `${G}, ${onde}: o indicador dos nomes ocultos não cobre nenhum controlo (${m.avisoSobre})`);
         if (todos) {
           conferir(m.vistos[1] > 0 && m.vistos[0] === m.vistos[1], `${G}, ${onde}: todos os nomes das figuras à vista (${m.vistos[0]} de ${m.vistos[1]})`);
           conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `${G}, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);
         }
       };
-      // A entrada: a 1.ª medida desta geometria e, com o ecrã assente, a última — o critério é o ecrã assente (ao rodar,
-      // a câmara reenquadra as figuras); a 1.ª fica no relatório (`transitoria`).
-      const primeira = await p.esperarConsola(reGeo(''), 30000, desde);
+      // Os centros dos toques («mestre: abas_css … Mesa=x,y … Encolher=x,y Entrar=x,y»): mudam com o estado e com a
+      // geometria; o ecrã só reimprime a linha quando ela muda — usa-se a última que chegou desde o início desta geometria.
+      const ultimosCentros = () => {
+        const u = p.consola.slice(desde).filter((x) => /^mestre: abas_css /.test(x.texto));
+        return u.length ? u[u.length - 1].texto : null;
+      };
+      const f = { G, reGeo, assente, rasto, criterio, ultimosCentros, estados: [], linhaCentros: null };
+      // Mede um estado: espera pela medida dele com o ecrã assente, guarda-a (com o rasto da transitória) e confere-a.
+      f.medirDepois = async (d, reMedida, onde, todos, foto) => {
+        const t0 = Date.now();
+        await p.esperarConsola(reMedida, 15000, d);
+        const esperou = await assente(d, reMedida);
+        const linhas = p.consola.slice(d).filter((x) => reGeo('').test(x.texto));
+        const doEstado = linhas.filter((x) => reMedida.test(x.texto));
+        const medida = doEstado[doEstado.length - 1];
+        const m = ler(medida.texto);
+        const ate = linhas.indexOf(medida);
+        if (ate > 0) m.transitoria = rasto(linhas.slice(0, ate), t0);
+        m.esperouMs = esperou;
+        f.estados.push({ onde, ...m });
+        criterio(onde, m, todos);
+        await new Promise((r) => setTimeout(r, 1200));
+        f.linhaCentros = ultimosCentros() || f.linhaCentros;
+        if (foto) {
+          await new Promise((r) => setTimeout(r, 800));
+          writeFileSync(path.join(saida, foto), await p.captura());
+        }
+        return m;
+      };
+      // FU-1 VOLTA 3 (F5): como o Mestre — se o botão não está à vista (o ecrã só dá o centro do que se vê; em paisagem o
+      // «Escolher outra» fica abaixo da parte à vista da coluna 1, que rola), arrasta-se o texto do cartão para cima
+      // (um arrasto de dedo: o texto deixa o toque passar para a lista) até ele aparecer. Fica no relatório (`rolou`).
+      f.rolarAte = async (nome, alca = 'Cartao') => {
+        let rolou = 0;
+        for (let i = 0; i < 6; i++) {
+          f.linhaCentros = ultimosCentros() || f.linhaCentros;
+          if (new RegExp(` ${nome}=\\d+,\\d+`).test(f.linhaCentros || '')) return rolou;
+          const c = new RegExp(` ${alca}=(\\d+),(\\d+)`).exec(f.linhaCentros || '');
+          if (!c) throw new Error(`${G}: nem «${nome}» nem «${alca}» (por onde se arrasta) à vista: ${f.linhaCentros}`);
+          const x = Number(c[1]), y = Number(c[2]);
+          await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+          for (let k = 1; k <= 10; k++) {
+            await new Promise((r) => setTimeout(r, 40));
+            await p.enviar('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - k * 8 }] });
+          }
+          await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          rolou += 1;
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+        return rolou;
+      };
+      f.tocarNome = async (nome, reMedida, onde, todos, foto) => {
+        f.linhaCentros = ultimosCentros() || f.linhaCentros || (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
+        const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(f.linhaCentros);
+        if (!c) throw new Error(`${G}: a consola não deu o centro de «${nome}»: ${f.linhaCentros}`);
+        const d = p.consola.length;
+        await tocarEm(Number(c[1]), Number(c[2]));
+        // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
+        // figuras). O critério é o ecrã assente (`assente`) e lê-se a última medida deste estado; o caminho até lá fica
+        // no relatório (`transitoria`, o rasto) e a espera em `esperouMs`.
+        return f.medirDepois(d, reMedida, onde, todos, foto);
+      };
+      return f;
+    };
+    const bateria = async (geo, desde, fotos) => {
+      const f = ferramentas(geo, desde);
+      const { G, reGeo, assente, rasto, criterio, tocarNome } = f;
+      // A entrada: a medida desta geometria com o ecrã assente — o critério é o ecrã assente (ao rodar, a câmara
+      // reenquadra as figuras); o caminho até lá fica no relatório (`transitoria`, o rasto).
+      const t0 = Date.now();
+      await p.esperarConsola(reGeo(''), 30000, desde);
       const esperouEntrada = await assente(desde, reGeo(''));
       const daGeo = p.consola.slice(desde).filter((x) => reGeo('').test(x.texto));
-      const ecra = daGeo.length ? daGeo[daGeo.length - 1] : primeira;
+      const ecra = daGeo[daGeo.length - 1];
       const m0 = ler(ecra.texto);
-      if (ecra !== primeira) m0.transitoria = primeira.texto;
+      if (daGeo.length > 1) m0.transitoria = rasto(daGeo.slice(0, -1), t0);
       m0.esperouMs = esperouEntrada;
-      const res = { ...m0, nNomes: m0.vistos[0], nTotal: m0.vistos[1], estados: [] };
+      const res = { ...m0, nNomes: m0.vistos[0], nTotal: m0.vistos[1], estados: f.estados };
       // FU-8: os limiares exactos — letra ≥ 13,00 e toque ≥ 44,00 px CSS (a consola dá 2 casas). Retrato: a folha
       // ≥ 95 % de 360 (342 px CSS) é o critério declarado. Paisagem: a folha à direita, a toda a altura (360 px CSS),
       // e o tabuleiro à esquerda com ≥ 30 % de 640 (192 px CSS).
@@ -251,41 +344,7 @@ try {
       await new Promise((r) => setTimeout(r, 1500));
       writeFileSync(path.join(saida, fotos.entrar), await p.captura());
       // R5 (FU-1 volta 2): a guarda passa por TODAS as abas e estados que o navegador consegue alcançar: cada aba (as
-      // filas de uma aba só se medem com ela à vista), as abas escondidas e a câmara livre. Toca-se pelos centros que o
-      // ecrã imprime («mestre: abas_css … Mesa=x,y … Encolher=x,y Entrar=x,y») e lê-se a medida que ele imprime depois.
-      // Os centros mudam com o estado e com a geometria: o ecrã só reimprime a linha quando ela muda — usa-se a última
-      // que chegou desde o início desta geometria.
-      const ultimosCentros = () => {
-        const u = p.consola.slice(desde).filter((x) => /^mestre: abas_css /.test(x.texto));
-        return u.length ? u[u.length - 1].texto : null;
-      };
-      let linhaCentros = ultimosCentros() || (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
-      const tocarNome = async (nome, reMedida, onde, todos, foto) => {
-        const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(linhaCentros);
-        if (!c) throw new Error(`${G}: a consola não deu o centro de «${nome}»: ${linhaCentros}`);
-        const d = p.consola.length;
-        await tocarEm(Number(c[1]), Number(c[2]));
-        const primeiraM = await p.esperarConsola(reMedida, 15000, d);
-        // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
-        // figuras: no SwiftShader do CI viu-se 2/3 nomes e 19,72 px fora num quadro e 3/3 / 0,00 três segundos depois).
-        // O critério é o ecrã assente (`assente`, acima: a medida do estado com «assente=sim») e lê-se a última
-        // medida deste estado. A transitória fica no relatório (`transitoria`), e a espera em `esperouMs`.
-        const esperou = await assente(d, reMedida);
-        const doEstado = p.consola.slice(d).filter((x) => reMedida.test(x.texto));
-        const medida = doEstado.length ? doEstado[doEstado.length - 1] : primeiraM;
-        const m = ler(medida.texto);
-        if (medida !== primeiraM) m.transitoria = primeiraM.texto;
-        m.esperouMs = esperou;
-        res.estados.push({ onde, ...m });
-        criterio(onde, m, todos);
-        await new Promise((r) => setTimeout(r, 1200));
-        linhaCentros = ultimosCentros() || linhaCentros;
-        if (foto) {
-          await new Promise((r) => setTimeout(r, 800));
-          writeFileSync(path.join(saida, foto), await p.captura());
-        }
-        return m;
-      };
+      // filas de uma aba só se medem com ela à vista), as abas escondidas e a câmara livre.
       for (const aba of ABAS) {
         const m = await tocarNome(aba, reGeo(`.* aba=${aba}(\\s|$)`), `aba ${aba}`, false, aba === 'Mesa' ? fotos.mesa : null);
         if (aba === 'Mesa') res.mesa = m;
@@ -299,7 +358,7 @@ try {
       return res;
     };
     const mRetrato = await bateria('retrato', desdeMestre, { entrar: 'web-05-ecra-do-mestre.png', mesa: 'web-06-mestre-aba-mesa.png',
-      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png' }, 0);
+      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png' });
     relatorio.resultados.mestre = { vista: vistaM.texto, ...mRetrato };
     // ORDEM PAISAGEM: o mesmo celular deitado (640×360 px CSS, DPR 3) — o ecrã volta a arranjar-se e mede-se outra vez,
     // com a mesma bateria. Fail-closed: sem a paisagem no relatório, o passo do CI chumba.
@@ -308,7 +367,77 @@ try {
       screenOrientation: { type: 'landscapePrimary', angle: 90 } });
     relatorio.resultados.mestre.paisagem = await bateria('paisagem', desdePaisagem, { entrar: 'web-09-mestre-paisagem.png',
       mesa: 'web-10-mestre-paisagem-aba-mesa.png', escondidas: 'web-11-mestre-paisagem-abas-escondidas.png',
-      livre: 'web-12-mestre-paisagem-camara-livre.png' }, 6000);
+      livre: 'web-12-mestre-paisagem-camara-livre.png' });
+    // FU-1 VOLTA 3 (F5/R5): os CARTÕES e o «Escolher outra» dentro da guarda web, pelo caminho de verdade da mesa (sem
+    // atalho nenhum no jogo): o Mestre-bot põe o Lobo de bancada no tabuleiro; a Arqueira (a vez é dela; a página saiu
+    // do lugar dela para entrar como Mestre) volta como bot e ataca-o com DADOS FÍSICOS (face 1) → o cartão de dados
+    // chega ao Mestre da página. O Mestre-bot confirma os dados → o motor falso desta prova dá falha crítica com a
+    // face 1 → o cartão de DESGRAÇA (com «Escolher outra»). Mede-se, em paisagem: o cartão de dados, o de desgraça e
+    // o «Escolher outra» aberto; depois o celular volta ao retrato com o cartão aberto: o «Escolher outra» aberto, e o
+    // cartão de desgraça depois de «Voltar». Cada estado com o mesmo critério dos outros (fora 0, totais, indicador…).
+    const cartoes = { estados: [] };
+    relatorio.resultados.mestre.cartoes = cartoes;
+    try {
+      const fp = ferramentas('paisagem', desdePaisagem);
+      fp.estados = cartoes.estados;
+      let d = p.consola.length;
+      let lobo = null;
+      for (const casa of CASAS_LOBO) {
+        try {
+          await mestre.comando('MASTER_PLACE', { fichaId: 'lobo-bancada', casa });
+          lobo = { casa };
+          break;
+        } catch {
+          /* casa sem passagem ou ocupada: a seguinte */
+        }
+      }
+      if (!lobo) throw new Error(`o Mestre-bot não conseguiu pôr o Lobo em nenhuma de ${JSON.stringify(CASAS_LOBO)}`);
+      for (let i = 0; i < 40 && !mestre.criaturas.size; i++) await new Promise((r) => setTimeout(r, 100));
+      lobo.figuraId = [...mestre.criaturas].at(-1);
+      cartoes.lobo = lobo;
+      // A figura nova muda os nomes (4 na cena): espera-se pelo ecrã assente com o total novo antes do cartão.
+      await fp.medirDepois(d, fp.reGeo('.* nomes_vistos=\\d+/4 .*cartao=nenhum'), 'com o Lobo posto (sem cartão)', false, null);
+      const arq = new BotJogadora({ url: `ws://127.0.0.1:${porta}/ws`, nome: JOGADORAS[1].nome, senha: JOGADORAS[1].senha,
+        rotulo: 'arqueira-cartoes', jogar: false });
+      arq.ligar();
+      for (let i = 0; i < 100 && !(arq.ligado && arq.figura && arq.vez); i++) await new Promise((r) => setTimeout(r, 100));
+      cartoes.arqueira = { figura: arq.figura, vez: arq.vez };
+      if (!arq.figura || arq.vez !== arq.figura) throw new Error(`a vez não é da Arqueira (${arq.vez} / ${arq.figura})`);
+      const intentId = uuidDeterminista('arqueira-cartoes|dados-fisicos');
+      const recibo = new Promise((resolver) => {
+        const antes = arq.receber.bind(arq);
+        arq.receber = (m) => {
+          if ((m.type === 'ROOM_RECEIPT' || m.type === 'ROOM_REJECT') && m.intentId === intentId) resolver(m);
+          antes(m);
+        };
+      });
+      d = p.consola.length;
+      arq.ws.send(JSON.stringify({ v: 2, type: 'ROOM_INTENT', roomId: arq.roomId, intentId, revision: arq.revision,
+        acao: { tipo: 'atacar', alvoId: lobo.figuraId, arma: 'arco-bancada' }, dadosFisicos: { faces: [1] } }));
+      const r1 = await Promise.race([recibo, new Promise((r) => setTimeout(() => r({ estado: 'sem recibo em 10 s' }), 10000))]);
+      cartoes.reciboAtaque = r1.estado ?? r1.motivo;
+      conferir(r1.estado === 'AGUARDANDO_MESTRE', `Mestre, cartões: o ataque com dados físicos fica à espera do Mestre (${cartoes.reciboAtaque})`);
+      await fp.medirDepois(d, fp.reGeo('.* cartao=dados .*escolha=fechada'), 'cartão de dados', false, 'web-13-mestre-paisagem-cartao-dados.png');
+      d = p.consola.length;
+      await mestre.comando('MASTER_CONFIRM_DICE', { intentId, aceitar: true });
+      await fp.medirDepois(d, fp.reGeo('.* cartao=desgraca .*escolha=fechada'), 'cartão de desgraça', false, 'web-14-mestre-paisagem-cartao-desgraca.png');
+      cartoes.rolouParaEscolher = await fp.rolarAte('Escolher');
+      await fp.tocarNome('Escolher', fp.reGeo('.* cartao=desgraca .*escolha=aberta'), '«Escolher outra» aberto', false, 'web-15-mestre-paisagem-escolher-outra.png');
+      // O celular de volta ao retrato, com o cartão e a lista abertos.
+      const desdeRetrato2 = p.consola.length;
+      await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true,
+        screenOrientation: { type: 'portraitPrimary', angle: 0 } });
+      const fr = ferramentas('retrato', desdeRetrato2);
+      fr.estados = cartoes.estados;
+      await fr.medirDepois(desdeRetrato2, fr.reGeo('.* cartao=desgraca .*escolha=aberta'), 'retrato: «Escolher outra» aberto', false, 'web-16-mestre-retrato-escolher-outra.png');
+      cartoes.rolouParaVoltar = await fr.rolarAte('VoltarEscolha', 'TituloEscolha');
+      await fr.tocarNome('VoltarEscolha', fr.reGeo('.* cartao=desgraca .*escolha=fechada'), 'retrato: cartão de desgraça', false, 'web-17-mestre-retrato-cartao-desgraca.png');
+      const nomes = cartoes.estados.map((e) => e.onde);
+      conferir(nomes.length === 6, `Mestre, cartões: a guarda web mediu ${nomes.length} estados com cartão (${nomes.join(', ')})`);
+      arq.parar();
+    } catch (e) {
+      conferir(false, 'Mestre, cartões: a fase dos cartões parou: ' + e.message);
+    }
     const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
     conferir(portaForaM, 'Mestre: no ecrã do Mestre, a porta HTML saiu da frente');
     const errosM = p.consola.slice(desdeMestre).filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));

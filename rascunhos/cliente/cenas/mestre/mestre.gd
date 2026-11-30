@@ -297,7 +297,9 @@ func _process(delta: float) -> void:
 	# câmara mudam os nomes sem nenhum evento do ecrã): cada foto da prova tem a medida dela na consola.
 	if web_css and OS.has_feature("web"):
 		_relogio_medida += delta
-		if _relogio_medida >= 1.0:
+		# FU-1 VOLTA 3 (F6): enquanto o ecrã não assenta, a medida sai a cada 0,25 s (a prova web guarda-as todas como o
+		# rasto da transitória, até à medida assente que vale); assente, a cada segundo, como antes.
+		if _relogio_medida >= (1.0 if ecra_assente() else 0.25):
 			_relogio_medida = 0.0
 			_imprimir_medida()
 
@@ -1182,6 +1184,7 @@ func _abrir_escolha() -> void:
 	for n in _lista_escolha.get_children():
 		n.queue_free()
 	var titulo := Label.new()
+	titulo.name = "TituloEscolha"  # FU-1 VOLTA 3 (F5): a prova web arrasta a lista por aqui (como o dedo do Mestre)
 	titulo.text = Textos.ESCOLHER_TITULO
 	_lista_escolha.add_child(titulo)
 	var lista = cartao.get("desgracas")
@@ -1200,10 +1203,26 @@ func _abrir_escolha() -> void:
 	nada.pressed.connect(escolher_nada)
 	_lista_escolha.add_child(nada)
 	var voltar := Button.new()
+	voltar.name = "VoltarEscolha"  # FU-1 VOLTA 3 (F5): a prova web toca-lhe pelo centro que a consola dá
 	voltar.text = Textos.VOLTAR
 	voltar.pressed.connect(_fechar_escolha)
 	_lista_escolha.add_child(voltar)
+	_fundo_escolha()
 	_escolha.visible = true
+
+
+## FU-1 VOLTA 3 (F5, 30/11/2026): o painel do «Escolher outra» fica por cima da coluna 2 (as abas e a lista delas)
+## com fundo OPACO, da cor da folha. Com o painel do tema (translúcido) as letras das abas e da lista de figuras viam-se
+## por baixo das da lista — texto sobre texto, no navegador, em retrato e em paisagem (a guarda web com os cartões
+## mostrou-o: web-15/web-16 da 1.ª corrida desta volta).
+func _fundo_escolha() -> void:
+	# Só a COR do painel da folha (as margens dele não: a da folha tem a faixa da caixa da ordem).
+	var base := _folha.get_theme_stylebox("panel")
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = (base as StyleBoxFlat).bg_color if base is StyleBoxFlat else Color(0.16, 0.16, 0.16)
+	sb.bg_color.a = 1.0
+	sb.draw_center = true
+	_escolha.add_theme_stylebox_override("panel", sb)
 
 
 ## Q12: a segunda lista do «Escolher outra» → «Acerta um amigo»: os amigos elegíveis, do mais perto.
@@ -1227,6 +1246,7 @@ func _abrir_escolha_amigo() -> void:
 	voltar.text = Textos.VOLTAR
 	voltar.pressed.connect(_abrir_escolha)
 	_lista_escolha.add_child(voltar)
+	_fundo_escolha()
 	_escolha.visible = true
 
 
@@ -1970,7 +1990,61 @@ func _sitio_aviso_nomes(tr: Rect2) -> Rect2:
 			var c := n as Control
 			if c != null and c.is_visible_in_tree():
 				y = maxf(y, c.get_global_rect().end.y + margem)
-	return Rect2(Vector2(tr.end.x - tam.x - margem * 2.0, y), tam)
+	var pref := Rect2(Vector2(tr.end.x - tam.x - margem * 2.0, y), tam)
+	# FU-1 VOLTA 3 (F2, 30/11/2026): o indicador nunca cobre um controlo do tabuleiro. Na câmara livre em retrato o
+	# sítio de cima à direita caía em cima do «+» (subir) — foto 04f da volta 2. Se o sítio preferido toca num controlo
+	# (com a margem), procura-se o sítio livre mais perto dele dentro do tabuleiro, numa grelha de meia margem.
+	var ctl := _controlos_do_tabuleiro()
+	if _aviso_livre(pref, ctl, margem):
+		return pref
+	# A procura só se refaz quando o tabuleiro, o tamanho ou os controlos mudam (corre a cada quadro).
+	var chave := [tr, pref, ctl]
+	if chave == _sitio_aviso_chave:
+		return _sitio_aviso_cache
+	var melhor := pref
+	var melhor_d := INF
+	var passo := maxf(1.0, margem * 0.5)
+	var yy := tr.position.y + margem
+	while yy + tam.y + margem <= tr.end.y:
+		var xx := tr.position.x + margem
+		while xx + tam.x + margem <= tr.end.x:
+			var r := Rect2(Vector2(xx, yy), tam)
+			var dd := r.position.distance_squared_to(pref.position)
+			if dd < melhor_d and _aviso_livre(r, ctl, margem):
+				melhor = r
+				melhor_d = dd
+			xx += passo
+		yy += passo
+	_sitio_aviso_chave = chave
+	_sitio_aviso_cache = melhor
+	return melhor
+
+
+var _sitio_aviso_chave: Array = []
+var _sitio_aviso_cache := Rect2()
+
+
+## FU-1 VOLTA 3 (F2): os controlos que ficam por cima do tabuleiro, com o nome que a medida dá (o indicador não pode
+## cobrir nenhum: o Mestre tocava no indicador em vez do botão).
+func _controlos_do_tabuleiro() -> Array:
+	var r: Array = []
+	if _livre == null:
+		return r
+	for par in [["caixa da ordem", _caixa], ["Entrar na câmera livre", _livre.entrar_botao], ["Voltar à câmera do jogo", _livre.sair_botao],
+			["dica", _livre.dica], ["manípulo", _livre.manipulo], ["+ (subir)", _livre.sobe_botao], ["− (descer)", _livre.desce_botao],
+			["1×/2×/4×", _livre.vel_caixa], ["aviso da 1.ª entrada", _aviso_primeira], ["avisos", _bloco_avisos]]:
+		var c := par[1] as Control
+		if c != null and is_instance_valid(c) and c.is_visible_in_tree():
+			r.append([par[0], c.get_global_rect()])
+	return r
+
+
+func _aviso_livre(r: Rect2, ctl: Array, margem: float) -> bool:
+	var g := r.grow(margem * 0.5)
+	for par in ctl:
+		if g.intersects(par[1]):
+			return false
+	return true
 
 
 ## FU-1 volta 2 (29/11/2026): em retrato na web, a câmara do jogo (Fixa, enquanto o Mestre não a arrastar nem rodar)
@@ -2147,7 +2221,7 @@ func medir_ecra() -> Dictionary:
 		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": "",
 		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
 		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
-		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": ""}
+		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": "", "aviso_sobre": ""}
 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
 	_medir_no(self, k, r, get_viewport_rect(), false)
 	_textos_sob_caixa(r)
@@ -2209,6 +2283,13 @@ func medir_ecra() -> Dictionary:
 		else:
 			r["nomes_fora_do_tabuleiro"].append(l.text)
 	r["aviso_nomes"] = _aviso_nomes != null and _aviso_nomes.is_visible_in_tree()
+	# FU-1 VOLTA 3 (F2): o controlo que o indicador cobre (vazio: nenhum).
+	if r["aviso_nomes"]:
+		var ga := _aviso_nomes.get_global_rect()
+		for par in _controlos_do_tabuleiro():
+			if ga.intersects(par[1]):
+				r["aviso_sobre"] = str(par[0])
+				break
 	var fr := _folha.get_global_rect()
 	r["folha"] = [roundi(fr.position.x * k), roundi(fr.position.y * k), roundi(fr.size.x * k), roundi(fr.size.y * k)]
 	r["tabuleiro"] = [roundi(tr.position.x * k), roundi(tr.position.y * k), roundi(tr.size.x * k), roundi(tr.size.y * k)]
@@ -2397,6 +2478,11 @@ func _imprimir_medida() -> void:
 		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
 		m["nomes_sobre_caixas"], m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], m["n_nomes_total"],
 		(m["nomes_escondidos"] as Array).size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size(), m["textos_sob_caixa"]]
+	# FU-1 VOLTA 3 (F2/F5): o controlo que o indicador cobre («nenhum» ou o nome entre «»), o cartão aberto (o tipo, ou
+	# «nenhum») e a lista do «Escolher outra» (aberta/fechada): a prova web mede os cartões e o «Escolher outra».
+	linha += " aviso_sobre=%s" % ("nenhum" if str(m["aviso_sobre"]) == "" else "«%s»" % m["aviso_sobre"])
+	linha += " cartao=%s" % (str(cartao.get("tipo", "?")) if not cartao.is_empty() else "nenhum")
+	linha += " escolha=%s" % ("aberta" if _escolha != null and _escolha.is_visible_in_tree() else "fechada")
 	# FU-2: com a aba à vista (as filas das abas só se medem quando se vêem) e, numa linha à parte, o centro de cada
 	# aba em px CSS — a prova web do CI toca na «Mesa» por aí e lê a medida dela.
 	if not _encolhida and _abas.get_current_tab_control() != null:
@@ -2424,15 +2510,39 @@ func _imprimir_medida() -> void:
 			centros.append("%s=%d,%d" % [_abas.get_tab_control(i).name, roundi(c.x * k), roundi(c.y * k)])
 	# R5 (FU-1 volta 2): os centros dos toques que mudam de estado — «Esconder/Mostrar as abas», «Entrar na câmera
 	# livre» e «Voltar à câmera do jogo» —, para a prova web passar por todos os estados.
-	for par in [["Encolher", _encolher], ["Entrar", _livre.entrar_botao], ["Voltar", _livre.sair_botao], ["Graficos", _graficos]]:
+	# FU-1 VOLTA 3 (F5): e o «Escolher outra» do cartão e o «Voltar» da lista dele (só se estão dentro do ecrã).
+	var escolher: Control = null
+	for bb in _botoes:
+		if bb.visible and bb.has_meta("acao") and str(bb.get_meta("acao")) == "escolher":
+			escolher = bb
+	var voltar_esc: Control = _lista_escolha.get_node_or_null("VoltarEscolha") as Control if _lista_escolha != null else null
+	for par in [["Encolher", _encolher], ["Entrar", _livre.entrar_botao], ["Voltar", _livre.sair_botao], ["Graficos", _graficos],
+			["Escolher", escolher], ["VoltarEscolha", voltar_esc], ["Cartao", _texto_cartao],
+			["TituloEscolha", _lista_escolha.get_node_or_null("TituloEscolha") if _lista_escolha != null else null]]:
 		var b := par[1] as Control
-		if b != null and b.is_visible_in_tree():
-			var cb := b.get_global_rect().get_center()
+		var vis := _parte_a_vista(b)
+		if vis.has_area():
+			var cb := vis.get_center()
 			centros.append("%s=%d,%d" % [par[0], roundi(cb.x * k), roundi(cb.y * k)])
 	var linha_abas := "mestre: abas_css " + " ".join(centros)
 	if not centros.is_empty() and linha_abas != _ultimas_abas_impressas:
 		_ultimas_abas_impressas = linha_abas
 		print(linha_abas)
+
+
+## FU-1 VOLTA 3 (F5): a parte de um controlo que está à vista — dentro do ecrã e de cada lista que rola por onde ele
+## passa (o «Escolher outra» em paisagem fica abaixo da parte à vista da coluna 1: o centro dele caía na barra das
+## abas). Vazia se não se vê. A prova web só toca no que está à vista (e rola a lista antes, como o Mestre).
+func _parte_a_vista(c: Control) -> Rect2:
+	if c == null or not is_instance_valid(c) or not c.is_visible_in_tree():
+		return Rect2()
+	var r := c.get_global_rect().intersection(get_viewport_rect())
+	var pai := c.get_parent()
+	while pai != null and r.has_area():
+		if pai is ScrollContainer:
+			r = r.intersection((pai as Control).get_global_rect())
+		pai = pai.get_parent()
+	return r if r.has_area() else Rect2()
 
 
 ## R2 (FU-1 volta 2): a folga do menu aberto à borda de baixo do ecrã, em retrato na web (px CSS).
