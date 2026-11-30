@@ -196,9 +196,14 @@ try {
         cartao: (/ cartao=(\S+)/.exec(texto) || [])[1] || null, escolha: (/ escolha=(\S+)/.exec(texto) || [])[1] || null,
         // FU-1 VOLTA 4 (D-col): cada nome à vista descolado da sua figura, com o desvio medido em px CSS (x para a
         // direita, y para baixo). null: a consola não deu o campo (fail-closed no critério).
+        // FU-1 VOLTA 5 (30/11/2026, FU-2): cada descolado e cada escondido com o id da FIGURA («nome»[id]) — na mesa de
+        // prova a Arqueira e a Batedora levam a mesma ficha e o mesmo nome. Sem o id, o campo não se lê (fail-closed).
         descolados: ((d) => (d == null ? null : d === 'nenhum' ? []
-          : [...d.matchAll(/«([^»]*)»\((-?[\d.]+),(-?[\d.]+)\)/g)].map((x) => ({ nome: x[1], dx: Number(x[2]), dy: Number(x[3]) }))))(
-          (/ descolados=(nenhum|(?:«[^»]*»\(-?[\d.]+,-?[\d.]+\))+)/.exec(texto) || [])[1]),
+          : [...d.matchAll(/«([^»]*)»\[([^\]]+)\]\((-?[\d.]+),(-?[\d.]+)\)/g)].map((x) => ({ nome: x[1], id: x[2], dx: Number(x[3]), dy: Number(x[4]) }))))(
+          (/ descolados=(nenhum|(?:«[^»]*»\[[^\]]+\]\(-?[\d.]+,-?[\d.]+\))+)/.exec(texto) || [])[1]),
+        escondidosIds: ((d) => (d == null ? null : d === 'nenhum' ? []
+          : [...d.matchAll(/«([^»]*)»\[([^\]]+)\]/g)].map((x) => ({ nome: x[1], id: x[2] }))))(
+          (/ escondidos=(nenhum|(?:«[^»]*»\[[^\]]+\])+)/.exec(texto) || [])[1]),
       };
     };
     const tocarEm = async (x, y) => {
@@ -217,6 +222,26 @@ try {
     // câmera livre», e um deles é empurrado (o desvio vem medido na consola e fica no relatório). Nunca em silêncio:
     // as contas fecham e cada desvio vem na medida. O ESTADO-FINAL da FU-1 volta 4 di-lo e dá os desvios.
     const CEDENCIA_COLADOS = new Set(['retrato: «Escolher outra» aberto', 'retrato: cartão de desgraça', 'retrato: pinça com o cartão de desgraça']);
+    // FU-1 VOLTA 5 (30/11/2026, FU-1): a câmara livre com NOMES À VISTA — entrar nela com as abas escondidas (o estado
+    // da foto 08d). Com as abas visíveis o tabuleiro é pequeno e a câmara livre dá 0 nomes à vista (3 escondidos com o
+    // indicador), e o «colados = à vista» era 0 = 0. Medido nesta volta (export de 145ed9b, `--gpu`): em paisagem, 2 de 3
+    // à vista e os 2 colados — exige-se tudo colado e pelo menos 2 à vista; em retrato, 2 de 3 à vista e 1 colado — o
+    // nome da figura do meio cruzaria a fila «1× 2× 4×» e desce para baixo dela (a cedência declarada na volta 4: «para
+    // baixo de uma caixa»), e o 3.º está por trás dessa fila (escondido, com o indicador). Aí exige-se pelo menos 2 à
+    // vista, pelo menos 1 colado, e cada descolado SÓ a descer (dx = 0, dy > 0). Os arrastos e a subida da câmara não
+    // dão um enquadramento melhor em retrato (ESTADO.md da volta 5).
+    const LIVRE_COM_NOMES = {
+      paisagem: { onde: 'câmara livre (abas escondidas)', vistosMin: 2, coladosMin: 2, soParaBaixo: false },
+      retrato: { onde: 'câmara livre (abas escondidas)', vistosMin: 2, coladosMin: 1, soParaBaixo: true },
+    };
+    // FU-1 VOLTA 5 (FU-2): quem é cada id — da vista do Mestre-bot: o nome, a ficha, a casa, e o lugar (a jogadora cuja
+    // casa inicial é a da figura). null enquanto o Mestre-bot não tem a vista.
+    const figurasDaMesa = () => {
+      const fs = mestre.vista && mestre.vista.mestre && mestre.vista.mestre.figuras;
+      if (!Array.isArray(fs)) return null;
+      return Object.fromEntries(fs.filter((x) => x.colocada).map((x) => [x.id, { nome: x.nome, fichaId: x.fichaId, casa: [x.x, x.y],
+        lugar: (JOGADORAS.find((j) => x.casaInicial && j.casa.x === x.casaInicial.x && j.casa.y === x.casaInicial.y) || {}).nome ?? null }]));
+    };
     const ferramentas = (geo, desde) => {
       const G = geo === 'retrato' ? 'Mestre em retrato' : 'Mestre em paisagem';
       const reGeo = (resto) => new RegExp(`^mestre: ecra ${geo} ${resto}`);
@@ -249,7 +274,8 @@ try {
       const rasto = (linhas, t0) => linhas.map((x) => {
         const m = ler(x.texto);
         return { s: Number(((x.t - t0) / 1000).toFixed(2)), foraCss: m.foraCss, vistos: m.vistos, colados: m.colados,
-          escondidos: m.escondidos, foraNomes: m.foraNomes, assente: m.assente, estado: m.estado, cartao: m.cartao, descolados: m.descolados };
+          escondidos: m.escondidos, foraNomes: m.foraNomes, assente: m.assente, estado: m.estado, cartao: m.cartao, descolados: m.descolados,
+          escondidosIds: m.escondidosIds };
       });
       // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
       // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
@@ -262,7 +288,26 @@ try {
         const dsc = m.descolados;
         conferir(Array.isArray(dsc) && m.colados[0] + dsc.length === m.vistos[0] && dsc.every((x) => Number.isFinite(x.dx) && Number.isFinite(x.dy)),
           `${G}, ${onde}: cada nome à vista colado à figura ou com o desvio medido (${m.colados[0]} colados + ${dsc ? dsc.length : '?'} descolados = ${m.vistos[0]} à vista)`);
-        if (!CEDENCIA_COLADOS.has(onde)) {
+        // FU-1 VOLTA 5 (FU-2): cada descolado e cada escondido identificado pela figura (o id), ids sem repetir, e (com a
+        // vista do Mestre-bot) cada id é de uma figura da mesa.
+        const esIds = m.escondidosIds;
+        const ids = [...(dsc || []), ...(esIds || [])].map((x) => x.id);
+        const daMesa = figurasDaMesa();
+        conferir(Array.isArray(esIds) && esIds.length === m.escondidos && ids.every((x) => typeof x === 'string' && x !== '')
+          && new Set(ids).size === ids.length && (!daMesa || ids.every((x) => x in daMesa)),
+          `${G}, ${onde}: cada descolado e cada escondido com o id da sua figura (${dsc ? dsc.length : '?'} descolados + ${esIds ? esIds.length : '?'} de ${m.escondidos} escondidos: ${JSON.stringify(ids)})`);
+        const livre = LIVRE_COM_NOMES[geo] && onde === LIVRE_COM_NOMES[geo].onde ? LIVRE_COM_NOMES[geo] : null;
+        if (livre) {
+          // FU-1 VOLTA 5 (FU-1): a câmara livre COM nomes à vista (a da foto 08d). Sem isto, os dois estados de câmara
+          // livre davam 0 nomes à vista e o «colados = à vista» era 0 = 0: uma regressão no arranjo passava.
+          conferir(m.vistos[0] >= livre.vistosMin, `${G}, ${onde}: nomes à vista na câmara livre (${m.vistos[0]} de ${m.vistos[1]}; mínimo ${livre.vistosMin})`);
+          conferir(m.colados[0] >= livre.coladosMin, `${G}, ${onde}: nomes colados na câmara livre (${m.colados[0]} de ${m.vistos[0]} à vista; mínimo ${livre.coladosMin})`);
+          if (livre.soParaBaixo) {
+            conferir(Array.isArray(dsc) && dsc.every((x) => x.dx === 0 && x.dy > 0),
+              `${G}, ${onde}: cada descolado só desce, para baixo de uma caixa (a cedência; ${JSON.stringify(dsc)})`);
+          }
+        }
+        if (!CEDENCIA_COLADOS.has(onde) && !(livre && livre.soParaBaixo)) {
           conferir(m.colados[0] === m.vistos[0], `${G}, ${onde}: nenhum nome à vista descolado da sua figura (${m.colados[0]} colados de ${m.vistos[0]} à vista; ${JSON.stringify(dsc)})`);
         }
         conferir(m.textoMinCss >= 13 && m.toqueMinCss >= 44, `${G}, ${onde}: letra ≥ 13 e toque ≥ 44 px CSS (${m.textoMinCss} / ${m.toqueMinCss})`);
@@ -415,15 +460,18 @@ try {
         if (aba === 'Mesa') res.mesa = m;
       }
       await tocarNome('Encolher', reGeo('.* estado=abas_escondidas'), 'abas escondidas (câmara do jogo)', true, fotos.escondidas);
+      // FU-1 VOLTA 5 (FU-1): a câmara livre com nomes à vista (LIVRE_COM_NOMES), e de volta às abas escondidas.
+      await tocarNome('Entrar', reGeo('.* estado=camara_livre'), LIVRE_COM_NOMES[geo].onde, false, fotos.livreNomes);
+      await tocarNome('Voltar', reGeo('.* estado=abas_escondidas'), 'de volta às abas escondidas', true, null);
       await tocarNome('Encolher', reGeo('.* estado=abas_visiveis'), 'abas visíveis outra vez', true, null);
       await tocarNome('Entrar', reGeo('.* estado=camara_livre'), 'câmara livre', false, fotos.livre);
       await tocarNome('Voltar', reGeo('.* estado=abas_visiveis'), 'de volta à câmara do jogo', false, null);
       const vistos = res.estados.map((e) => e.onde);
-      conferir(vistos.length === ABAS.length + 4, `${G}: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
+      conferir(vistos.length === ABAS.length + 6, `${G}: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
       return res;
     };
     const mRetrato = await bateria('retrato', desdeMestre, { entrar: 'web-05-ecra-do-mestre.png', mesa: 'web-06-mestre-aba-mesa.png',
-      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png' });
+      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png', livreNomes: 'web-08b-mestre-camara-livre-com-nomes.png' });
     relatorio.resultados.mestre = { vista: vistaM.texto, ...mRetrato };
     // ORDEM PAISAGEM: o mesmo celular deitado (640×360 px CSS, DPR 3) — o ecrã volta a arranjar-se e mede-se outra vez,
     // com a mesma bateria. Fail-closed: sem a paisagem no relatório, o passo do CI chumba.
@@ -432,7 +480,7 @@ try {
       screenOrientation: { type: 'landscapePrimary', angle: 90 } });
     relatorio.resultados.mestre.paisagem = await bateria('paisagem', desdePaisagem, { entrar: 'web-09-mestre-paisagem.png',
       mesa: 'web-10-mestre-paisagem-aba-mesa.png', escondidas: 'web-11-mestre-paisagem-abas-escondidas.png',
-      livre: 'web-12-mestre-paisagem-camara-livre.png' });
+      livre: 'web-12-mestre-paisagem-camara-livre.png', livreNomes: 'web-12b-mestre-paisagem-camara-livre-com-nomes.png' });
     // FU-1 VOLTA 3 (F5/R5): os CARTÕES e o «Escolher outra» dentro da guarda web, pelo caminho de verdade da mesa (sem
     // atalho nenhum no jogo): o Mestre-bot põe o Lobo de bancada no tabuleiro; a Arqueira (a vez é dela; a página saiu
     // do lugar dela para entrar como Mestre) volta como bot e ataca-o com DADOS FÍSICOS (face 1) → o cartão de dados
@@ -509,6 +557,10 @@ try {
     } catch (e) {
       conferir(false, 'Mestre, cartões: a fase dos cartões parou: ' + e.message);
     }
+    // FU-1 VOLTA 5 (FU-2): quem é cada id (nome, ficha, casa, lugar), para o relatório dizer qual figura descolou.
+    relatorio.resultados.mestre.figuras = figurasDaMesa();
+    conferir(relatorio.resultados.mestre.figuras && Object.keys(relatorio.resultados.mestre.figuras).length >= 3,
+      `Mestre: a vista do Mestre-bot dá os ids das figuras (${JSON.stringify(relatorio.resultados.mestre.figuras)})`);
     const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
     conferir(portaForaM, 'Mestre: no ecrã do Mestre, a porta HTML saiu da frente');
     const errosM = p.consola.slice(desdeMestre).filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));

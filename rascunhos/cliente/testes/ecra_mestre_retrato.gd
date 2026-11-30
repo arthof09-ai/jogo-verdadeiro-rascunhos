@@ -491,13 +491,26 @@ func _descolados_medidos(m: Dictionary, onde: String) -> void:
 	_ok(m["n_nomes_colados"] + dv.size() == m["n_nomes"] and medidos,
 		"%s: cada nome à vista colado à figura ou com o desvio medido — %d colados + %d descolados = %d à vista (%s)" % [
 		onde, m["n_nomes_colados"], dv.size(), m["n_nomes"], _desvios(m)])
-	_medidas.append({"onde": "%s: desvios" % onde, "colados": m["n_nomes_colados"], "vistos": m["n_nomes"], "desvios": dv})
+	# FU-1 VOLTA 5 (30/11/2026, FU-2): cada descolado e cada escondido identificado pela FIGURA (o id), não só pelo
+	# texto — com duas figuras do mesmo nome, o relatório tem de dizer qual descolou. Os ids não se repetem.
+	var ids := {}
+	var com_id := true
+	var lista: Array = dv + (m["escondidos_id"] as Array)
+	for d in lista:
+		var id := str(d.get("id", ""))
+		com_id = com_id and id != "" and not ids.has(id) and str(d.get("nome", "")) != ""
+		ids[id] = true
+	_ok(com_id and (m["escondidos_id"] as Array).size() == (m["nomes_escondidos"] as Array).size(),
+		"%s: cada descolado e cada escondido com o id da sua figura — %d descolados + %d escondidos, %d ids distintos" % [
+		onde, dv.size(), (m["escondidos_id"] as Array).size(), ids.size()])
+	_medidas.append({"onde": "%s: desvios" % onde, "colados": m["n_nomes_colados"], "vistos": m["n_nomes"], "desvios": dv,
+		"escondidos_id": m["escondidos_id"]})
 
 
 func _desvios(m: Dictionary) -> String:
 	var t: Array = []
 	for d in m["nomes_desvio"]:
-		t.append("«%s» (%.2f, %.2f) px CSS" % [d["nome"], d["dx"], d["dy"]])
+		t.append("«%s» [%s] (%.2f, %.2f) px CSS" % [d["nome"], d.get("id", "?"), d["dx"], d["dy"]])
 	return "nenhum" if t.is_empty() else ", ".join(t)
 
 

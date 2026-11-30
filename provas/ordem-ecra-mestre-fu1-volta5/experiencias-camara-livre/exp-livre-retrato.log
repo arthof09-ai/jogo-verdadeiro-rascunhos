@@ -1,0 +1,153 @@
+[   1.4 s] navegador: DevTools em 1.4 s
+[   2.9 s] [consola] Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+[   5.3 s] [consola] OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+[   5.6 s] [consola] Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+[   6.1 s] [consola] entrada: porta HTML presente
+[  10.0 s] [consola] [floresta] pronta em 3946 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"mad
+[  10.2 s] [consola] pronto
+[  10.2 s] [consola] pronto
+[  10.2 s] [consola] entrada: lobby ligado
+[  10.2 s] {"passo":{"consola":"^entrada: lobby ligado","ms":120000},"consola":"entrada: lobby ligado"}
+[  12.8 s] {"passo":{"espera":2500}}
+[  13.6 s] {"passo":{"estado":"01-porta"},"estado":{"focado":"BODY","teclado_abre":false,"valor_len":null,"janela":[360,640]}}
+[  13.8 s] {"passo":{"tocar":"#ent-mestre"},"xy":[180,537]}
+[  14.7 s] {"passo":{"espera":900}}
+[  15.6 s] {"passo":{"estado":"02-painel-mestre"},"estado":{"focado":"INPUT#ent-pin.ent-campo","teclado_abre":true,"tipo":"password","valor_len":0,"janela":[360,640]}}
+[  15.7 s] {"passo":{"tocar":"#ent-pin"},"xy":[180,260]}
+[  16.2 s] {"passo":{"espera":500}}
+[  16.2 s] {"passo":{"inserir":"9"}}
+[  16.3 s] {"passo":{"espera":110}}
+[  16.3 s] {"passo":{"inserir":"0"}}
+[  16.4 s] {"passo":{"espera":110}}
+[  16.4 s] {"passo":{"inserir":"2"}}
+[  16.6 s] {"passo":{"espera":110}}
+[  16.6 s] {"passo":{"inserir":"1"}}
+[  16.7 s] {"passo":{"espera":110}}
+[  16.7 s] {"passo":{"inserir":"0"}}
+[  16.8 s] {"passo":{"espera":110}}
+[  16.8 s] {"passo":{"inserir":"7"}}
+[  16.9 s] {"passo":{"espera":110}}
+[  16.9 s] {"passo":{"inserir":"7"}}
+[  17.1 s] {"passo":{"espera":110}}
+[  17.1 s] {"passo":{"inserir":"7"}}
+[  17.2 s] {"passo":{"espera":110}}
+[  17.7 s] {"passo":{"espera":500}}
+[  18.4 s] {"passo":{"estado":"03-pin-escrito"},"estado":{"focado":"INPUT#ent-pin.ent-campo","teclado_abre":true,"tipo":"password","valor_len":8,"janela":[360,640]}}
+[  18.5 s] [consola] entrada: ligando — Conectando à mesa...
+[  18.5 s] [consola] entrada: ligando — Conectando à mesa...
+[  18.5 s] {"passo":{"tocar":"#ent-entrar-mestre"},"xy":[180,346]}
+[  18.6 s] [consola] entrada: ligando — Conectando à mesa...
+[  18.6 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+[  18.6 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+[  18.6 s] [consola] rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web
+[  18.7 s] [consola] [floresta] pronta em 50 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madei
+[  18.9 s] [consola] mestre: MASTER_VIEW fase=combate
+[  18.9 s] {"passo":{"consola":"^mestre: MASTER_VIEW","ms":30000},"consola":"mestre: MASTER_VIEW fase=combate"}
+[  26.2 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  26.2 s] [consola] mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386
+[  26.3 s] {"passo":{"consola":"^mestre: ecra retrato","ms":30000},"consola":"mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=nao"}
+[  26.3 s] {"passo":{"consola":"^mestre: abas_css .*Encolher=","ms":30000},"consola":"mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386"}
+[  26.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_f
+[  26.5 s] [consola] mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  26.6 s] [consola] entrada: escondida
+[  27.8 s] [consola] mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  31.3 s] {"passo":{"espera":5000}}
+[  31.7 s] {"passo":{"estado":"04a-abas-visiveis-camara-do-jogo"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim"}
+[  31.9 s] {"passo":{"tocarNome":"Encolher"},"tocou":[180,448]}
+[  31.9 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=19.17 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_esco
+[  31.9 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  32.1 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_f
+[  32.4 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_f
+[  36.9 s] {"passo":{"espera":5000}}
+[  37.6 s] {"passo":{"estado":"08a-abas-escondidas-camara-do-jogo"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=sim"}
+[  37.7 s] {"passo":{"tocarNome":"Entrar"},"tocou":[95,36]}
+[  38.0 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  38.0 s] [consola] mestre: abas_css Encolher=180,618 Voltar=180,36 Cartao=180,555
+[  38.3 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  40.7 s] {"passo":{"espera":3000}}
+[  41.1 s] {"passo":{"estado":"08d-abas-escondidas-camara-livre"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=«Espadachim de Bancada»(0.00,51.10) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=camara_livre assente=sim"}
+[  41.2 s] {"passo":{"tocarNome":"Voltar"},"tocou":[180,36]}
+[  41.3 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  41.3 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  41.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  45.2 s] {"passo":{"espera":4000}}
+[  45.3 s] {"passo":{"tocarNome":"Entrar"},"tocou":[95,36]}
+[  45.8 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  45.8 s] [consola] mestre: abas_css Encolher=180,618 Voltar=180,36 Cartao=180,555
+[  48.3 s] {"passo":{"espera":3000}}
+[  48.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=1 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_fal
+[  48.8 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=1/3 nomes_colados=1/3 nomes_escondidos=2 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  49.3 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nome
+[  49.4 s] {"passo":{"arrastar":[180,200,180,140,12]}}
+[  50.3 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nome
+[  52.9 s] {"passo":{"espera":3500}}
+[  53.1 s] {"passo":{"estado":"x1-cima"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=camara_livre assente=sim"}
+[  53.2 s] {"passo":{"tocarNome":"Voltar"},"tocou":[180,36]}
+[  53.2 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_no
+[  53.2 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  53.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  57.2 s] {"passo":{"espera":4000}}
+[  57.3 s] {"passo":{"tocarNome":"Entrar"},"tocou":[95,36]}
+[  57.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  57.5 s] [consola] mestre: abas_css Encolher=180,618 Voltar=180,36 Cartao=180,555
+[  57.8 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  60.3 s] {"passo":{"espera":3000}}
+[  60.4 s] [consola] mestre: ecra retrato texto_min_css=14.05 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=1 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  60.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  60.9 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  61.2 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_fal
+[  61.4 s] {"passo":{"arrastar":[180,200,180,260,12]}}
+[  61.5 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nome
+[  62.5 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nome
+[  64.9 s] {"passo":{"espera":3500}}
+[  65.4 s] {"passo":{"estado":"x2-baixo"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=camara_livre assente=sim"}
+[  65.5 s] {"passo":{"tocarNome":"Voltar"},"tocou":[180,36]}
+[  65.5 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_no
+[  65.5 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  66.0 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  69.5 s] {"passo":{"espera":4000}}
+[  69.6 s] {"passo":{"tocarNome":"Entrar"},"tocou":[95,36]}
+[  69.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  69.7 s] [consola] mestre: abas_css Encolher=180,618 Voltar=180,36 Cartao=180,555
+[  70.1 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  72.6 s] {"passo":{"espera":3000}}
+[  72.7 s] [consola] mestre: ecra retrato texto_min_css=13.87 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=1 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  72.9 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=1/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=1 aviso_nomes=sim glifos_em_falta
+[  73.2 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=2 aviso_nome
+[  73.4 s] {"passo":{"arrastar":[180,200,120,200,12]}}
+[  74.5 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=2 aviso_nome
+[  76.9 s] {"passo":{"espera":3500}}
+[  77.4 s] {"passo":{"estado":"x3-esq"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=2 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=camara_livre assente=sim"}
+[  77.5 s] {"passo":{"tocarNome":"Voltar"},"tocou":[180,36]}
+[  77.6 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=2 aviso_no
+[  77.6 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  78.0 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  81.5 s] {"passo":{"espera":4000}}
+[  81.6 s] {"passo":{"tocarNome":"Entrar"},"tocou":[95,36]}
+[  82.1 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  82.1 s] [consola] mestre: abas_css Encolher=180,618 Voltar=180,36 Cartao=180,555
+[  84.6 s] {"passo":{"espera":3000}}
+[  84.8 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  85.1 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=2.04 (nome 3D «Espadachim de Bancada») nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=0 nomes_fora=1 
+[  85.4 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=0 nomes_fora=1 aviso_nomes=sim glifos_em_fal
+[  85.6 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=1/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=2 aviso_nomes=sim glifos_em_falta
+[  85.8 s] {"passo":{"arrastar":[180,200,240,200,12]}}
+[  86.6 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=1/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=2 aviso_nomes=sim glifos_em_falta
+[  89.3 s] {"passo":{"espera":3500}}
+[  89.7 s] {"passo":{"estado":"x4-dir"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=1/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=2 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(44.62,0.00) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=camara_livre assente=sim"}
+[  89.8 s] {"passo":{"tocarNome":"Voltar"},"tocou":[180,36]}
+[  89.9 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  89.9 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  90.3 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  93.8 s] {"passo":{"espera":4000}}
+[  93.9 s] {"passo":{"tocarNome":"Entrar"},"tocou":[95,36]}
+[  93.9 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=1.11 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=2 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondi
+[  93.9 s] [consola] mestre: abas_css Encolher=180,618 Voltar=180,36 Cartao=180,555
+[  94.4 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=1/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  96.9 s] {"passo":{"espera":3000}}
+[  97.2 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=2/3 nomes_colados=0/3 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta
+[  97.4 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nome
+[  98.0 s] {"passo":{"arrastar":[180,150,180,300,15]}}
+[  99.0 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nome
+[ 101.5 s] {"passo":{"espera":3500}}
+[ 101.7 s] {"passo":{"estado":"x5-baixo2"},"estado":{"focado":"CANVAS#canvas","teclado_abre":false,"valor_len":null,"janela":[360,640]},"medida":"mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=0 nomes_fora=3 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=camara_livre assente=sim"}

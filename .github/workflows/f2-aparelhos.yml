@@ -175,13 +175,29 @@ jobs:
               // retrato, tabuleiro de 159 px CSS, e a pinça feita lá), onde cada descolado vem com o desvio medido; as contas
               // fecham sempre.
               const CEDENCIA_COLADOS = ["retrato: «Escolher outra» aberto", "retrato: cartão de desgraça", "retrato: pinça com o cartão de desgraça"];
+              // FU-1 VOLTA 5 (30/11/2026): (FU-1) a câmara livre COM nomes à vista (entrar com as abas escondidas, o estado
+              // da foto 08d) — paisagem: ≥ 2 à vista, todos colados; retrato: ≥ 2 à vista, ≥ 1 colado, cada descolado só a
+              // descer (dx = 0, dy > 0: para baixo da fila «1× 2× 4×», a cedência). (FU-2) cada descolado e cada escondido
+              // com o id da sua figura, sem repetir, e cada id é de uma figura da mesa (`figuras` do relatório).
+              const LIVRE_COM_NOMES = { paisagem: { vistosMin: 2, coladosMin: 2, soParaBaixo: false }, retrato: { vistosMin: 2, coladosMin: 1, soParaBaixo: true } };
+              const ONDE_LIVRE = "câmara livre (abas escondidas)";
+              const daMesa = m && m.figuras;
+              if (m && !(daMesa && Object.keys(daMesa).length >= 3)) doMestre.push("sem os ids das figuras da mesa no relatório (figuras)");
               const confereNomes = (g, o, e, onde) => {
                 if (e.assente !== "sim") doMestre.push(g + ", " + o + ": a medida não é a do ecrã assente (assente=" + e.assente + ")");
-                const v = e.vistos || [], c = e.colados || [], d = e.descolados;
+                const v = e.vistos || [], c = e.colados || [], d = e.descolados, ei = e.escondidosIds;
+                const livre = onde === ONDE_LIVRE ? LIVRE_COM_NOMES[g] : null;
                 if (!Array.isArray(d)) doMestre.push(g + ", " + o + ": sem descolados na consola");
                 else {
                   if (!(c[0] + d.length === v[0] && d.every((x) => Number.isFinite(x.dx) && Number.isFinite(x.dy)))) doMestre.push(g + ", " + o + ": nomes à vista sem conta de colados/descolados " + JSON.stringify([c, d.length, v]));
-                  if (!CEDENCIA_COLADOS.includes(onde) && c[0] !== v[0]) doMestre.push(g + ", " + o + ": nomes descolados das figuras " + JSON.stringify(d));
+                  if (!CEDENCIA_COLADOS.includes(onde) && !(livre && livre.soParaBaixo) && c[0] !== v[0]) doMestre.push(g + ", " + o + ": nomes descolados das figuras " + JSON.stringify(d));
+                  if (livre && livre.soParaBaixo && !d.every((x) => x.dx === 0 && x.dy > 0)) doMestre.push(g + ", " + o + ": descolado que não só desce " + JSON.stringify(d));
+                }
+                if (livre && !(v[0] >= livre.vistosMin && c[0] >= livre.coladosMin)) doMestre.push(g + ", " + o + ": câmara livre com " + v[0] + " nomes à vista e " + c[0] + " colados (mínimos " + livre.vistosMin + " e " + livre.coladosMin + ")");
+                if (!Array.isArray(ei)) doMestre.push(g + ", " + o + ": sem os escondidos com id na consola");
+                else {
+                  const ids = [...(Array.isArray(d) ? d : []), ...ei].map((x) => x.id);
+                  if (!(ei.length === e.escondidos && ids.every((x) => typeof x === "string" && x !== "" && daMesa && x in daMesa) && new Set(ids).size === ids.length)) doMestre.push(g + ", " + o + ": descolados/escondidos sem o id da figura " + JSON.stringify([ids, e.escondidos]));
                 }
               };
               const confereEstado = (g, o, e) => {
@@ -230,7 +246,7 @@ jobs:
                 // R5 (FU-1 volta 2): todas as abas e estados que o navegador alcança (6 abas, abas escondidas, voltar,
                 // câmara livre, voltar), cada um com fora 0, sem nomes sobre caixas, sem glifos em falta e sem nomes
                 // escondidos em silêncio; nas abas escondidas, todos os nomes à vista
-                const precisos = ["aba Agir", "aba Mesa", "aba Ambiente", "aba Registo", "aba Sala", "aba Figuras", "abas escondidas (câmara do jogo)", "abas visíveis outra vez", "câmara livre", "de volta à câmara do jogo"];
+                const precisos = ["aba Agir", "aba Mesa", "aba Ambiente", "aba Registo", "aba Sala", "aba Figuras", "abas escondidas (câmara do jogo)", ONDE_LIVRE, "de volta às abas escondidas", "abas visíveis outra vez", "câmara livre", "de volta à câmara do jogo"];
                 const est = x.estados || [];
                 for (const o of precisos) if (!est.find((y) => y.onde === o)) doMestre.push(g + ": sem a medida de «" + o + "»");
                 // FU-1 VOLTA 3 (F5/R5): o critério em TODOS os estados medidos (não só nos de cima), com os totais
@@ -238,6 +254,8 @@ jobs:
                 const esc = est.find((y) => y.onde === "abas escondidas (câmara do jogo)");
                 if (esc && !(esc.vistos && esc.vistos[0] === esc.vistos[1] && esc.vistos[1] > 0)) doMestre.push(g + ", abas escondidas: nomes à vista " + JSON.stringify(esc.vistos));
                 console.log(g + ": letra " + x.textoMinCss + " / toque " + x.toqueMinCss + " px CSS, folha " + JSON.stringify(f) + ", " + est.length + " estados medidos");
+                // FU-1 VOLTA 5: quantos nomes à vista e colados em cada estado (o «colados = à vista» com 0 à vista não prova nada)
+                console.log(g + ": à vista/colados por estado — ao entrar " + (x.vistos || []).join("/") + " " + (x.colados || [])[0] + "; " + est.map((y) => y.onde + " " + (y.vistos || []).join("/") + " " + (y.colados || [])[0] + (y.descolados && y.descolados.length ? " desc " + JSON.stringify(y.descolados) : "")).join("; "));
               };
               confere("retrato", m, true);
               confere("paisagem", m.paisagem, false);
@@ -260,7 +278,7 @@ jobs:
               const pin = ce.find((y) => y.onde === "retrato: pinça com o cartão de desgraça");
               if (pin && !(pin.pinca && pin.pinca.amostrasAMeio > 0)) doMestre.push("pinça: sem medidas a meio da pinça " + JSON.stringify(pin.pinca));
               else if (pin) console.log("pinça: " + pin.pinca.amostrasAMeio + " medidas a meio (dedos afastados), maior fora a meio " + pin.pinca.maiorForaAMeio + " px CSS, no rasto " + pin.pinca.maiorForaNoRasto + "; assente: fora " + pin.foraCss + ", colados " + JSON.stringify(pin.colados) + ", descolados " + JSON.stringify(pin.descolados));
-              console.log("cartões: " + ce.length + " estados medidos (" + ce.map((y) => y.onde + " [" + y.cartao + "/" + y.escolha + "]").join(", ") + ")");
+              console.log("cartões: " + ce.length + " estados medidos (" + ce.map((y) => y.onde + " [" + y.cartao + "/" + y.escolha + "] à vista " + (y.vistos || []).join("/") + " colados " + (y.colados || [])[0] + (y.descolados && y.descolados.length ? " desc " + JSON.stringify(y.descolados) : "")).join(", ") + ")");
             }
             if (doMestre.length) { console.error("FALHA:", doMestre.join(" | ")); process.exit(1); }
             console.log("ok: o Mestre entrou pelo PIN por toque —", m.vista, "|", m.ecra);
