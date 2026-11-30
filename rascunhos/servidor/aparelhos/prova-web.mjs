@@ -190,10 +190,26 @@ try {
     const ABAS = ['Agir', 'Mesa', 'Ambiente', 'Registo', 'Sala', 'Figuras'];
     // ORDEM PAISAGEM (29/11/2026): a mesma bateria nas duas geometrias — retrato (360×640) e paisagem (640×360, o
     // celular deitado). `geo` é a palavra que o ecrã imprime («mestre: ecra retrato …» / «mestre: ecra paisagem …»);
-    // `fotos` dá o nome das capturas. `esperaMs`: quanto esperar, depois da 1.ª medida, pelo ecrã assente da entrada.
+    // `fotos` dá o nome das capturas. `esperaMs` > 0: à entrada, espera-se pelo ecrã assente (ao rodar o aparelho).
     const bateria = async (geo, desde, fotos, esperaMs) => {
       const G = geo === 'retrato' ? 'Mestre em retrato' : 'Mestre em paisagem';
       const reGeo = (resto) => new RegExp(`^mestre: ecra ${geo} ${resto}`);
+      // ORDEM PAISAGEM (29/11/2026): «o ecrã assente» deixa de ser uma espera fixa (3,5 s: no SwiftShader do CI a
+      // câmara ainda reenquadrava às vezes — 0a3e846: «abas escondidas» 19,76 px fora e 2/3 nomes, a mesma transitória
+      // que a volta 2 viu). O ecrã reimprime a medida a cada segundo SE mudar: assente = nenhuma medida nova desta
+      // geometria há ASSENTE_MS, ao fim de pelo menos MIN_MS; tecto TECTO_MS (depois, lê-se a última, como antes).
+      const ASSENTE_MS = 2500, MIN_MS = 3500, TECTO_MS = 15000;
+      const assente = async (desdeIdx, re) => {
+        const t0 = Date.now();
+        for (;;) {
+          await new Promise((r) => setTimeout(r, 250));
+          const linhas = p.consola.slice(desdeIdx).filter((x) => re.test(x.texto));
+          const ultima = linhas.length ? linhas[linhas.length - 1].t : t0;
+          const agora = Date.now();
+          if (agora - t0 >= MIN_MS && agora - ultima >= ASSENTE_MS) return agora - t0;
+          if (agora - t0 >= TECTO_MS) return agora - t0;
+        }
+      };
       // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
       // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
       const criterio = (onde, m, todos) => {
@@ -212,14 +228,15 @@ try {
           conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `${G}, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);
         }
       };
-      // A entrada: a 1.ª medida desta geometria e, `esperaMs` depois, a última — o critério é o ecrã assente (ao rodar,
+      // A entrada: a 1.ª medida desta geometria e, com o ecrã assente, a última — o critério é o ecrã assente (ao rodar,
       // a câmara reenquadra as figuras); a 1.ª fica no relatório (`transitoria`).
       const primeira = await p.esperarConsola(reGeo(''), 30000, desde);
-      if (esperaMs > 0) await new Promise((r) => setTimeout(r, esperaMs));
+      const esperouEntrada = esperaMs > 0 ? await assente(desde, reGeo('')) : 0;
       const daGeo = p.consola.slice(desde).filter((x) => reGeo('').test(x.texto));
       const ecra = daGeo.length ? daGeo[daGeo.length - 1] : primeira;
       const m0 = ler(ecra.texto);
       if (ecra !== primeira) m0.transitoria = primeira.texto;
+      m0.esperouMs = esperouEntrada;
       const res = { ...m0, nNomes: m0.vistos[0], nTotal: m0.vistos[1], estados: [] };
       // FU-8: os limiares exactos — letra ≥ 13,00 e toque ≥ 44,00 px CSS (a consola dá 2 casas). Retrato: a folha
       // ≥ 95 % de 360 (342 px CSS) é o critério declarado. Paisagem: a folha à direita, a toda a altura (360 px CSS),
@@ -248,13 +265,14 @@ try {
         const primeiraM = await p.esperarConsola(reMedida, 15000, d);
         // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
         // figuras: no SwiftShader do CI viu-se 2/3 nomes e 19,72 px fora num quadro e 3/3 / 0,00 três segundos depois).
-        // O critério é o ecrã assente: espera-se 3,5 s (o ecrã reimprime a medida a cada segundo se mudar) e lê-se a
-        // última medida deste estado. A transitória fica no relatório (`transitoria`).
-        await new Promise((r) => setTimeout(r, 3500));
+        // O critério é o ecrã assente (`assente`, acima: nenhuma medida nova há 2,5 s, mínimo 3,5 s) e lê-se a última
+        // medida deste estado. A transitória fica no relatório (`transitoria`), e a espera em `esperouMs`.
+        const esperou = await assente(d, reGeo(''));
         const doEstado = p.consola.slice(d).filter((x) => reMedida.test(x.texto));
         const medida = doEstado.length ? doEstado[doEstado.length - 1] : primeiraM;
         const m = ler(medida.texto);
         if (medida !== primeiraM) m.transitoria = primeiraM.texto;
+        m.esperouMs = esperou;
         res.estados.push({ onde, ...m });
         criterio(onde, m, todos);
         await new Promise((r) => setTimeout(r, 1200));

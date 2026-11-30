@@ -119,4 +119,38 @@ medir_painel_config «0 falha(s)», abrir_clareira 22/22, servidor **459/459**.
 `-mutado-p1` (`b71860cf…`), `-mutado-p2` (`ae6ab90b…`), e dois intermédios que nenhuma prova final cita:
 `-intermedio-a5ebeebb` (o da 1.ª corrida, com a caixa a tapar) e `-intermedio-3b562f53` (antes da cura do intermitente).
 
-## Passo 3 — re-prova no navegador (a seguir)
+**Retoque da guarda web depois do CI de `0a3e846`.** Esse CI chumbou no **retrato** (código do passo 1, guarda ainda
+antiga) com «abas escondidas»: 19,76 px fora, 2/3 nomes, sem indicador. O mesmo código passou em `4b28fa1`. É a
+transitória do reenquadramento no SwiftShader lento do CI: a volta 2 viu «2/3 e 19,72 px» e pôs uma espera fixa de
+3,5 s. Agora a prova espera pelo **ecrã assente**: nenhuma medida nova da geometria durante 2,5 s, com um mínimo de
+3,5 s e um tecto de 15 s, e a espera fica no relatório (`esperouMs`). O critério não ganhou tolerância nenhuma. No PC,
+**sem `--gpu`** (SwiftShader, como o CI): **PROVA WEB OK**, passo do CI **exit 0**
+(`f2-guarda/prova-web-pc-swiftshader-assente.json`). As esperas foram de 3,6 a 4,9 s, e duas passaram dos 3,5 s
+antigos (abas escondidas 4,78 s, câmara livre 4,93 s).
+
+## Passo 3 — re-prova no navegador (feito)
+
+Export final (`7e781f3f…`), mesa de prova (`ferramentas/servir-mesa.mjs --combate`, porta 8592, 3 figuras),
+`ferramentas/roteiro-toque.mjs` com toque do CDP e `--gpu`. Agora lê «ecra retrato» ou «ecra paisagem», e cada foto tem
+no `roteiro.json` a medida da consola que valia nela (campo `medida`). As fotos são JPG convertidos das capturas PNG.
+Retrato 360×640 (`prova-final/mestre-retrato/`, repetida) e paisagem 640×360 (`prova-final/mestre-paisagem/`), os
+mesmos passos (`passos-mestre-retrato.json` / `passos-mestre-paisagem.json`):
+
+| Foto | Retrato: letra / toque · folha · nomes à vista / colados · indicador | Paisagem: letra / toque · folha · nomes à vista / colados · indicador |
+|---|---|---|
+| 04a abas visíveis, câmara do jogo | 14,01 / 44,00 · `[0,230,360,410]` · 3/3 / 3/3 · não | **13,99 / 44,00** · `[276,0,364,360]` · **3/3 / 3/3** · não |
+| 08a abas escondidas (folha encolhida) | 14,00 / 44,00 · `[0,400,360,240]` · 3/3 / 3/3 · não | **14,00 / 44,00** · `[336,0,304,360]` · **3/3 / 3/3** · não |
+| 08d abas escondidas, câmara livre | 14,00 / 44,00 · 2/3 / 1/3 · **sim** | 14,00 / 44,00 · 2/3 / 2/3 · **sim** |
+| 04b abas visíveis outra vez | 14,00 / 44,00 · 3/3 / 3/3 · não | 13,99 / 44,00 · 3/3 / 3/3 · não |
+| 04f abas visíveis, câmara livre | 14,43 / 44,00 · 0/3 / 0/3 · **sim** | 14,00 / 44,00 · 1/3 / 0/3 · **sim** |
+| 05/06/07/07b/07c/09 Sala, Mesa, Agir, Ambiente, Registo, Figuras | 14,00 / 44,00 · 3/3 / 3/3 | 14,00 / 44,00 · 3/3 / 3/3 |
+
+Em **todas** as fotos das duas geometrias: `fora_css=0.00`, `nomes_sobre_caixas=0` (o cruzamento nomes 3D × caixa da
+FU-1 continua desfeito nas duas orientações), `textos_sob_caixa=0`, `glifos_em_falta=0`, e nenhum nome fora da vista
+sem indicador. A prova web do passo 2 tem também as fotos da **rotação** retrato → paisagem no mesmo aparelho
+(`f2-guarda/final-web-09…12`).
+
+**Para a conferência (custo à vista):** em paisagem, com as abas à vista, a área da aba fica com cerca de 2 linhas: a
+faixa da caixa da ordem (~127 px CSS) e a coluna 1 ficam com o resto dos 360 px. A aba Sala mostra o «Terminar batalha»
+e rola para o resto (`05-aba-sala.jpg`). Com um cartão aberto, a coluna 1 rola por dentro. Esconder as abas devolve
+largura ao tabuleiro (276 → 336 px CSS). Só emulação (Chromium): o ensaio no celular real fica para depois.
