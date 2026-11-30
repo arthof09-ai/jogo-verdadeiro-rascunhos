@@ -1,0 +1,31 @@
+# FU-1 volta 4 (D-relato): os runs em falha dos commits da FU-1 volta 3 (49bd5df..e423d5c), pela API do GitHub em 30/11/2026
+# commit run workflow conclusão
+bb0c9dd (0 runs: foi no push do commit seguinte)
+9b33ebe 46363307297 Aparelhos (F2) success
+9b33ebe 46363307344 Sonda de privacidade success
+9b33ebe 46363307258 Testes dos rascunhos success
+ce64522 (0 runs: foi no push do commit seguinte)
+989436e 46365980101 Aparelhos (F2) failure
+989436e 46365979875 Testes dos rascunhos success
+989436e 46365979876 Sonda de privacidade success
+e6b8079 (0 runs: foi no push do commit seguinte)
+4f78345 46367396540 Sonda de privacidade success
+4f78345 46367396429 Testes dos rascunhos failure
+4f78345 46367396558 Aparelhos (F2) failure
+d6eb512 (0 runs: foi no push do commit seguinte)
+2252356 46368356493 Testes dos rascunhos success
+2252356 46368356475 Sonda de privacidade success
+2252356 46368356365 Aparelhos (F2) success
+e423d5c 46371703374 Sonda de privacidade success
+e423d5c 46371703225 Testes dos rascunhos success
+e423d5c 46371703223 Aparelhos (F2) success
+
+## 989436e run 46365980101 job 141672594609 — as linhas FALHA no log do job (o passo que chumba é o 2.º nome da linha; nos Aparelhos, a prova imprime a FALHA no 1.º passo e o passo do Mestre chumba)
+O export web no Chromium sem janela — «pronto», lobby, ROOM_SNAPSHOT e a medição V1.0 ::   FALHA Mestre, cartões: a fase dos cartões parou: Mestre em retrato: nem «VoltarEscolha» nem «TituloEscolha» (por onde se arrasta) à vista: mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335
+
+## 4f78345 run 46367396558 job 141676855846 — as linhas FALHA no log do job (o passo que chumba é o 2.º nome da linha; nos Aparelhos, a prova imprime a FALHA no 1.º passo e o passo do Mestre chumba)
+O export web no Chromium sem janela — «pronto», lobby, ROOM_SNAPSHOT e a medição V1.0 ::   FALHA Mestre, cartões: a fase dos cartões parou: Mestre em retrato: a consola não deu o centro de «VoltarEscolha»: mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335 TituloEscolha=176,561 ListaEscolha=180,595
+
+## 4f78345 run 46367396429 job 141676161177 — as linhas FALHA no log do job (o passo que chumba é o 2.º nome da linha; nos Aparelhos, a prova imprime a FALHA no 1.º passo e o passo do Mestre chumba)
+Ecrã do Mestre em retrato na web (F1 — 360×640 CSS, letra ≥ 13 px, toque ≥ 44 px) ::   FALHA R1: os 48 botões das listas que rolam deixam o dedo rolar a lista (a parar o toque: ["@Button@25", "@Button@26", "@Button@27", "@Button@28", "Procurar", "Guardar", "Comecar", "@Button@119", "@Button@120", "@Button@121", "@Button@35", "MontarEsquema", "@Button@37", "@Button@38", "Clima_limpo", "Clima_nublado", "Clima_chuva", "Clima_tempestade", "Clima_nevoeiro", "Clima_neve", "HoraMenos", "HoraMais", "Raios", "RaioAgora", "Exportar", "VoltarAteAqui", "@Button@58", "@Button@111", "@Button@112", 
+Ecrã do Mestre em retrato na web (F1 — 360×640 CSS, letra ≥ 13 px, toque ≥ 44 px) ::   FALHA paisagem, R1: os 52 botões das listas que rolam deixam o dedo rolar a lista (a parar o toque: ["Botao0", "Botao1", "Botao2", "Encolher", "@Button@25", "@Button@26", "@Button@27", "@Button@28", "Procurar", "Guardar", "Comecar", "@Button@119", "@Button@120", "@Button@121", "@Button@35", "MontarEsquema", "@Button@37", "@Button@38", "Clima_limpo", "Clima_nublado", "Clima_chuva", "Clima_tempestade", "Clima_nevoeiro", "Clima_neve", "HoraMenos", "HoraMais", "Raios", "RaioAgora", "Exportar", "VoltarAt

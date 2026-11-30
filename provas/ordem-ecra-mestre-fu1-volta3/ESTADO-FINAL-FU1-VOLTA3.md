@@ -15,7 +15,14 @@ SHA-256 `92454e02e4c7d1fce60ffd0749de17efa91d8e4a675d7850269cd8041d171c21`.
 Para mexer no código parei, a meio, as rondas da Parte A (o ciclo que aplica a m8 e a repõe). A ferramenta parou o
 shell de fora, mas o ciclo continuou vivo e continuou a mutar o `mestre.gd`. Por isso o commit `e6b8079` levou a m8
 (`pass` no lugar do `MOUSE_FILTER_PASS` do R1). O CI apanhou-o: «Testes dos rascunhos» de `4f78345` **failure**,
-731/733, só as duas verificações R1. Matei os dois ciclos, repus a linha em `d6eb512` e conferi que o `mestre.gd` só
+731/733, só as duas verificações R1. **ERRATA (FU-1 volta 4, 30/11/2026, D-relato):** o relato estava incompleto. No
+`4f78345` falharam **dois** workflows, não um: «Testes dos rascunhos» `46367396429` (o job `cliente`, as duas R1, 731/733)
+**e** «Aparelhos (F2)» `46367396558` (o job `web-chromium`: com a m8 a lista do «Escolher outra» não rola, e a guarda
+parou nos cartões em retrato, «a consola não deu o centro de «VoltarEscolha»»). Antes, no `989436e` (as listas de
+`ce64522`), falhou também o «Aparelhos (F2)» `46365980101`: a guarda parou nos cartões em retrato («nem «VoltarEscolha»
+nem «TituloEscolha» (por onde se arrasta) à vista»). Isso era a ferramenta e não o jogo, e foi corrigido no `e6b8079`,
+onde a guarda passou a rolar a lista pela parte dela que está à vista. Todos os runs dos commits desta volta, com as
+linhas FALHA de cada job em falha: `../ordem-ecra-mestre-fu1-volta4/ci/volta3-runs-em-falha.txt`. Matei os dois ciclos, repus a linha em `d6eb512` e conferi que o `mestre.gd` só
 difere de `49bd5df` no que escrevi. O export do código corrigido deu o **mesmo** `index.pck` byte a byte
 (`92454e02…`): o export, as fotos, o vídeo e a prova web em SwiftShader eram já do código certo, só o commit estava
 errado. As rondas foram todas repetidas em `2252356`. O `rondas.sh` passou a usar uma cópia única por processo, a
@@ -43,7 +50,9 @@ repor o ficheiro se for parado e a conferir, antes de cada ronda limpa, que o `m
 **As mutações no código final** (`mutacoes-no-codigo-final/`, cada uma reposta e conferida contra o commit): m10
 **732/733**, m11 **730/733**, m12 **729/733**, m13 **731/733**, m9 **733/733** (esta não devia chumbar: a correcção
 nova chega sem ela). Os números das tabelas abaixo (`parte-a/`, `parte-b/`) são os das primeiras corridas de cada uma,
-contra o código desse momento (665 e 731 verificações).
+contra o código desse momento (665 e 731 verificações). **ERRATA (FU-1 volta 4, D-m13):** a m13 não entra nesse
+parêntese. O log dela (`parte-b/mutacoes/m13-*`) dá **731 de 733**, porque correu já contra o código de 733
+verificações.
 
 ## Parte B — os outros follow-ups
 
@@ -81,7 +90,20 @@ medir_painel_config «0 falha(s)», abrir_clareira 22/22, servidor **459/459**. 
 
 ## CI (`arthof09-ai/jogo-verdadeiro-rascunhos`, `fable/integracao-50`)
 
-CI
+**ERRATA (FU-1 volta 4, 30/11/2026, D-ci):** esta secção ficou vazia, porque à hora do documento o CI de `e423d5c` não
+tinha acabado. Os runs, lidos pela API (lista inteira em `../ordem-ecra-mestre-fu1-volta4/ci/volta3-runs-em-falha.txt`):
+
+| Commit | Testes dos rascunhos | Aparelhos (F2) | Sonda de privacidade |
+|---|---|---|---|
+| `9b33ebe` (listas de `bb0c9dd`, Parte A) | `46363307258` success | `46363307297` success | `46363307344` success |
+| `989436e` (listas de `ce64522`, Parte B) | `46365979875` success | `46365980101` **failure** (a guarda parou nos cartões em retrato) | `46365979876` success |
+| `4f78345` (listas de `e6b8079`, com a m8) | `46367396429` **failure** (R1, 731/733) | `46367396558` **failure** (cartões em retrato) | `46367396540` success |
+| `2252356` (listas de `d6eb512`, o código final) | `46368356493` success | `46368356365` success | `46368356475` success |
+| `e423d5c` (provas) | `46371703225` success | `46371703223` success | `46371703374` success |
+
+Os commits `bb0c9dd`, `ce64522`, `e6b8079` e `d6eb512` têm 0 runs próprios: foram no mesmo push que as listas a
+seguir, e o CI corre na ponta do push. O código final `d6eb512` está coberto pelo `2252356`: a árvore só difere em
+`MANIFESTO-SHA256.txt` e `retoma-i0004/depois.txt`.
 
 ## Ensaio no celular real
 

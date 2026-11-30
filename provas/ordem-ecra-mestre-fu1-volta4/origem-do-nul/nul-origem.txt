@@ -1,0 +1,28 @@
+# FU-1 VOLTA 4 (follow-up 5, D-nul): a origem do aviso «Unicode parsing error… Unexpected NUL character».
+# saída de ferramentas/nul-origem.gd (godot 4.7.2 --headless, rascunhos/cliente), 30/11/2026:
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+1. JSON sem o escape: {"chave":"a-b"}
+2. JSON com o escape \u0000 (o que o servidor manda: seatId + U+0000 + id, sala.js chaveRecibo)
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+   a chave lida tem 22 caracteres; o 18.º é U+FFFD
+3. a fixture do servidor (mesa-mestre.json), lida como os testes a lêem
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+4. fim
+exit=0
+
+# A origem, lida no código (fable/integracao-50, 0e60aff):
+# - rascunhos/servidor/nucleo/sala.js l.164: const chaveRecibo = (seatId, id) => seatId + '\u0000' + id;  (a chave dos recibos)
+# - sala.js l.2126-2128 origemCartao(): a vista do Mestre leva, em cada cartão pendente (dados físicos à espera, falha
+#   crítica/desgraça), origem = {seatId, id, idCampo, chave} — a chave com o U+0000. O JSON.stringify do Node escreve-o
+#   como o escape \u0000; o JSON.parse_string do Godot descodifica-o, o String do Godot não guarda NUL e põe U+FFFD no
+#   lugar, com este aviso (o passo 2 acima).
+# - A fixture rascunhos/servidor/dados-exemplo/mesa-mestre.json tem uma única ocorrência do escape (cartoes[].origem.chave
+#   "sa8c5ee39b55a53b8\u0000fc-1"): é o aviso ao arranque das suites do Mestre (passo 3), antes de «a fixture do servidor
+#   lê-se».
+# - Na prova web (f2-guarda/final-*/consola-da-prova.txt): 4 avisos em cada modo, 2 logo depois de o ataque com dados
+#   físicos ficar AGUARDANDO_MESTRE (o cartão de dados chega) e 2 depois de o Mestre-bot confirmar os dados (o cartão de
+#   desgraça chega): as vistas com um cartão pendente.
+# Efeito: o cliente nunca lê origem.chave (grep em rascunhos/cliente, fora dos testes: nenhuma leitura de «origem» de um
+# cartão), por isso o U+FFFD no lugar do NUL não muda nada no ecrã nem nas medidas. Não se corrige nesta ordem: mexer na
+# chave dos recibos é mexer no servidor (o journal e o conferir-estado.js l.309 dependem dela), fora do ecrã do Mestre.
