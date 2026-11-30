@@ -2182,6 +2182,19 @@ func nomes_no_ecra() -> Array:
 	return r
 
 
+## FU-1 VOLTA 4 (30/11/2026, D-col): o desvio de um nome no ecrã, em px CSS — o `offset` do Label3D (px da letra, no
+## plano virado para a câmara) levado ao ecrã como em `NomesSemSobrepor.caixa_no_ecra`, e do viewport da arena ao ecrã
+## do Mestre como em `nomes_no_ecra`. x positivo: para a direita; y positivo: para baixo. {"nome", "dx", "dy"}.
+func _desvio_css(l: Label3D, cam: Camera3D, tr: Rect2, k: float) -> Dictionary:
+	var sv := _arena.get_viewport() as SubViewport
+	var esc := tr.size / Vector2(sv.size) if sv != null and sv.size.x > 0 and sv.size.y > 0 else Vector2.ONE
+	var p := cam.unproject_position(l.global_position)
+	var px_dir := cam.unproject_position(l.global_position + cam.global_basis.x).distance_to(p)
+	var px_cam_cima := cam.unproject_position(l.global_position + cam.global_basis.y).distance_to(p)
+	return {"nome": l.text, "dx": snappedf(l.offset.x * l.pixel_size * px_dir * esc.x * k, 0.01),
+		"dy": snappedf(-l.offset.y * l.pixel_size * px_cam_cima * esc.y * k, 0.01)}
+
+
 ## ORDEM PAISAGEM (29/11/2026): na web a caixa da ordem (compacta) fica na faixa do topo da folha: nenhum texto da
 ## folha à vista pode ficar debaixo dela (ao rodar o celular, a faixa ficava mais baixa do que a caixa e a caixa tapava
 ## o «Nada por decidir.» — a foto web-09 da prova web; a medida não o via). Conta os textos (os glifos, cortados pela
@@ -2223,7 +2236,7 @@ func medir_ecra() -> Dictionary:
 		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
 		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
 		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": "", "aviso_sobre": "",
-		"aviso_sitio_sobre": "", "aviso_sitio": []}
+		"aviso_sitio_sobre": "", "aviso_sitio": [], "nomes_desvio": []}
 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
 	_medir_no(self, k, r, get_viewport_rect(), false)
 	_textos_sob_caixa(r)
@@ -2280,6 +2293,10 @@ func medir_ecra() -> Dictionary:
 				r["n_nomes_colados"] += 1
 			else:
 				r["nomes_descolados"].append(l.text)
+				# FU-1 VOLTA 4 (30/11/2026, D-col): o desvio do nome descolado, medido — o `offset` do Label3D (o
+				# empurrão do arranjo: para dentro pelos lados, ou para baixo de uma caixa) em px CSS no ecrã; x para a
+				# direita, y para baixo. A subida por cima do nome da figura da frente não é desvio (é o arranjo de sempre).
+				r["nomes_desvio"].append(_desvio_css(l, cam, tr, k))
 		elif l.has_meta(NomesSemSobrepor.META_OCULTO):
 			r["nomes_escondidos"].append(l.text)
 		else:
@@ -2492,6 +2509,12 @@ func _imprimir_medida() -> void:
 		(m["nomes_escondidos"] as Array).size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size(), m["textos_sob_caixa"]]
 	# FU-1 VOLTA 3 (F2/F5): o controlo que o indicador cobre («nenhum» ou o nome entre «»), o cartão aberto (o tipo, ou
 	# «nenhum») e a lista do «Escolher outra» (aberta/fechada): a prova web mede os cartões e o «Escolher outra».
+	# FU-1 VOLTA 4 (D-col): cada nome à vista que não está colado à sua figura, com o desvio medido em px CSS
+	# («nenhum», ou «nome»(dx,dy) seguidos; x para a direita, y para baixo) — a prova web e o CI lêem-no.
+	var desc := ""
+	for dv in m["nomes_desvio"]:
+		desc += "«%s»(%.2f,%.2f)" % [dv["nome"], dv["dx"], dv["dy"]]
+	linha += " descolados=%s" % ("nenhum" if desc == "" else desc)
 	linha += " aviso_sobre=%s" % ("nenhum" if str(m["aviso_sobre"]) == "" else "«%s»" % m["aviso_sobre"])
 	# PAISAGEM VOLTA 2 (F1): o controlo que o SÍTIO do indicador cobre, à vista ou não («nenhum» ou o nome entre «»).
 	linha += " aviso_sitio_sobre=%s" % ("nenhum" if str(m["aviso_sitio_sobre"]) == "" else "«%s»" % m["aviso_sitio_sobre"])

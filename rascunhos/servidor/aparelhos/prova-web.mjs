@@ -194,6 +194,11 @@ try {
         // nomes escondidos o `aviso_sobre` dava «nenhum» sem provar nada).
         avisoSitioSobre: (/ aviso_sitio_sobre=(nenhum|«[^»]*»)/.exec(texto) || [])[1] || null,
         cartao: (/ cartao=(\S+)/.exec(texto) || [])[1] || null, escolha: (/ escolha=(\S+)/.exec(texto) || [])[1] || null,
+        // FU-1 VOLTA 4 (D-col): cada nome à vista descolado da sua figura, com o desvio medido em px CSS (x para a
+        // direita, y para baixo). null: a consola não deu o campo (fail-closed no critério).
+        descolados: ((d) => (d == null ? null : d === 'nenhum' ? []
+          : [...d.matchAll(/«([^»]*)»\((-?[\d.]+),(-?[\d.]+)\)/g)].map((x) => ({ nome: x[1], dx: Number(x[2]), dy: Number(x[3]) }))))(
+          (/ descolados=(nenhum|(?:«[^»]*»\(-?[\d.]+,-?[\d.]+\))+)/.exec(texto) || [])[1]),
       };
     };
     const tocarEm = async (x, y) => {
@@ -206,6 +211,12 @@ try {
     // celular deitado). `geo` é a palavra que o ecrã imprime («mestre: ecra retrato …» / «mestre: ecra paisagem …»).
     // FU-1 VOLTA 3 (30/11/2026): as ferramentas de cada geometria (esperar o ecrã assente, o critério, tocar num centro
     // que o ecrã imprime) saem da bateria para a fase dos cartões (abaixo) as usar também.
+    // FU-1 VOLTA 4 (30/11/2026, D-col): a CEDÊNCIA DECLARADA dos nomes colados. Em todos os estados medidos aqui, cada
+    // nome à vista tem de estar colado à sua figura — menos nestes três: em retrato com um cartão aberto o tabuleiro
+    // fica com 159 px CSS de altura, os 4 nomes empilhados por cima das figuras não cabem entre elas e o «Entrar na
+    // câmera livre», e um deles é empurrado (o desvio vem medido na consola e fica no relatório). Nunca em silêncio:
+    // as contas fecham e cada desvio vem na medida. O ESTADO-FINAL da FU-1 volta 4 di-lo e dá os desvios.
+    const CEDENCIA_COLADOS = new Set(['retrato: «Escolher outra» aberto', 'retrato: cartão de desgraça', 'retrato: pinça com o cartão de desgraça']);
     const ferramentas = (geo, desde) => {
       const G = geo === 'retrato' ? 'Mestre em retrato' : 'Mestre em paisagem';
       const reGeo = (resto) => new RegExp(`^mestre: ecra ${geo} ${resto}`);
@@ -233,11 +244,22 @@ try {
       const rasto = (linhas, t0) => linhas.map((x) => {
         const m = ler(x.texto);
         return { s: Number(((x.t - t0) / 1000).toFixed(2)), foraCss: m.foraCss, vistos: m.vistos, colados: m.colados,
-          escondidos: m.escondidos, foraNomes: m.foraNomes, assente: m.assente, estado: m.estado, cartao: m.cartao };
+          escondidos: m.escondidos, foraNomes: m.foraNomes, assente: m.assente, estado: m.estado, cartao: m.cartao, descolados: m.descolados };
       });
       // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
       // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
       const criterio = (onde, m, todos) => {
+        // FU-1 VOLTA 4 (D-ci, follow-up 3): a medida que vale é a do ecrã ASSENTE — sem isto a guarda passava uma medida
+        // a meio do reenquadramento se ela cumprisse o resto.
+        conferir(m.assente === 'sim', `${G}, ${onde}: a medida é a do ecrã assente (assente=${m.assente})`);
+        // FU-1 VOLTA 4 (D-col, follow-up 1): cada nome à vista está colado à sua figura, menos nos estados da cedência
+        // declarada (CEDENCIA_COLADOS); lá, cada nome descolado vem com o desvio medido e as contas fecham.
+        const dsc = m.descolados;
+        conferir(Array.isArray(dsc) && m.colados[0] + dsc.length === m.vistos[0] && dsc.every((x) => Number.isFinite(x.dx) && Number.isFinite(x.dy)),
+          `${G}, ${onde}: cada nome à vista colado à figura ou com o desvio medido (${m.colados[0]} colados + ${dsc ? dsc.length : '?'} descolados = ${m.vistos[0]} à vista)`);
+        if (!CEDENCIA_COLADOS.has(onde)) {
+          conferir(m.colados[0] === m.vistos[0], `${G}, ${onde}: nenhum nome à vista descolado da sua figura (${m.colados[0]} colados de ${m.vistos[0]} à vista; ${JSON.stringify(dsc)})`);
+        }
         conferir(m.textoMinCss >= 13 && m.toqueMinCss >= 44, `${G}, ${onde}: letra ≥ 13 e toque ≥ 44 px CSS (${m.textoMinCss} / ${m.toqueMinCss})`);
         conferir(m.foraCss === 0, `${G}, ${onde}: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${m.foraCss} px CSS fora)`);
         conferir(m.nomesSobreCaixas === 0, `${G}, ${onde}: nenhum nome de figura cruza uma caixa (${m.nomesSobreCaixas})`);
@@ -323,6 +345,39 @@ try {
         // no relatório (`transitoria`, o rasto) e a espera em `esperouMs`.
         return f.medirDepois(d, reMedida, onde, todos, foto);
       };
+      // FU-1 VOLTA 4 (D-pinca, follow-up 2): a PINÇA na guarda — dois dedos na horizontal no meio do tabuleiro, a
+      // afastar (de D0 a D1 px CSS: o zoom por omissão 1,5 × 110/60 = 2,75, abaixo do tecto 3,0 da câmara — se batesse
+      // no tecto, ao aproximar o zoom não voltava ao de antes) e, sem levantar os dedos, a aproximar de volta a D0. Pára-se ESPERA_MS com os dedos afastados: o ecrã imprime a medida a meio
+      // da pinça (o caso `fora_css=6.11` da volta 2). O rasto guarda tudo até ao ecrã assente, e o maior `fora` a meio.
+      f.pinca = async (reMedida, onde, todos, foto) => {
+        const ult = p.consola.slice(desde).filter((x) => reGeo('').test(x.texto));
+        const tab = (/ tabuleiro=\[(\d+), (\d+), (\d+), (\d+)\]/.exec(ult.length ? ult[ult.length - 1].texto : '') || []).slice(1).map(Number);
+        if (tab.length !== 4) throw new Error(`${G}: a consola não deu o tabuleiro para a pinça`);
+        const cx = tab[0] + tab[2] / 2, cy = tab[1] + tab[3] / 2, D0 = 60, D1 = 110, PASSOS = 15, ESPERA_MS = 2500;
+        const pts = (dd) => [{ x: cx - dd / 2, y: cy, id: 0 }, { x: cx + dd / 2, y: cy, id: 1 }];
+        const d = p.consola.length;
+        await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pts(D0) });
+        for (let i = 1; i <= PASSOS; i++) {
+          await new Promise((r) => setTimeout(r, 40));
+          await p.enviar('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pts(D0 + ((D1 - D0) * i) / PASSOS) });
+        }
+        await new Promise((r) => setTimeout(r, ESPERA_MS));
+        const aMeio = p.consola.length;
+        for (let i = PASSOS - 1; i >= 0; i--) {
+          await new Promise((r) => setTimeout(r, 40));
+          await p.enviar('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pts(D0 + ((D1 - D0) * i) / PASSOS) });
+        }
+        await new Promise((r) => setTimeout(r, 40));
+        await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        const m = await f.medirDepois(d, reMedida, onde, todos, foto);
+        const meio = p.consola.slice(d, aMeio).filter((x) => reGeo('').test(x.texto)).map((x) => ler(x.texto));
+        const reg = f.estados[f.estados.length - 1];
+        reg.pinca = m.pinca = { centro: [cx, cy], de: D0, ate: D1, passos: PASSOS, esperaMs: ESPERA_MS, amostrasAMeio: meio.length,
+          maiorForaAMeio: meio.length ? Math.max(...meio.map((x) => x.foraCss)) : null,
+          maiorForaNoRasto: (m.transitoria || []).length ? Math.max(...m.transitoria.map((x) => x.foraCss)) : null };
+        conferir(meio.length > 0, `${G}, ${onde}: o ecrã mediu-se a meio da pinça, com os dedos afastados (${meio.length} medidas)`);
+        return m;
+      };
       return f;
     };
     const bateria = async (geo, desde, fotos) => {
@@ -401,7 +456,7 @@ try {
       lobo.figuraId = [...mestre.criaturas].at(-1);
       cartoes.lobo = lobo;
       // A figura nova muda os nomes (4 na cena): espera-se pelo ecrã assente com o total novo antes do cartão.
-      await fp.medirDepois(d, fp.reGeo('.* nomes_vistos=\\d+/4 .*cartao=nenhum'), 'com o Lobo posto (sem cartão)', false, null);
+      await fp.medirDepois(d, fp.reGeo('.* nomes_vistos=\\d+/4 .*cartao=nenhum'), 'com o Lobo posto (sem cartão)', true, null);
       const arq = new BotJogadora({ url: `ws://127.0.0.1:${porta}/ws`, nome: JOGADORAS[1].nome, senha: JOGADORAS[1].senha,
         rotulo: 'arqueira-cartoes', jogar: false });
       arq.ligar();
@@ -422,12 +477,12 @@ try {
       const r1 = await Promise.race([recibo, new Promise((r) => setTimeout(() => r({ estado: 'sem recibo em 10 s' }), 10000))]);
       cartoes.reciboAtaque = r1.estado ?? r1.motivo;
       conferir(r1.estado === 'AGUARDANDO_MESTRE', `Mestre, cartões: o ataque com dados físicos fica à espera do Mestre (${cartoes.reciboAtaque})`);
-      await fp.medirDepois(d, fp.reGeo('.* cartao=dados .*escolha=fechada'), 'cartão de dados', false, 'web-13-mestre-paisagem-cartao-dados.png');
+      await fp.medirDepois(d, fp.reGeo('.* cartao=dados .*escolha=fechada'), 'cartão de dados', true, 'web-13-mestre-paisagem-cartao-dados.png');
       d = p.consola.length;
       await mestre.comando('MASTER_CONFIRM_DICE', { intentId, aceitar: true });
-      await fp.medirDepois(d, fp.reGeo('.* cartao=desgraca .*escolha=fechada'), 'cartão de desgraça', false, 'web-14-mestre-paisagem-cartao-desgraca.png');
+      await fp.medirDepois(d, fp.reGeo('.* cartao=desgraca .*escolha=fechada'), 'cartão de desgraça', true, 'web-14-mestre-paisagem-cartao-desgraca.png');
       cartoes.rolouParaEscolher = await fp.rolarAte('Escolher');
-      await fp.tocarNome('Escolher', fp.reGeo('.* cartao=desgraca .*escolha=aberta'), '«Escolher outra» aberto', false, 'web-15-mestre-paisagem-escolher-outra.png');
+      await fp.tocarNome('Escolher', fp.reGeo('.* cartao=desgraca .*escolha=aberta'), '«Escolher outra» aberto', true, 'web-15-mestre-paisagem-escolher-outra.png');
       // O celular de volta ao retrato, com o cartão e a lista abertos.
       const desdeRetrato2 = p.consola.length;
       await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true,
@@ -438,8 +493,13 @@ try {
       // a pega é a parte à vista da própria lista (que rola): os botões dela deixam o dedo rolar (R1)
       cartoes.rolouParaVoltar = await fr.rolarAte('VoltarEscolha', 'ListaEscolha');
       await fr.tocarNome('VoltarEscolha', fr.reGeo('.* cartao=desgraca .*escolha=fechada'), 'retrato: cartão de desgraça', false, 'web-17-mestre-retrato-cartao-desgraca.png');
+      // FU-1 VOLTA 4 (D-pinca): a pinça é o ÚLTIMO gesto da guarda — o zoom e o sítio da câmara que ela deixa são os do
+      // Mestre (a 1.ª corrida com a pinça a meio da bateria: o zoom voltava a 1,5 só aproximadamente, e em paisagem o
+      // «afastar para os nomes», que só corre com o zoom por omissão, deixava de correr nos estados seguintes). Aqui, em
+      // retrato com o cartão de desgraça aberto e os nomes à vista; o estado depois dela tem o critério dos outros.
+      await fr.pinca(fr.reGeo('.* cartao=desgraca .*escolha=fechada'), 'retrato: pinça com o cartão de desgraça', false, 'web-18-mestre-retrato-pinca.png');
       const nomes = cartoes.estados.map((e) => e.onde);
-      conferir(nomes.length === 6, `Mestre, cartões: a guarda web mediu ${nomes.length} estados com cartão (${nomes.join(', ')})`);
+      conferir(nomes.length === 7, `Mestre, cartões: a guarda web mediu ${nomes.length} estados com cartão (${nomes.join(', ')})`);
       arq.parar();
     } catch (e) {
       conferir(false, 'Mestre, cartões: a fase dos cartões parou: ' + e.message);

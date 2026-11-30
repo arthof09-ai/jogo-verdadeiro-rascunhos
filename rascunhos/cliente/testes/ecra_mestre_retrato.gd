@@ -377,8 +377,9 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 		var mc: Dictionary = c.medir_ecra()
 		_medidas.append({"onde": "%s, com um cartão aberto: nomes" % estado, "vistos": mc["n_nomes"], "total": mc["n_nomes_total"],
 			"colados": mc["n_nomes_colados"], "escondidos": mc["nomes_escondidos"], "fora": mc["nomes_fora_do_tabuleiro"], "tabuleiro": mc["tabuleiro"]})
-		print("  MEDIDA %s, com um cartão aberto: tabuleiro %s, nomes à vista %d de %d, colados %d, escondidos %s (indicador %s)" % [
-			estado, mc["tabuleiro"], mc["n_nomes"], mc["n_nomes_total"], mc["n_nomes_colados"], mc["nomes_escondidos"], mc["aviso_nomes"]])
+		print("  MEDIDA %s, com um cartão aberto: tabuleiro %s, nomes à vista %d de %d, colados %d, escondidos %s (indicador %s), descolados %s" % [
+			estado, mc["tabuleiro"], mc["n_nomes"], mc["n_nomes_total"], mc["n_nomes_colados"], mc["nomes_escondidos"], mc["aviso_nomes"], _desvios(mc)])
+		_descolados_medidos(mc, "%s, com um cartão aberto" % estado)
 		c.cartao = {}
 		c._desenhar_cartao()
 		await _quadros(4)
@@ -460,8 +461,9 @@ const NOMES_FU1_V1 := {"abas visíveis, câmara livre": 0, "abas escondidas, câ
 func _nomes_todos(m: Dictionary, onde: String, por_omissao: bool) -> void:
 	var esc: Array = m["nomes_escondidos"]
 	var fora: Array = m["nomes_fora_do_tabuleiro"]
-	print("  NOMES %s: à vista %d de %d, colados %d, escondidos %s, figura fora da câmara %s, indicador %s" % [
-		onde, m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], esc, fora, "sim" if m["aviso_nomes"] else "não"])
+	print("  NOMES %s: à vista %d de %d, colados %d, escondidos %s, figura fora da câmara %s, indicador %s, descolados %s" % [
+		onde, m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], esc, fora, "sim" if m["aviso_nomes"] else "não", _desvios(m)])
+	_descolados_medidos(m, onde)
 	_ok(m["n_nomes_total"] >= 4, "%s: o total de nomes da cena conta-se (%d)" % [onde, m["n_nomes_total"]])
 	if NOMES_FU1_V1.has(onde):
 		_ok(m["n_nomes"] >= NOMES_FU1_V1[onde] and (esc.is_empty() or m["aviso_nomes"]),
@@ -474,6 +476,29 @@ func _nomes_todos(m: Dictionary, onde: String, por_omissao: bool) -> void:
 		_ok(m["n_nomes"] == m["n_nomes_total"], "%s: TODOS os nomes à vista — %d de %d" % [onde, m["n_nomes"], m["n_nomes_total"]])
 		_ok(m["n_nomes_colados"] == m["n_nomes_total"],
 			"%s: todos os nomes colados às suas figuras — %d de %d (desviados %s)" % [onde, m["n_nomes_colados"], m["n_nomes_total"], m["nomes_descolados"]])
+
+
+## FU-1 VOLTA 4 (30/11/2026, D-col): a cedência declarada — fora da câmara do jogo por omissão (zoom, 360°, panorama,
+## câmara livre, cartão aberto) um nome à vista pode estar DESCOLADO da figura (o arranjo empurra-o para dentro pela
+## borda, ou para baixo de uma caixa, em vez de o cortar ou esconder). Nunca em silêncio: cada nome à vista ou está
+## colado ou tem o desvio medido (px CSS, o `offset` do Label3D no ecrã), e as contas fecham. Por omissão continua a
+## exigir-se todos colados (`_nomes_todos`).
+func _descolados_medidos(m: Dictionary, onde: String) -> void:
+	var dv: Array = m["nomes_desvio"]
+	var medidos := true
+	for d in dv:
+		medidos = medidos and is_finite(float(d["dx"])) and is_finite(float(d["dy"])) and (absf(float(d["dx"])) > 0.0 or absf(float(d["dy"])) > 0.0)
+	_ok(m["n_nomes_colados"] + dv.size() == m["n_nomes"] and medidos,
+		"%s: cada nome à vista colado à figura ou com o desvio medido — %d colados + %d descolados = %d à vista (%s)" % [
+		onde, m["n_nomes_colados"], dv.size(), m["n_nomes"], _desvios(m)])
+	_medidas.append({"onde": "%s: desvios" % onde, "colados": m["n_nomes_colados"], "vistos": m["n_nomes"], "desvios": dv})
+
+
+func _desvios(m: Dictionary) -> String:
+	var t: Array = []
+	for d in m["nomes_desvio"]:
+		t.append("«%s» (%.2f, %.2f) px CSS" % [d["nome"], d["dx"], d["dy"]])
+	return "nenhum" if t.is_empty() else ", ".join(t)
 
 
 ## FU-1 volta 2: a câmara assenta (sem cabeça os quadros são muito curtos: a câmara suaviza por tempo, não por
