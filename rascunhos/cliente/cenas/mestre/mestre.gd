@@ -212,8 +212,8 @@ var _b_caixa: Button
 var _lista_escolha: VBoxContainer
 var _aviso_primeira: PanelContainer
 ## FU-1 volta 2 (29/11/2026): o indicador dos nomes de figuras escondidos por não caberem entre as caixas do ecrã (em
-## retrato na web). Nunca se esconde um nome em silêncio: com 1 ou mais escondidos, isto vê-se no canto de baixo do
-## tabuleiro e diz quantos.
+## retrato na web). Nunca se esconde um nome em silêncio: com 1 ou mais escondidos, isto vê-se no canto de cima, à
+## direita, do tabuleiro (ou no sítio livre mais perto dele, se ali houver um controlo: `_sitio_aviso_nomes`) e diz quantos.
 var _aviso_nomes: PanelContainer
 var _aviso_nomes_texto: Label
 ## FU-1 volta 2 (retoma): o indicador conta os nomes escondidos por uma caixa E os das figuras que a câmara não apanha.
@@ -1951,7 +1951,8 @@ func nomes_escondidos() -> Array:
 	return r
 
 
-## FU-1 volta 2: o indicador no canto de baixo, à esquerda, do tabuleiro — à vista enquanto houver nomes escondidos.
+## FU-1 volta 2: o indicador no canto de cima, à direita, do tabuleiro (o sítio é o de `_sitio_aviso_nomes`: o livre mais
+## perto desse canto, sem cobrir nenhum controlo) — à vista enquanto houver nomes escondidos.
 func _indicar_nomes_escondidos(tr: Rect2) -> void:
 	var n := nomes_escondidos().size()
 	var ver := web_css and n > 0
@@ -2221,7 +2222,8 @@ func medir_ecra() -> Dictionary:
 		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": "",
 		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
 		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
-		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": "", "aviso_sobre": ""}
+		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": "", "aviso_sobre": "",
+		"aviso_sitio_sobre": "", "aviso_sitio": []}
 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
 	_medir_no(self, k, r, get_viewport_rect(), false)
 	_textos_sob_caixa(r)
@@ -2289,6 +2291,16 @@ func medir_ecra() -> Dictionary:
 		for par in _controlos_do_tabuleiro():
 			if ga.intersects(par[1]):
 				r["aviso_sobre"] = str(par[0])
+				break
+	# PAISAGEM VOLTA 2 (F1, 30/11/2026): o SÍTIO do indicador (o que fica reservado para ele, à vista ou não) também não
+	# cobre nenhum controlo. Assim a guarda vale em todos os estados, mesmo nos que não têm nomes escondidos (antes, com
+	# o indicador apagado, `aviso_sobre` dava sempre «nenhum» e não provava nada sobre onde ele ia aparecer).
+	if web_css and _aviso_nomes != null:
+		var gs := _sitio_aviso_nomes(tr)
+		r["aviso_sitio"] = [snappedf(gs.position.x * k, 0.01), snappedf(gs.position.y * k, 0.01), snappedf(gs.size.x * k, 0.01), snappedf(gs.size.y * k, 0.01)]
+		for par in _controlos_do_tabuleiro():
+			if gs.intersects(par[1]):
+				r["aviso_sitio_sobre"] = str(par[0])
 				break
 	var fr := _folha.get_global_rect()
 	r["folha"] = [roundi(fr.position.x * k), roundi(fr.position.y * k), roundi(fr.size.x * k), roundi(fr.size.y * k)]
@@ -2481,6 +2493,8 @@ func _imprimir_medida() -> void:
 	# FU-1 VOLTA 3 (F2/F5): o controlo que o indicador cobre («nenhum» ou o nome entre «»), o cartão aberto (o tipo, ou
 	# «nenhum») e a lista do «Escolher outra» (aberta/fechada): a prova web mede os cartões e o «Escolher outra».
 	linha += " aviso_sobre=%s" % ("nenhum" if str(m["aviso_sobre"]) == "" else "«%s»" % m["aviso_sobre"])
+	# PAISAGEM VOLTA 2 (F1): o controlo que o SÍTIO do indicador cobre, à vista ou não («nenhum» ou o nome entre «»).
+	linha += " aviso_sitio_sobre=%s" % ("nenhum" if str(m["aviso_sitio_sobre"]) == "" else "«%s»" % m["aviso_sitio_sobre"])
 	linha += " cartao=%s" % (str(cartao.get("tipo", "?")) if not cartao.is_empty() else "nenhum")
 	linha += " escolha=%s" % ("aberta" if _escolha != null and _escolha.is_visible_in_tree() else "fechada")
 	# FU-2: com a aba à vista (as filas das abas só se medem quando se vêem) e, numa linha à parte, o centro de cada

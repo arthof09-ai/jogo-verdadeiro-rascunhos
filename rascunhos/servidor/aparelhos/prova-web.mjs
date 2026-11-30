@@ -190,6 +190,9 @@ try {
         assente: (/ assente=(\w+)/.exec(texto) || [])[1] || null,
         // FU-1 VOLTA 3: o controlo que o indicador cobre (F2), o cartão aberto e a lista do «Escolher outra» (F5).
         avisoSobre: (/ aviso_sobre=(nenhum|«[^»]*»)/.exec(texto) || [])[1] || null,
+        // PAISAGEM VOLTA 2 (F1): o controlo que o SÍTIO do indicador cobre — à vista ou não (sem ele, nos estados sem
+        // nomes escondidos o `aviso_sobre` dava «nenhum» sem provar nada).
+        avisoSitioSobre: (/ aviso_sitio_sobre=(nenhum|«[^»]*»)/.exec(texto) || [])[1] || null,
         cartao: (/ cartao=(\S+)/.exec(texto) || [])[1] || null, escolha: (/ escolha=(\S+)/.exec(texto) || [])[1] || null,
       };
     };
@@ -251,6 +254,8 @@ try {
           `${G}, ${onde}: as contas dos nomes fecham sobre o total (${m.vistos[0]} à vista + ${m.escondidos} escondidos + ${m.foraNomes} fora da câmara = ${m.vistos[1]})`);
         // FU-1 VOLTA 3 (F2): o indicador «+N nomes ocultos» nunca cobre um controlo do tabuleiro.
         conferir(m.avisoSobre === 'nenhum', `${G}, ${onde}: o indicador dos nomes ocultos não cobre nenhum controlo (${m.avisoSobre})`);
+        // PAISAGEM VOLTA 2 (F1, 30/11/2026): e o sítio dele, à vista ou não (fail-closed: sem o campo na consola, chumba).
+        conferir(m.avisoSitioSobre === 'nenhum', `${G}, ${onde}: o sítio do indicador dos nomes ocultos não cobre nenhum controlo (${m.avisoSitioSobre})`);
         if (todos) {
           conferir(m.vistos[1] > 0 && m.vistos[0] === m.vistos[1], `${G}, ${onde}: todos os nomes das figuras à vista (${m.vistos[0]} de ${m.vistos[1]})`);
           conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `${G}, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);

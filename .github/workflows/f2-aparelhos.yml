@@ -123,7 +123,7 @@ jobs:
   web-chromium:
     needs: exportar
     runs-on: ubuntu-latest
-    timeout-minutes: 30  # duas geometrias × espera pelo ecrã assente: um runner lento passou dos 15 (46354256793)
+    timeout-minutes: 45  # duas geometrias × espera pelo ecrã assente (46354256793 passou dos 15) + a fase dos cartões (FU-1 volta 3): 46368356365 levou 25 min 34 s; o tecto é do job, os critérios não mudam
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -181,6 +181,8 @@ jobs:
                 const v = e.vistos || [];
                 if (!(v[1] > 0 && v[0] + e.escondidos + e.foraNomes === v[1] && e.colados && e.colados[1] === v[1])) doMestre.push(g + ", " + o + ": as contas dos nomes não fecham sobre o total " + JSON.stringify([v, e.escondidos, e.foraNomes]));
                 if (e.avisoSobre !== "nenhum") doMestre.push(g + ", " + o + ": o indicador dos nomes cobre um controlo (" + e.avisoSobre + ")");
+                // PAISAGEM VOLTA 2 (F1): e o SÍTIO dele, à vista ou não (sem o campo, chumba)
+                if (e.avisoSitioSobre !== "nenhum") doMestre.push(g + ", " + o + ": o sítio do indicador dos nomes cobre um controlo (" + e.avisoSitioSobre + ")");
               };
               const confere = (g, x, retrato) => {
                 if (!x) { doMestre.push(g + ": sem a medida no relatório"); return; }
@@ -201,6 +203,7 @@ jobs:
                 if (!(x.colados && x.colados[0] === x.nTotal)) doMestre.push(g + ": nomes colados " + JSON.stringify(x.colados) + " de " + x.nTotal);
                 if (!(x.escondidos === 0)) doMestre.push(g + ": nomes escondidos: " + x.escondidos);
                 if (x.avisoSobre !== "nenhum") doMestre.push(g + ": o indicador dos nomes cobre um controlo (" + x.avisoSobre + ")");
+                if (x.avisoSitioSobre !== "nenhum") doMestre.push(g + ": o sítio do indicador dos nomes cobre um controlo (" + x.avisoSitioSobre + ")");
                 // R3: nenhuma letra sem glifo na letra do jogo
                 if (!(x.glifos === 0)) doMestre.push(g + ": glifos em falta: " + x.glifos);
                 // ORDEM PAISAGEM: a caixa da ordem não tapa nenhum texto da folha

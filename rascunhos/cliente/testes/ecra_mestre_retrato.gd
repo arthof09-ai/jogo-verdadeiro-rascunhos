@@ -107,6 +107,10 @@ func _criterio(c: Node, onde: String) -> void:
 	_ok(m["textos_sob_caixa"] == 0, "%s: a caixa da ordem não tapa nenhum texto da folha (%d: %s)" % [onde, m["textos_sob_caixa"], m["texto_sob_caixa"]])
 	# FU-1 VOLTA 3 (F2): o indicador «+N nomes ocultos» nunca cobre um controlo do tabuleiro (cobria o «+» na câmara livre).
 	_ok(str(m["aviso_sobre"]) == "", "%s: o indicador dos nomes ocultos não cobre nenhum controlo (%s; indicador %s)" % [onde, m["aviso_sobre"] if str(m["aviso_sobre"]) != "" else "nenhum", "à vista" if m["aviso_nomes"] else "apagado"])
+	# PAISAGEM VOLTA 2 (F1): o SÍTIO do indicador (reservado, à vista ou não) não cobre nenhum controlo — em todas as
+	# medidas, também nas que não têm nomes escondidos (aí o indicador está apagado e o `aviso_sobre` não prova nada).
+	_ok((m["aviso_sitio"] as Array).size() == 4 and str(m["aviso_sitio_sobre"]) == "",
+		"%s: o sítio do indicador dos nomes ocultos (%s px CSS) não cobre nenhum controlo (%s)" % [onde, m["aviso_sitio"], m["aviso_sitio_sobre"] if str(m["aviso_sitio_sobre"]) != "" else "nenhum"])
 	# FU-1 volta 2: nunca um nome escondido em silêncio — com 1 ou mais escondidos, o indicador vê-se; e as contas
 	# fecham sobre o TOTAL de nomes da cena (vistos + escondidos + fora do tabuleiro).
 	var esc: Array = m["nomes_escondidos"]
@@ -412,17 +416,28 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 	await _criterio(c, "%s, câmara livre" % estado)
 	_nomes_todos(c.medir_ecra(), "%s, câmara livre" % estado, false)
 	# FU-1: nenhum controlo da câmara livre por cima de outro (a dica, o «Voltar», o manípulo, ▲, ▼ e o 1×/2×/4×).
+	# PAISAGEM VOLTA 2 (F1, 30/11/2026): e o indicador «+N nomes ocultos» entra na conta — o sítio reservado para ele
+	# (sempre) e, se está à vista, o rectângulo dele (a conferência viu-o por cima do 1×/2×/4× em paisagem, foto 04f).
 	var lv = c._livre
 	var ctl := {"Voltar": lv.sair_botao, "dica": lv.dica, "manípulo": lv.manipulo, "+ (subir)": lv.sobe_botao, "− (descer)": lv.desce_botao, "1×/2×/4×": lv.vel_caixa}
+	var rects := {}
+	for k in ctl:
+		rects[k] = (ctl[k] as Control).get_global_rect()
+	rects["indicador (sítio)"] = c._sitio_aviso_nomes(c._tabuleiro.get_global_rect())
+	if c._aviso_nomes.is_visible_in_tree():
+		rects["indicador (à vista)"] = c._aviso_nomes.get_global_rect()
 	var cruzados: Array = []
-	var nomes_ctl: Array = ctl.keys()
+	var nomes_ctl: Array = rects.keys()
 	for i in nomes_ctl.size():
 		for j in range(i + 1, nomes_ctl.size()):
-			var ra: Rect2 = (ctl[nomes_ctl[i]] as Control).get_global_rect()
-			var rb: Rect2 = (ctl[nomes_ctl[j]] as Control).get_global_rect()
+			if str(nomes_ctl[i]).begins_with("indicador") and str(nomes_ctl[j]).begins_with("indicador"):
+				continue
+			var ra: Rect2 = rects[nomes_ctl[i]]
+			var rb: Rect2 = rects[nomes_ctl[j]]
 			if ra.intersects(rb):
 				cruzados.append("%s × %s" % [nomes_ctl[i], nomes_ctl[j]])
-	_ok(cruzados.is_empty(), "%s, câmara livre: nenhum controlo por cima de outro (%s; dica «%s»)" % [estado, ", ".join(cruzados) if not cruzados.is_empty() else "nenhum", lv.dica.text])
+	_ok(cruzados.is_empty(), "%s, câmara livre: nenhum controlo por cima de outro, nem o indicador dos nomes ocultos (%s; indicador %s; dica «%s»)" % [
+		estado, ", ".join(cruzados) if not cruzados.is_empty() else "nenhum", "à vista" if c._aviso_nomes.is_visible_in_tree() else "apagado", lv.dica.text])
 	c._livre.sair()
 	await _quadros(2)
 	cam.definir_modo(cam.Modo.FIXA)
