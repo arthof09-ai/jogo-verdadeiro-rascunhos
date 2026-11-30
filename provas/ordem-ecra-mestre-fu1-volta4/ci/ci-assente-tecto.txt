@@ -1,0 +1,37 @@
+# FU-1 VOLTA 4: o follow-up 3 (assente=sim exigido) no CI. Relatórios prova-web.json descarregados dos artefactos «prova-web».
+
+## run 46407491379, 0e60aff (passo 1, tecto 45 s): 29 medidas que valem; com assente=nao (lidas no tecto): 6
+   ('retrato', 'ao entrar', 45082)
+   ('retrato', 'abas escondidas (câmara do jogo)', 45076)
+   ('retrato', 'abas visíveis outra vez', 45083)
+   ('retrato', 'câmara livre', 45064)
+   ('cartões', 'com o Lobo posto (sem cartão)', 45087)
+   ('cartões', 'retrato: «Escolher outra» aberto', 45069)
+   falhas do relatório: 6
+
+## run 46399769292, d456bec (antes desta volta, verde): 28 medidas que valem; com assente=nao (lidas no tecto): 1
+   ('retrato', 'abas escondidas (câmara do jogo)', 45071)
+   falhas do relatório: 0
+
+## run 46407491379: as medidas de retrato na consola (s desde o início, estado, assente) — o ecrã assenta, depois do tecto
+   214.91 fora_css=0.00 estado=abas_visiveis assente=nao
+   228.78 fora_css=0.00 estado=abas_visiveis assente=nao
+   262.9 fora_css=0.00 estado=abas_visiveis assente=sim
+   288.53 fora_css=0.00 estado=abas_visiveis assente=sim
+   296.99 fora_css=0.00 estado=abas_visiveis assente=sim
+   328.95 fora_css=0.00 estado=abas_visiveis assente=sim
+   343.83 fora_css=0.00 estado=abas_visiveis assente=sim
+   356.54 fora_css=0.00 estado=abas_visiveis assente=sim
+   365 fora_css=0.00 estado=abas_visiveis assente=sim
+   384 fora_css=19.22 estado=abas_escondidas assente=nao
+   389.12 fora_css=0.00 estado=abas_escondidas assente=nao
+   445.17 fora_css=0.00 estado=abas_escondidas assente=sim
+   463.24 fora_css=0.00 estado=abas_visiveis assente=nao
+   467.45 fora_css=0.00 estado=abas_visiveis assente=nao
+   513.99 fora_css=0.00 estado=abas_visiveis assente=sim
+   518.23 fora_css=0.00 estado=camara_livre assente=nao
+   523.1 fora_css=0.00 estado=camara_livre assente=nao
+   563.85 fora_css=0.00 estado=camara_livre assente=sim
+   591.79 fora_css=0.00 estado=abas_visiveis assente=nao
+   596.44 fora_css=0.00 estado=abas_visiveis assente=nao
+   630.39 fora_css=0.00 estado=abas_visiveis assente=sim

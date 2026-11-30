@@ -123,7 +123,7 @@ jobs:
   web-chromium:
     needs: exportar
     runs-on: ubuntu-latest
-    timeout-minutes: 45  # duas geometrias × espera pelo ecrã assente (46354256793 passou dos 15) + a fase dos cartões (FU-1 volta 3): 46368356365 levou 25 min 34 s; o tecto é do job, os critérios não mudam
+    timeout-minutes: 75  # FU-1 volta 4: a espera pelo ecrã assente vai até 120 s por estado (46407491379: assentes de 25 a 61 s); antes 45 — duas geometrias × espera pelo ecrã assente (46354256793 passou dos 15) + a fase dos cartões (FU-1 volta 3): 46368356365 levou 25 min 34 s; o tecto é do job, os critérios não mudam
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

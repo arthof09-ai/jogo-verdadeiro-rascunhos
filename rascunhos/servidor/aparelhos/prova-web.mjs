@@ -226,7 +226,12 @@ try {
       // «assente=sim» quando a câmara à vista não mexe há 10 quadros (mestre.gd `ecra_assente`). Espera-se pela última
       // medida desta geometria (e deste estado, `re`) com «assente=sim», no mínimo MIN_MS depois do toque; tecto
       // TECTO_MS (depois, lê-se a última que houver, assente ou não — fica no relatório `assente`). O critério não muda.
-      const MIN_MS = 1500, TECTO_MS = 45000;
+      // FU-1 VOLTA 4 (30/11/2026): o tecto passa de 45 s a 120 s. Com o `assente=sim` exigido no critério (follow-up 3),
+      // o CI de 0e60aff (run 46407491379) chumbou 6 estados lidos no tecto com «assente=nao» — e o ecrã assentava
+      // depois: na consola desse run, a entrada em retrato assenta 48 s depois da 1.ª medida, as abas escondidas 61 s
+      // (o runner do CI dá poucos quadros por segundo). O CI verde de d456bec já tinha passado uma destas sem o ver
+      // («abas escondidas», retrato, 45,07 s, assente=nao). O tecto só diz quanto se espera; o critério não muda.
+      const MIN_MS = 1500, TECTO_MS = 120000;
       const assente = async (desdeIdx, re) => {
         const t0 = Date.now();
         for (;;) {
