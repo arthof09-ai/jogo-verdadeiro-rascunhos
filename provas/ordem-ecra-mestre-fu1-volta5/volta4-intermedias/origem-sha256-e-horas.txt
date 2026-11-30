@@ -1,0 +1,17 @@
+# Origem: <casa>/fable-mapa/_scripts-fu1v4/ (a pasta de trabalho da volta 4, fora do repo), copiados a 2026-11-30 16:10 sem mudança (SHA-256 abaixo).
+021fe3ddfac0a9bf34ae23d6ebacdc231572cdc52bf57894a9031d9e2605c894 *prova-web-t1-gpu/prova-web.json
+aef365ab51bac0fa1c36f972f4bebf16019040504e9276b8dbe612c1b85f0240 *prova-web-t2-gpu/prova-web.json
+dc4eb559c13d049f187c63f8960c126d8e60872f793044e88675271eb69b8cfa *prova-web-t3-gpu/prova-web.json
+2ead5edd25c009edc8e1ddf6f92e276ab88b3f396ed42dd5f5ea741bc88da43c *prova-web-final-gpu/prova-web.json
+3efc720c7b2d404a9b271c8baa32f3d0d01126e12b45cab3885bf81a26c84737 *prova-web-final-swiftshader/prova-web.json
+441ec8b2c31c64aa447cc3927cdd3afed998ffc0df98da9d3bab50a3d427a155 *prova-web-t1-gpu.txt
+285cb73b8f0f19d16a37786823ee05451af842dd52d2b80faa1811c3a94bdacd *prova-web-t2-gpu.txt
+2328d01e376387ff2d0c2a147219131a4b0e4c90769c0c4e696f6e4e50b362e5 *prova-web-t3-gpu.txt
+7d154f754ebe6528aedde46b1f578da2f2e58f2e98d8e1ccd8a5e8fa5c13c776 *prova-web-final-gpu.txt
+ebd9d79a3c0a0b618bfbbe096e24e44cf07f6e69c004a32c92fbd0e40670d2c6 *prova-web-final-swiftshader.txt
+# tamanho e hora de escrita (hora do PC) dos prova-web.json:
+107053 2026-11-30_08:27:23 prova-web-final-gpu/prova-web.json
+144565 2026-11-30_08:24:28 prova-web-final-swiftshader/prova-web.json
+108252 2026-11-30_08:06:59 prova-web-t1-gpu/prova-web.json
+112994 2026-11-30_08:10:15 prova-web-t2-gpu/prova-web.json
+104154 2026-11-30_08:13:45 prova-web-t3-gpu/prova-web.json
