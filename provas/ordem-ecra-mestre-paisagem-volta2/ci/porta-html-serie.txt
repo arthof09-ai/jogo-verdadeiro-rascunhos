@@ -1,0 +1,44 @@
+# A verificação «na arena, a porta HTML saiu da frente (o toque é do jogo)» (aparelhos/prova-web.mjs: espera fixa de 4 s depois do ROOM_SNAPSHOT e lê a classe entrada-visivel)
+# em todas as corridas dos Aparelhos (F2) do ramo fable/integracao-50 com log disponível (gh run view --log), da mais nova para a mais velha.
+# snapshot / escondida = o tempo da prova na consola; «ordem» = a linha «entrada: escondida» saiu antes ou depois da verificação no log.
+# commit run conclusão | tempos | resultado da verificação | ordem
+e423d5c 46371703223 success | snapshot=[  23.4 s] escondida=[  33.8 s] | ok    na arena | escondida ANTES da verificação
+2252356 46368356365 success | snapshot=[  29.2 s] escondida=[  46.0 s] | ok    na arena | escondida ANTES da verificação
+4f78345 46367396558 failure | snapshot=[  27.7 s] escondida=[  41.3 s] | ok    na arena | escondida ANTES da verificação
+989436e 46365980101 failure | snapshot=[  20.8 s] escondida=[  35.3 s] | ok    na arena | escondida ANTES da verificação
+9b33ebe 46363307297 success | snapshot=[  20.6 s] escondida=[  33.4 s] | ok    na arena | escondida ANTES da verificação
+49bd5df 46357949972 success | snapshot=[  28.5 s] escondida=[  42.0 s] | ok    na arena | escondida ANTES da verificação
+4d68cb8 46356115633 success | snapshot=[  16.6 s] escondida=[  27.9 s] | ok    na arena | escondida ANTES da verificação
+221a3ae 46354256793 cancelled | snapshot=[  29.3 s] escondida=[  43.9 s] | ok    na arena | escondida ANTES da verificação
+e55e656 46339332497 success | snapshot=[  19.1 s] escondida=[  26.3 s] | ok    na arena | escondida ANTES da verificação
+7d90671 46336215107 failure | snapshot=[  17.2 s] escondida=[  26.4 s] | ok    na arena | escondida ANTES da verificação
+a3dac82 46335550301 failure | snapshot=[  17.2 s] escondida=[  26.8 s] | ok    na arena | escondida ANTES da verificação
+4b28fa1 46332059031 success | snapshot=[  20.3 s] escondida=[  29.0 s] | ok    na arena | escondida ANTES da verificação
+0a3e846 46332018349 failure | snapshot=[  19.5 s] escondida=[  29.3 s] | FALHA na arena | escondida DEPOIS da verificação
+6344c00 46328357659 success | snapshot=[  22.1 s] escondida=[  38.4 s] | ok    na arena | escondida ANTES da verificação
+87a0d06 46327090427 success | snapshot=[  29.0 s] escondida=[  43.3 s] | ok    na arena | escondida ANTES da verificação
+423689b 46319362075 success | snapshot=[  19.5 s] escondida=[  29.8 s] | ok    na arena | escondida ANTES da verificação
+c96cbec 46318702169 failure | snapshot=[  21.4 s] escondida=[  36.4 s] | ok    na arena | escondida ANTES da verificação
+6468f20 46216463862 success | snapshot=[  26.8 s] escondida=[  36.8 s] | ok    na arena | escondida ANTES da verificação
+7c51ace 46216175220 success | snapshot=[  27.6 s] escondida=[  41.4 s] | ok    na arena | escondida ANTES da verificação
+ff35be5 46215347237 success | snapshot=[  21.9 s] escondida=[  36.5 s] | ok    na arena | escondida ANTES da verificação
+7671cb2 46212317781 success | snapshot=[  22.1 s] escondida=[  31.3 s] | ok    na arena | escondida ANTES da verificação
+98c3448 46191318193 success | snapshot=[  13.1 s] escondida=[  19.5 s] | ok    na arena | escondida ANTES da verificação
+61ad397 46190635097 success | snapshot=[  25.8 s] escondida=[  35.1 s] | ok    na arena | escondida ANTES da verificação
+9429af0 46189828388 failure | snapshot=[  18.2 s] escondida=[  28.2 s] | ok    na arena | escondida ANTES da verificação
+f00be55 46162166752 failure | snapshot= escondida= | (sem a linha no log) | -
+b016ab4 46161590270 success | snapshot=[  29.9 s] escondida=[  43.3 s] | ok    na arena | escondida ANTES da verificação
+52f3427 46161065167 success | snapshot=[  25.1 s] escondida=[  37.2 s] | ok    na arena | escondida ANTES da verificação
+2cc1805 46160941646 success | snapshot=[  27.1 s] escondida=[  41.1 s] | ok    na arena | escondida ANTES da verificação
+0741984 46084161610 success | snapshot=[  16.3 s] escondida= | (sem a linha no log) | -
+c067430 46043235718 success | snapshot=[  14.0 s] escondida= | (sem a linha no log) | -
+1e1de6e 46035769848 success | snapshot=[  18.3 s] escondida= | (sem a linha no log) | -
+1d4ce44 46035012222 success | snapshot=[  18.6 s] escondida= | (sem a linha no log) | -
+17015a3 46033830951 success | snapshot=[  21.5 s] escondida= | (sem a linha no log) | -
+8541f20 46032812667 success | snapshot=[  17.8 s] escondida= | (sem a linha no log) | -
+5c4e689 46031007547 success | snapshot=[  15.0 s] escondida= | (sem a linha no log) | -
+c64719d 45946124164 success | snapshot=[  18.3 s] escondida= | (sem a linha no log) | -
+34d35df 45937407100 success | snapshot=[  16.7 s] escondida= | (sem a linha no log) | -
+0aac77a 45937037558 success | snapshot=[  22.4 s] escondida= | (sem a linha no log) | -
+4e64bb0 45936927214 success | snapshot=[  14.3 s] escondida= | (sem a linha no log) | -
+9c831f9 45936571092 success | snapshot=[  11.0 s] escondida= | (sem a linha no log) | -

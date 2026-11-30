@@ -1,0 +1,32 @@
+2026-11-30T01:00:35.5379813Z Google Chrome 158.0.8127.36 
+2026-11-30T01:02:20.7853478Z [   0.0 s] [servidor] servidor de mesa pronto (WebSocket em /ws)
+2026-11-30T01:02:20.7857007Z [   0.0 s] mesa de prova em http://127.0.0.1:39943 (estática: o export web; ws na mesma origem)
+2026-11-30T01:02:20.7857775Z [   0.1 s] combate aberto pelo Mestre-bot
+2026-11-30T01:02:20.7858099Z [   4.9 s] navegador: DevTools em 4.8 s
+2026-11-30T01:02:20.7858591Z [   9.3 s] [consola] Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-30T01:02:20.7859404Z [   9.6 s] [consola] OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+2026-11-30T01:02:20.7859861Z [   9.8 s] [consola] Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+2026-11-30T01:02:20.7860230Z [  10.3 s] [consola] entrada: porta HTML presente
+2026-11-30T01:02:20.7861022Z [  13.1 s] [consola] [floresta] pronta em 2782 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"mad
+2026-11-30T01:02:20.7862156Z [  13.2 s] [consola] pronto
+2026-11-30T01:02:20.7862390Z [  13.2 s] [consola] pronto
+2026-11-30T01:02:20.7862659Z [  13.2 s] [consola] entrada: lobby ligado
+2026-11-30T01:02:20.7863086Z   ok    o export web disse «pronto» em 6.1 s (≤ 30 s)
+2026-11-30T01:02:20.7863514Z   ok    tocar no nome foca um <input> (o teclado do celular abre): INPUT#ent-nome
+2026-11-30T01:02:20.7864034Z   ok    o nome escrito aparece no campo («Arqueira de Bancada»)
+2026-11-30T01:02:20.7864463Z [  19.3 s] [consola] entrada: ligando — Conectando à mesa...
+2026-11-30T01:02:20.7864740Z [  19.3 s] [consola] entrada: ligando — Conectando à mesa...
+2026-11-30T01:02:20.7865006Z [  19.3 s] [consola] entrada: ligando — Conectando à mesa...
+2026-11-30T01:02:20.7865291Z [  19.4 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+2026-11-30T01:02:20.7865669Z [  19.4 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+2026-11-30T01:02:20.7865948Z [  19.5 s] [consola] rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web
+2026-11-30T01:02:20.7866345Z   ok    a web recebeu o ROOM_SNAPSHOT do combate («rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web»)
+2026-11-30T01:02:20.7867207Z [  19.6 s] [consola] [floresta] pronta em 101 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"made
+2026-11-30T01:02:20.7868203Z [  19.7 s] [consola] pronto
+2026-11-30T01:02:20.7868507Z   FALHA na arena, a porta HTML saiu da frente (o toque é do jogo)
+2026-11-30T01:02:20.7868733Z [  29.3 s] [consola] entrada: escondida
+2026-11-30T01:02:20.7868909Z   ok    0 erros de script na consola (0)
+2026-11-30T01:02:20.7869218Z [  34.1 s] [consola] Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+2026-11-30T01:02:20.7869671Z [  34.2 s] [consola] OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+2026-11-30T01:02:20.7870112Z [  34.3 s] [consola] Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+2026-11-30T01:02:20.7870412Z [  34.6 s] [consola] entrada: porta HTML presente

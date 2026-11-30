@@ -36,8 +36,9 @@ por omissão em paisagem na web), o teste (`ecra_mestre_retrato.gd`), a prova we
 | abas escondidas (folha encolhida) | 14,00 / 44,00 · `[0,400,360,240]` · 3/3 / 3/3 | **14,00 / 44,00** · `[336,0,304,360]` · 3/3 / 3/3 |
 | 6 abas, abas outra vez, câmara livre, de volta | ≥ 14,00 / 44,00 | ≥ 13,99 / 44,00 |
 
-O 13,99 é a consola a arredondar para baixo um nome 3D de 13,9966–14,0000 px CSS (o teste sem cabeça mede a mesma
-letra). Em todos os 20 estados das duas geometrias: fora 0, 0 nomes sobre caixas, 0 textos sob a caixa, 0 glifos em
+O 13,99 é a consola a arredondar para baixo (2 casas, para baixo) a letra de um nome 3D. *(Errata da PAISAGEM VOLTA 2:
+aqui estava «de 13,9966–14,0000 px CSS»; o 13,9966 não tem fonte — o teste sem cabeça mede 14,0000 e o navegador só
+imprime 2 casas. Retirado.)* Em todos os 20 estados das duas geometrias: fora 0, 0 nomes sobre caixas, 0 textos sob a caixa, 0 glifos em
 falta, nenhum nome fora da vista sem indicador.
 
 ## Suites no PC (código final `e55e656`, corridas na retoma de 30/11, `suites/`)
@@ -53,18 +54,34 @@ Prova web no PC: **PROVA WEB OK** com `--gpu` e sem ele (SwiftShader, como o CI)
 
 | Commit | Testes dos rascunhos | Aparelhos (F2) | Sonda de privacidade |
 |---|---|---|---|
-| `0a3e846` passo 1 | `46332018378` **failure**: `retoma-pc`, as listas da retoma por refazer (refeitas em `4b28fa1`) | `46332018349` **failure**: a transitória (ver abaixo) | `46332018364` success |
+| `0a3e846` passo 1 | `46332018378` **failure**: `retoma-pc`, as listas da retoma por refazer (refeitas em `4b28fa1`) | `46332018349` **failure**, com **duas** falhas: a transitória do Mestre (ver abaixo) **e** «na arena, a porta HTML saiu da frente (o toque é do jogo)» *(errata da volta 2: esta 2.ª falha faltava aqui; ver abaixo)* | `46332018364` success |
 | `4b28fa1` listas | `46332059216` success | `46332059031` success | `46332059049` success |
-| `a3dac82` passo 2 + listas | `46335550191` success | `46335550301` **failure**: a transitória | `46335550159` success |
+| `a3dac82` passo 2 + listas (o push levou também `3a6d319`, o passo 2) | `46335550191` success | `46335550301` **failure**: a transitória | `46335550159` success |
 | `7d90671` passo 3 + listas | `46336215200` success | `46336215107` **failure**: a transitória, ainda com a espera por tempo | `46336215167` success |
 | **`e55e656` (código final: `d74ac86`, `assente=sim`, + listas)** | **`46339332479` success** | **`46339332497` success**: «PROVA WEB OK», retrato «letra 14 / toque 44, folha [0,230,360,410], 10 estados medidos», paisagem «letra 13.99 / toque 44, folha [276,0,364,360], 10 estados medidos», «falhas do Mestre: []» | **`46339332487` success** |
+
+**Commits sem runs** *(errata da volta 2)*: `3a6d319`, `2f2cc4f` e `d74ac86` não têm runs (`gh api …/actions/runs?head_sha=`
+dá 0 para os três). Não falharam: cada um foi no mesmo push que o commit das listas que se lhe seguiu, e o CI corre na
+ponta de cada push. A API de actividade do ramo dá os pushes `4b28fa1→a3dac82` (leva `3a6d319`), `a3dac82→7d90671`
+(leva `2f2cc4f`) e `7d90671→e55e656` (leva `d74ac86`) (`../ordem-ecra-mestre-paisagem-volta2/ci/pushes-integracao-50.txt`).
+Os runs da ponta correram com o código desses commits.
+
+**A porta HTML no `0a3e846`** *(errata da volta 2)*: é **outra** falha, não a transitória do Mestre. A prova espera 4 s
+fixos depois do `ROOM_SNAPSHOT` e lê se a porta saiu da frente. Nesse runner a porta só se escondeu a 29,3 s, depois da
+verificação (o `ROOM_SNAPSHOT` foi a 19,5 s). Destino: **não voltou** em `a3dac82` nem em `7d90671` (os dois com «ok»),
+e está verde desde `e55e656`. Em **27** corridas dos Aparelhos deste ramo com log, **26 «ok» e 1 «FALHA»** (a do
+`0a3e846`), e em todas as 26 a linha «entrada: escondida» sai antes da verificação; só no `0a3e846` sai depois
+(`../ordem-ecra-mestre-paisagem-volta2/ci/porta-html-serie.txt`; excerto do log em `…/ci/aparelhos-46332018349-0a3e846-porta.txt`).
+É da mesma família da do Mestre (uma espera por tempo fixo num runner lento), mas noutra verificação e com outra cura
+por fazer: a espera de 4 s da porta não foi mexida nesta ordem nem na volta 2.
 
 **A transitória:** os três chumbos dos Aparelhos foram no **retrato**, «abas escondidas», a ler a medida a meio do
 reenquadramento (no SwiftShader do CI um quadro pode levar segundos). A cura não ganhou tolerância nenhuma: o ecrã
 diz quando está assente (`assente=sim`: câmara, offsets, tabuleiro e nomes parados há 10 quadros) e a prova só lê a
 medida depois disso (`ESTADO.md`, fim do passo 2). O excerto do CI verde está em `ci/aparelhos-46339332497-mestre.txt`.
 
-| `221a3ae` 1.ª versão deste ESTADO-FINAL (só documentos) | `46354256862` success | `46354256793` **cancelled**: o job `web-chromium` bateu no tecto de **15 min** a meio da paisagem (aba Ambiente), com tudo «ok» até lá. Este runner foi cerca de 2× mais lento: o Mestre começou aos 240 s e ia nos 837 s; em `e55e656` foi de 189 a 512 s. Não foi uma medida a falhar | `46354256831` success |
+| `221a3ae` 1.ª versão deste ESTADO-FINAL (só documentos) | `46354256862` success | `46354256793` **cancelled**: o job `web-chromium` bateu no tecto de **15 min** a meio da paisagem (aba Ambiente), com tudo «ok» até lá. Este runner foi cerca de 2× mais lento: o Mestre começou aos 240 s e ia nos 837 s; em `e55e656` foi de 189 a 616 s *(errata da volta 2: dizia «189 a 512 s»; o
+log do run `46339332497` tem a 1.ª medida «mestre: ecra» a 188,9 s e a última a 616,2 s)*. Não foi uma medida a falhar | `46354256831` success |
 
 **Tecto do job, não do critério:** com as duas geometrias e a espera pelo ecrã assente (até 45 s por estado), 15 min
 não chegam num runner lento. O `web-chromium` passou para **30 min** (`f2-aparelhos.yml`, como o `exportar` e o
@@ -101,4 +118,6 @@ Ao lado dos anteriores (`build-ecra-mestre-f1`, `-fu1fu2`, `-fu1v2`, `-fu1v2-fin
 3. Em paisagem na web, com o zoom por omissão, a câmara afasta-se até 2× para os 4 nomes caberem colados no tabuleiro
    estreito. O zoom do Mestre (pinça) não muda.
 4. A mesa de prova do navegador tem 3 figuras e a fixture do teste tem 4. Os números do navegador são «de 3».
-5. O intermitente da FU-1 volta 2 (zoom 3, abas escondidas) foi resolvido (8 de 8 corridas, `intermitente/`).
+5. O intermitente da FU-1 volta 2 (zoom 3, abas escondidas): 8 de 8 corridas limpas depois da cura (`intermitente/depois/`),
+   contra 1 de 6 antes (`intermitente/antes/`). *(Errata da volta 2: dizia «foi resolvido»; 8 corridas contra uma base de
+   1 de 6 não o provam. As corridas pós-cura no código final estão em `../ordem-ecra-mestre-paisagem-volta2/`.)*

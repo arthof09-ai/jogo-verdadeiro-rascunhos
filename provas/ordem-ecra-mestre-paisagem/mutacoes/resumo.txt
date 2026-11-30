@@ -16,3 +16,12 @@ p2-letra-da-paisagem: 623 de 657 verificações passaram.
       FALHA paisagem, rodado do retrato com a caixa vazia: nenhum texto abaixo de 13.00 px CSS (menor 7.3333: CamaraLivre/Entrar)
 p5-faixa-sem-voltar-a-medir: 656 de 657 verificações passaram.
       FALHA paisagem, cena nova rodada do retrato com a caixa vazia: a faixa acompanha a caixa (faixa 319.0 u, caixa 274.0 u + margens) e não tapa texto (1: Folha/Colunas/RolarColuna1/Coluna1/Doca/@VBoxContainer@141/TituloCartao × caixa [P: (873.5, 22.5), S: (82
+
+# Juntado na PAISAGEM VOLTA 2 (30/11/2026). As mutações p1 e p2 da guarda web vivem em ../f2-guarda/ (export mutado,
+# prova web no navegador e o passo do CI copiado à letra). A p2 tem também a linha do teste sem cabeça acima.
+p1-paisagem-sem-px-css (navegador, export b71860cf…): PROVA WEB FALHOU (1) — «Mestre: a entrada parou: a consola não mostrou /^mestre: ecra paisagem / em 30 s»; passo do CI exit=1 («paisagem: sem a medida no relatório»). Diff: ../f2-guarda/mutacao-p1-paisagem-sem-px-css.diff; relatório: ../f2-guarda/prova-web-pc-mutado-p1.json; passo do CI: ../f2-guarda/passo-ci-mestre-mutado-p1.txt
+p2-letra-da-paisagem (navegador, export ae6ab90b…): PROVA WEB FALHOU (11) — «letra 7.33»; passo do CI exit=1. Diff: ../f2-guarda/mutacao-p2-letra-da-paisagem.diff; passo do CI: ../f2-guarda/passo-ci-mestre-mutado-p2.txt
+# Os diffs p3, p4, p6 e p8 desta pasta foram tirados contra a árvore de trabalho desse momento e levam, além da linha
+# mutada, código que ainda não estava no commit (o _textos_sob_caixa, o _ao_mudar_tamanho_caixa…); o p5 só tem a troca,
+# sem cabeçalho de hunk (o git apply não o lê). Refeitos no código final, um a um e só com a linha mutada, em
+# ../../ordem-ecra-mestre-paisagem-volta2/mutacoes/ (com o teste corrido em cada um).

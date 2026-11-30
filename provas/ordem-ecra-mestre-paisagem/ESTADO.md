@@ -76,21 +76,26 @@ faixa volta a medir-se (`_ao_mudar_tamanho_caixa`). **Guarda nova:** `textos_sob
 glifos) debaixo da caixa compacta. Mede-se no teste, na consola, na prova web e no CI. O teste tem a sequência que o
 apanhou: cena nova, retrato, caixa vazia, abas escondidas e mostradas, e depois rodar.
 
-**Intermitente da FU-1 volta 2, resolvido:** «abas escondidas, fixa nas figuras, zoom 3,0» saía 0,48–2,8 px CSS fora
-da borda em ~2 de 8 corridas (2 de 7 na volta 2). Aqui: 2 de 8, `intermitente/antes/` e a suite deste passo antes da
-cura. A causa: a arena (pai) arrumava os nomes ANTES de a câmara (filha) se mexer no mesmo quadro, por isso cada quadro
+**Intermitente da FU-1 volta 2** *(errata da PAISAGEM VOLTA 2, 30/11: o título dizia «resolvido» com 8 corridas contra uma
+base de 1 de 6, o que não chega; as corridas pós-cura no código final estão em `../ordem-ecra-mestre-paisagem-volta2/`)*: «abas escondidas, fixa nas
+figuras, zoom 3,0» saía fora da borda. *(errata: o texto dizia «0,48–2,8 px CSS … em ~2 de 8 corridas (2 de 7 na volta
+2). Aqui: 2 de 8». Com artefacto há só isto: **1 de 6** corridas, **0,98 px CSS** (`intermitente/antes/corrida-1.log`,
+655/657; as corridas 2 a 6 dão 657/657). O «0,48», o «2 de 8» e o «2 de 7» não têm log.)* A causa: a arena (pai) arrumava os nomes ANTES de a câmara (filha) se mexer no mesmo quadro, por isso cada quadro
 desenhava os nomes arrumados para a câmara do quadro anterior. **Cura:** `arena_mestre.gd`, `process_priority` da arena
 = o da câmara + 1. Os nomes arrumam-se depois de a câmara se mexer. Depois: **8 de 8 corridas 657/657**, fora 0,00 nos
 4 enquadramentos de zoom 3 em todas (`intermitente/depois/`). Não muda nenhuma mecânica (só a ordem do `_process`).
 
-**Teste sem cabeça final:** **657/657** (retrato 31 medidas, paisagem 32). Mínimos: retrato **14,0013 / 44,0043**
+**Teste sem cabeça final:** **657/657** (retrato 31 medidas, paisagem **31** — *errata da volta 2: dizia 32; o log
+`suites/ecra_mestre_retrato.log` tem 31 linhas «MEDIDA paisagem …» do critério e uma 32.ª que é só a contagem dos nomes
+com um cartão aberto, não uma medida do critério*). Mínimos: retrato **14,0013 / 44,0043**
 (iguais aos da FU-1 volta 2), paisagem **14,0000 / 44,0000**, fora 0,00, 0 nomes sobre caixas, 0 textos sob a caixa.
 
 **No navegador** (export final `build-ecra-mestre-paisagem-final/web`, `index.pck` SHA-256
 `89c4175b5b3f0172bdd0d91c9e96d1eab6d1a81b8b9351c9f635d353e4064f75` — o do fim do passo 3, que só acrescenta à medida o
 `assente=`; mesa de prova com 3 figuras, `--gpu`):
 **PROVA WEB OK**. Retrato: entrada 14,00 / 44,00, folha `[0, 230, 360, 410]`, 3/3 à vista e colados. Paisagem: entrada
-**13,99 / 44,00** (a consola arredonda para baixo; no teste sem cabeça a mesma letra mede 13,9966–14,0000), folha
+**13,99 / 44,00** (a consola arredonda para baixo; *errata da volta 2: o «13,9966» que aqui estava não tem fonte — o
+teste sem cabeça mede 14,0000 nos nomes 3D em paisagem e o navegador só dá 2 casas; fica retirado*), folha
 `[276, 0, 364, 360]`, 3/3 à vista e colados. Nos 20 estados: fora 0, 0 nomes sobre caixas, 0 textos sob a caixa. O
 passo do CI copiado à letra (`f2-guarda/passo-ci-mestre.js`) dá **exit 0** (`passo-ci-mestre-final.txt`). Fotos:
 `f2-guarda/final-web-04…12`.

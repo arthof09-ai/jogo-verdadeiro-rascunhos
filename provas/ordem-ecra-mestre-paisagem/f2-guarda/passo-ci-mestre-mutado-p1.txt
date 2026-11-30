@@ -1,3 +1,6 @@
 falhas do Mestre: ["Mestre: a entrada parou: a consola não mostrou /^mestre: ecra paisagem / em 30 s"]
 retrato: letra 14.01 / toque 44 px CSS, folha [0,230,360,410], 10 estados medidos
 FALHA: Mestre: a entrada parou: a consola não mostrou /^mestre: ecra paisagem / em 30 s | paisagem: sem a medida no relatório
+
+exit=1
+# (registado na PAISAGEM VOLTA 2, 30/11/2026: o mesmo passo-ci-mestre.js desta pasta corrido outra vez sobre o relatório guardado deu esta saída, igual à de cima, e este exit)
