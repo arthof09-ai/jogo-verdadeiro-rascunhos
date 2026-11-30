@@ -111,6 +111,8 @@ var _escala := 1.0
 var dpr_web := 0.0
 ## F1: o ecrã está no arranjo de retrato da web (os testes lêem-no).
 var retrato_web := false
+## ORDEM PAISAGEM (29/11/2026): o ecrã está no arranjo da web (letra e toque em px CSS), em retrato OU em paisagem.
+var web_css := false
 ## F1: px CSS por unidade do ecrã (só com dpr_web > 0).
 var _px_css := 0.0
 var _ultima_medida_impressa := ""
@@ -147,6 +149,9 @@ var _folha: PanelContainer
 ## F1: BoxContainer (horizontal como antes; vertical só no retrato da web — o HBoxContainer não deixa mudar).
 var _colunas: BoxContainer
 var _col1: VBoxContainer
+## ORDEM PAISAGEM (29/11/2026): em paisagem na web a coluna 1 vive dentro disto (rola por dentro quando um cartão não
+## cabe nos 360 px CSS de altura); fora da paisagem da web a coluna 1 volta a ser filha directa das colunas.
+var _rolar_col1: ScrollContainer
 var _titulo_cartao: Label
 var _texto_cartao: Label
 var _caixa_botoes: VBoxContainer
@@ -289,7 +294,7 @@ func _process(delta: float) -> void:
 	_dar_caixas_aos_nomes()
 	# FU-1 volta 2: na web em retrato, a medida volta a imprimir-se a cada segundo se mudou (a pinça e o arrasto da
 	# câmara mudam os nomes sem nenhum evento do ecrã): cada foto da prova tem a medida dela na consola.
-	if retrato_web and OS.has_feature("web"):
+	if web_css and OS.has_feature("web"):
 		_relogio_medida += delta
 		if _relogio_medida >= 1.0:
 			_relogio_medida = 0.0
@@ -996,7 +1001,7 @@ func _desenhar_cartao() -> void:
 	_fila.visible = abertos > 1
 	_sala.text = Modelo.linha_sala(vista) if not vista.is_empty() else ""
 	# FU-1 volta 2: em retrato a doca muda de altura com e sem cartão: a folha mede-se outra vez.
-	if retrato_web and _sem_cartao() != _doca_sem_cartao and not _remedir_pendente:
+	if web_css and _sem_cartao() != _doca_sem_cartao and not _remedir_pendente:
 		_remedir_pendente = true
 		_remedir_folha.call_deferred()
 
@@ -1048,7 +1053,7 @@ func _juntar_alerta(texto: String) -> void:
 		return
 	alertas.append(texto)
 	_alerta.text = Textos.ALERTAS % alertas.size() + "\n" + texto
-	if retrato_web and not _alerta.visible:
+	if web_css and not _alerta.visible:
 		_alerta.visible = true  # FU-1 volta 2: o alerta vazio não ocupava linha em retrato
 
 
@@ -1519,23 +1524,26 @@ func _ao_redimensionar() -> void:
 	if OS.has_feature("web"):
 		_ler_dpr_web()
 	retrato_web = dpr_web > 0.0 and area.y > area.x
+	# ORDEM PAISAGEM (29/11/2026): na web, a letra e o toque contam-se em px CSS nas DUAS orientações (em paisagem,
+	# 640×360 px CSS, a menor letra dava 7,3 px CSS). Só a geometria (folha por baixo / à direita) depende do retrato.
+	web_css = dpr_web > 0.0
 	_px_css = _escala / dpr_web if dpr_web > 0.0 else 0.0
 	# canvas_items + expand: 1 unidade = _escala px reais. Garante ≥ 13 px reais (como o HUD).
 	_fonte = maxi(FONTE_BASE, ceili(FONTE_MIN_PX_REAIS / _escala))
-	if retrato_web:
+	if web_css:
 		_fonte = maxi(_fonte, ceili(RETRATO_TEXTO_CSS / _px_css))
 	_tema.default_font_size = _fonte
 	_aplicar_tema_toque()
 	_aplicar_abas_toque()
 	var largura_col1 := float(_fonte) * 14.0
-	_col1.custom_minimum_size = Vector2(0.0 if retrato_web else largura_col1, 0.0)
-	_colunas.vertical = retrato_web
-	var l_titulo := RETRATO_LINHAS_TITULO if retrato_web else LINHAS_TITULO
-	var l_cartao := RETRATO_LINHAS_CARTAO if retrato_web else LINHAS_CARTAO
+	_col1.custom_minimum_size = Vector2(0.0 if web_css else largura_col1, 0.0)
+	_colunas.vertical = web_css
+	var l_titulo := RETRATO_LINHAS_TITULO if web_css else LINHAS_TITULO
+	var l_cartao := RETRATO_LINHAS_CARTAO if web_css else LINHAS_CARTAO
 	_titulo_cartao.max_lines_visible = l_titulo
 	_texto_cartao.max_lines_visible = l_cartao
-	_alerta.max_lines_visible = RETRATO_LINHAS_ALERTA if retrato_web else LINHAS_ALERTA
-	_ligacao.max_lines_visible = RETRATO_LINHAS_LIGACAO if retrato_web else LINHAS_LIGACAO
+	_alerta.max_lines_visible = RETRATO_LINHAS_ALERTA if web_css else LINHAS_ALERTA
+	_ligacao.max_lines_visible = RETRATO_LINHAS_LIGACAO if web_css else LINHAS_LIGACAO
 	for b in _botoes:
 		b.custom_minimum_size = Vector2(0.0, maxf(_fonte * 2.2, _toque_unidades()))
 	var fonte_res := get_theme_default_font()
@@ -1544,23 +1552,24 @@ func _ao_redimensionar() -> void:
 	# FU-1 volta 2 (29/11/2026): em retrato a caixa da ordem ocupa uma faixa no topo da folha; para as abas não ficarem
 	# sem espaço, a doca sem cartão («Nada por decidir.») fica com uma linha (não as 4 do cartão) e o alerta vazio
 	# não ocupa a linha dele. Com um cartão, a doca volta às 4 linhas.
-	_doca_sem_cartao = retrato_web and _sem_cartao()
+	_doca_sem_cartao = web_css and _sem_cartao()
 	if _doca_sem_cartao:
 		_doca.custom_minimum_size = Vector2(0.0, ceilf(altura_linha * l_titulo + float(_fonte) * 0.5))
-	_alerta.visible = not retrato_web or _alerta.text.strip_edges() != ""
+	_alerta.visible = not web_css or _alerta.text.strip_edges() != ""
 	# FU-1 volta 2: em retrato as abas ficam sempre com pelo menos 2 linhas à vista por baixo da barra (com um cartão
 	# e a faixa da caixa, a folha cresce e o tabuleiro encolhe, em vez de a aba ficar com altura 0).
 	var barra_min := _abas.get_tab_bar().get_minimum_size().y
-	(_colunas.get_child(1) as Control).custom_minimum_size = Vector2(0.0, ceilf(barra_min + altura_linha * 2.2)) if retrato_web else Vector2.ZERO
+	(_colunas.get_child(1) as Control).custom_minimum_size = Vector2(0.0, ceilf(barra_min + altura_linha * 2.2)) if web_css else Vector2.ZERO
 	var margem := float(_fonte) * 0.5
 	(_colunas.get_child(1) as Control).visible = not _encolhida
-	_encolher.text = (Textos.FOLHA_MOSTRAR if _encolhida else Textos.FOLHA_ESCONDER) if retrato_web else ("▸" if _encolhida else "◂")
+	_encolher.text = (Textos.FOLHA_MOSTRAR if _encolhida else Textos.FOLHA_ESCONDER) if web_css else ("▸" if _encolhida else "◂")
 	_ajustar_toques(self)
-	_aba_mesa.folga_procurar(retrato_web, _fonte)  # FU-2
+	_aba_mesa.folga_procurar(web_css, _fonte)  # FU-2
 	# O rectângulo do tabuleiro (o que sobra da folha).
 	var tab := Rect2()
 	if retrato_web:
 		# Retrato: tabuleiro em cima, folha por baixo a toda a largura. Encolhida, a folha fica só com a coluna 1.
+		_col1_rola(false)
 		# FU-1 volta 2: as margens da folha (e a faixa da caixa da ordem) antes de medir o mínimo dela.
 		_margem_folha_retrato(true)
 		var alto_folha := area.y * (1.0 - RETRATO_FRACAO_TABULEIRO)
@@ -1575,7 +1584,34 @@ func _ao_redimensionar() -> void:
 		_folha.position = Vector2(0.0, area.y - alto_folha)
 		_folha.size = Vector2(area.x, alto_folha)
 		tab = Rect2(Vector2.ZERO, Vector2(area.x, area.y - alto_folha))
+	elif web_css:
+		# ORDEM PAISAGEM (29/11/2026): paisagem na web (640×360 px CSS num celular deitado). A folha continua à direita,
+		# a toda a altura, mas com as colunas uma por cima da outra (como no retrato): a letra de 15 px CSS e os toques de
+		# 44 px CSS não cabem lado a lado em 640 px. A folha tem a largura das 6 abas (nunca se cortam); encolhida, a
+		# da coluna 1. A caixa da ordem fica no tabuleiro e os nomes desviam-se dela (como as outras caixas: FU-1).
+		_col1_rola(true)
+		_margem_folha_retrato(true)
+		_margem_rolagem_retrato(true)
+		_abas_medidas = _abas.get_tab_bar().get_minimum_size().x
+		var sb_folha := _folha.get_theme_stylebox("panel")
+		var lados := sb_folha.get_margin(SIDE_LEFT) + sb_folha.get_margin(SIDE_RIGHT) if sb_folha != null else 0.0
+		# A caixa da ordem (na faixa do topo da folha) cabe sempre na largura da folha, também com as abas escondidas.
+		var largura_caixa := (_caixa.tamanho_compacto().x + margem * 4.0) if _caixa.visible else 0.0
+		var largura_folha := maxf(largura_col1, _col1.get_combined_minimum_size().x + _margem_rolar_col1()) + lados
+		if not _encolhida:
+			largura_folha = maxf(maxf(largura_folha, area.x * (1.0 - FRACAO_TABULEIRO)), _abas_medidas + lados + float(_fonte) * 0.5)
+		largura_folha = minf(maxf(largura_folha, largura_caixa), area.x * 0.7)
+		_folha.position = Vector2(area.x - largura_folha, 0.0)
+		_folha.size = Vector2(largura_folha, area.y)
+		tab = Rect2(Vector2.ZERO, Vector2(area.x - largura_folha, area.y))
+		# A coluna 1 fica com a altura que sobra da faixa da caixa e do mínimo das abas (2 linhas por baixo da barra);
+		# se o conteúdo dela (um cartão com 3 botões) não cabe, rola por dentro — sem nunca passar do fundo do ecrã.
+		var sobra := area.y - (sb_folha.get_minimum_size().y if sb_folha != null else 0.0)
+		if not _encolhida:
+			sobra -= (_colunas.get_child(1) as Control).get_combined_minimum_size().y + float(_colunas.get_theme_constant("separation"))
+		_rolar_col1.custom_minimum_size = Vector2(0.0, maxf(0.0, minf(_col1.get_combined_minimum_size().y, floorf(sobra))))
 	else:
+		_col1_rola(false)
 		_margem_folha_retrato(false)
 		_margem_rolagem_retrato(false)
 		var largura_folha := area.x * (1.0 - FRACAO_TABULEIRO)
@@ -1594,11 +1630,11 @@ func _ao_redimensionar() -> void:
 	_tabuleiro.position = tab.position
 	_tabuleiro.size = tab.size
 	# Os controlos da câmara livre estão em «px do site»: em retrato na web, px CSS.
-	_livre.ajustar(Rect2(_tabuleiro.position, _tabuleiro.size), _px_css if retrato_web else _escala)
+	_livre.ajustar(Rect2(_tabuleiro.position, _tabuleiro.size), _px_css if web_css else _escala)
 	_caixa.ajustar(_fonte_caixa())
 	_arrumar_cabeca_caixa()
 	# F1: os nomes das figuras no tabuleiro com a letra mínima (o SubViewport conta em unidades do ecrã).
-	_arena.nome_min_px = (RETRATO_TEXTO_MIN_CSS + 1.0) / _px_css if retrato_web else 0.0
+	_arena.nome_min_px = (RETRATO_TEXTO_MIN_CSS + 1.0) / _px_css if web_css else 0.0
 	_desenhar_ordem()
 	# FU-9 (28/11/2026): o aviso ficava por cima do «Entrar na câmera livre» (texto sobre texto, foto 10 desta ordem):
 	# desce para debaixo dele.
@@ -1623,7 +1659,7 @@ func _ao_redimensionar() -> void:
 	else:
 		_repassar = true
 		_ao_redimensionar.call_deferred()
-	if retrato_web and OS.has_feature("web") and not _medida_agendada:
+	if web_css and OS.has_feature("web") and not _medida_agendada:
 		_medida_agendada = true
 		get_tree().create_timer(0.5).timeout.connect(_imprimir_medida)
 
@@ -1644,13 +1680,13 @@ func _ler_dpr_web() -> void:
 
 ## A área de toque mínima em unidades do ecrã (0 fora do retrato da web).
 func _toque_unidades() -> float:
-	return ceilf(RETRATO_TOQUE_CSS / _px_css) if retrato_web else 0.0
+	return ceilf(RETRATO_TOQUE_CSS / _px_css) if web_css else 0.0
 
 
 ## A letra da caixa da ordem: a menor letra dela é LETRA_NOME (0,75) da que recebe; em retrato na web, essa menor
 ## também tem de dar ≥ 13 px CSS.
 func _fonte_caixa() -> int:
-	if not retrato_web:
+	if not web_css:
 		return _fonte
 	return maxi(_fonte, ceili((RETRATO_TEXTO_MIN_CSS + 0.5) / (_px_css * CaixaOrdem.LETRA_NOME)))
 
@@ -1695,16 +1731,16 @@ func _arrumar_cabeca_caixa() -> void:
 	var col := cabeca.get_parent()
 	# FU-1: «Ordem de turnos» e «Modo iniciativa» colavam-se («turnosModo»): em retrato na web, meia letra de
 	# intervalo entre os dois; fora dele, o intervalo do tema de sempre.
-	if retrato_web:
+	if web_css:
 		cabeca.add_theme_constant_override("separation", maxi(4, int(round(_fonte_caixa() * 0.6))))
 	elif cabeca.has_theme_constant_override("separation"):
 		cabeca.remove_theme_constant_override("separation")
-	if retrato_web and modo.get_parent() == cabeca:
+	if web_css and modo.get_parent() == cabeca:
 		cabeca.remove_child(modo)
 		col.add_child(modo)
 		col.move_child(modo, cabeca.get_index() + 1)
 		modo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	elif not retrato_web and modo.get_parent() != cabeca:
+	elif not web_css and modo.get_parent() != cabeca:
 		modo.get_parent().remove_child(modo)
 		cabeca.add_child(modo)
 		cabeca.move_child(modo, 1)
@@ -1761,7 +1797,7 @@ func _ajustar_toque(c: Control) -> void:
 
 
 func _ao_no_novo(n: Node) -> void:
-	if not retrato_web or not (n is BaseButton or n is LineEdit) or (n is Button and _botoes.has(n)):
+	if not web_css or not (n is BaseButton or n is LineEdit) or (n is Button and _botoes.has(n)):
 		return
 	if not is_ancestor_of(n) or (_livre != null and _livre.is_ancestor_of(n)):
 		return
@@ -1770,7 +1806,7 @@ func _ao_no_novo(n: Node) -> void:
 		return
 	_ajustar_toque.call_deferred(n)
 	# R1 (FU-1 volta 2): o botão novo dentro de uma lista que rola da folha deixa o dedo rolar a lista.
-	if retrato_web and n is BaseButton and _folha.is_ancestor_of(n):
+	if web_css and n is BaseButton and _folha.is_ancestor_of(n):
 		var pai := n.get_parent()
 		while pai != null and pai != _folha:
 			if pai is ScrollContainer:
@@ -1799,7 +1835,7 @@ func caixas_sobre_tabuleiro() -> Array[Rect2]:
 func _dar_caixas_aos_nomes() -> void:
 	if _arena == null or _tabuleiro == null:
 		return
-	if not retrato_web:
+	if not web_css:
 		if _arena.nomes_dentro or not _arena.obstaculos_nomes.is_empty():
 			_arena.obstaculos_nomes = []
 			_arena.nomes_dentro = false
@@ -1847,7 +1883,7 @@ func nomes_escondidos() -> Array:
 ## FU-1 volta 2: o indicador no canto de baixo, à esquerda, do tabuleiro — à vista enquanto houver nomes escondidos.
 func _indicar_nomes_escondidos(tr: Rect2) -> void:
 	var n := nomes_escondidos().size()
-	var ver := retrato_web and n > 0
+	var ver := web_css and n > 0
 	if not ver:
 		if _aviso_nomes.visible:
 			_aviso_nomes.visible = false
@@ -1901,9 +1937,11 @@ func _enquadrar_figuras_retrato(tr: Rect2) -> void:
 	if sv == null or cam_ativa != cam or tr.size.y <= 0.0:
 		return
 	var topo := 0.0
-	for n in [_livre.entrar_botao, _livre.sair_botao, _livre.dica]:
+	# ORDEM PAISAGEM: em paisagem na web a caixa da ordem fica no tabuleiro (por baixo do «Entrar»): a zona livre das
+	# figuras começa por baixo dela. Em retrato a caixa está na folha (não toca no tabuleiro) e não conta.
+	for n in [_livre.entrar_botao, _livre.sair_botao, _livre.dica, _caixa]:
 		var c := n as Control
-		if c != null and c.is_visible_in_tree():
+		if c != null and c.is_visible_in_tree() and c.get_global_rect().intersects(tr):
 			topo = maxf(topo, c.get_global_rect().end.y - tr.position.y + float(_fonte) * 0.5)
 	topo = clampf(topo, 0.0, tr.size.y * 0.5)
 	var caixa := AABB()
@@ -1933,6 +1971,7 @@ func _enquadrar_figuras_retrato(tr: Rect2) -> void:
 			tem_conjunto = true
 	if n_fig == 0 or not tem_conjunto:
 		return
+	_afastar_para_os_nomes(tr, esc)
 	var meio := caixa.get_center()
 	if not Vector2(cam.foco.x, cam.foco.z).is_equal_approx(Vector2(meio.x, meio.z)):
 		cam.focar(meio)
@@ -1947,6 +1986,47 @@ func _enquadrar_figuras_retrato(tr: Rect2) -> void:
 	d.y = clampf(d.y + 0.5 * falta / (tr.size.y * 0.5), -0.9, 0.9)
 	d.x = clampf(d.x + 0.5 * falta_x / (tr.size.x * 0.5), -0.9, 0.9)
 	cam.desvio_ecra = d
+
+
+## ORDEM PAISAGEM (29/11/2026): em paisagem na web o tabuleiro é estreito (~276 px CSS com as abas à vista): com o
+## zoom por omissão, as figuras e os nomes no sítio natural (por cima de cada figura) ficavam mais largos do que ele e
+## os das pontas eram empurrados para dentro (descolados das figuras). Com o zoom por omissão, a câmara afasta-se um
+## pouco até caberem (e volta a chegar-se quando sobra largura); com outro zoom (o Mestre fez pinça) ou no retrato, nada.
+## A largura conta-se sem o empurrão para dentro (o `offset` horizontal que nomes_sem_sobrepor.gd põe).
+const AFASTAR_MAX := 2.0
+
+
+func _afastar_para_os_nomes(tr: Rect2, esc: Vector2) -> void:
+	var cam = _arena.camera
+	if retrato_web or not web_css or cam.modo != cam.Modo.FIXA or not is_equal_approx(cam.zoom, cam.ZOOM_PADRAO):
+		if cam.afastar_ecra != 1.0:
+			cam.afastar_ecra = 1.0
+		return
+	var x0 := INF
+	var x1 := -INF
+	for no in _arena._nos.values():
+		var f := no as Node3D
+		if f == null or not is_instance_valid(f) or not f.is_visible_in_tree():
+			continue
+		var l := f.get_node_or_null("Rotulo") as Label3D
+		if l == null or cam.is_position_behind(l.global_position):
+			continue
+		var cx := NomesSemSobrepor.caixa_no_ecra(l, cam)
+		if not cx.has_area():
+			continue
+		var p0: Vector2 = cam.unproject_position(l.global_position)
+		var px_dir: float = cam.unproject_position(l.global_position + cam.global_basis.x).distance_to(p0)
+		var nx := cx.position.x - l.offset.x * l.pixel_size * px_dir
+		x0 = minf(x0, nx * esc.x)
+		x1 = maxf(x1, (nx + cx.size.x) * esc.x)
+	if x1 <= x0:
+		return
+	var livre := tr.size.x - float(_fonte) * 2.0
+	var w := x1 - x0
+	if w > livre and cam.afastar_ecra < AFASTAR_MAX:
+		cam.afastar_ecra = minf(AFASTAR_MAX, cam.afastar_ecra * 1.03)
+	elif w < livre * 0.85 and cam.afastar_ecra > 1.0:
+		cam.afastar_ecra = maxf(1.0, cam.afastar_ecra / 1.03)
 
 
 ## FU-1: os nomes das figuras que estão à vista, com a caixa do texto no ecrã (unidades do ecrã, não px do tabuleiro).
@@ -1980,7 +2060,7 @@ func nomes_no_ecra() -> Array:
 ## vista que cruzam uma caixa por cima do tabuleiro (tem de ser 0).
 func medir_ecra() -> Dictionary:
 	var dpr := dpr_web if dpr_web > 0.0 else 1.0
-	var r := {"retrato_web": retrato_web, "dpr": dpr, "texto_min_css": INF, "texto_min_no": "", "toque_min_css": INF,
+	var r := {"retrato_web": retrato_web, "web_css": web_css, "dpr": dpr, "texto_min_css": INF, "texto_min_no": "", "toque_min_css": INF,
 		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": "",
 		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
 		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
@@ -2220,15 +2300,16 @@ func _medir_no(no: Node, k: float, r: Dictionary, vis: Rect2, rola: bool) -> voi
 
 func _imprimir_medida() -> void:
 	_medida_agendada = false
-	if not is_inside_tree() or not retrato_web:
+	if not is_inside_tree() or not web_css:
 		return
 	var m := medir_ecra()
+	# ORDEM PAISAGEM: «mestre: ecra retrato …» ou «mestre: ecra paisagem …» (a prova web mede as duas).
 	# FU-8: os mínimos com 2 casas, arredondados PARA BAIXO (com 1 casa e arredondado, 13,9964 saía «14.0»; assim sai
 	# «13.99» e o CI nunca lê um mínimo maior do que o medido); o `fora`, para cima. FU-2 / FU-1: o `fora` (glifos) e
 	# os nomes 3D que cruzam uma caixa, para o passo do CI os ler.
 	# FU-1 volta 2: os nomes contam-se sobre o TOTAL da cena (vistos/total, colados/total, escondidos com indicador).
-	var linha := "mestre: ecra retrato texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d nomes_fora=%d aviso_nomes=%s glifos_em_falta=%d" % [
-		floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
+	var linha := "mestre: ecra %s texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d nomes_fora=%d aviso_nomes=%s glifos_em_falta=%d" % [
+		"retrato" if retrato_web else "paisagem", floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
 		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
 		m["nomes_sobre_caixas"], m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], m["n_nomes_total"],
 		(m["nomes_escondidos"] as Array).size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size()]
@@ -2274,7 +2355,7 @@ const MARGEM_MENU_CSS := 8.0
 
 
 func _afastar_menu_da_borda(pm: Window) -> void:
-	if not retrato_web or not pm.visible or _px_css <= 0.0:
+	if not web_css or not pm.visible or _px_css <= 0.0:
 		return
 	var limite := get_viewport_rect().size.y - MARGEM_MENU_CSS / _px_css
 	if float(pm.position.y + pm.size.y) > limite:
@@ -2285,6 +2366,37 @@ func _afastar_menu_da_borda(pm: Window) -> void:
 		var r := Rect2(Vector2(pm.position), Vector2(pm.size))
 		print("mestre: menu graficos css=[%.2f, %.2f, %.2f, %.2f] folga_baixo_css=%.2f linhas=%d" % [r.position.x * k, r.position.y * k,
 			r.size.x * k, r.size.y * k, (get_viewport_rect().size.y - r.end.y) * k, (pm as PopupMenu).item_count])
+
+
+## ORDEM PAISAGEM (29/11/2026): a coluna 1 dentro de uma lista que rola (paisagem na web) ou directa nas colunas.
+## Só muda de pai: os nós dela (a doca, os botões do cartão, o «Esconder as abas») são os mesmos.
+func _col1_rola(ligar: bool) -> void:
+	if ligar:
+		if _rolar_col1 == null:
+			_rolar_col1 = ScrollContainer.new()
+			_rolar_col1.name = "RolarColuna1"
+			_rolar_col1.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			_rolar_col1.follow_focus = true
+		if _col1.get_parent() == _rolar_col1:
+			return
+		_colunas.remove_child(_col1)
+		_rolar_col1.add_child(_col1)
+		_col1.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_colunas.add_child(_rolar_col1)
+		_colunas.move_child(_rolar_col1, 0)
+	elif _rolar_col1 != null and _col1.get_parent() == _rolar_col1:
+		_rolar_col1.remove_child(_col1)
+		_colunas.remove_child(_rolar_col1)
+		_col1.size_flags_horizontal = Control.SIZE_FILL
+		_colunas.add_child(_col1)
+		_colunas.move_child(_col1, 0)
+
+
+## ORDEM PAISAGEM: a margem à direita da coluna 1 quando ela rola (a da barra de rolar, `_margem_rolagem_retrato`).
+func _margem_rolar_col1() -> float:
+	if _rolar_col1 == null or _col1.get_parent() != _rolar_col1 or not _rolar_col1.has_theme_stylebox_override("panel"):
+		return 0.0
+	return _rolar_col1.get_theme_stylebox("panel").content_margin_right
 
 
 ## FU-2: a margem interior da folha em retrato (4 px CSS de cada lado); desligada, o painel do tema de sempre.
@@ -2351,7 +2463,7 @@ func _dedo_rola(b: Control, ligar: bool) -> void:
 
 ## FU-2: mudar de aba em retrato na web volta a imprimir a medida (com a aba à vista).
 func _ao_mudar_aba(_i: int) -> void:
-	if retrato_web and OS.has_feature("web") and not _medida_agendada:
+	if web_css and OS.has_feature("web") and not _medida_agendada:
 		_medida_agendada = true
 		get_tree().create_timer(0.5).timeout.connect(_imprimir_medida)
 
@@ -2426,7 +2538,7 @@ func _posicionar_caixa() -> void:
 	if _caixa == null or _livre == null:
 		return
 	var margem := float(_fonte) * 0.5
-	if retrato_web:
+	if web_css:
 		_posicionar_caixa_retrato(margem)
 		return
 	var y := margem * 2.0
@@ -2471,11 +2583,12 @@ func _posicionar_caixa() -> void:
 ## FU-1 volta 2 (29/11/2026): em retrato na web a caixa da ordem sai de cima do tabuleiro (tapava 271×109 dos 360×230
 ## px CSS do tabuleiro e escondia 2 dos 4 nomes da fixture) e fica numa faixa no topo da folha, a toda a largura menos
 ## as margens. A expandida cresce para baixo, por cima da folha, até ao fundo do ecrã (a lista rola por dentro).
+## ORDEM PAISAGEM (29/11/2026): em paisagem na web também (a folha está à direita: a faixa é o topo dela).
 func _posicionar_caixa_retrato(margem: float) -> void:
 	var area := get_viewport_rect().size
-	var topo := _tabuleiro.position.y + _tabuleiro.size.y + margem
-	_caixa.position = Vector2(margem * 2.0, topo)
-	_caixa.limitar_largura(maxf(1.0, area.x - margem * 4.0))
+	var topo := _folha.position.y + margem
+	_caixa.position = Vector2(_folha.position.x + margem * 2.0, topo)
+	_caixa.limitar_largura(maxf(1.0, _folha.size.x - margem * 4.0))
 	_caixa.limitar_altura(maxf(1.0, area.y - margem - topo))
 	_caixa.size = _caixa.get_combined_minimum_size()
 	_reservar_faixa_caixa(_caixa.tamanho_compacto().y + margem * 2.0)
@@ -2483,7 +2596,7 @@ func _posicionar_caixa_retrato(margem: float) -> void:
 
 ## FU-1 volta 2: a faixa da caixa no topo da folha muda de altura → a folha (e o tabuleiro) voltam a medir-se.
 func _reservar_faixa_caixa(alto: float) -> void:
-	if not retrato_web:
+	if not web_css:
 		alto = 0.0
 	if is_equal_approx(alto, _reserva_caixa):
 		return

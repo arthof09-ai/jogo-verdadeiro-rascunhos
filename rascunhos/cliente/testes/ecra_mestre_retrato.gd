@@ -10,7 +10,8 @@ extends SceneTree
 ## - nenhum texto à vista abaixo de 13 px CSS, em cada uma das 6 abas, com o aviso da 1.ª entrada, com cada cartão,
 ##   com o «Escolher outra» aberto, com a folha encolhida e com a caixa da ordem;
 ## - todos os botões, abas e campos à vista com ≥ 44 px CSS de lado;
-## - em paisagem (1920×1080, DPR 3) e fora da web (dpr 0) o ecrã fica como antes: folha à direita, a letra de sempre.
+## - ORDEM PAISAGEM (29/11/2026): em paisagem na web (1920×1080, DPR 3 = 640×360 px CSS) o MESMO critério (a mesma
+##   bateria: abas, cartões, caixa, folha encolhida, nomes × caixas); fora da web (dpr 0) o ecrã fica como antes.
 ## ORDEM FU-1 + FU-2 (28/11/2026), além disso:
 ## - FU-1: nenhum nome 3D à vista cruza uma caixa por cima do tabuleiro (a caixa da ordem, «Entrar na câmera livre», os
 ##   controlos da câmara livre), com as abas visíveis e escondidas, em vários enquadramentos da câmara; a cabeça da
@@ -138,103 +139,165 @@ func _correr() -> void:
 	c._aviso_entendido()
 	_receber(fx["mestre"]["vista"])
 	await _quadros(3)
-	var m: Dictionary = c.medir_ecra()
-	var folha: Array = m["folha"]
-	var tab: Array = m["tabuleiro"]
-	_ok(folha[2] >= 360 * 0.95, "a folha usa a largura do ecrã: %d de 360 px CSS (antes ~197)" % folha[2])
-	_ok(tab[1] + tab[3] <= folha[1] + 1, "o tabuleiro fica em cima e a folha por baixo, sem se taparem (%s / %s)" % [tab, folha])
-	_ok(tab[3] >= 640 * 0.25, "o tabuleiro continua a ver-se: %d px CSS de altura" % tab[3])
-	var abas: TabContainer = c._abas
-	var barra := abas.get_tab_bar()
-	var k: float = c.get_viewport().get_final_transform().get_scale().y / 3.0
-	_ok(barra.get_minimum_size().x * k <= folha[2], "as 6 abas cabem na largura (%.0f de %d px CSS)" % [barra.get_minimum_size().x * k, folha[2]])
-	for i in abas.get_tab_count():
-		abas.current_tab = i
-		await _criterio(c, "aba «%s»" % abas.get_tab_title(i))
-	abas.current_tab = 0
-	for tipo in (fx["mestre"]["cartoes"] as Dictionary).keys():
-		_receber(fx["mestre"]["cartoes"][tipo])
-		await _quadros(2)
-		await _criterio(c, "cartão «%s»" % tipo)
-	if c._escolha != null:
-		c._abrir_escolha()
-		await _quadros(2)
-		await _criterio(c, "«Escolher outra» aberto")
-		c._fechar_escolha()
-	c.ligar_caixa(true)
-	await _quadros(2)
-	if c._caixa.visible:
-		await _criterio(c, "caixa da ordem ligada")
-		var rc := Rect2(c._caixa.position, c._caixa.size)
-		var rt := Rect2(c._tabuleiro.position, c._tabuleiro.size)
-		# FU-1 volta 2: em retrato a caixa sai de cima do tabuleiro (tapava 271×109 dos 360×230 px CSS e escondia 2 dos 4
-		# nomes) e fica numa faixa no topo da folha, sem tapar nada da folha.
-		var rf := Rect2(c._folha.position, c._folha.size)
-		var tapa: Array = []
-		for f in c._colunas.get_children():
-			if (f as Control).is_visible_in_tree() and (f as Control).get_global_rect().intersects(rc):
-				tapa.append(str(f.name))
-		_ok(not rt.intersects(rc) and rf.encloses(rc) and tapa.is_empty(),
-			"a caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa %s, tabuleiro %s, folha %s, tapa %s)" % [rc, rt, rf, tapa])
-		var modo := c._caixa.find_child("Modo", true, false) as Label
-		_ok(modo.size.x >= rt.size.x * 0.5, "o «modo» da caixa lê-se em linhas largas (%.0f de %.0f u)" % [modo.size.x, rt.size.x])
-	else:
-		_ok(false, "a caixa da ordem devia ver-se no combate da fixture")
-	await _nomes_e_caixas(c, "abas visíveis")
-	_margens(c)
-	await _fila_mesa(c)
-	await _menu_graficos(c)
-	c._alternar_folha()
-	await _criterio(c, "folha encolhida")
-	m = c.medir_ecra()
-	_ok(m["tabuleiro"][3] > tab[3], "encolhida, o tabuleiro cresce (%d → %d px CSS)" % [tab[3], m["tabuleiro"][3]])
-	await _nomes_e_caixas(c, "abas escondidas")
-	c._alternar_folha()
+	await _bateria(c, fx, "")
 	await _titulo_mudado(c)
 	await _ida_e_volta(c)
 
-	print("== paisagem na web (1920×1080, DPR 3): o ecrã fica como antes ==")
+	# ORDEM PAISAGEM (29/11/2026, decisão do Mestre «Corrige a paisagem também»): com o celular deitado (640×360 px
+	# CSS) o mesmo critério do retrato — letra ≥ 13 px CSS (era 7,3), toque ≥ 44 px CSS, fora 0,0, nenhum nome sobre
+	# uma caixa — em todas as abas, cartões, «Escolher outra», caixa da ordem, folha encolhida e enquadramentos.
+	print("== paisagem na web: 1920×1080 px de aparelho, DPR 3 (= 640×360 px CSS) ==")
 	await _tamanho(Vector2i(1920, 1080))
 	c._ao_redimensionar()
 	await _quadros(4)
-	# Em unidades do ecrã (a medida em px CSS dividiria por DPR diferentes).
-	var web_paisagem := {"folha": Rect2(c._folha.position, c._folha.size), "tabuleiro": Rect2(c._tabuleiro.position, c._tabuleiro.size)}
-	var fonte_web_paisagem: int = c._fonte
-	var titulos_web: Array = []
-	for i in c._abas.get_tab_count():
-		titulos_web.append(c._abas.get_tab_title(i))
-	_ok(not c.retrato_web, "em paisagem não é o arranjo de retrato")
+	_ok(not c.retrato_web and c.web_css, "em paisagem na web: não é o arranjo de retrato, mas a letra e o toque contam-se em px CSS")
+	await _bateria(c, fx, "paisagem, ")
 	c.queue_free()
 	await _quadros(2)
+	print("== fora da web em paisagem (Windows/Android/testes, dpr 0): o arranjo de sempre ==")
 	var n := await _abrir(0.0)
 	_receber(fx["mestre"]["vista"])
 	await _quadros(3)
 	n._ao_redimensionar()
 	await _quadros(4)
-	var nativo := {"folha": Rect2(n._folha.position, n._folha.size), "tabuleiro": Rect2(n._tabuleiro.position, n._tabuleiro.size)}
-	var titulos: Array = []
+	var esc_nativa: float = minf(1920.0 / n.LARGURA_BASE, 1080.0 / n.ALTURA_BASE)
+	var fonte_nativa: int = maxi(n.FONTE_BASE, ceili(n.FONTE_MIN_PX_REAIS / esc_nativa))
+	_ok(not n.web_css and not n.retrato_web, "sem web, em paisagem: nem retrato nem px CSS")
+	_ok(n._fonte == fonte_nativa, "sem web, em paisagem: a letra de sempre (%d = %d)" % [n._fonte, fonte_nativa])
+	_ok(not n._colunas.vertical and n._folha.position.y == 0.0 and is_equal_approx(n._folha.position.x + n._folha.size.x, 1920.0),
+		"sem web, em paisagem: a folha à direita, com as colunas lado a lado (folha %s)" % Rect2(n._folha.position, n._folha.size))
+	var titulos_sem: Array = []
 	for i in n._abas.get_tab_count():
-		titulos.append(n._abas.get_tab_title(i))
-	_ok(titulos_web == titulos, "paisagem na web: os títulos das abas de sempre (%s)" % [titulos_web])
-	_ok(fonte_web_paisagem == n._fonte, "paisagem na web: a mesma letra de antes (%d = %d)" % [fonte_web_paisagem, n._fonte])
-	_ok(web_paisagem["folha"] == nativo["folha"] and web_paisagem["tabuleiro"] == nativo["tabuleiro"],
-		"paisagem na web: folha à direita e tabuleiro iguais aos de fora da web (%s / %s)" % [web_paisagem["folha"], nativo["folha"]])
+		titulos_sem.append(n._abas.get_tab_title(i))
+	_ok(titulos_sem == ["Agir", "Mesa", "Ambiente", "Registo", "Sala", "Figuras"] or titulos_sem.size() == 6 and not " ".join(titulos_sem).contains(" "),
+		"sem web, em paisagem: os títulos das abas de sempre, sem a folga do dedo (%s)" % [titulos_sem])
 
 	print("== fora da web em retrato (Windows/Android/testes, dpr 0): o arranjo de sempre ==")
 	await _tamanho(Vector2i(1080, 1920))
 	n._ao_redimensionar()
 	await _quadros(4)
-	_ok(not n.retrato_web, "sem web não há arranjo de retrato")
+	_ok(not n.retrato_web and not n.web_css, "sem web não há arranjo de retrato")
 	_ok(not n._colunas.vertical and n._folha.position.y == 0.0, "a folha continua à direita, em coluna")
 	n.queue_free()
 	await _quadros(2)
 	root.size = Vector2i(1920, 1080)
+	_minimos_por_geometria()
 	var saida := OS.get_environment("MEDIDAS_ECRA_MESTRE")
 	if saida != "":
 		var f := FileAccess.open(saida, FileAccess.WRITE)
 		f.store_string(JSON.stringify(_medidas, " ") + "\n")
 		f.close()
 	_fim()
+
+
+## ORDEM PAISAGEM: os mínimos de cada geometria (sobre TODAS as medidas dela) e a guarda de que o retrato não piora:
+## a FU-1 volta 2 mediu neste teste 14,0013 px CSS de letra e 44,0043 px CSS de toque no retrato.
+const RETRATO_ANTES_TEXTO_CSS := 14.0013
+const RETRATO_ANTES_TOQUE_CSS := 44.0043
+
+
+func _minimos_por_geometria() -> void:
+	for g in ["retrato", "paisagem"]:
+		var texto := INF
+		var toque := INF
+		var fora := 0.0
+		var sobre := 0
+		var n := 0
+		var onde_texto := ""
+		var onde_toque := ""
+		for e in _medidas:
+			if not (e as Dictionary).has("medida") or (str(e["onde"]).begins_with("paisagem, ") != (g == "paisagem")):
+				continue
+			var m: Dictionary = e["medida"]
+			n += 1
+			if m["texto_min_css"] < texto:
+				texto = m["texto_min_css"]
+				onde_texto = "%s: %s" % [e["onde"], m["texto_min_no"]]
+			if m["toque_min_css"] < toque:
+				toque = m["toque_min_css"]
+				onde_toque = "%s: %s" % [e["onde"], m["toque_min_no"]]
+			fora = maxf(fora, m["fora_css"])
+			sobre += int(m["nomes_sobre_caixas"])
+		print("  MÍNIMOS %s (%d medidas): texto %.4f px CSS (%s), toque %.4f px CSS (%s), fora máx %.2f, nomes sobre caixas %d" % [g, n, texto, onde_texto, toque, onde_toque, fora, sobre])
+		_medidas.append({"onde": "mínimos %s" % g, "n": n, "texto_min_css": texto, "texto_onde": onde_texto, "toque_min_css": toque, "toque_onde": onde_toque, "fora_max_css": fora, "nomes_sobre_caixas": sobre})
+		_ok(n >= 20 and texto >= TEXTO_MIN_CSS and toque >= TOQUE_MIN_CSS and fora <= FORA_MAX_CSS and sobre == 0,
+			"%s: em %d medidas, letra ≥ 13 (%.4f), toque ≥ 44 (%.4f), fora 0 (%.2f), 0 nomes sobre caixas (%d)" % [g, n, texto, toque, fora, sobre])
+		if g == "retrato":
+			_ok(texto >= RETRATO_ANTES_TEXTO_CSS - 0.0001 and toque >= RETRATO_ANTES_TOQUE_CSS - 0.0001,
+				"retrato: não piora — letra %.4f ≥ %.4f e toque %.4f ≥ %.4f px CSS (os da FU-1 volta 2)" % [texto, RETRATO_ANTES_TEXTO_CSS, toque, RETRATO_ANTES_TOQUE_CSS])
+
+
+## A bateria do critério numa geometria (ORDEM PAISAGEM: a mesma no retrato e na paisagem da web). `p` é o prefixo
+## dos nomes das medidas: "" no retrato (os nomes de sempre) e "paisagem, " na paisagem. Devolve o tabuleiro medido.
+func _bateria(c: Node, fx: Dictionary, p: String) -> Array:
+	var paisagem := p != ""
+	var m: Dictionary = c.medir_ecra()
+	var folha: Array = m["folha"]
+	var tab: Array = m["tabuleiro"]
+	var ecra_css: Vector2 = c.get_viewport_rect().size * (c.get_viewport().get_final_transform().get_scale().y / 3.0)
+	_medidas.append({"onde": "%sgeometria" % p, "ecra_css": [ecra_css.x, ecra_css.y], "folha": folha, "tabuleiro": tab})
+	print("  GEOMETRIA %s: ecrã %s px CSS, folha %s, tabuleiro %s" % [("paisagem" if paisagem else "retrato"), ecra_css, folha, tab])
+	if not paisagem:
+		_ok(folha[2] >= 360 * 0.95, "a folha usa a largura do ecrã: %d de 360 px CSS (antes ~197)" % folha[2])
+		_ok(tab[1] + tab[3] <= folha[1] + 1, "o tabuleiro fica em cima e a folha por baixo, sem se taparem (%s / %s)" % [tab, folha])
+		_ok(tab[3] >= 640 * 0.25, "o tabuleiro continua a ver-se: %d px CSS de altura" % tab[3])
+	else:
+		_ok(absf(ecra_css.x - 640.0) < 1.0 and absf(ecra_css.y - 360.0) < 1.0, "paisagem: o ecrã mede 640×360 px CSS (%s)" % ecra_css)
+		_ok(folha[1] == 0 and folha[3] >= 359 and folha[0] + folha[2] >= 639, "paisagem: a folha à direita, a toda a altura (%s)" % [folha])
+		_ok(tab[0] + tab[2] <= folha[0] + 1, "paisagem: o tabuleiro à esquerda e a folha à direita, sem se taparem (%s / %s)" % [tab, folha])
+		_ok(tab[2] >= 640 * 0.3, "paisagem: o tabuleiro continua a ver-se: %d px CSS de largura" % tab[2])
+		_ok(c._colunas.vertical, "paisagem: as colunas da folha uma por cima da outra")
+	var abas: TabContainer = c._abas
+	var barra := abas.get_tab_bar()
+	var k: float = c.get_viewport().get_final_transform().get_scale().y / 3.0
+	_ok(barra.get_minimum_size().x * k <= folha[2], "%sas 6 abas cabem na largura (%.0f de %d px CSS)" % [p, barra.get_minimum_size().x * k, folha[2]])
+	for i in abas.get_tab_count():
+		abas.current_tab = i
+		await _criterio(c, "%saba «%s»" % [p, abas.get_tab_title(i)])
+	abas.current_tab = 0
+	for tipo in (fx["mestre"]["cartoes"] as Dictionary).keys():
+		_receber(fx["mestre"]["cartoes"][tipo])
+		await _quadros(2)
+		await _criterio(c, "%scartão «%s»" % [p, tipo])
+	if c._escolha != null:
+		c._abrir_escolha()
+		await _quadros(2)
+		await _criterio(c, "%s«Escolher outra» aberto" % p)
+		c._fechar_escolha()
+	c.ligar_caixa(true)
+	await _quadros(2)
+	if c._caixa.visible:
+		await _criterio(c, "%scaixa da ordem ligada" % p)
+		var rc := Rect2(c._caixa.position, c._caixa.size)
+		var rt := Rect2(c._tabuleiro.position, c._tabuleiro.size)
+		var rf := Rect2(c._folha.position, c._folha.size)
+		# FU-1 volta 2: em retrato a caixa sai de cima do tabuleiro (tapava 271×109 dos 360×230 px CSS e escondia 2 dos
+		# 4 nomes) e fica numa faixa no topo da folha, sem tapar nada da folha. ORDEM PAISAGEM: em paisagem também (a
+		# folha está à direita: a faixa é o topo dela) — o tabuleiro fica só com o «Entrar» por cima.
+		var tapa: Array = []
+		for f in c._colunas.get_children():
+			if (f as Control).is_visible_in_tree() and (f as Control).get_global_rect().intersects(rc):
+				tapa.append(str(f.name))
+		_ok(not rt.intersects(rc) and rf.encloses(rc) and tapa.is_empty(),
+			"%sa caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa %s, tabuleiro %s, folha %s, tapa %s)" % [p, rc, rt, rf, tapa])
+		var modo := c._caixa.find_child("Modo", true, false) as Label
+		_ok(modo.size.x >= rf.size.x * 0.5, "%so «modo» da caixa lê-se em linhas largas (%.0f de %.0f u)" % [p, modo.size.x, rf.size.x])
+	else:
+		_ok(false, "%sa caixa da ordem devia ver-se no combate da fixture" % p)
+	await _nomes_e_caixas(c, "%sabas visíveis" % p)
+	_margens(c, p)
+	await _fila_mesa(c, p)
+	await _menu_graficos(c, p)
+	c._alternar_folha()
+	await _criterio(c, "%sfolha encolhida" % p)
+	m = c.medir_ecra()
+	if not paisagem:
+		_ok(m["tabuleiro"][3] > tab[3], "encolhida, o tabuleiro cresce (%d → %d px CSS)" % [tab[3], m["tabuleiro"][3]])
+	else:
+		_ok(m["tabuleiro"][2] > tab[2], "paisagem, encolhida: o tabuleiro cresce (%d → %d px CSS de largura)" % [tab[2], m["tabuleiro"][2]])
+	await _nomes_e_caixas(c, "%sabas escondidas" % p)
+	c._alternar_folha()
+	return tab
 
 
 ## FU-1: os nomes 3D e as caixas por cima do tabuleiro, em vários enquadramentos da câmara (`estado`: abas visíveis ou
@@ -311,7 +374,9 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 ## - por omissão, além disso: todos à vista e todos colados às suas figuras (por cima delas, sem desvio);
 ## - câmara livre (manípulo, ▲▼, 1×/2×/4×, dica e «Voltar» por cima do tabuleiro): pelo menos os que a 1.ª volta da FU-1
 ##   mostrava (NOMES_FU1_V1) e os escondidos com o indicador à vista (o `_criterio` confere o indicador sempre).
-const NOMES_FU1_V1 := {"abas visíveis, câmara livre": 0, "abas escondidas, câmara livre": 3}
+const NOMES_FU1_V1 := {"abas visíveis, câmara livre": 0, "abas escondidas, câmara livre": 3,
+	# ORDEM PAISAGEM: na câmara livre em paisagem, o mesmo critério (escondidos só com o indicador à vista).
+	"paisagem, abas visíveis, câmara livre": 0, "paisagem, abas escondidas, câmara livre": 0}
 
 
 func _nomes_todos(m: Dictionary, onde: String, por_omissao: bool) -> void:
@@ -372,14 +437,14 @@ func _cabeca_caixa(c: Node, estado: String) -> void:
 ## R10 (FU-1 volta 2): as margens da FU-2 têm guarda — a folha com 4 px CSS por dentro de cada lado (o conteúdo não
 ## encosta às bordas do ecrã) e as listas que rolam com 6 px CSS à direita (onde a barra se desenha). Medidas na
 ## geometria (onde o conteúdo começa e acaba), não só no valor do estilo: uma mutação que as reverta chumba aqui.
-func _margens(c: Node) -> void:
+func _margens(c: Node, p := "") -> void:
 	var k: float = c.get_viewport().get_final_transform().get_scale().y / 3.0
 	var fr: Rect2 = c._folha.get_global_rect()
 	var cr: Rect2 = c._colunas.get_global_rect()
 	var esq := (cr.position.x - fr.position.x) * k
 	var dir := (fr.end.x - cr.end.x) * k
-	_medidas.append({"onde": "R10: margens da folha", "esq_css": esq, "dir_css": dir})
-	_ok(esq >= 4.0 - 0.01 and dir >= 4.0 - 0.01, "R10: a folha com ≥ 4 px CSS por dentro de cada lado (%.2f / %.2f)" % [esq, dir])
+	_medidas.append({"onde": p + "R10: margens da folha", "esq_css": esq, "dir_css": dir})
+	_ok(esq >= 4.0 - 0.01 and dir >= 4.0 - 0.01, p + "R10: a folha com ≥ 4 px CSS por dentro de cada lado (%.2f / %.2f)" % [esq, dir])
 	var listas := 0
 	var piores: Array = []
 	for no in c._folha.find_children("*", "ScrollContainer", true, false):
@@ -401,16 +466,16 @@ func _margens(c: Node) -> void:
 			n_botoes += 1
 			if (b as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
 				parados.append(str(b.name))
-	_ok(n_botoes > 0 and parados.is_empty(), "R1: os %d botões das listas que rolam deixam o dedo rolar a lista (a parar o toque: %s)" % [n_botoes, parados])
-	_ok(listas > 0 and piores.is_empty(), "R10: as listas que rolam acabam ≥ 6 px CSS antes da borda direita (%d listas; abaixo: %s)" % [listas, piores])
+	_ok(n_botoes > 0 and parados.is_empty(), p + "R1: os %d botões das listas que rolam deixam o dedo rolar a lista (a parar o toque: %s)" % [n_botoes, parados])
+	_ok(listas > 0 and piores.is_empty(), p + "R10: as listas que rolam acabam ≥ 6 px CSS antes da borda direita (%d listas; abaixo: %s)" % [listas, piores])
 
 
 ## FU-2: a fila da aba Mesa — o «Procurar» inteiro, com folga de cada lado, dentro da aba (a que rola).
-func _fila_mesa(c: Node) -> void:
+func _fila_mesa(c: Node, p := "") -> void:
 	for i in c._abas.get_tab_count():
 		if c._abas.get_tab_control(i).name == "Mesa":
 			c._abas.current_tab = i
-	await _criterio(c, "aba Mesa (a fila de procurar)")
+	await _criterio(c, "%saba Mesa (a fila de procurar)" % p)
 	var b := c._aba_mesa.find_child("Procurar", true, false) as Button
 	var rolar := c._abas.get_current_tab_control() as Control
 	var tam := b.get_theme_font_size("font_size")
@@ -422,16 +487,16 @@ func _fila_mesa(c: Node) -> void:
 	var dir := (rb.end.x - g.end.x) * k
 	print("  MEDIDA «Procurar»: botão %s, texto %s, folga %.2f / %.2f px CSS, aba à vista até %.2f px CSS" % [
 		rb, g, esq, dir, vis.end.x * k])
-	_medidas.append({"onde": "aba Mesa: «Procurar»", "botao_css": [rb.position.x * k, rb.size.x * k], "texto_css": [g.position.x * k, g.size.x * k],
+	_medidas.append({"onde": "%saba Mesa: «Procurar»" % p, "botao_css": [rb.position.x * k, rb.size.x * k], "texto_css": [g.position.x * k, g.size.x * k],
 		"folga_css": [esq, dir], "aba_fim_css": vis.end.x * k})
 	_ok(esq >= float(tam) * k * 0.4 and dir >= float(tam) * k * 0.4,
-		"«Procurar» com folga de cada lado (%.2f / %.2f px CSS, ≥ %.2f)" % [esq, dir, float(tam) * k * 0.4])
-	_ok(rb.end.x <= vis.end.x + 0.01, "«Procurar» inteiro dentro da aba (acaba em %.2f de %.2f px CSS)" % [rb.end.x * k, vis.end.x * k])
+		p + "«Procurar» com folga de cada lado (%.2f / %.2f px CSS, ≥ %.2f)" % [esq, dir, float(tam) * k * 0.4])
+	_ok(rb.end.x <= vis.end.x + 0.01, p + "«Procurar» inteiro dentro da aba (acaba em %.2f de %.2f px CSS)" % [rb.end.x * k, vis.end.x * k])
 	c._abas.current_tab = 0
 
 
 ## FU-9: o menu «Gráficos» (aba Sala) aberto e medido: linhas com ≥ 44 px CSS, letra ≥ 13 px CSS, dentro do ecrã.
-func _menu_graficos(c: Node) -> void:
+func _menu_graficos(c: Node, p := "") -> void:
 	for i in c._abas.get_tab_count():
 		if c._abas.get_tab_control(i).name == "Sala":
 			c._abas.current_tab = i
@@ -454,16 +519,16 @@ func _menu_graficos(c: Node) -> void:
 	var ecra: Rect2 = c.get_viewport().get_visible_rect()
 	print("  MEDIDA menu «Gráficos»: %d linhas, janela %s u (%s px CSS), linha %.2f px CSS, letra %d u = %.2f px CSS, v_separation %d" % [
 		n, r, Rect2(r.position * px_css, r.size * px_css), linha_css, fonte, letra_css, pm.get_theme_constant("v_separation")])
-	_medidas.append({"onde": "menu «Gráficos» aberto", "linhas": n, "janela_css": [r.position.x * px_css, r.position.y * px_css, r.size.x * px_css, r.size.y * px_css],
+	_medidas.append({"onde": p + "menu «Gráficos» aberto", "linhas": n, "janela_css": [r.position.x * px_css, r.position.y * px_css, r.size.x * px_css, r.size.y * px_css],
 		"linha_css": linha_css, "letra_css": letra_css})
-	_ok(pm.visible and n >= 2, "o menu «Gráficos» abre (%d linhas)" % n)
-	_ok(linha_css >= TOQUE_MIN_CSS, "menu «Gráficos»: cada linha com ≥ 44 px CSS (%.2f)" % linha_css)
-	_ok(letra_css >= TEXTO_MIN_CSS, "menu «Gráficos»: letra ≥ 13 px CSS (%.2f)" % letra_css)
-	_ok(ecra.encloses(r), "menu «Gráficos»: dentro do ecrã (%s em %s)" % [r, ecra])
+	_ok(pm.visible and n >= 2, p + "o menu «Gráficos» abre (%d linhas)" % n)
+	_ok(linha_css >= TOQUE_MIN_CSS, p + "menu «Gráficos»: cada linha com ≥ 44 px CSS (%.2f)" % linha_css)
+	_ok(letra_css >= TEXTO_MIN_CSS, p + "menu «Gráficos»: letra ≥ 13 px CSS (%.2f)" % letra_css)
+	_ok(ecra.encloses(r), p + "menu «Gráficos»: dentro do ecrã (%s em %s)" % [r, ecra])
 	# R2 (FU-1 volta 2): com margem na borda de baixo (antes acabava exactamente nela: 0 px).
 	var folga_baixo := (ecra.end.y - r.end.y) * px_css
-	_medidas.append({"onde": "menu «Gráficos»: folga à borda de baixo", "folga_css": folga_baixo})
-	_ok(folga_baixo >= c.MARGEM_MENU_CSS - 0.5, "menu «Gráficos»: %.2f px CSS de folga à borda de baixo (≥ %.0f)" % [folga_baixo, c.MARGEM_MENU_CSS])
+	_medidas.append({"onde": p + "menu «Gráficos»: folga à borda de baixo", "folga_css": folga_baixo})
+	_ok(folga_baixo >= c.MARGEM_MENU_CSS - 0.5, p + "menu «Gráficos»: %.2f px CSS de folga à borda de baixo (≥ %.0f)" % [folga_baixo, c.MARGEM_MENU_CSS])
 	pm.hide()
 	await _quadros(2)
 	c._abas.current_tab = 0
@@ -497,8 +562,10 @@ func _ida_e_volta(c: Node) -> void:
 	c._ao_redimensionar()
 	await _quadros(4)
 	_ok(not c.retrato_web and c._folha.position.y == 0.0, "ida e volta: em paisagem, a folha à direita")
+	# ORDEM PAISAGEM: em paisagem na web a caixa fica na faixa da folha (~360 px CSS, como no retrato): o «modo» fica
+	# por baixo da cabeça, como no retrato (antes da ordem voltava à cabeça: a paisagem tinha o arranjo de fora da web).
 	var modo := c._caixa.find_child("Modo", true, false) as Label
-	_ok(modo.get_parent().name == "Cabeca", "ida e volta: em paisagem, o «modo» volta à cabeça da caixa")
+	_ok(modo.get_parent().name != "Cabeca" and c.web_css, "ida e volta: em paisagem na web, o «modo» fica por baixo da cabeça da caixa")
 	await _tamanho(Vector2i(1080, 1920))
 	c._ao_redimensionar()
 	await _quadros(4)

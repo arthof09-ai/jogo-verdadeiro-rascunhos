@@ -176,6 +176,23 @@ func ajustar(r: Rect2, escala: float) -> void:
 		largura_dica = maxf(_u(120.0), sobe_botao.position.x - _u(10.0) - x0)
 		r_dica = Rect2(Vector2(x0, y_dica), Vector2(largura_dica, _alto_dica(largura_dica)))
 		r_vel = Rect2(Vector2(desce_botao.position.x - _u(14.0) - tam_vel.x, desce_botao.position.y + h - tam_vel.y), tam_vel)
+		# ORDEM PAISAGEM (29/11/2026): num tabuleiro estreito E baixo (paisagem do celular: ~336×360 px CSS) o 1×/2×/4×
+		# à esquerda do ▼ caía em cima do manípulo. Se tocar num controlo, vai para o primeiro sítio livre: à esquerda
+		# do ▲, por cima do manípulo, por cima do ▲. (No retrato, o primeiro sítio já está livre: fica como estava.)
+		var ocupados := [Rect2(manipulo.position, manipulo.size), Rect2(sobe_botao.position, sobe_botao.size),
+			Rect2(desce_botao.position, desce_botao.size), r_dica, Rect2(sair_botao.position, sair_botao.size)]
+		var candidatos := [r_vel,
+			Rect2(Vector2(sobe_botao.position.x - _u(14.0) - tam_vel.x, sobe_botao.position.y + h - tam_vel.y), tam_vel),
+			Rect2(Vector2(m, manipulo.position.y - _u(14.0) - tam_vel.y), tam_vel),
+			Rect2(Vector2(size.x - m - tam_vel.x, sobe_botao.position.y - _u(14.0) - tam_vel.y), tam_vel)]
+		for cand in candidatos:
+			var livre := true
+			for o in ocupados:
+				if (cand as Rect2).intersects(o as Rect2):
+					livre = false
+			if livre:
+				r_vel = cand
+				break
 	dica.custom_minimum_size = Vector2(largura_dica, 0.0)
 	dica.size = r_dica.size
 	dica.position = r_dica.position

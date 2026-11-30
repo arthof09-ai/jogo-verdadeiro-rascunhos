@@ -49,6 +49,10 @@ var desvio_ecra := Vector2.ZERO
 ## FU-1 volta 2: o Mestre arrastou ou rodou a câmara desde que escolheu o modo (o enquadramento das figuras pára de
 ## a seguir até ele voltar a escolher um modo).
 var mexida := false
+## ORDEM PAISAGEM (ecrã do Mestre em paisagem na web, 29/11/2026): quanto a câmara se afasta ALÉM do zoom (1 = nada),
+## para os nomes das figuras caberem lado a lado num tabuleiro estreito. O Mestre põe-no só com o zoom por omissão;
+## o zoom (a palavra do Mestre) não muda. Fora do ecrã do Mestre em paisagem na web fica 1.
+var afastar_ecra := 1.0
 
 var _centro := Vector3.ZERO
 var _tamanho := Vector2(30.0, 30.0)
@@ -150,7 +154,7 @@ func _incl_alvo() -> float:
 func _dist_alvo() -> float:
 	if modo == Modo.PANORAMA:
 		return _dist_panorama
-	return distancia_no_zoom_1 / zoom
+	return distancia_no_zoom_1 / zoom * maxf(1.0, afastar_ecra)
 
 
 func _saltar() -> void:

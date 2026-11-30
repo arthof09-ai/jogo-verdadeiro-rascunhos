@@ -1,0 +1,5571 @@
+[
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 0,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 0,
+   "n_textos": 6,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 15.0014654795329,
+   "texto_min_no": "CamaraLivre/Entrar",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "ao abrir (aviso da 1.ª entrada)"
+ },
+ {
+  "ecra_css": [
+   360.03515625,
+   640.0
+  ],
+  "folha": [
+   0,
+   230,
+   360,
+   410
+  ],
+  "onde": "geometria",
+  "tabuleiro": [
+   0,
+   0,
+   360,
+   230
+  ]
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.95,
+      75.15,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.31,
+      120.43,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.47,
+      97.79,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.68,
+      198.89,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba «Figuras»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 14,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.95,
+      75.15,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.31,
+      120.43,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.47,
+      97.79,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.68,
+      198.89,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba « Agir »"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 16,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.95,
+      75.15,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.31,
+      120.43,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.47,
+      97.79,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.68,
+      198.89,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba «Mesa»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 31,
+   "n_toques": 19,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.95,
+      75.15,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.31,
+      120.43,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.47,
+      97.79,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.68,
+      198.89,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba «Ambiente»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 28,
+   "n_toques": 18,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.95,
+      75.15,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.31,
+      120.43,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.47,
+      97.79,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.68,
+      198.89,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba «Registo»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 26,
+   "n_toques": 20,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.95,
+      75.15,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.31,
+      120.43,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.47,
+      97.79,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.68,
+      198.89,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba « Sala »"
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    159,
+    360,
+    481
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      115.35,
+      76.27,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      55.4,
+      98.89,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      159.69,
+      129.47,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [
+    "Heroína Teste"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    159
+   ],
+   "texto_min_css": 14.0013415527689,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "cartão «desgraca»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    114,
+    360,
+    526
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 2,
+   "n_nomes_colados": 1,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 12,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      98.91,
+      58.76,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      116.15,
+      91.38,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Aliada Teste"
+   ],
+   "nomes_escondidos": [
+    "Heroína Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    114
+   ],
+   "texto_min_css": 14.0013388955852,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "cartão «ia»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    159,
+    360,
+    481
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      115.35,
+      76.15,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      55.41,
+      98.78,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      159.7,
+      129.32,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [
+    "Heroína Teste"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    159
+   ],
+   "texto_min_css": 14.0013414272737,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "cartão «dados»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    159,
+    360,
+    481
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 23,
+   "n_toques": 13,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      115.35,
+      76.15,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      55.41,
+      98.78,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      159.7,
+      129.32,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [
+    "Heroína Teste"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    159
+   ],
+   "texto_min_css": 14.0013414272737,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "«Escolher outra» aberto"
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    159,
+    360,
+    481
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      115.35,
+      76.15,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      55.41,
+      98.78,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      159.7,
+      129.32,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [
+    "Heroína Teste"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    159
+   ],
+   "texto_min_css": 14.0013414272737,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "caixa da ordem ligada"
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    159,
+    360,
+    481
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      115.35,
+      76.15,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      55.41,
+      98.78,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      159.7,
+      129.32,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [
+    "Heroína Teste"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    159
+   ],
+   "texto_min_css": 14.0013414272737,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, com um cartão aberto"
+ },
+ {
+  "colados": 2,
+  "escondidos": [
+   "Heroína Teste"
+  ],
+  "fora": [],
+  "onde": "abas visíveis, com um cartão aberto: nomes",
+  "tabuleiro": [
+   0,
+   0,
+   360,
+   159
+  ],
+  "total": 4,
+  "vistos": 3
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.93,
+      75.08,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.28,
+      120.36,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.44,
+      97.72,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.65,
+      198.8,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091213051321,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, câmara do jogo (por omissão)"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     96.93,
+     75.08,
+     96.26,
+     21.89
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     99.28,
+     120.36,
+     84.3,
+     21.89
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     39.44,
+     97.72,
+     204.48,
+     21.89
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     175.65,
+     198.8,
+     144.97,
+     21.89
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas visíveis, câmara do jogo (por omissão): nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      114.31,
+      89.67,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      119.1,
+      134.95,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      59.09,
+      112.31,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      155.89,
+      184.3,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090977961936,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, fixa nas figuras, zoom 1,0"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     114.31,
+     89.67,
+     96.26,
+     21.89
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     119.1,
+     134.95,
+     84.3,
+     21.89
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     59.09,
+     112.31,
+     204.48,
+     21.89
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     155.89,
+     184.3,
+     144.97,
+     21.89
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas visíveis, fixa nas figuras, zoom 1,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 3,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      78.46,
+      117.24,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      76.91,
+      94.6,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      17.35,
+      71.96,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      197.88,
+      202.13,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091285929869,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, fixa nas figuras, zoom 2,0"
+ },
+ {
+  "colados": 3,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     78.46,
+     117.24,
+     96.26,
+     21.89
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     76.91,
+     94.6,
+     84.3,
+     21.89
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     17.35,
+     71.96,
+     204.48,
+     21.89
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     197.88,
+     202.13,
+     144.97,
+     21.89
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas visíveis, fixa nas figuras, zoom 2,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      53.03,
+      81.4,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      41.68,
+      58.76,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      0.75,
+      104.04,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091082356655,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, fixa nas figuras, zoom 3,0"
+ },
+ {
+  "colados": 0,
+  "escondidos": [],
+  "fora": [
+   "Lobo Teste 1 (Lobo 1)"
+  ],
+  "nomes": [
+   {
+    "css": [
+     53.03,
+     81.4,
+     96.26,
+     21.89
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     41.68,
+     58.76,
+     84.3,
+     21.89
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     0.75,
+     104.04,
+     204.48,
+     21.89
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas visíveis, fixa nas figuras, zoom 3,0: nomes",
+  "total": 4,
+  "vistos": 3
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 3,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      101.39,
+      144.78,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      150.39,
+      99.5,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      69.01,
+      122.14,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      124.87,
+      58.76,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091209033168,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, 360° rodada"
+ },
+ {
+  "colados": 3,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     101.39,
+     144.78,
+     96.26,
+     21.89
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     150.39,
+     99.5,
+     84.3,
+     21.89
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     69.01,
+     122.14,
+     204.48,
+     21.89
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     124.87,
+     58.76,
+     144.97,
+     21.89
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas visíveis, 360° rodada: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 1,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      66.89,
+      142.92,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      71.12,
+      58.76,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      9.45,
+      120.28,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      102.96,
+      97.64,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091212144335,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas visíveis, panorama"
+ },
+ {
+  "colados": 1,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     66.89,
+     142.92,
+     96.26,
+     21.89
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     71.12,
+     58.76,
+     84.3,
+     21.89
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     9.45,
+     120.28,
+     204.48,
+     21.89
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     102.96,
+     97.64,
+     144.97,
+     21.89
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas visíveis, panorama: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 1,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 12,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      122.28,
+      119.76,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste"
+   ],
+   "nomes_escondidos": [
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091215501472,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Sair",
+   "web_css": true
+  },
+  "onde": "abas visíveis, câmara livre"
+ },
+ {
+  "dir_css": 4.00037553426228,
+  "esq_css": 4.00039091376304,
+  "onde": "R10: margens da folha"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 16,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.85,
+      75.1,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.2,
+      120.38,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.35,
+      97.74,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.54,
+      198.83,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0091218661231,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "aba Mesa (a fila de procurar)"
+ },
+ {
+  "aba_fim_css": 355.972282238222,
+  "botao_css": [
+   269.901374049402,
+   78.5701754490535
+  ],
+  "folga_css": [
+   7.50073273976644,
+   7.50073273976644
+  ],
+  "onde": "aba Mesa: «Procurar»",
+  "texto_css": [
+   277.402106789169,
+   63.5687099695206
+  ]
+ },
+ {
+  "janela_css": [
+   64.3187832434972,
+   498.236172238986,
+   52.6926474968592,
+   133.700561086337
+  ],
+  "letra_css": 15.0014654795329,
+  "linha_css": 44.0668048461278,
+  "linhas": 3,
+  "onde": "menu «Gráficos» aberto"
+ },
+ {
+  "folga_css": 8.06328769524892,
+  "onde": "menu «Gráficos»: folga à borda de baixo"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      62.38,
+      133.61,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      61.15,
+      182.85,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.55,
+      156.24,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      213.59,
+      309.99,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.0013675599534,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "folha encolhida"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      62.38,
+      133.61,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      61.15,
+      182.85,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.55,
+      156.24,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      213.59,
+      309.99,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.0013675599534,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas escondidas, câmara do jogo (por omissão)"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     62.38,
+     133.61,
+     96.26,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     61.15,
+     182.85,
+     84.3,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.55,
+     156.24,
+     204.48,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     213.59,
+     309.99,
+     144.97,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas escondidas, câmara do jogo (por omissão): nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      91.83,
+      159.31,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      95.09,
+      204.56,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      35.18,
+      181.93,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      179.73,
+      284.24,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.0013512961781,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas escondidas, fixa nas figuras, zoom 1,0"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     91.83,
+     159.31,
+     96.26,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     95.09,
+     204.56,
+     84.3,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     35.18,
+     181.93,
+     204.48,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     179.73,
+     284.24,
+     144.97,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas escondidas, fixa nas figuras, zoom 1,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      20.85,
+      101.62,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      11.19,
+      160.13,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      0.75,
+      124.25,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      214.31,
+      341.98,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.0013681855662,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas escondidas, fixa nas figuras, zoom 2,0"
+ },
+ {
+  "colados": 2,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     20.85,
+     101.62,
+     96.26,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     11.19,
+     160.13,
+     84.3,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     0.75,
+     124.25,
+     204.48,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     214.31,
+     341.98,
+     144.97,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas escondidas, fixa nas figuras, zoom 2,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      0.75,
+      94.23,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      0.75,
+      69.17,
+      93.66,
+      24.31
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      0.75,
+      116.85,
+      224.11,
+      23.98
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      69.87,
+      352.66,
+      289.42,
+      43.67
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.0013658062003,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas escondidas, fixa nas figuras, zoom 3,0"
+ },
+ {
+  "colados": 0,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     0.75,
+     94.23,
+     96.26,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     0.75,
+     69.17,
+     93.66,
+     24.31
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     0.75,
+     116.85,
+     224.11,
+     23.98
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     69.87,
+     352.66,
+     289.42,
+     43.67
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas escondidas, fixa nas figuras, zoom 3,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 1,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      0.75,
+      230.97,
+      97.46,
+      22.15
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      85.09,
+      173.57,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      0.75,
+      196.2,
+      215.99,
+      23.11
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      97.15,
+      58.76,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.0013671787585,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas escondidas, 360° rodada"
+ },
+ {
+  "colados": 1,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     0.75,
+     230.97,
+     97.46,
+     22.15
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     85.09,
+     173.57,
+     84.3,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     0.75,
+     196.2,
+     215.99,
+     23.11
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     97.15,
+     58.76,
+     144.97,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas escondidas, 360° rodada: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 3,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      31.46,
+      65.13,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      35.05,
+      110.38,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      0.75,
+      87.76,
+      204.48,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      100.51,
+      178.9,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.00136743076,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "abas escondidas, panorama"
+ },
+ {
+  "colados": 3,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     31.46,
+     65.13,
+     96.26,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     35.05,
+     110.38,
+     84.3,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     0.75,
+     87.76,
+     204.48,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     100.51,
+     178.9,
+     144.97,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "abas escondidas, panorama: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    400,
+    360,
+    240
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 1,
+   "n_nomes_total": 4,
+   "n_textos": 18,
+   "n_toques": 6,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      115.2,
+      214.71,
+      96.26,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      101.43,
+      162.01,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      214.31,
+      147.26,
+      144.97,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    400
+   ],
+   "texto_min_css": 14.001367371643,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Sair",
+   "web_css": true
+  },
+  "onde": "abas escondidas, câmara livre"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      96.98,
+      75.11,
+      96.26,
+      21.89
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      99.34,
+      120.39,
+      84.3,
+      21.89
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      39.5,
+      97.75,
+      204.48,
+      21.89
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      175.72,
+      198.85,
+      144.97,
+      21.89
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": true,
+   "tabuleiro": [
+    0,
+    0,
+    360,
+    230
+   ],
+   "texto_min_css": 14.0090925926387,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0043025550331,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "retrato depois de paisagem"
+ },
+ {
+  "ecra_css": [
+   640.0,
+   360.0
+  ],
+  "folha": [
+   276,
+   0,
+   364,
+   360
+  ],
+  "onde": "paisagem, geometria",
+  "tabuleiro": [
+   0,
+   0,
+   276,
+   360
+  ]
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba «Figuras»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 14,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba « Agir »"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 16,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba «Mesa»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 31,
+   "n_toques": 19,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba «Ambiente»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 28,
+   "n_toques": 18,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba «Registo»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 26,
+   "n_toques": 20,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba « Sala »"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, cartão «desgraca»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 12,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, cartão «ia»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, cartão «dados»"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 23,
+   "n_toques": 13,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, «Escolher outra» aberto"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, caixa da ordem ligada"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 20,
+   "n_toques": 11,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, com um cartão aberto"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "onde": "paisagem, abas visíveis, com um cartão aberto: nomes",
+  "tabuleiro": [
+   0,
+   0,
+   276,
+   360
+  ],
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.96,
+      151.99,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.83,
+      198.4,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.78,
+      175.2,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.17,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999549489658,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, câmara do jogo (por omissão)"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     67.96,
+     151.99,
+     96.31,
+     21.87
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     72.83,
+     198.4,
+     84.34,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     12.78,
+     175.2,
+     204.58,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     118.17,
+     251.35,
+     145.05,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas visíveis, câmara do jogo (por omissão): nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      54.27,
+      142.34,
+      96.31,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      57.83,
+      188.75,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      165.55,
+      204.58,
+      21.87
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      129.79,
+      261.37,
+      145.05,
+      21.87
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999680739129,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, fixa nas figuras, zoom 1,0"
+ },
+ {
+  "colados": 2,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     54.27,
+     142.34,
+     96.31,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     57.83,
+     188.75,
+     84.34,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     165.55,
+     204.58,
+     21.87
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     129.79,
+     261.37,
+     145.05,
+     21.87
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas visíveis, fixa nas figuras, zoom 1,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      1.33,
+      91.43,
+      96.31,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      1.33,
+      146.96,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      114.63,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      129.79,
+      312.2,
+      145.05,
+      21.87
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999886439819,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, fixa nas figuras, zoom 2,0"
+ },
+ {
+  "colados": 0,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     1.33,
+     91.43,
+     96.31,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     1.33,
+     146.96,
+     84.34,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     114.63,
+     204.58,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     129.79,
+     312.2,
+     145.05,
+     21.87
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas visíveis, fixa nas figuras, zoom 2,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 1,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 15,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      1.33,
+      59.33,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.999998551308,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, fixa nas figuras, zoom 3,0"
+ },
+ {
+  "colados": 0,
+  "escondidos": [],
+  "fora": [
+   "Aliada Teste",
+   "Orc Verdadeiro Teste 1 (Orc 1)",
+   "Lobo Teste 1 (Lobo 1)"
+  ],
+  "nomes": [
+   {
+    "css": [
+     1.33,
+     59.33,
+     96.31,
+     21.87
+    ],
+    "texto": "Heroína Teste"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas visíveis, fixa nas figuras, zoom 3,0: nomes",
+  "total": 4,
+  "vistos": 1
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 1,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      1.33,
+      238.43,
+      96.31,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      57.42,
+      185.72,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      208.93,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      61.12,
+      59.33,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999997700761,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, 360° rodada"
+ },
+ {
+  "colados": 1,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     1.33,
+     238.43,
+     96.31,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     57.42,
+     185.72,
+     84.34,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     208.93,
+     204.58,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     61.12,
+     59.33,
+     145.05,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas visíveis, 360° rodada: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 3,
+   "n_nomes_total": 4,
+   "n_textos": 17,
+   "n_toques": 9,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      9.47,
+      59.83,
+      96.31,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      13.75,
+      106.24,
+      84.34,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      83.04,
+      204.58,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      59.96,
+      160.98,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999999358515,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, panorama"
+ },
+ {
+  "colados": 3,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     9.47,
+     59.83,
+     96.31,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     13.75,
+     106.24,
+     84.34,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     83.04,
+     204.58,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     59.96,
+     160.98,
+     145.05,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas visíveis, panorama: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 1,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 12,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      74.9,
+      197.52,
+      96.31,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste"
+   ],
+   "nomes_escondidos": [
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999996783463,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Sair",
+   "web_css": true
+  },
+  "onde": "paisagem, abas visíveis, câmara livre"
+ },
+ {
+  "dir_css": 4.0,
+  "esq_css": 4.0,
+  "onde": "paisagem, R10: margens da folha"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    276,
+    0,
+    364,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 21,
+   "n_toques": 16,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      67.95,
+      151.98,
+      96.31,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      72.82,
+      198.4,
+      84.34,
+      21.87
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      12.77,
+      175.19,
+      204.58,
+      21.87
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      118.15,
+      251.35,
+      145.05,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    276,
+    360
+   ],
+   "texto_min_css": 13.9999558369309,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, aba Mesa (a fila de procurar)"
+ },
+ {
+  "aba_fim_css": 635.833333333333,
+  "botao_css": [
+   548.5,
+   78.6666666666667
+  ],
+  "folga_css": [
+   7.66666666666667,
+   7.66666666666667
+  ],
+  "onde": "paisagem, aba Mesa: «Procurar»",
+  "texto_css": [
+   556.166666666667,
+   63.3333333333333
+  ]
+ },
+ {
+  "janela_css": [
+   341.0,
+   217.333333333333,
+   58.3333333333333,
+   134.666666666667
+  ],
+  "letra_css": 15.0,
+  "linha_css": 44.0,
+  "linhas": 3,
+  "onde": "paisagem, menu «Gráficos» aberto"
+ },
+ {
+  "folga_css": 8.0,
+  "onde": "paisagem, menu «Gráficos»: folga à borda de baixo"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      93.45,
+      148.63,
+      96.25,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      97.92,
+      195.05,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      37.94,
+      171.84,
+      204.46,
+      21.87
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      153.63,
+      255.3,
+      144.96,
+      21.87
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999603801771,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, folha encolhida"
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      93.45,
+      148.63,
+      96.25,
+      21.87
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      97.92,
+      195.05,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      37.94,
+      171.84,
+      204.46,
+      21.87
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      153.63,
+      255.3,
+      144.96,
+      21.87
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999603801771,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, câmara do jogo (por omissão)"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     93.45,
+     148.63,
+     96.25,
+     21.87
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     97.92,
+     195.05,
+     84.29,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     37.94,
+     171.84,
+     204.46,
+     21.87
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     153.63,
+     255.3,
+     144.96,
+     21.87
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas escondidas, câmara do jogo (por omissão): nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 4,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      85.32,
+      142.36,
+      96.25,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      88.95,
+      188.78,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      29.02,
+      165.57,
+      204.46,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      162.32,
+      261.4,
+      144.96,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.999999494612,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, fixa nas figuras, zoom 1,0"
+ },
+ {
+  "colados": 4,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     85.32,
+     142.36,
+     96.25,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     88.95,
+     188.78,
+     84.29,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     29.02,
+     165.57,
+     204.46,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     162.32,
+     261.4,
+     144.96,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas escondidas, fixa nas figuras, zoom 1,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      22.13,
+      91.43,
+      96.25,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      14.31,
+      146.96,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      114.63,
+      204.46,
+      21.87
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      190.04,
+      312.2,
+      144.96,
+      21.87
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999777456142,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, fixa nas figuras, zoom 2,0"
+ },
+ {
+  "colados": 2,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     22.13,
+     91.43,
+     96.25,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     14.31,
+     146.96,
+     84.29,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     114.63,
+     204.46,
+     21.87
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     190.04,
+     312.2,
+     144.96,
+     21.87
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas escondidas, fixa nas figuras, zoom 2,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 0,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      1.33,
+      90.21,
+      96.25,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      1.33,
+      67.0,
+      84.3,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      113.42,
+      204.46,
+      21.87
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      74.51,
+      319.36,
+      260.49,
+      39.31
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Aliada Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999938350149,
+   "texto_min_no": "nome 3D «Orc Verdadeiro Teste 1 (Orc 1)»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, fixa nas figuras, zoom 3,0"
+ },
+ {
+  "colados": 0,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     1.33,
+     90.21,
+     96.25,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     1.33,
+     67.0,
+     84.3,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     113.42,
+     204.46,
+     21.87
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     74.51,
+     319.36,
+     260.49,
+     39.31
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas escondidas, fixa nas figuras, zoom 3,0: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 1,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      1.33,
+      213.4,
+      96.25,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      66.11,
+      159.61,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      182.82,
+      204.46,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      79.6,
+      59.33,
+      144.96,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)",
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999997967407,
+   "texto_min_no": "nome 3D «Aliada Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, 360° rodada"
+ },
+ {
+  "colados": 1,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     1.33,
+     213.4,
+     96.25,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     66.11,
+     159.61,
+     84.29,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     182.82,
+     204.46,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     79.6,
+     59.33,
+     144.96,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas escondidas, 360° rodada: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": false,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 4,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 12,
+   "n_toques": 3,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      24.2,
+      117.09,
+      96.25,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      27.75,
+      93.88,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      1.33,
+      70.67,
+      204.46,
+      21.88
+     ],
+     "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+    },
+    {
+     "css": [
+      88.97,
+      159.34,
+      144.96,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Heroína Teste",
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_escondidos": [],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999998745479,
+   "texto_min_no": "nome 3D «Lobo Teste 1 (Lobo 1)»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Entrar",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, panorama"
+ },
+ {
+  "colados": 2,
+  "escondidos": [],
+  "fora": [],
+  "nomes": [
+   {
+    "css": [
+     24.2,
+     117.09,
+     96.25,
+     21.88
+    ],
+    "texto": "Heroína Teste"
+   },
+   {
+    "css": [
+     27.75,
+     93.88,
+     84.29,
+     21.88
+    ],
+    "texto": "Aliada Teste"
+   },
+   {
+    "css": [
+     1.33,
+     70.67,
+     204.46,
+     21.88
+    ],
+    "texto": "Orc Verdadeiro Teste 1 (Orc 1)"
+   },
+   {
+    "css": [
+     88.97,
+     159.34,
+     144.96,
+     21.88
+    ],
+    "texto": "Lobo Teste 1 (Lobo 1)"
+   }
+  ],
+  "ocultos": 0,
+  "onde": "paisagem, abas escondidas, panorama: nomes",
+  "total": 4,
+  "vistos": 4
+ },
+ {
+  "medida": {
+   "aviso_nomes": true,
+   "dpr": 3.0,
+   "folha": [
+    336,
+    0,
+    304,
+    360
+   ],
+   "fora_css": 0.0,
+   "fora_no": "",
+   "glifos_em_falta": [],
+   "n_nomes": 3,
+   "n_nomes_colados": 2,
+   "n_nomes_total": 4,
+   "n_textos": 18,
+   "n_toques": 6,
+   "nome_sobre_caixa": "",
+   "nomes": [
+    {
+     "css": [
+      105.02,
+      124.79,
+      96.25,
+      21.88
+     ],
+     "texto": "Heroína Teste"
+    },
+    {
+     "css": [
+      93.23,
+      101.58,
+      84.29,
+      21.88
+     ],
+     "texto": "Aliada Teste"
+    },
+    {
+     "css": [
+      190.04,
+      160.94,
+      144.96,
+      21.88
+     ],
+     "texto": "Lobo Teste 1 (Lobo 1)"
+    }
+   ],
+   "nomes_descolados": [
+    "Lobo Teste 1 (Lobo 1)"
+   ],
+   "nomes_escondidos": [
+    "Orc Verdadeiro Teste 1 (Orc 1)"
+   ],
+   "nomes_fora_do_tabuleiro": [],
+   "nomes_sobre_caixas": 0,
+   "retrato_web": false,
+   "tabuleiro": [
+    0,
+    0,
+    336,
+    360
+   ],
+   "texto_min_css": 13.9999996783463,
+   "texto_min_no": "nome 3D «Heroína Teste»",
+   "toque_min_css": 44.0,
+   "toque_min_no": "CamaraLivre/Sair",
+   "web_css": true
+  },
+  "onde": "paisagem, abas escondidas, câmara livre"
+ },
+ {
+  "fora_max_css": 0.0,
+  "n": 30,
+  "nomes_sobre_caixas": 0,
+  "onde": "mínimos retrato",
+  "texto_min_css": 14.0013388955852,
+  "texto_onde": "cartão «ia»: nome 3D «Lobo Teste 1 (Lobo 1)»",
+  "toque_min_css": 44.0043025550331,
+  "toque_onde": "ao abrir (aviso da 1.ª entrada): CamaraLivre/Entrar"
+ },
+ {
+  "fora_max_css": 0.0,
+  "n": 28,
+  "nomes_sobre_caixas": 0,
+  "onde": "mínimos paisagem",
+  "texto_min_css": 13.9999549489658,
+  "texto_onde": "paisagem, aba «Figuras»: nome 3D «Heroína Teste»",
+  "toque_min_css": 44.0,
+  "toque_onde": "paisagem, aba «Figuras»: CamaraLivre/Entrar"
+ }
+]
