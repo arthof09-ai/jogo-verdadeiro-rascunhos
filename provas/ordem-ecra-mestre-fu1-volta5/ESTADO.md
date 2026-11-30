@@ -107,9 +107,9 @@ visíveis. As fotos `web-08b` / `web-12b` mostram-no.
 O primeiro export da base com a l1 foi feito num worktree e saiu com 88 MB (os recursos que não estão no git não vão
 num worktree); deitei-o fora e refi-o na cópia principal (`mestre.gd` de `145ed9b` posto e reposto), 228 MB.
 
-**Achado (fora desta ordem):** a verificação da jogadora «na arena, a porta HTML saiu da frente» falhou em 3 das 7
+**Achado (fora desta ordem):** a verificação da jogadora «na arena, a porta HTML saiu da frente» falhou em 3 das 6
 corridas da guarda desta volta no PC (`final-gpu-1`, `mutado-l1-gpu`, `guarda145ed9b-mutado-l1-gpu`); passou nas
-outras 4 (`i1`, `final-swiftshader`, `final-gpu-2` e a da primeira corrida). É a mesma verificação que chumbou o
+outras 3 (`i1-gpu`, `final-swiftshader`, `final-gpu-2`). *(Corrigido: o commit 4511a06 dizia «3 das 7» e contava a `i1` duas vezes.)* É a mesma verificação que chumbou o
 `0a3e846` da paisagem. Não lhe toquei.
 
 **Suites** (`suites/`, HEAD `e69df86` na 1.ª linha, 0 ficheiros seguidos mudados em `rascunhos/cliente` e `servidor`,
