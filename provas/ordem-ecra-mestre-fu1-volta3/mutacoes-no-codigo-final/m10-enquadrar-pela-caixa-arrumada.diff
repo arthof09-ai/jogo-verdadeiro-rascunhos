@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -2089,7 +2089,7 @@
+ 			# na caixa arrumada. Com a arrumada, no zoom 3,0 a câmara não parava: andava, um nome deixava de caber (ou a
+ 			# figura saía), a caixa dele sumia do conjunto, o centro saltava e a câmara voltava — um ciclo de 3 quadros,
+ 			# com os nomes a piscar (sonda_zoom3_varrer.gd: 8 de 52 partidas). O arranjo dos nomes não muda.
+-			var cx := NomesSemSobrepor.caixa_natural(l, cam)
++			var cx := NomesSemSobrepor.caixa_no_ecra(l, cam)
+ 			if cx.has_area():
+ 				pontos.append(cx.position * esc)
+ 				pontos.append(cx.end * esc)

@@ -69,3 +69,16 @@ anda 60 quadros sozinha e tem de estar parada nos últimos 10, com `fora` 0,00 e
 verificações novas: **665/665**. Mutação **m10** (o enquadramento volta à caixa arrumada,
 `parte-a/mutacoes/m10-enquadrar-pela-caixa-arrumada.diff`): **664/665**, «não pararam: (0.0, 0.3), (−0.3, 0.25),
 (−0.3, 0.3)…» — chumba sempre, não às vezes.
+
+### 4. A cura provada (código final `d6eb512`, listas `2252356`)
+
+- `parte-a/rondas/`: **10 rondas**, cada uma com o teste completo limpo (**733/733 nas 10**) e com a m8 da volta 2
+  (**731/733 nas 10**, as 2 falhas só do R1; 0 falhas de `fora` nas 20 corridas). `rondas.txt` é o resumo, e os
+  logs estão todos lá.
+- `parte-a/varrer/codigo-final.log`: 52 de 52 partidas param. `mutacoes-no-codigo-final/m9-final-*`: sem a cura da
+  paisagem, mas com a correcção nova, 52 de 52 param e o teste dá 733/733.
+- Um erro meu: `e6b8079` levou a m8 por engano (um ciclo de rondas parado a meio continuou vivo). Corrigido em
+  `d6eb512`; ver o ESTADO-FINAL. As rondas acima são todas posteriores e conferem o `mestre.gd` contra o commit antes
+  de cada ronda limpa.
+
+Parte B, provas, vídeo, suites e CI: `ESTADO-FINAL-FU1-VOLTA3.md`.

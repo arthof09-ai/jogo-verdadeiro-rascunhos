@@ -1,0 +1,12 @@
+--- a/rascunhos/cliente/cenas/mestre/arena_mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/arena_mestre.gd
+@@ -631,8 +631,7 @@
+ 	# FU-1 VOLTA 3 (F3, 30/11/2026): o nome desenha-se DEPOIS dos anéis, sombras de contacto, destaques e marcas do
+ 	# tabuleiro (prioridades 0–4, `_material_sobre`): o anel de outro peão já não passa por cima das letras (fotos
+ 	# 04a/08a da volta 2: o anel laranja sobre o «Ba» de «Bancada»). O contorno das letras fica logo por baixo delas.
+-	rotulo.render_priority = PRIORIDADE_NOME
+-	rotulo.outline_render_priority = PRIORIDADE_NOME - 1
++	pass
+ 	rotulo.position.y = float(marcador.get_meta("altura_m")) + 0.35
+ 	no.add_child(rotulo)
+ 	return no

@@ -1,0 +1,398 @@
+[   0.0 s] [servidor] servidor de mesa pronto (WebSocket em /ws)
+[   0.0 s] mesa de prova em http://127.0.0.1:53229 (estática: o export web; ws na mesma origem)
+[   0.0 s] combate aberto pelo Mestre-bot
+[   0.3 s] navegador: DevTools em 0.3 s
+[   1.2 s] [consola] Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+[   3.4 s] [consola] OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+[   3.6 s] [consola] Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+[   4.0 s] [consola] entrada: porta HTML presente
+[   7.9 s] [consola] [floresta] pronta em 3841 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"mad
+[   8.1 s] [consola] pronto
+  ok    o export web disse «pronto» em 7.6 s (≤ 30 s)
+[   8.1 s] [consola] pronto
+[   8.1 s] [consola] entrada: lobby ligado
+  ok    tocar no nome foca um <input> (o teclado do celular abre): INPUT#ent-nome
+  ok    o nome escrito aparece no campo («Arqueira de Bancada»)
+[  12.8 s] [consola] entrada: ligando — Conectando à mesa...
+[  12.8 s] [consola] entrada: ligando — Conectando à mesa...
+[  12.8 s] [consola] entrada: ligando — Conectando à mesa...
+[  12.8 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+[  12.8 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+[  12.8 s] [consola] rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web
+[  12.9 s] [consola] [floresta] pronta em 68 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madei
+  ok    a web recebeu o ROOM_SNAPSHOT do combate («rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web»)
+[  13.1 s] [consola] pronto
+[  22.4 s] [consola] entrada: escondida
+  ok    na arena, a porta HTML saiu da frente (o toque é do jogo)
+  ok    0 erros de script na consola (0)
+[  23.5 s] [consola] Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+[  23.6 s] [consola] OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+[  23.8 s] [consola] Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+[  24.2 s] [consola] entrada: porta HTML presente
+[  28.3 s] [consola] [floresta] pronta em 3965 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"mad
+[  28.4 s] [consola] pronto
+[  28.4 s] [consola] pronto
+[  28.4 s] [consola] entrada: lobby ligado
+  ok    Mestre: tocar no PIN foca o <input> (o teclado do celular abre): INPUT#ent-pin
+  ok    Mestre: o PIN escrito chega ao campo (8 de 8 dígitos)
+[  31.5 s] [consola] entrada: ligando — Conectando à mesa...
+[  31.5 s] [consola] entrada: ligando — Conectando à mesa...
+[  31.5 s] [consola] entrada: ligando — Conectando à mesa...
+[  31.5 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+[  31.5 s] [consola] entrada: na_mesa — Esperando o Mestre começar...
+[  31.5 s] [consola] rede: ROOM_SNAPSHOT seq=6 fase=combate plataforma=Web
+[  31.7 s] [consola] [floresta] pronta em 50 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madei
+[  31.8 s] [consola] mestre: MASTER_VIEW fase=combate
+  ok    Mestre: o ecrã do Mestre recebeu a vista do combate («mestre: MASTER_VIEW fase=combate»)
+[  33.6 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  33.6 s] [consola] mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386
+[  33.9 s] [consola] entrada: escondida
+[  34.1 s] [consola] mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  34.3 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  35.4 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato: a folha usa a largura do ecrã (360 de 360 px CSS)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): a consola dá nomes_fora
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): todos os nomes das figuras à vista (3 de 3)
+  ok    Mestre em retrato, ao entrar (câmara do jogo, abas visíveis): todos os nomes colados às suas figuras (3 de 3)
+[  37.9 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, aba Agir: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, aba Agir: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, aba Agir: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, aba Agir: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, aba Agir: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, aba Agir: a consola dá nomes_fora
+  ok    Mestre em retrato, aba Agir: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, aba Agir: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, aba Agir: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  41.3 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, aba Mesa: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, aba Mesa: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, aba Mesa: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, aba Mesa: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, aba Mesa: a consola dá nomes_fora
+  ok    Mestre em retrato, aba Mesa: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, aba Mesa: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, aba Mesa: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  45.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, aba Ambiente: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, aba Ambiente: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, aba Ambiente: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, aba Ambiente: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, aba Ambiente: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, aba Ambiente: a consola dá nomes_fora
+  ok    Mestre em retrato, aba Ambiente: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, aba Ambiente: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, aba Ambiente: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  48.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, aba Registo: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, aba Registo: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, aba Registo: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, aba Registo: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, aba Registo: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, aba Registo: a consola dá nomes_fora
+  ok    Mestre em retrato, aba Registo: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, aba Registo: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, aba Registo: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  51.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, aba Sala: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, aba Sala: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, aba Sala: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, aba Sala: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, aba Sala: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, aba Sala: a consola dá nomes_fora
+  ok    Mestre em retrato, aba Sala: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, aba Sala: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, aba Sala: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  54.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, aba Figuras: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, aba Figuras: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, aba Figuras: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, aba Figuras: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, aba Figuras: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, aba Figuras: a consola dá nomes_fora
+  ok    Mestre em retrato, aba Figuras: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, aba Figuras: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, aba Figuras: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  57.4 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=19.14 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_esco
+[  57.4 s] [consola] mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555
+[  57.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  57.9 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): a consola dá nomes_fora
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): todos os nomes das figuras à vista (3 de 3)
+  ok    Mestre em retrato, abas escondidas (câmara do jogo): todos os nomes colados às suas figuras (3 de 3)
+[  61.9 s] [consola] mestre: ecra retrato texto_min_css=8.06 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[  61.9 s] [consola] mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386
+[  62.1 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[  62.4 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+  ok    Mestre em retrato, abas visíveis outra vez: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, abas visíveis outra vez: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, abas visíveis outra vez: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, abas visíveis outra vez: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, abas visíveis outra vez: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, abas visíveis outra vez: a consola dá nomes_fora
+  ok    Mestre em retrato, abas visíveis outra vez: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, abas visíveis outra vez: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, abas visíveis outra vez: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em retrato, abas visíveis outra vez: todos os nomes das figuras à vista (3 de 3)
+  ok    Mestre em retrato, abas visíveis outra vez: todos os nomes colados às suas figuras (3 de 3)
+[  64.8 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=3 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nome
+[  64.8 s] [consola] mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Voltar=180,36 Cartao=180,386
+[  65.2 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nome
+[  65.5 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nome
+  ok    Mestre em retrato, câmara livre: letra ≥ 13 e toque ≥ 44 px CSS (14.43 / 44)
+  ok    Mestre em retrato, câmara livre: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, câmara livre: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, câmara livre: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, câmara livre: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, câmara livre: a consola dá nomes_fora
+  ok    Mestre em retrato, câmara livre: nenhum nome fora da vista em silêncio (3 escondidos + 0 com a figura fora da câmara, indicador sim)
+  ok    Mestre em retrato, câmara livre: as contas dos nomes fecham sobre o total (0 à vista + 3 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, câmara livre: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  68.8 s] [consola] mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_no
+[  68.8 s] [consola] mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386
+[  69.3 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_f
+  ok    Mestre em retrato, de volta à câmara do jogo: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, de volta à câmara do jogo: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, de volta à câmara do jogo: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, de volta à câmara do jogo: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, de volta à câmara do jogo: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, de volta à câmara do jogo: a consola dá nomes_fora
+  ok    Mestre em retrato, de volta à câmara do jogo: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, de volta à câmara do jogo: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em retrato, de volta à câmara do jogo: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em retrato: a guarda web mediu 10 estados (aba Agir, aba Mesa, aba Ambiente, aba Registo, aba Sala, aba Figuras, abas escondidas (câmara do jogo), abas visíveis outra vez, câmara livre, de volta à câmara do jogo)
+[  71.7 s] [consola] mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=40.75 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_esc
+[  71.7 s] [consola] mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Entrar=96,36 Cartao=455,160
+[  71.9 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_
+[  72.2 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[  73.7 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem: a folha à direita, a toda a altura, e o tabuleiro com ≥ 192 px CSS ([276,0,364,360])
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): a consola dá nomes_fora
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): todos os nomes das figuras à vista (3 de 3)
+  ok    Mestre em paisagem, ao entrar (câmara do jogo, abas visíveis): todos os nomes colados às suas figuras (3 de 3)
+[  76.3 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, aba Agir: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, aba Agir: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, aba Agir: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, aba Agir: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, aba Agir: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, aba Agir: a consola dá nomes_fora
+  ok    Mestre em paisagem, aba Agir: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, aba Agir: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, aba Agir: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  79.6 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, aba Mesa: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, aba Mesa: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, aba Mesa: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, aba Mesa: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, aba Mesa: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, aba Mesa: a consola dá nomes_fora
+  ok    Mestre em paisagem, aba Mesa: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, aba Mesa: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, aba Mesa: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  83.9 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, aba Ambiente: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, aba Ambiente: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, aba Ambiente: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, aba Ambiente: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, aba Ambiente: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, aba Ambiente: a consola dá nomes_fora
+  ok    Mestre em paisagem, aba Ambiente: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, aba Ambiente: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, aba Ambiente: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  86.9 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, aba Registo: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, aba Registo: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, aba Registo: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, aba Registo: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, aba Registo: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, aba Registo: a consola dá nomes_fora
+  ok    Mestre em paisagem, aba Registo: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, aba Registo: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, aba Registo: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  90.0 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, aba Sala: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, aba Sala: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, aba Sala: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, aba Sala: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, aba Sala: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, aba Sala: a consola dá nomes_fora
+  ok    Mestre em paisagem, aba Sala: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, aba Sala: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, aba Sala: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  93.0 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, aba Figuras: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, aba Figuras: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, aba Figuras: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, aba Figuras: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, aba Figuras: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, aba Figuras: a consola dá nomes_fora
+  ok    Mestre em paisagem, aba Figuras: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, aba Figuras: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, aba Figuras: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[  95.9 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[  95.9 s] [consola] mestre: abas_css Encolher=485,225 Entrar=96,36 Cartao=485,160
+[  96.2 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_
+[  96.5 s] [consola] mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_
+[  96.7 s] [consola] mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[  98.0 s] [consola] mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): a consola dá nomes_fora
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): todos os nomes das figuras à vista (3 de 3)
+  ok    Mestre em paisagem, abas escondidas (câmara do jogo): todos os nomes colados às suas figuras (3 de 3)
+[ 100.6 s] [consola] mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=1.69 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0
+[ 100.6 s] [consola] mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Entrar=96,36 Cartao=455,160
+[ 100.9 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_
+[ 101.1 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[ 102.7 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, abas visíveis outra vez: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, abas visíveis outra vez: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, abas visíveis outra vez: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, abas visíveis outra vez: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, abas visíveis outra vez: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, abas visíveis outra vez: a consola dá nomes_fora
+  ok    Mestre em paisagem, abas visíveis outra vez: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, abas visíveis outra vez: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, abas visíveis outra vez: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em paisagem, abas visíveis outra vez: todos os nomes das figuras à vista (3 de 3)
+  ok    Mestre em paisagem, abas visíveis outra vez: todos os nomes colados às suas figuras (3 de 3)
+[ 104.1 s] [consola] mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=81.44 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=3 nomes_vistos=3/3 nomes_colados=3/3 nomes_escon
+[ 104.1 s] [consola] mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Voltar=138,36 Cartao=455,160
+[ 104.6 s] [consola] mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nom
+  ok    Mestre em paisagem, câmara livre: letra ≥ 13 e toque ≥ 44 px CSS (14.33 / 44)
+  ok    Mestre em paisagem, câmara livre: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, câmara livre: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, câmara livre: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, câmara livre: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, câmara livre: a consola dá nomes_fora
+  ok    Mestre em paisagem, câmara livre: nenhum nome fora da vista em silêncio (3 escondidos + 0 com a figura fora da câmara, indicador sim)
+  ok    Mestre em paisagem, câmara livre: as contas dos nomes fecham sobre o total (0 à vista + 3 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, câmara livre: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[ 108.1 s] [consola] mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_n
+[ 108.1 s] [consola] mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Entrar=96,36 Cartao=455,160
+[ 108.6 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, de volta à câmara do jogo: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, de volta à câmara do jogo: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, de volta à câmara do jogo: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, de volta à câmara do jogo: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, de volta à câmara do jogo: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, de volta à câmara do jogo: a consola dá nomes_fora
+  ok    Mestre em paisagem, de volta à câmara do jogo: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, de volta à câmara do jogo: as contas dos nomes fecham sobre o total (3 à vista + 0 escondidos + 0 fora da câmara = 3)
+  ok    Mestre em paisagem, de volta à câmara do jogo: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre em paisagem: a guarda web mediu 10 estados (aba Agir, aba Mesa, aba Ambiente, aba Registo, aba Sala, aba Figuras, abas escondidas (câmara do jogo), abas visíveis outra vez, câmara livre, de volta à câmara do jogo)
+[ 111.7 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_
+[ 112.2 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[ 113.2 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): a consola dá nomes_fora
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): as contas dos nomes fecham sobre o total (4 à vista + 0 escondidos + 0 fora da câmara = 4)
+  ok    Mestre em paisagem, com o Lobo posto (sem cartão): o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre, cartões: o ataque com dados físicos fica à espera do Mestre (AGUARDANDO_MESTRE)
+[ 114.6 s] [consola] Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+[ 114.9 s] [consola] Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+[ 115.1 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[ 115.1 s] [consola] mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Cartao=454,171
+  ok    Mestre em paisagem, cartão de dados: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, cartão de dados: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, cartão de dados: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, cartão de dados: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, cartão de dados: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, cartão de dados: a consola dá nomes_fora
+  ok    Mestre em paisagem, cartão de dados: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, cartão de dados: as contas dos nomes fecham sobre o total (4 à vista + 0 escondidos + 0 fora da câmara = 4)
+  ok    Mestre em paisagem, cartão de dados: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[ 119.1 s] [consola] Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+[ 119.3 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[ 119.3 s] [consola] mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Escolher=454,267 Cartao=454,182
+[ 119.4 s] [consola] Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+  ok    Mestre em paisagem, cartão de desgraça: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, cartão de desgraça: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, cartão de desgraça: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, cartão de desgraça: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, cartão de desgraça: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, cartão de desgraça: a consola dá nomes_fora
+  ok    Mestre em paisagem, cartão de desgraça: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, cartão de desgraça: as contas dos nomes fecham sobre o total (4 à vista + 0 escondidos + 0 fora da câmara = 4)
+  ok    Mestre em paisagem, cartão de desgraça: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[ 123.3 s] [consola] mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Escolher=454,246 Cartao=454,150
+[ 123.8 s] [consola] mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fa
+[ 123.8 s] [consola] mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Escolher=454,246 Cartao=454,150 TituloEscolha=454,280 ListaEscolha=458,315
+  ok    Mestre em paisagem, «Escolher outra» aberto: letra ≥ 13 e toque ≥ 44 px CSS (13.99 / 44)
+  ok    Mestre em paisagem, «Escolher outra» aberto: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em paisagem, «Escolher outra» aberto: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em paisagem, «Escolher outra» aberto: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em paisagem, «Escolher outra» aberto: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em paisagem, «Escolher outra» aberto: a consola dá nomes_fora
+  ok    Mestre em paisagem, «Escolher outra» aberto: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em paisagem, «Escolher outra» aberto: as contas dos nomes fecham sobre o total (4 à vista + 0 escondidos + 0 fora da câmara = 4)
+  ok    Mestre em paisagem, «Escolher outra» aberto: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[ 127.8 s] [consola] mestre: ecra retrato texto_min_css=6.17 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falt
+[ 127.8 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335 TituloEscolha=176,561 ListaEscolha=180,595
+[ 127.9 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[ 128.5 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos
+[ 128.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_fal
+[ 129.7 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: a consola dá nomes_fora
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: as contas dos nomes fecham sobre o total (4 à vista + 0 escondidos + 0 fora da câmara = 4)
+  ok    Mestre em retrato, retrato: «Escolher outra» aberto: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+[ 132.7 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335 ListaEscolha=180,595
+[ 133.3 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,618 Cartao=180,335 ListaEscolha=180,595
+[ 134.8 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos
+[ 134.8 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335
+  ok    Mestre em retrato, retrato: cartão de desgraça: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, retrato: cartão de desgraça: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, retrato: cartão de desgraça: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, retrato: cartão de desgraça: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, retrato: cartão de desgraça: a caixa da ordem não tapa nenhum texto da folha (0)
+  ok    Mestre em retrato, retrato: cartão de desgraça: a consola dá nomes_fora
+  ok    Mestre em retrato, retrato: cartão de desgraça: nenhum nome fora da vista em silêncio (0 escondidos + 0 com a figura fora da câmara, indicador nao)
+  ok    Mestre em retrato, retrato: cartão de desgraça: as contas dos nomes fecham sobre o total (4 à vista + 0 escondidos + 0 fora da câmara = 4)
+  ok    Mestre em retrato, retrato: cartão de desgraça: o indicador dos nomes ocultos não cobre nenhum controlo (nenhum)
+  ok    Mestre, cartões: a guarda web mediu 6 estados com cartão (com o Lobo posto (sem cartão), cartão de dados, cartão de desgraça, «Escolher outra» aberto, retrato: «Escolher outra» aberto, retrato: cartão de desgraça)
+  ok    Mestre: no ecrã do Mestre, a porta HTML saiu da frente
+  ok    Mestre: 0 erros de script na consola (0)
+PROVA WEB OK

@@ -1,0 +1,11 @@
+ronda 1 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 2 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 3 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 4 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 5 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 6 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 7 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 8 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 9 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+ronda 10 :: limpo exit=0 733 de 733 verificações passaram. :: m8 exit=1 731 de 733 verificações passaram. (falhas além do R1: 0; falhas de fora nas duas: 0)
+

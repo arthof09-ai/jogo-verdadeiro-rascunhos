@@ -8,10 +8,15 @@ G="${GODOT:?defina GODOT com o executável do Godot 4.7.2}"
 O="${SAIDA:-/tmp/fu1v3}/rondas"; mkdir -p "$O"
 F=cenas/mestre/mestre.gd
 n=${1:-10}
+BOM=$(mktemp)  # a cópia boa do mestre.gd, única deste processo
+cp "$F" "$BOM"
+trap 'cp "$BOM" "$F"; rm -f "$BOM"' EXIT  # parado a meio, o ficheiro volta ao que era
 for i in $(seq 1 $n); do
+  # a ronda limpa corre com o mestre.gd do commit (nada mutado por baixo)
+  git diff --quiet HEAD -- "$F" || { echo "ronda $i: o mestre.gd não é o do commit"; exit 4; }
   "$G" --headless --path . -s res://testes/ecra_mestre_retrato.gd > "$O/ronda-$i-limpo.log" 2>&1
   e1=$?
-  cp "$F" /tmp/m8-bom
+  cp "$F" "$BOM"
   python - "$F" <<'PY'
 import sys
 p = sys.argv[1]
@@ -20,11 +25,11 @@ a = '\t\tb.mouse_filter = Control.MOUSE_FILTER_PASS'
 assert s.count(a) == 1, s.count(a)
 open(p, 'wb').write(s.replace(a, '\t\tpass').encode('utf-8'))
 PY
-  [ $i -eq 1 ] && diff -u --label "a/rascunhos/cliente/$F" --label "b/rascunhos/cliente/$F" /tmp/m8-bom "$F" > "$O/m8-botoes-das-listas-param-o-dedo.diff"
+  [ $i -eq 1 ] && diff -u --label "a/rascunhos/cliente/$F" --label "b/rascunhos/cliente/$F" "$BOM" "$F" > "$O/m8-botoes-das-listas-param-o-dedo.diff"
   "$G" --headless --path . -s res://testes/ecra_mestre_retrato.gd > "$O/ronda-$i-m8.log" 2>&1
   e2=$?
-  cp /tmp/m8-bom "$F"
-  cmp -s /tmp/m8-bom "$F" || { echo "m8 NÃO REPOSTA"; exit 3; }
+  cp "$BOM" "$F"
+  cmp -s "$BOM" "$F" || { echo "m8 NÃO REPOSTA"; exit 3; }
   outras=$(grep -a "FALHA" "$O/ronda-$i-m8.log" | grep -av "R1: os .* botões das listas" | wc -l)
   fora=$(grep -a "FALHA" "$O/ronda-$i-limpo.log" "$O/ronda-$i-m8.log" | grep -ac "passa da borda")
   echo "ronda $i :: limpo exit=$e1 $(grep -a 'verificações passaram' "$O/ronda-$i-limpo.log") :: m8 exit=$e2 $(grep -a 'verificações passaram' "$O/ronda-$i-m8.log") (falhas além do R1: $outras; falhas de fora nas duas: $fora)"
