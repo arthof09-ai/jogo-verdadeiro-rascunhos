@@ -1,0 +1,18 @@
+p3-caixa-de-volta-ao-tabuleiro-em-paisagem: 655 de 657 verificações passaram.
+      FALHA paisagem, a caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa [P: (45.0, 196.5), S: (821.0, 336.0)], tabuleiro [P: (0.0, 0.0), S: (828.5, 1080.0)], folha [P: (828.5, 0.0), S: (1091.5, 1080.0)
+      FALHA paisagem, cena nova rodada do retrato com a caixa vazia: a faixa acompanha a caixa (faixa 660.0 u, caixa 336.0 u + margens) e não tapa texto (0: )
+p4-coluna-1-sem-rolar: 620 de 657 verificações passaram.
+      FALHA paisagem, rodado do retrato com a caixa vazia: nenhum texto (glifos) passa da borda do ecrã nem do contentor (46.67 px CSS fora: CaixaOrdem/@VBoxContainer@11/Cabeca/ModoIniciativa (texto))
+      FALHA paisagem: o tabuleiro à esquerda e a folha à direita, sem se taparem ([0, 0, 640, 410] / [192, 0, 448, 386])
+p6-camara-sem-afastar: 655 de 657 verificações passaram.
+      FALHA paisagem, abas visíveis, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 2 de 4 (desviados ["Orc Verdadeiro Teste 1 (Orc 1)", "Lobo Teste 1 (Lobo 1)"])
+      FALHA paisagem, abas escondidas, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 3 de 4 (desviados ["Orc Verdadeiro Teste 1 (Orc 1)"])
+p7-velocidades-sem-procurar-sitio: 656 de 657 verificações passaram.
+      FALHA paisagem, abas escondidas, câmara livre: nenhum controlo por cima de outro (manípulo × 1×/2×/4×; dica «Arraste na tela para olhar»)
+p8-toque-da-paisagem-sem-px-css: 621 de 657 verificações passaram.
+      FALHA paisagem, rodado do retrato com a caixa vazia: botões/abas/campos com ≥ 44.00 px CSS (menor 23.6667: Folha/Colunas/RolarColuna1/Coluna1/Encolher)
+      FALHA paisagem, aba «Figuras»: botões/abas/campos com ≥ 44.00 px CSS (menor 23.6667: Folha/Colunas/RolarColuna1/Coluna1/Encolher)
+p2-letra-da-paisagem: 623 de 657 verificações passaram.
+      FALHA paisagem, rodado do retrato com a caixa vazia: nenhum texto abaixo de 13.00 px CSS (menor 7.3333: CamaraLivre/Entrar)
+p5-faixa-sem-voltar-a-medir: 656 de 657 verificações passaram.
+      FALHA paisagem, cena nova rodada do retrato com a caixa vazia: a faixa acompanha a caixa (faixa 319.0 u, caixa 274.0 u + margens) e não tapa texto (1: Folha/Colunas/RolarColuna1/Coluna1/Doca/@VBoxContainer@141/TituloCartao × caixa [P: (873.5, 22.5), S: (82

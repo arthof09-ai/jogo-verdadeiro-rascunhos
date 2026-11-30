@@ -1,0 +1,109 @@
+diff --git a/rascunhos/cliente/cenas/mestre/mestre.gd b/rascunhos/cliente/cenas/mestre/mestre.gd
+index 92a8916..79cb5b5 100644
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1257,6 +1257,11 @@ func _montar() -> void:
+ 	# Ordem CAIXA-EXPANDE-VISTAS (D4): ao abrir e fechar a expandida, a caixa volta a arrumar-se (tecto e protecção com
+ 	# o rectângulo da vista aberta), como no HUD.
+ 	_caixa.vista_mudou.connect(func(_e: bool): _posicionar_caixa())
++	# ORDEM PAISAGEM (29/11/2026): na web a faixa da caixa no topo da folha tem a altura da caixa compacta. Um texto que
++	# parte em linhas (a caixa vazia: «A ordem forma-se à medida que as figuras agem.») só sabe quantas linhas tem um
++	# quadro depois de a largura mudar (ao rodar o celular): a faixa ficava com a altura velha (106 de 127 px CSS) e a
++	# caixa tapava o «Nada por decidir.». Quando o tamanho mínimo da caixa muda, a faixa volta a medir-se.
++	_caixa.minimum_size_changed.connect(_ao_mudar_tamanho_caixa)
+ 	add_child(_caixa)
+ 	# A caixa fica por baixo dos controlos de cima do tabuleiro: ao entrar/sair da câmara livre, muda de sítio
+ 	# (em diferido: o «Entrar» muda antes dos outros controlos da câmara livre).
+@@ -1680,7 +1685,7 @@ func _ler_dpr_web() -> void:
+ 
+ ## A área de toque mínima em unidades do ecrã (0 fora do retrato da web).
+ func _toque_unidades() -> float:
+-	return ceilf(RETRATO_TOQUE_CSS / _px_css) if web_css else 0.0
++	return ceilf(RETRATO_TOQUE_CSS / _px_css) if retrato_web else 0.0  # MUTACAO p8
+ 
+ 
+ ## A letra da caixa da ordem: a menor letra dela é LETRA_NOME (0,75) da que recebe; em retrato na web, essa menor
+@@ -2052,6 +2057,34 @@ func nomes_no_ecra() -> Array:
+ 	return r
+ 
+ 
++## ORDEM PAISAGEM (29/11/2026): na web a caixa da ordem (compacta) fica na faixa do topo da folha: nenhum texto da
++## folha à vista pode ficar debaixo dela (ao rodar o celular, a faixa ficava mais baixa do que a caixa e a caixa tapava
++## o «Nada por decidir.» — a foto web-09 da prova web; a medida não o via). Conta os textos (os glifos, cortados pela
++## lista que rola onde estão) que a caixa tapa. A expandida (aberta pelo toque) cresce por cima da folha de propósito.
++func _textos_sob_caixa(r: Dictionary) -> void:
++	if not web_css or _caixa == null or not _caixa.is_visible_in_tree() or _caixa.expandida():
++		return
++	var rc := _caixa.get_global_rect()
++	for no in _folha.find_children("*", "Control", true, false):
++		var c := no as Control
++		if not c.is_visible_in_tree() or not (c is Label or c is Button):
++			continue
++		var texto: String = c.text
++		var tam := c.get_theme_font_size("font_size")
++		if texto.strip_edges() == "" or tam <= 0:
++			continue
++		var g: Rect2 = _glifos(c, texto, tam)
++		var pai := c.get_parent()
++		while pai != null and pai != _folha:
++			if pai is ScrollContainer:
++				g = g.intersection((pai as Control).get_global_rect())
++				break
++			pai = pai.get_parent()
++		if g.has_area() and g.intersects(rc):
++			r["textos_sob_caixa"] += 1
++			r["texto_sob_caixa"] = "%s × caixa %s" % [str(get_path_to(c)), rc]
++
++
+ ## F1: a medida do critério, em px CSS, de tudo o que está à vista no ecrã do Mestre: a menor letra de texto não vazio
+ ## e o menor lado de botão/aba/campo. Usada pelos testes e impressa na consola na web (a prova do CI lê-a).
+ ## FU-2: o `fora` mede a extensão do TEXTO (os glifos, com a letra e o alinhamento do controlo), não só o rectângulo
+@@ -2064,9 +2097,10 @@ func medir_ecra() -> Dictionary:
+ 		"toque_min_no": "", "folha": [], "tabuleiro": [], "n_textos": 0, "n_toques": 0, "fora_css": 0.0, "fora_no": "",
+ 		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
+ 		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
+-		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": []}
++		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": ""}
+ 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
+ 	_medir_no(self, k, r, get_viewport_rect(), false)
++	_textos_sob_caixa(r)
+ 	# Os nomes das figuras (Label3D no tabuleiro): a letra no ecrã = font_size × pixel_size × px do viewport por metro.
+ 	var cam := _arena.get_viewport().get_camera_3d()
+ 	var tr := _tabuleiro.get_global_rect()
+@@ -2308,11 +2342,11 @@ func _imprimir_medida() -> void:
+ 	# «13.99» e o CI nunca lê um mínimo maior do que o medido); o `fora`, para cima. FU-2 / FU-1: o `fora` (glifos) e
+ 	# os nomes 3D que cruzam uma caixa, para o passo do CI os ler.
+ 	# FU-1 volta 2: os nomes contam-se sobre o TOTAL da cena (vistos/total, colados/total, escondidos com indicador).
+-	var linha := "mestre: ecra %s texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d nomes_fora=%d aviso_nomes=%s glifos_em_falta=%d" % [
++	var linha := "mestre: ecra %s texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d nomes_fora=%d aviso_nomes=%s glifos_em_falta=%d textos_sob_caixa=%d" % [
+ 		"retrato" if retrato_web else "paisagem", floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
+ 		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
+ 		m["nomes_sobre_caixas"], m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], m["n_nomes_total"],
+-		(m["nomes_escondidos"] as Array).size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size()]
++		(m["nomes_escondidos"] as Array).size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size(), m["textos_sob_caixa"]]
+ 	# FU-2: com a aba à vista (as filas das abas só se medem quando se vêem) e, numa linha à parte, o centro de cada
+ 	# aba em px CSS — a prova web do CI toca na «Mesa» por aí e lê a medida dela.
+ 	if not _encolhida and _abas.get_current_tab_control() != null:
+@@ -2594,6 +2628,22 @@ func _posicionar_caixa_retrato(margem: float) -> void:
+ 	_reservar_faixa_caixa(_caixa.tamanho_compacto().y + margem * 2.0)
+ 
+ 
++var _caixa_pendente := false
++
++
++func _ao_mudar_tamanho_caixa() -> void:
++	if not web_css or _caixa_pendente or not is_inside_tree():
++		return
++	_caixa_pendente = true
++	_reposicionar_caixa.call_deferred()
++
++
++func _reposicionar_caixa() -> void:
++	_caixa_pendente = false
++	if web_css and _caixa != null and _caixa.visible:
++		_posicionar_caixa()
++
++
+ ## FU-1 volta 2: a faixa da caixa no topo da folha muda de altura → a folha (e o tabuleiro) voltam a medir-se.
+ func _reservar_faixa_caixa(alto: float) -> void:
+ 	if not web_css:

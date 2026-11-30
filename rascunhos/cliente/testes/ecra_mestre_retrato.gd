@@ -103,6 +103,8 @@ func _criterio(c: Node, onde: String) -> void:
 		onde, m["nomes_sobre_caixas"], m["n_nomes"], m["nome_sobre_caixa"]])
 	# R3 (FU-1 volta 2): os glifos desenhados — nenhuma letra que a letra do jogo não tenha (sai um quadrado na web).
 	_ok((m["glifos_em_falta"] as Array).is_empty(), "%s: todos os glifos existem na letra do jogo (em falta: %s)" % [onde, m["glifos_em_falta"]])
+	# ORDEM PAISAGEM: a caixa da ordem (na faixa do topo da folha) não tapa nenhum texto da folha.
+	_ok(m["textos_sob_caixa"] == 0, "%s: a caixa da ordem não tapa nenhum texto da folha (%d: %s)" % [onde, m["textos_sob_caixa"], m["texto_sob_caixa"]])
 	# FU-1 volta 2: nunca um nome escondido em silêncio — com 1 ou mais escondidos, o indicador vê-se; e as contas
 	# fecham sobre o TOTAL de nomes da cena (vistos + escondidos + fora do tabuleiro).
 	var esc: Array = m["nomes_escondidos"]
@@ -147,13 +149,52 @@ func _correr() -> void:
 	# CSS) o mesmo critério do retrato — letra ≥ 13 px CSS (era 7,3), toque ≥ 44 px CSS, fora 0,0, nenhum nome sobre
 	# uma caixa — em todas as abas, cartões, «Escolher outra», caixa da ordem, folha encolhida e enquadramentos.
 	print("== paisagem na web: 1920×1080 px de aparelho, DPR 3 (= 640×360 px CSS) ==")
+	# A sequência da prova web (foto web-09): em retrato, a caixa vazia (modo dinâmico) e o «Esconder as abas» com o
+	# foco (escondidas e mostradas outra vez); roda-se o celular. A faixa da caixa tem de acompanhar a altura da caixa depois de o texto partir em linhas.
+	var modo_antes: String = c.ordem_turnos.modo
+	c.definir_modo_iniciativa(false)
+	await _quadros(6)
+	c._encolher.grab_focus()
+	c._alternar_folha()
+	await _quadros(4)
+	c._alternar_folha()
+	await _quadros(4)
 	await _tamanho(Vector2i(1920, 1080))
+	await _quadros(6)
+	await _criterio(c, "paisagem, rodado do retrato com a caixa vazia")
+	c.ordem_turnos.definir_modo(modo_antes)
+	c._desenhar_ordem()
 	c._ao_redimensionar()
 	await _quadros(4)
 	_ok(not c.retrato_web and c.web_css, "em paisagem na web: não é o arranjo de retrato, mas a letra e o toque contam-se em px CSS")
 	await _bateria(c, fx, "paisagem, ")
 	c.queue_free()
 	await _quadros(2)
+	# ORDEM PAISAGEM: a sequência da foto web-09 numa cena NOVA (o histórico das larguras muda onde o texto da caixa
+	# vazia parte em linhas): retrato, caixa vazia, abas escondidas e mostradas, roda-se para paisagem.
+	await _tamanho(Vector2i(1080, 1920))
+	var c2 := await _abrir(3.0)
+	c2._aviso_entendido()
+	_receber(fx["mestre"]["vista"])
+	await _quadros(6)
+	c2.ligar_caixa(true)
+	c2.definir_modo_iniciativa(false)
+	await _quadros(6)
+	c2._encolher.grab_focus()
+	c2._alternar_folha()
+	await _quadros(4)
+	c2._alternar_folha()
+	await _quadros(4)
+	await _tamanho(Vector2i(1920, 1080))
+	await _quadros(10)
+	var mm: Dictionary = c2.medir_ecra()
+	_ok(mm["textos_sob_caixa"] == 0 and is_equal_approx(c2._reserva_caixa, c2._caixa.tamanho_compacto().y + float(c2._fonte)),
+		"paisagem, cena nova rodada do retrato com a caixa vazia: a faixa acompanha a caixa (faixa %.1f u, caixa %.1f u + margens) e não tapa texto (%d: %s)" % [
+		c2._reserva_caixa, c2._caixa.tamanho_compacto().y, mm["textos_sob_caixa"], mm["texto_sob_caixa"]])
+	await _criterio(c2, "paisagem, cena nova rodada do retrato com a caixa vazia")
+	c2.queue_free()
+	await _quadros(2)
+	await _tamanho(Vector2i(1920, 1080))
 	print("== fora da web em paisagem (Windows/Android/testes, dpr 0): o arranjo de sempre ==")
 	var n := await _abrir(0.0)
 	_receber(fx["mestre"]["vista"])
@@ -282,6 +323,17 @@ func _bateria(c: Node, fx: Dictionary, p: String) -> Array:
 			"%sa caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa %s, tabuleiro %s, folha %s, tapa %s)" % [p, rc, rt, rf, tapa])
 		var modo := c._caixa.find_child("Modo", true, false) as Label
 		_ok(modo.size.x >= rf.size.x * 0.5, "%so «modo» da caixa lê-se em linhas largas (%.0f de %.0f u)" % [p, modo.size.x, rf.size.x])
+		# ORDEM PAISAGEM: a caixa VAZIA (modo dinâmico, ninguém agiu: «A ordem forma-se à medida que as figuras agem.»,
+		# como na mesa de prova do navegador) — o texto parte em linhas um quadro depois; a faixa acompanha-o.
+		var modo_antes: String = c.ordem_turnos.modo
+		c.definir_modo_iniciativa(false)
+		await _quadros(4)
+		var vazia := c._caixa.find_child("Vazia", true, false) as Label
+		_ok(vazia != null and vazia.is_visible_in_tree(), "%sa caixa vazia mostra «%s»" % [p, vazia.text if vazia != null else "?"])
+		await _criterio(c, "%scaixa da ordem vazia (modo dinâmico)" % p)
+		c.ordem_turnos.definir_modo(modo_antes)
+		c._desenhar_ordem()
+		await _quadros(4)
 	else:
 		_ok(false, "%sa caixa da ordem devia ver-se no combate da fixture" % p)
 	await _nomes_e_caixas(c, "%sabas visíveis" % p)

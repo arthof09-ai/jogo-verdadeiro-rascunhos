@@ -50,12 +50,73 @@ Nomes por omissão (câmara do jogo), fixture de 4 figuras: retrato **4/4 à vis
 antes); paisagem **4/4 à vista, 4/4 colados** nos dois estados. Em todos os enquadramentos das duas geometrias: 0 nomes
 sobre caixas, fora 0,00, e indicador à vista se e só se houver um nome fora da vista.
 
-**Suites no PC** (`suites/`, código do passo 1): ecra_mestre_retrato **564/564**, rodar_testes 333/333, pecas_mestre
+**Suites no PC** (`suites/`, código do passo 1): ecra_mestre_retrato **564/564** (nessa altura), rodar_testes 333/333, pecas_mestre
 337/337, abrir_mestre 67/67, medir_mestre «0 falha(s), 0 sem medida», aparelhos_f2 46/46, hud_acoes 70/70,
 caixa_jogadora 70/70, caixa_janela 123/123, camera_segue 22/22, canário 10/10, abrir_scripts 116 scripts 0 falhas,
 medir_painel_config «0 falha(s)», abrir_clareira 22/22, servidor **459/459**. (`e2e_mestre` precisa do servidor a
 correr: corre no CI, no passo ponta a ponta.)
 
-## Passo 2 — a guarda do CI nas duas geometrias (a seguir)
+## Passo 2 — a guarda do CI nas duas geometrias (feito)
+
+**Prova web** (`aparelhos/prova-web.mjs`): a bateria do Mestre passou a função (`bateria(geo, …)`) e corre duas vezes no
+mesmo celular emulado. Primeiro em retrato (360×640, DPR 3, como antes). Depois o aparelho roda para paisagem
+(`Emulation.setDeviceMetricsOverride` 640×360, `landscapePrimary`): o ecrã volta a arranjar-se e mede-se outra vez. Em
+cada geometria mede a entrada e mais 10 estados (6 abas, abas escondidas, abas visíveis outra vez, câmara livre, de
+volta). Cada estado tem de ter letra ≥ 13, toque ≥ 44, fora 0,0, 0 nomes sobre caixas, 0 glifos em falta, nenhum nome
+fora da vista sem indicador e **0 textos debaixo da caixa da ordem** (novo, ver abaixo). Ao entrar e com as abas
+escondidas: todos os nomes à vista e colados. A consola imprime «mestre: ecra retrato …» ou «mestre: ecra paisagem …».
+**Passo do CI** (`f2-aparelhos.yml`): a mesma conferência para `m` (retrato) e para `m.paisagem`. Sem a paisagem no
+relatório, chumba (fail-closed). A medida é a de glifos da FU-2.
+
+**Achado da 1.ª corrida no navegador** (`f2-guarda/intermedio-web-09-caixa-tapa-nada-por-decidir.jpg`): em paisagem
+com as abas visíveis, a caixa da ordem tapava o «Nada por decidir.», e a guarda passava. A causa: o texto da caixa vazia
+(«A ordem forma-se à medida que as figuras agem.») só parte em 2 linhas um quadro depois de a largura mudar. Depois de
+rodar, a faixa ficava com 106 px CSS e a caixa media 112 + margens. **Cura:** quando o tamanho mínimo da caixa muda, a
+faixa volta a medir-se (`_ao_mudar_tamanho_caixa`). **Guarda nova:** `textos_sob_caixa` conta os textos da folha (os
+glifos) debaixo da caixa compacta. Mede-se no teste, na consola, na prova web e no CI. O teste tem a sequência que o
+apanhou: cena nova, retrato, caixa vazia, abas escondidas e mostradas, e depois rodar.
+
+**Intermitente da FU-1 volta 2, resolvido:** «abas escondidas, fixa nas figuras, zoom 3,0» saía 0,48–2,8 px CSS fora
+da borda em ~2 de 8 corridas (2 de 7 na volta 2). Aqui: 2 de 8, `intermitente/antes/` e a suite deste passo antes da
+cura. A causa: a arena (pai) arrumava os nomes ANTES de a câmara (filha) se mexer no mesmo quadro, por isso cada quadro
+desenhava os nomes arrumados para a câmara do quadro anterior. **Cura:** `arena_mestre.gd`, `process_priority` da arena
+= o da câmara + 1. Os nomes arrumam-se depois de a câmara se mexer. Depois: **8 de 8 corridas 657/657**, fora 0,00 nos
+4 enquadramentos de zoom 3 em todas (`intermitente/depois/`). Não muda nenhuma mecânica (só a ordem do `_process`).
+
+**Teste sem cabeça final:** **657/657** (retrato 31 medidas, paisagem 32). Mínimos: retrato **14,0013 / 44,0043**
+(iguais aos da FU-1 volta 2), paisagem **14,0000 / 44,0000**, fora 0,00, 0 nomes sobre caixas, 0 textos sob a caixa.
+
+**No navegador** (export final `build-ecra-mestre-paisagem-final/web`, `index.pck` SHA-256
+`7e781f3ff35747a90e6da10358315cdc33cee675e209f63c4fbcb700388cc052`, mesa de prova com 3 figuras, `--gpu`):
+**PROVA WEB OK**. Retrato: entrada 14,00 / 44,00, folha `[0, 230, 360, 410]`, 3/3 à vista e colados. Paisagem: entrada
+**13,99 / 44,00** (a consola arredonda para baixo; no teste sem cabeça a mesma letra mede 13,9966–14,0000), folha
+`[276, 0, 364, 360]`, 3/3 à vista e colados. Nos 20 estados: fora 0, 0 nomes sobre caixas, 0 textos sob a caixa. O
+passo do CI copiado à letra (`f2-guarda/passo-ci-mestre.js`) dá **exit 0** (`passo-ci-mestre-final.txt`). Fotos:
+`f2-guarda/final-web-04…12`.
+
+**As guardas disparam:**
+
+| Mutação | Onde | Resultado |
+|---|---|---|
+| p1 a paisagem sem px CSS (como antes da ordem), export `b71860cf…` | navegador + passo do CI | **PROVA WEB FALHOU (1)**: a consola não dá «ecra paisagem» → passo do CI **exit 1** («paisagem: sem a medida no relatório») |
+| p2 a letra de base da paisagem fora dos px CSS, export `ae6ab90b…` | navegador + passo do CI | **PROVA WEB FALHOU (11)**: «letra 7.33» → passo do CI **exit 1**; teste sem cabeça **623/657** (7,3333 px CSS) |
+| p3 a caixa de volta ao tabuleiro em paisagem | teste | **655/657** |
+| p4 a coluna 1 sem rolar | teste | **620/657** (a folha passa do ecrã, texto 46,67 px fora) |
+| p5 a faixa sem voltar a medir-se | teste | **656/657** («TituloCartao × caixa») |
+| p6 a câmara sem se afastar | teste | **655/657** (2 de 4 e 3 de 4 colados) |
+| p7 o 1×/2×/4× sem procurar sítio | teste | **656/657** (manípulo × 1×/2×/4×) |
+| p8 o toque da paisagem fora dos px CSS | teste | **621/657** (23,67 px CSS) |
+
+Os diffs e registos estão em `mutacoes/` (p3–p8) e `f2-guarda/` (p1, p2). Cada mutação foi reposta (0 marcas
+`MUTACAO` no código).
+
+**Suites no PC** (código final do passo 2, `suites/`): ecra_mestre_retrato **657/657**, rodar_testes 333/333,
+pecas_mestre 337/337, abrir_mestre 67/67, medir_mestre «0 falha(s), 0 sem medida», aparelhos_f2 46/46, hud_acoes 70/70,
+caixa_jogadora 70/70, caixa_janela 123/123, camera_segue 22/22, canário 10/10, abrir_scripts 116 scripts 0 falhas,
+medir_painel_config «0 falha(s)», abrir_clareira 22/22, servidor **459/459**.
+
+**Exports** (ao lado dos anteriores, nenhum apagado): `build-ecra-mestre-paisagem-final/web` (`7e781f3f…`, o final),
+`-mutado-p1` (`b71860cf…`), `-mutado-p2` (`ae6ab90b…`), e dois intermédios que nenhuma prova final cita:
+`-intermedio-a5ebeebb` (o da 1.ª corrida, com a caixa a tapar) e `-intermedio-3b562f53` (antes da cura do intermitente).
 
 ## Passo 3 — re-prova no navegador (a seguir)

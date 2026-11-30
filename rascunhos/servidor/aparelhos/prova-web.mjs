@@ -10,7 +10,8 @@
 //  4. Com --medir: abre /?medir=1 e espera o JSON da V1.0 (1 minuto) na consola e no servidor (POST /medicao, 204).
 //     Com --repetir-medicao, mede duas vezes e compara (±10 %). --gpu: a GPU da máquina em vez do SwiftShader (no PC).
 //  5. A entrada do MESTRE pelo PIN, pelo mesmo caminho de toque (360×640, DPR 3): o ecrã do Mestre recebe a vista do
-//     combate e, em retrato, tem a letra ≥ 13 px CSS, o toque ≥ 44 px CSS e a folha a toda a largura (F1/F2).
+//     combate e, em retrato, tem a letra ≥ 13 px CSS, o toque ≥ 44 px CSS e a folha a toda a largura (F1/F2); depois,
+//     com o celular deitado (640×360 px CSS), o mesmo critério em paisagem (ORDEM PAISAGEM, 29/11/2026).
 // Capturas PNG e o relatório JSON vão para --saida. Sai com 0 se tudo passa.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -163,11 +164,6 @@ try {
     await tocar('#ent-entrar-mestre');
     const vistaM = await p.esperarConsola(/^mestre: MASTER_VIEW /, 30000, desdeMestre);
     conferir(/fase=combate/.test(vistaM.texto), `Mestre: o ecrã do Mestre recebeu a vista do combate («${vistaM.texto}»)`);
-    const ecra = await p.esperarConsola(/^mestre: ecra retrato /, 30000, desdeMestre);
-    const num = (re) => Number((re.exec(ecra.texto) || [])[1]);
-    const textoMin = num(/texto_min_css=([\d.]+)/);
-    const toqueMin = num(/toque_min_css=([\d.]+)/);
-    const folha = (/folha=\[([^\]]*)\]/.exec(ecra.texto) || [, ''])[1].split(',').map(Number);
     // FU-2 / FU-1 (28/11/2026): o `fora` mede os glifos (o texto que passa da borda ou do contentor que o corta, nomes
     // 3D incluídos) e `nomes_sobre_caixas` conta os nomes das figuras que cruzam uma caixa por cima do tabuleiro.
     // FU-1 volta 2 (29/11/2026): os nomes contam-se sobre o TOTAL da cena (`nomes_vistos=v/t`, `nomes_colados=c/t`,
@@ -182,83 +178,116 @@ try {
         nomesSobreCaixas: n(/nomes_sobre_caixas=(\d+)/), vistos: par(/nomes_vistos=(\d+)\/(\d+)/),
         colados: par(/nomes_colados=(\d+)\/(\d+)/), escondidos: n(/nomes_escondidos=(\d+)/), foraNomes: n(/nomes_fora=(\d+)/),
         aviso: (/aviso_nomes=(\w+)/.exec(texto) || [])[1], glifos: n(/glifos_em_falta=(\d+)/),
+        textosSobCaixa: n(/textos_sob_caixa=(\d+)/),
         aba: (/ aba=(\S+)/.exec(texto) || [])[1] || null, estado: (/ estado=(\S+)/.exec(texto) || [])[1] || null,
       };
     };
-    // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
-    // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
-    const criterio = (onde, m, todos) => {
-      conferir(m.textoMinCss >= 13 && m.toqueMinCss >= 44, `Mestre em retrato, ${onde}: letra ≥ 13 e toque ≥ 44 px CSS (${m.textoMinCss} / ${m.toqueMinCss})`);
-      conferir(m.foraCss === 0, `Mestre em retrato, ${onde}: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${m.foraCss} px CSS fora)`);
-      conferir(m.nomesSobreCaixas === 0, `Mestre em retrato, ${onde}: nenhum nome de figura cruza uma caixa (${m.nomesSobreCaixas})`);
-      conferir(m.glifos === 0, `Mestre em retrato, ${onde}: todas as letras existem na letra do jogo (${m.glifos} em falta)`);
-      // (retoma) os nomes das figuras que a câmara não apanha (`nomes_fora`) também precisam do indicador
-      conferir(Number.isFinite(m.foraNomes), `Mestre em retrato, ${onde}: a consola dá nomes_fora`);
-      conferir(m.escondidos + m.foraNomes === 0 || m.aviso === 'sim', `Mestre em retrato, ${onde}: nenhum nome fora da vista em silêncio (${m.escondidos} escondidos + ${m.foraNomes} com a figura fora da câmara, indicador ${m.aviso})`);
-      if (todos) {
-        conferir(m.vistos[1] > 0 && m.vistos[0] === m.vistos[1], `Mestre em retrato, ${onde}: todos os nomes das figuras à vista (${m.vistos[0]} de ${m.vistos[1]})`);
-        conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `Mestre em retrato, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);
-      }
-    };
-    const m0 = ler(ecra.texto);
-    relatorio.resultados.mestre = { vista: vistaM.texto, ...m0, nomesSobreCaixas: m0.nomesSobreCaixas, nNomes: m0.vistos[0],
-      nTotal: m0.vistos[1], estados: [] };
-    // FU-8: os limiares exactos — letra ≥ 13,00 e toque ≥ 44,00 px CSS (a consola dá 2 casas); a folha ≥ 95 % de 360
-    // (342 px CSS) é o critério declarado.
-    conferir(folha[2] >= 360 * 0.95, `Mestre em retrato: a folha usa a largura do ecrã (${folha[2]} de 360 px CSS)`);
-    criterio('ao entrar (câmara do jogo, abas visíveis)', m0, true);
-    await new Promise((r) => setTimeout(r, 1500));
-    writeFileSync(path.join(saida, 'web-05-ecra-do-mestre.png'), await p.captura());
-    // R5 (FU-1 volta 2): a guarda passa por TODAS as abas e estados que o navegador consegue alcançar: cada aba (as
-    // filas de uma aba só se medem com ela à vista), as abas escondidas e a câmara livre. Toca-se pelos centros que o
-    // ecrã imprime («mestre: abas_css … Mesa=x,y … Encolher=x,y Entrar=x,y») e lê-se a medida que ele imprime depois.
-    const centros = async (desde) => (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
     const tocarEm = async (x, y) => {
       await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
       await new Promise((r) => setTimeout(r, 60));
       await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     };
-    let linhaCentros = await centros(desdeMestre);
-    const tocarNome = async (nome, reMedida, onde, todos, foto) => {
-      const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(linhaCentros);
-      if (!c) throw new Error(`a consola não deu o centro de «${nome}»: ${linhaCentros}`);
-      const desde = p.consola.length;
-      await tocarEm(Number(c[1]), Number(c[2]));
-      const primeira = await p.esperarConsola(reMedida, 15000, desde);
-      // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
-      // figuras: no SwiftShader do CI viu-se 2/3 nomes e 19,72 px fora num quadro e 3/3 / 0,00 três segundos depois).
-      // O critério é o ecrã assente: espera-se 3,5 s (o ecrã reimprime a medida a cada segundo se mudar) e lê-se a
-      // última medida deste estado. A transitória fica no relatório (`transitoria`).
-      await new Promise((r) => setTimeout(r, 3500));
-      const doEstado = p.consola.slice(desde).filter((x) => reMedida.test(x.texto));
-      const medida = doEstado.length ? doEstado[doEstado.length - 1] : primeira;
-      const m = ler(medida.texto);
-      if (medida !== primeira) m.transitoria = primeira.texto;
-      relatorio.resultados.mestre.estados.push({ onde, ...m });
-      criterio(onde, m, todos);
-      // os centros mudam com o estado (ex.: as abas escondidas): o ecrã só reimprime a linha quando ela muda — usa-se
-      // a última que chegou (sem esperar por uma nova que pode não vir)
-      await new Promise((r) => setTimeout(r, 1200));
-      const ultimas = p.consola.filter((x) => /^mestre: abas_css /.test(x.texto));
-      if (ultimas.length) linhaCentros = ultimas[ultimas.length - 1].texto;
-      if (foto) {
-        await new Promise((r) => setTimeout(r, 800));
-        writeFileSync(path.join(saida, foto), await p.captura());
-      }
-      return m;
-    };
     const ABAS = ['Agir', 'Mesa', 'Ambiente', 'Registo', 'Sala', 'Figuras'];
-    for (const aba of ABAS) {
-      const m = await tocarNome(aba, new RegExp(`^mestre: ecra retrato .* aba=${aba}(\\s|$)`), `aba ${aba}`, false,
-        aba === 'Mesa' ? 'web-06-mestre-aba-mesa.png' : null);
-      if (aba === 'Mesa') relatorio.resultados.mestre.mesa = m;
-    }
-    await tocarNome('Encolher', /^mestre: ecra retrato .* estado=abas_escondidas/, 'abas escondidas (câmara do jogo)', true, 'web-07-mestre-abas-escondidas.png');
-    await tocarNome('Encolher', /^mestre: ecra retrato .* estado=abas_visiveis/, 'abas visíveis outra vez', true, null);
-    await tocarNome('Entrar', /^mestre: ecra retrato .* estado=camara_livre/, 'câmara livre', false, 'web-08-mestre-camara-livre.png');
-    await tocarNome('Voltar', /^mestre: ecra retrato .* estado=abas_visiveis/, 'de volta à câmara do jogo', false, null);
-    const vistos = relatorio.resultados.mestre.estados.map((e) => e.onde);
-    conferir(vistos.length === ABAS.length + 4, `Mestre em retrato: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
+    // ORDEM PAISAGEM (29/11/2026): a mesma bateria nas duas geometrias — retrato (360×640) e paisagem (640×360, o
+    // celular deitado). `geo` é a palavra que o ecrã imprime («mestre: ecra retrato …» / «mestre: ecra paisagem …»);
+    // `fotos` dá o nome das capturas. `esperaMs`: quanto esperar, depois da 1.ª medida, pelo ecrã assente da entrada.
+    const bateria = async (geo, desde, fotos, esperaMs) => {
+      const G = geo === 'retrato' ? 'Mestre em retrato' : 'Mestre em paisagem';
+      const reGeo = (resto) => new RegExp(`^mestre: ecra ${geo} ${resto}`);
+      // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
+      // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
+      const criterio = (onde, m, todos) => {
+        conferir(m.textoMinCss >= 13 && m.toqueMinCss >= 44, `${G}, ${onde}: letra ≥ 13 e toque ≥ 44 px CSS (${m.textoMinCss} / ${m.toqueMinCss})`);
+        conferir(m.foraCss === 0, `${G}, ${onde}: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${m.foraCss} px CSS fora)`);
+        conferir(m.nomesSobreCaixas === 0, `${G}, ${onde}: nenhum nome de figura cruza uma caixa (${m.nomesSobreCaixas})`);
+        conferir(m.glifos === 0, `${G}, ${onde}: todas as letras existem na letra do jogo (${m.glifos} em falta)`);
+        // ORDEM PAISAGEM: a caixa da ordem (na faixa do topo da folha) não tapa nenhum texto da folha (a foto web-09 da
+        // 1.ª corrida desta ordem: tapava o «Nada por decidir.» depois de rodar o celular)
+        conferir(m.textosSobCaixa === 0, `${G}, ${onde}: a caixa da ordem não tapa nenhum texto da folha (${m.textosSobCaixa})`);
+        // (retoma) os nomes das figuras que a câmara não apanha (`nomes_fora`) também precisam do indicador
+        conferir(Number.isFinite(m.foraNomes), `${G}, ${onde}: a consola dá nomes_fora`);
+        conferir(m.escondidos + m.foraNomes === 0 || m.aviso === 'sim', `${G}, ${onde}: nenhum nome fora da vista em silêncio (${m.escondidos} escondidos + ${m.foraNomes} com a figura fora da câmara, indicador ${m.aviso})`);
+        if (todos) {
+          conferir(m.vistos[1] > 0 && m.vistos[0] === m.vistos[1], `${G}, ${onde}: todos os nomes das figuras à vista (${m.vistos[0]} de ${m.vistos[1]})`);
+          conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `${G}, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);
+        }
+      };
+      // A entrada: a 1.ª medida desta geometria e, `esperaMs` depois, a última — o critério é o ecrã assente (ao rodar,
+      // a câmara reenquadra as figuras); a 1.ª fica no relatório (`transitoria`).
+      const primeira = await p.esperarConsola(reGeo(''), 30000, desde);
+      if (esperaMs > 0) await new Promise((r) => setTimeout(r, esperaMs));
+      const daGeo = p.consola.slice(desde).filter((x) => reGeo('').test(x.texto));
+      const ecra = daGeo.length ? daGeo[daGeo.length - 1] : primeira;
+      const m0 = ler(ecra.texto);
+      if (ecra !== primeira) m0.transitoria = primeira.texto;
+      const res = { ...m0, nNomes: m0.vistos[0], nTotal: m0.vistos[1], estados: [] };
+      // FU-8: os limiares exactos — letra ≥ 13,00 e toque ≥ 44,00 px CSS (a consola dá 2 casas). Retrato: a folha
+      // ≥ 95 % de 360 (342 px CSS) é o critério declarado. Paisagem: a folha à direita, a toda a altura (360 px CSS),
+      // e o tabuleiro à esquerda com ≥ 30 % de 640 (192 px CSS).
+      const folha = m0.folha;
+      if (geo === 'retrato') conferir(folha[2] >= 360 * 0.95, `${G}: a folha usa a largura do ecrã (${folha[2]} de 360 px CSS)`);
+      else conferir(folha[1] === 0 && folha[3] >= 359 && folha[0] + folha[2] >= 639 && folha[0] >= 640 * 0.3, `${G}: a folha à direita, a toda a altura, e o tabuleiro com ≥ 192 px CSS (${JSON.stringify(folha)})`);
+      criterio('ao entrar (câmara do jogo, abas visíveis)', m0, true);
+      await new Promise((r) => setTimeout(r, 1500));
+      writeFileSync(path.join(saida, fotos.entrar), await p.captura());
+      // R5 (FU-1 volta 2): a guarda passa por TODAS as abas e estados que o navegador consegue alcançar: cada aba (as
+      // filas de uma aba só se medem com ela à vista), as abas escondidas e a câmara livre. Toca-se pelos centros que o
+      // ecrã imprime («mestre: abas_css … Mesa=x,y … Encolher=x,y Entrar=x,y») e lê-se a medida que ele imprime depois.
+      // Os centros mudam com o estado e com a geometria: o ecrã só reimprime a linha quando ela muda — usa-se a última
+      // que chegou desde o início desta geometria.
+      const ultimosCentros = () => {
+        const u = p.consola.slice(desde).filter((x) => /^mestre: abas_css /.test(x.texto));
+        return u.length ? u[u.length - 1].texto : null;
+      };
+      let linhaCentros = ultimosCentros() || (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
+      const tocarNome = async (nome, reMedida, onde, todos, foto) => {
+        const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(linhaCentros);
+        if (!c) throw new Error(`${G}: a consola não deu o centro de «${nome}»: ${linhaCentros}`);
+        const d = p.consola.length;
+        await tocarEm(Number(c[1]), Number(c[2]));
+        const primeiraM = await p.esperarConsola(reMedida, 15000, d);
+        // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
+        // figuras: no SwiftShader do CI viu-se 2/3 nomes e 19,72 px fora num quadro e 3/3 / 0,00 três segundos depois).
+        // O critério é o ecrã assente: espera-se 3,5 s (o ecrã reimprime a medida a cada segundo se mudar) e lê-se a
+        // última medida deste estado. A transitória fica no relatório (`transitoria`).
+        await new Promise((r) => setTimeout(r, 3500));
+        const doEstado = p.consola.slice(d).filter((x) => reMedida.test(x.texto));
+        const medida = doEstado.length ? doEstado[doEstado.length - 1] : primeiraM;
+        const m = ler(medida.texto);
+        if (medida !== primeiraM) m.transitoria = primeiraM.texto;
+        res.estados.push({ onde, ...m });
+        criterio(onde, m, todos);
+        await new Promise((r) => setTimeout(r, 1200));
+        linhaCentros = ultimosCentros() || linhaCentros;
+        if (foto) {
+          await new Promise((r) => setTimeout(r, 800));
+          writeFileSync(path.join(saida, foto), await p.captura());
+        }
+        return m;
+      };
+      for (const aba of ABAS) {
+        const m = await tocarNome(aba, reGeo(`.* aba=${aba}(\\s|$)`), `aba ${aba}`, false, aba === 'Mesa' ? fotos.mesa : null);
+        if (aba === 'Mesa') res.mesa = m;
+      }
+      await tocarNome('Encolher', reGeo('.* estado=abas_escondidas'), 'abas escondidas (câmara do jogo)', true, fotos.escondidas);
+      await tocarNome('Encolher', reGeo('.* estado=abas_visiveis'), 'abas visíveis outra vez', true, null);
+      await tocarNome('Entrar', reGeo('.* estado=camara_livre'), 'câmara livre', false, fotos.livre);
+      await tocarNome('Voltar', reGeo('.* estado=abas_visiveis'), 'de volta à câmara do jogo', false, null);
+      const vistos = res.estados.map((e) => e.onde);
+      conferir(vistos.length === ABAS.length + 4, `${G}: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
+      return res;
+    };
+    const mRetrato = await bateria('retrato', desdeMestre, { entrar: 'web-05-ecra-do-mestre.png', mesa: 'web-06-mestre-aba-mesa.png',
+      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png' }, 0);
+    relatorio.resultados.mestre = { vista: vistaM.texto, ...mRetrato };
+    // ORDEM PAISAGEM: o mesmo celular deitado (640×360 px CSS, DPR 3) — o ecrã volta a arranjar-se e mede-se outra vez,
+    // com a mesma bateria. Fail-closed: sem a paisagem no relatório, o passo do CI chumba.
+    const desdePaisagem = p.consola.length;
+    await p.enviar('Emulation.setDeviceMetricsOverride', { width: 640, height: 360, deviceScaleFactor: 3, mobile: true,
+      screenOrientation: { type: 'landscapePrimary', angle: 90 } });
+    relatorio.resultados.mestre.paisagem = await bateria('paisagem', desdePaisagem, { entrar: 'web-09-mestre-paisagem.png',
+      mesa: 'web-10-mestre-paisagem-aba-mesa.png', escondidas: 'web-11-mestre-paisagem-abas-escondidas.png',
+      livre: 'web-12-mestre-paisagem-camara-livre.png' }, 6000);
     const portaForaM = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
     conferir(portaForaM, 'Mestre: no ecrã do Mestre, a porta HTML saiu da frente');
     const errosM = p.consola.slice(desdeMestre).filter((c) => /SCRIPT ERROR|Parse Error|EXCEPÇÃO/.test(c.texto));

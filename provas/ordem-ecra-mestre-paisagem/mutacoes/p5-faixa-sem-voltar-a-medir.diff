@@ -1,0 +1,4 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+-	_caixa.minimum_size_changed.connect(_ao_mudar_tamanho_caixa)
++	pass  # MUTACAO p5

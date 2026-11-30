@@ -1,4 +1,4 @@
-ecra_mestre_retrato exit=0 :: 564 de 564 verificações passaram.
+ecra_mestre_retrato exit=0 :: 657 de 657 verificações passaram.
 rodar_testes exit=0 :: 333 de 333 verificações passaram.
 pecas_mestre exit=0 :: 337 de 337 verificações passaram.
 abrir_mestre exit=0 :: 67 de 67 verificações passaram.
@@ -12,3 +12,4 @@ canario_privacidade exit=0 :: 10 de 10 verificações passaram.
 abrir_scripts exit=0 :: 116 scripts, 0 falhas
 medir_painel_config exit=0 :: painel ⚙: 0 falha(s), 0 sem medida
 abrir_clareira exit=0 :: 22 de 22 verificações passaram.
+servidor exit=0 :: ℹ pass 459 ℹ fail 0 

@@ -127,6 +127,10 @@ func _ready() -> void:
 	camera = CameraMesa.new()
 	camera.name = "Camera"
 	add_child(camera)
+	# ORDEM PAISAGEM (29/11/2026): os nomes arrumam-se DEPOIS de a câmara se mexer neste quadro (a arena, pai, corria
+	# antes da câmara, filha: cada quadro desenhava os nomes arrumados para a câmara do quadro anterior; com a câmara
+	# a reenquadrar, um nome encostado à borda saía 0,5–2,8 px CSS dela — o intermitente da FU-1 volta 2, zoom 3).
+	process_priority = camera.process_priority + 1
 	camera.current = true
 	camera.altura_em = altura_chao
 	camera.toque.connect(_ao_toque)
