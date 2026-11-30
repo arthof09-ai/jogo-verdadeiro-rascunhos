@@ -2011,7 +2011,11 @@ func _enquadrar_figuras_retrato(tr: Rect2) -> void:
 			pontos.append(cam.unproject_position(f.global_position) * esc)
 		var l := f.get_node_or_null("Rotulo") as Label3D
 		if l != null:
-			var cx := NomesSemSobrepor.caixa_no_ecra(l, cam)
+			# FU-1 VOLTA 3 (30/11/2026): o nome conta no sítio NATURAL (sem o empurrão para dentro, visível ou não), não
+			# na caixa arrumada. Com a arrumada, no zoom 3,0 a câmara não parava: andava, um nome deixava de caber (ou a
+			# figura saía), a caixa dele sumia do conjunto, o centro saltava e a câmara voltava — um ciclo de 3 quadros,
+			# com os nomes a piscar (sonda_zoom3_varrer.gd: 8 de 52 partidas). O arranjo dos nomes não muda.
+			var cx := NomesSemSobrepor.caixa_natural(l, cam)
 			if cx.has_area():
 				pontos.append(cx.position * esc)
 				pontos.append(cx.end * esc)

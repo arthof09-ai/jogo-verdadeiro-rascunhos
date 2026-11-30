@@ -394,6 +394,8 @@ func _nomes_e_caixas(c: Node, estado: String) -> void:
 		_medidas.append({"onde": "%s, %s: nomes" % [estado, e[0]], "nomes": m["nomes"], "vistos": m["n_nomes"], "total": m["n_nomes_total"],
 			"colados": m["n_nomes_colados"], "escondidos": m["nomes_escondidos"], "fora": m["nomes_fora_do_tabuleiro"], "ocultos": _ocultos(a)})
 		_nomes_todos(m, "%s, %s" % [estado, e[0]], e == enquadramentos[0])
+		if (e[0] as String).find("zoom 3,0") >= 0:
+			await _camara_para(c, "%s, %s" % [estado, e[0]])
 	# A câmara livre: «Entrar» sai, entram «Voltar», a dica, o manípulo, subir/descer e as velocidades.
 	c._livre.entrar()
 	await _quadros(4)
@@ -456,6 +458,53 @@ func _assentar(cam) -> void:
 	for i in 12:
 		cam._saltar()
 		await _quadros(3)
+
+
+## FU-1 VOLTA 3 (30/11/2026), Parte A: o enquadramento das figuras PÁRA, venha de onde vier. O intermitente do zoom 3
+## (2,78–2,79 px fora) era um ciclo: o enquadramento contava os nomes pela caixa arrumada, a câmara andava, um nome
+## deixava de caber, a caixa dele sumia, o centro saltava e a câmara voltava (3–6 quadros), e o `_assentar` do teste
+## (que salta para o alvo) só às vezes caía nesse ramo — dependia dos quadros de antes (o relógio). Aqui, sem saltos:
+## de cada desvio de partida (o do teste ± uma grelha que inclui os que davam ciclo, sonda_zoom3_varrer.gd), a câmara
+## anda sozinha QUADROS_PARAR quadros, como no jogo, e tem de estar parada nos últimos 10, com `fora` 0,00 e as contas
+## dos nomes a fechar. No fim o desvio volta a ser o do teste.
+const QUADROS_PARAR := 60
+const PARTIDAS_PARAR := [Vector2(0.0, 0.0), Vector2(0.0, 0.25), Vector2(0.0, 0.3), Vector2(0.0, -0.3),
+	Vector2(-0.3, 0.0), Vector2(-0.3, 0.25), Vector2(-0.3, 0.3), Vector2(-0.3, -0.3),
+	Vector2(0.15, 0.0), Vector2(0.15, 0.25), Vector2(0.15, 0.3), Vector2(0.15, -0.3)]
+
+
+func _camara_para(c: Node, onde: String) -> void:
+	var a = c._arena
+	var cam = a.camera
+	var d_teste: Vector2 = cam.desvio_ecra
+	var nao_param: Array = []
+	var fora_max := 0.0
+	var contas_ok := true
+	for dp in PARTIDAS_PARAR:
+		cam.desvio_ecra = d_teste + dp
+		cam._saltar()
+		var mexeu_fim := false
+		var prev := Transform3D()
+		var prev_o := Vector2(INF, INF)
+		for q in QUADROS_PARAR:
+			await process_frame
+			var ca: Camera3D = a.get_viewport().get_camera_3d()
+			var o := Vector2(ca.h_offset, ca.v_offset)
+			if q >= QUADROS_PARAR - 10 and (ca.global_transform != prev or o != prev_o):
+				mexeu_fim = true
+			prev = ca.global_transform
+			prev_o = o
+		var m: Dictionary = c.medir_ecra()
+		fora_max = maxf(fora_max, m["fora_css"])
+		var n_fora := (m["nomes_escondidos"] as Array).size() + (m["nomes_fora_do_tabuleiro"] as Array).size()
+		contas_ok = contas_ok and m["n_nomes"] + n_fora == m["n_nomes_total"] and (n_fora > 0) == m["aviso_nomes"]
+		if mexeu_fim:
+			nao_param.append("%s (desvio %s)" % [dp, cam.desvio_ecra])
+	print("  PARAR %s: %d partidas, %d não pararam %s, fora máx %.4f" % [onde, PARTIDAS_PARAR.size(), nao_param.size(), nao_param, fora_max])
+	_ok(nao_param.is_empty(), "%s: o enquadramento das figuras pára de %d partidas diferentes (não pararam: %s)" % [onde, PARTIDAS_PARAR.size(), nao_param])
+	_ok(fora_max <= FORA_MAX_CSS and contas_ok, "%s: depois de parar, de cada partida, fora %.2f px CSS e as contas dos nomes fecham com o indicador" % [onde, fora_max])
+	cam.desvio_ecra = d_teste
+	await _assentar(cam)
 
 
 func _ocultos(a) -> int:

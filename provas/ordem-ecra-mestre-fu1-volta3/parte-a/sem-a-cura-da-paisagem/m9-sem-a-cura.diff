@@ -1,0 +1,13 @@
+diff --git a/rascunhos/cliente/cenas/mestre/arena_mestre.gd b/rascunhos/cliente/cenas/mestre/arena_mestre.gd
+index 7a25ee1..e85541e 100644
+--- a/rascunhos/cliente/cenas/mestre/arena_mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/arena_mestre.gd
+@@ -130,7 +130,7 @@ func _ready() -> void:
+ 	# ORDEM PAISAGEM (29/11/2026): os nomes arrumam-se DEPOIS de a câmara se mexer neste quadro (a arena, pai, corria
+ 	# antes da câmara, filha: cada quadro desenhava os nomes arrumados para a câmara do quadro anterior; com a câmara
+ 	# a reenquadrar, um nome encostado à borda saía 0,5–2,8 px CSS dela — o intermitente da FU-1 volta 2, zoom 3).
+-	process_priority = camera.process_priority + 1
++	pass  # m9 (FU-1 volta 3): sem a cura da ORDEM PAISAGEM
+ 	camera.current = true
+ 	camera.altura_em = altura_chao
+ 	camera.toque.connect(_ao_toque)

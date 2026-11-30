@@ -210,6 +210,24 @@ static func caixa_no_ecra(l: Label3D, cam: Camera3D) -> Rect2:
 	return Rect2(c - Vector2(tam.x * px_dir, tam.y * px_cam_cima) * 0.5, Vector2(tam.x * px_dir, tam.y * px_cam_cima))
 
 
+## FU-1 VOLTA 3 (30/11/2026): a caixa do nome no ecrã no sítio NATURAL — por cima da figura, à altura arrumada, SEM o
+## `offset` dos lados (o empurrão para dentro da borda) e quer o nome se veja quer não (escondido por não caber, ou
+## com a figura fora da câmara). Vazia só sem texto ou atrás da câmara. É a medida para enquadrar a câmara: a caixa
+## arrumada (`caixa_no_ecra`) depende do arranjo, que depende da câmara — enquadrar por ela fazia um ciclo (a câmara
+## andava, um nome deixava de caber ou saía, a caixa sumia, o centro saltava e a câmara voltava: zoom 3,0, 3 quadros).
+static func caixa_natural(l: Label3D, cam: Camera3D) -> Rect2:
+	if l == null or cam == null or not l.is_inside_tree() or l.text.strip_edges() == "":
+		return Rect2()
+	var ancora := l.global_position
+	if cam.is_position_behind(ancora):
+		return Rect2()
+	var p := cam.unproject_position(ancora)
+	var px_dir := cam.unproject_position(ancora + cam.global_basis.x).distance_to(p)
+	var px_cam_cima := cam.unproject_position(ancora + cam.global_basis.y).distance_to(p)
+	var tam := _tamanho_mundo(l)
+	return Rect2(p - Vector2(tam.x * px_dir, tam.y * px_cam_cima) * 0.5, Vector2(tam.x * px_dir, tam.y * px_cam_cima))
+
+
 ## Largura e altura do texto do nome, em unidades do mundo (o Label3D mede font_size × pixel_size por px de letra).
 static func _tamanho_mundo(l: Label3D) -> Vector2:
 	var fonte: Font = l.font if l.font != null else ThemeDB.fallback_font
