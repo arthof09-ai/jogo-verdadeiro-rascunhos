@@ -1,0 +1,7 @@
+falhas do Mestre: []
+retrato: letra 14 / toque 44 px CSS, folha [0,230,360,410], 10 estados medidos
+paisagem: letra 13.99 / toque 44 px CSS, folha [276,0,364,360], 10 estados medidos
+pinça: 18 medidas a meio (dedos afastados), maior fora a meio 0 px CSS, no rasto 0; assente: fora 0, colados [3,4], descolados [{"nome":"Arqueira de Bancada","dx":0,"dy":42.36}]
+cartões: 7 estados medidos (com o Lobo posto (sem cartão) [nenhum/fechada], cartão de dados [dados/fechada], cartão de desgraça [desgraca/fechada], «Escolher outra» aberto [desgraca/aberta], retrato: «Escolher outra» aberto [desgraca/aberta], retrato: cartão de desgraça [desgraca/fechada], retrato: pinça com o cartão de desgraça [desgraca/fechada])
+FALHA: retrato, cartões, retrato: cartão de desgraça: nomes à vista sem conta de colados/descolados [[2,4],1,[4,4]]
+exit=1

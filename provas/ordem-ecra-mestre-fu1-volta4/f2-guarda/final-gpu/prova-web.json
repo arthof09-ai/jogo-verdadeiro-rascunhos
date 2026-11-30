@@ -1,0 +1,2685 @@
+{
+ "formato": "prova-web/1",
+ "origem": "http://127.0.0.1:58494",
+ "resultados": {
+  "prontoS": 7.724,
+  "snapshot": "rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web",
+  "mestre": {
+   "vista": "mestre: MASTER_VIEW fase=combate",
+   "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim",
+   "textoMinCss": 14.01,
+   "toqueMinCss": 44,
+   "folha": [
+    0,
+    230,
+    360,
+    410
+   ],
+   "foraCss": 0,
+   "nomesSobreCaixas": 0,
+   "vistos": [
+    3,
+    3
+   ],
+   "colados": [
+    3,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 0,
+   "aviso": "nao",
+   "glifos": 0,
+   "textosSobCaixa": 0,
+   "aba": "Figuras",
+   "estado": "abas_visiveis",
+   "assente": "sim",
+   "avisoSobre": "nenhum",
+   "avisoSitioSobre": "nenhum",
+   "cartao": "nenhum",
+   "escolha": "fechada",
+   "descolados": [],
+   "transitoria": [
+    {
+     "s": 1.72,
+     "foraCss": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "assente": "nao",
+     "estado": "abas_visiveis",
+     "cartao": "nenhum",
+     "descolados": []
+    },
+    {
+     "s": 2.24,
+     "foraCss": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "assente": "nao",
+     "estado": "abas_visiveis",
+     "cartao": "nenhum",
+     "descolados": []
+    }
+   ],
+   "esperouMs": 1835,
+   "nNomes": 3,
+   "nTotal": 3,
+   "estados": [
+    {
+     "onde": "aba Agir",
+     "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Agir rolagem=0/0 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14.01,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Agir",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1561
+    },
+    {
+     "onde": "aba Mesa",
+     "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Mesa rolagem=0/99 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14.01,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Mesa",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1586
+    },
+    {
+     "onde": "aba Ambiente",
+     "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Ambiente rolagem=0/270 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14.01,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Ambiente",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1584
+    },
+    {
+     "onde": "aba Registo",
+     "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Registo rolagem=0/186 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14.01,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Registo",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1585
+    },
+    {
+     "onde": "aba Sala",
+     "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Sala rolagem=0/344 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14.01,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Sala",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1573
+    },
+    {
+     "onde": "aba Figuras",
+     "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14.01,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Figuras",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1557
+    },
+    {
+     "onde": "abas escondidas (câmara do jogo)",
+     "ecra": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=sim",
+     "textoMinCss": 14,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      400,
+      360,
+      240
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": null,
+     "estado": "abas_escondidas",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "transitoria": [
+      {
+       "s": 0,
+       "foraCss": 19.16,
+       "vistos": [
+        3,
+        3
+       ],
+       "colados": [
+        3,
+        3
+       ],
+       "escondidos": 0,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "abas_escondidas",
+       "cartao": "nenhum",
+       "descolados": []
+      },
+      {
+       "s": 0.27,
+       "foraCss": 0,
+       "vistos": [
+        3,
+        3
+       ],
+       "colados": [
+        3,
+        3
+       ],
+       "escondidos": 0,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "abas_escondidas",
+       "cartao": "nenhum",
+       "descolados": []
+      }
+     ],
+     "esperouMs": 1535
+    },
+    {
+     "onde": "abas visíveis outra vez",
+     "ecra": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Figuras",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "transitoria": [
+      {
+       "s": 0,
+       "foraCss": 0,
+       "vistos": [
+        3,
+        3
+       ],
+       "colados": [
+        3,
+        3
+       ],
+       "escondidos": 0,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "abas_visiveis",
+       "cartao": "nenhum",
+       "descolados": []
+      },
+      {
+       "s": 0.27,
+       "foraCss": 0,
+       "vistos": [
+        3,
+        3
+       ],
+       "colados": [
+        3,
+        3
+       ],
+       "escondidos": 0,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "abas_visiveis",
+       "cartao": "nenhum",
+       "descolados": []
+      }
+     ],
+     "esperouMs": 1522
+    },
+    {
+     "onde": "câmara livre",
+     "ecra": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=camara_livre assente=sim",
+     "textoMinCss": 14.43,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      0,
+      3
+     ],
+     "colados": [
+      0,
+      3
+     ],
+     "escondidos": 3,
+     "foraNomes": 0,
+     "aviso": "sim",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Figuras",
+     "estado": "camara_livre",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "transitoria": [
+      {
+       "s": 0.01,
+       "foraCss": 0,
+       "vistos": [
+        3,
+        3
+       ],
+       "colados": [
+        3,
+        3
+       ],
+       "escondidos": 0,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "camara_livre",
+       "cartao": "nenhum",
+       "descolados": []
+      },
+      {
+       "s": 0.39,
+       "foraCss": 0,
+       "vistos": [
+        0,
+        3
+       ],
+       "colados": [
+        0,
+        3
+       ],
+       "escondidos": 3,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "camara_livre",
+       "cartao": "nenhum",
+       "descolados": []
+      }
+     ],
+     "esperouMs": 1520
+    },
+    {
+     "onde": "de volta à câmara do jogo",
+     "ecra": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim",
+     "textoMinCss": 14,
+     "toqueMinCss": 44,
+     "folha": [
+      0,
+      230,
+      360,
+      410
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Figuras",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "transitoria": [
+      {
+       "s": 0.01,
+       "foraCss": 0,
+       "vistos": [
+        0,
+        3
+       ],
+       "colados": [
+        0,
+        3
+       ],
+       "escondidos": 3,
+       "foraNomes": 0,
+       "assente": "nao",
+       "estado": "abas_visiveis",
+       "cartao": "nenhum",
+       "descolados": []
+      }
+     ],
+     "esperouMs": 1539
+    }
+   ],
+   "mesa": {
+    "ecra": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Mesa rolagem=0/99 estado=abas_visiveis assente=sim",
+    "textoMinCss": 14.01,
+    "toqueMinCss": 44,
+    "folha": [
+     0,
+     230,
+     360,
+     410
+    ],
+    "foraCss": 0,
+    "nomesSobreCaixas": 0,
+    "vistos": [
+     3,
+     3
+    ],
+    "colados": [
+     3,
+     3
+    ],
+    "escondidos": 0,
+    "foraNomes": 0,
+    "aviso": "nao",
+    "glifos": 0,
+    "textosSobCaixa": 0,
+    "aba": "Mesa",
+    "estado": "abas_visiveis",
+    "assente": "sim",
+    "avisoSobre": "nenhum",
+    "avisoSitioSobre": "nenhum",
+    "cartao": "nenhum",
+    "escolha": "fechada",
+    "descolados": [],
+    "esperouMs": 1586
+   },
+   "paisagem": {
+    "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim",
+    "textoMinCss": 13.99,
+    "toqueMinCss": 44,
+    "folha": [
+     276,
+     0,
+     364,
+     360
+    ],
+    "foraCss": 0,
+    "nomesSobreCaixas": 0,
+    "vistos": [
+     3,
+     3
+    ],
+    "colados": [
+     3,
+     3
+    ],
+    "escondidos": 0,
+    "foraNomes": 0,
+    "aviso": "nao",
+    "glifos": 0,
+    "textosSobCaixa": 0,
+    "aba": "Figuras",
+    "estado": "abas_visiveis",
+    "assente": "sim",
+    "avisoSobre": "nenhum",
+    "avisoSitioSobre": "nenhum",
+    "cartao": "nenhum",
+    "escolha": "fechada",
+    "descolados": [],
+    "transitoria": [
+     {
+      "s": 0.09,
+      "foraCss": 40.75,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "assente": "nao",
+      "estado": "abas_visiveis",
+      "cartao": "nenhum",
+      "descolados": []
+     },
+     {
+      "s": 0.23,
+      "foraCss": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "assente": "nao",
+      "estado": "abas_visiveis",
+      "cartao": "nenhum",
+      "descolados": []
+     },
+     {
+      "s": 0.48,
+      "foraCss": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "assente": "nao",
+      "estado": "abas_visiveis",
+      "cartao": "nenhum",
+      "descolados": []
+     },
+     {
+      "s": 0.52,
+      "foraCss": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "assente": "nao",
+      "estado": "abas_visiveis",
+      "cartao": "nenhum",
+      "descolados": []
+     },
+     {
+      "s": 0.77,
+      "foraCss": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "assente": "nao",
+      "estado": "abas_visiveis",
+      "cartao": "nenhum",
+      "descolados": []
+     },
+     {
+      "s": 1.02,
+      "foraCss": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "assente": "nao",
+      "estado": "abas_visiveis",
+      "cartao": "nenhum",
+      "descolados": []
+     }
+    ],
+    "esperouMs": 2062,
+    "nNomes": 3,
+    "nTotal": 3,
+    "estados": [
+     {
+      "onde": "aba Agir",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Agir rolagem=0/0 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Agir",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1511
+     },
+     {
+      "onde": "aba Mesa",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Mesa rolagem=0/161 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Mesa",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1525
+     },
+     {
+      "onde": "aba Ambiente",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Ambiente rolagem=0/336 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Ambiente",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1552
+     },
+     {
+      "onde": "aba Registo",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Registo rolagem=0/253 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Registo",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1531
+     },
+     {
+      "onde": "aba Sala",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Sala rolagem=0/407 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Sala",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1523
+     },
+     {
+      "onde": "aba Figuras",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1547
+     },
+     {
+      "onde": "abas escondidas (câmara do jogo)",
+      "ecra": "mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=sim",
+      "textoMinCss": 14,
+      "toqueMinCss": 44,
+      "folha": [
+       336,
+       0,
+       304,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": null,
+      "estado": "abas_escondidas",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "transitoria": [
+       {
+        "s": 0,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_escondidas",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 0.27,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_escondidas",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 0.51,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_escondidas",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 0.8,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_escondidas",
+        "cartao": "nenhum",
+        "descolados": []
+       }
+      ],
+      "esperouMs": 2061
+     },
+     {
+      "onde": "abas visíveis outra vez",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "transitoria": [
+       {
+        "s": 0,
+        "foraCss": 1.68,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 0.26,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 0.51,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       }
+      ],
+      "esperouMs": 2054
+     },
+     {
+      "onde": "câmara livre",
+      "ecra": "mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=camara_livre assente=sim",
+      "textoMinCss": 14.33,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       0,
+       3
+      ],
+      "colados": [
+       0,
+       3
+      ],
+      "escondidos": 3,
+      "foraNomes": 0,
+      "aviso": "sim",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "camara_livre",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "transitoria": [
+       {
+        "s": 0.01,
+        "foraCss": 81.44,
+        "vistos": [
+         3,
+         3
+        ],
+        "colados": [
+         3,
+         3
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "camara_livre",
+        "cartao": "nenhum",
+        "descolados": []
+       }
+      ],
+      "esperouMs": 1520
+     },
+     {
+      "onde": "de volta à câmara do jogo",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       3,
+       3
+      ],
+      "colados": [
+       3,
+       3
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "transitoria": [
+       {
+        "s": 0.01,
+        "foraCss": 0,
+        "vistos": [
+         0,
+         3
+        ],
+        "colados": [
+         0,
+         3
+        ],
+        "escondidos": 3,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       }
+      ],
+      "esperouMs": 1512
+     }
+    ],
+    "mesa": {
+     "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Mesa rolagem=0/161 estado=abas_visiveis assente=sim",
+     "textoMinCss": 13.99,
+     "toqueMinCss": 44,
+     "folha": [
+      276,
+      0,
+      364,
+      360
+     ],
+     "foraCss": 0,
+     "nomesSobreCaixas": 0,
+     "vistos": [
+      3,
+      3
+     ],
+     "colados": [
+      3,
+      3
+     ],
+     "escondidos": 0,
+     "foraNomes": 0,
+     "aviso": "nao",
+     "glifos": 0,
+     "textosSobCaixa": 0,
+     "aba": "Mesa",
+     "estado": "abas_visiveis",
+     "assente": "sim",
+     "avisoSobre": "nenhum",
+     "avisoSitioSobre": "nenhum",
+     "cartao": "nenhum",
+     "escolha": "fechada",
+     "descolados": [],
+     "esperouMs": 1525
+    }
+   },
+   "cartoes": {
+    "estados": [
+     {
+      "onde": "com o Lobo posto (sem cartão)",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/108 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       4,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "nenhum",
+      "escolha": "fechada",
+      "descolados": [],
+      "transitoria": [
+       {
+        "s": 0.78,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         4,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 1.03,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         4,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       },
+       {
+        "s": 1.3,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         4,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "nenhum",
+        "descolados": []
+       }
+      ],
+      "esperouMs": 1534
+     },
+     {
+      "onde": "cartão de dados",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=dados escolha=fechada aba=Figuras rolagem=0/130 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       4,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "dados",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1532
+     },
+     {
+      "onde": "cartão de desgraça",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/130 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       4,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "desgraca",
+      "escolha": "fechada",
+      "descolados": [],
+      "esperouMs": 1561
+     },
+     {
+      "onde": "«Escolher outra» aberto",
+      "ecra": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/130 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       276,
+       0,
+       364,
+       360
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       4,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "desgraca",
+      "escolha": "aberta",
+      "descolados": [],
+      "esperouMs": 1518
+     },
+     {
+      "onde": "retrato: «Escolher outra» aberto",
+      "ecra": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.37) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim",
+      "textoMinCss": 14,
+      "toqueMinCss": 44,
+      "folha": [
+       0,
+       159,
+       360,
+       481
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       3,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "desgraca",
+      "escolha": "aberta",
+      "descolados": [
+       {
+        "nome": "Arqueira de Bancada",
+        "dx": 0,
+        "dy": 42.37
+       }
+      ],
+      "transitoria": [
+       {
+        "s": 0.1,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         4,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": 0.27,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 40.93
+         }
+        ]
+       },
+       {
+        "s": 0.51,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.22
+         }
+        ]
+       },
+       {
+        "s": 0.54,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.25
+         }
+        ]
+       },
+       {
+        "s": 0.81,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.35
+         }
+        ]
+       },
+       {
+        "s": 1.05,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.36
+         }
+        ]
+       }
+      ],
+      "esperouMs": 2086
+     },
+     {
+      "onde": "retrato: cartão de desgraça",
+      "ecra": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.37) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim",
+      "textoMinCss": 14,
+      "toqueMinCss": 44,
+      "folha": [
+       0,
+       159,
+       360,
+       481
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       3,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "desgraca",
+      "escolha": "fechada",
+      "descolados": [
+       {
+        "nome": "Arqueira de Bancada",
+        "dx": 0,
+        "dy": 42.37
+       }
+      ],
+      "esperouMs": 1578
+     },
+     {
+      "onde": "retrato: pinça com o cartão de desgraça",
+      "ecra": "mestre: ecra retrato texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.36) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim",
+      "textoMinCss": 13.99,
+      "toqueMinCss": 44,
+      "folha": [
+       0,
+       159,
+       360,
+       481
+      ],
+      "foraCss": 0,
+      "nomesSobreCaixas": 0,
+      "vistos": [
+       4,
+       4
+      ],
+      "colados": [
+       3,
+       4
+      ],
+      "escondidos": 0,
+      "foraNomes": 0,
+      "aviso": "nao",
+      "glifos": 0,
+      "textosSobCaixa": 0,
+      "aba": "Figuras",
+      "estado": "abas_visiveis",
+      "assente": "sim",
+      "avisoSobre": "nenhum",
+      "avisoSitioSobre": "nenhum",
+      "cartao": "desgraca",
+      "escolha": "fechada",
+      "descolados": [
+       {
+        "nome": "Arqueira de Bancada",
+        "dx": 0,
+        "dy": 42.36
+       }
+      ],
+      "transitoria": [
+       {
+        "s": -5.18,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.54
+         }
+        ]
+       },
+       {
+        "s": -4.93,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 45.3
+         }
+        ]
+       },
+       {
+        "s": -4.66,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 48.82
+         }
+        ]
+       },
+       {
+        "s": -4.41,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -4.15,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -3.63,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -3.36,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -2.33,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "sim",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -1.34,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -1.08,
+        "foraCss": 0,
+        "vistos": [
+         3,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 1,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": []
+       },
+       {
+        "s": -0.55,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 50.75
+         }
+        ]
+       },
+       {
+        "s": -0.3,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 47.11
+         }
+        ]
+       },
+       {
+        "s": -0.03,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 43.37
+         }
+        ]
+       },
+       {
+        "s": 0.26,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.43
+         }
+        ]
+       },
+       {
+        "s": 0.5,
+        "foraCss": 0,
+        "vistos": [
+         4,
+         4
+        ],
+        "colados": [
+         3,
+         4
+        ],
+        "escondidos": 0,
+        "foraNomes": 0,
+        "assente": "nao",
+        "estado": "abas_visiveis",
+        "cartao": "desgraca",
+        "descolados": [
+         {
+          "nome": "Arqueira de Bancada",
+          "dx": 0,
+          "dy": 42.36
+         }
+        ]
+       }
+      ],
+      "esperouMs": 1522,
+      "pinca": {
+       "centro": [
+        180,
+        79.5
+       ],
+       "de": 60,
+       "ate": 110,
+       "passos": 15,
+       "esperaMs": 2500,
+       "amostrasAMeio": 8,
+       "maiorForaAMeio": 0,
+       "maiorForaNoRasto": 0
+      }
+     }
+    ],
+    "lobo": {
+     "casa": {
+      "x": 13,
+      "y": 4
+     },
+     "figuraId": "f492346794954a8a3"
+    },
+    "arqueira": {
+     "figura": "fe99964a05330cacf",
+     "vez": "fe99964a05330cacf"
+    },
+    "reciboAtaque": "AGUARDANDO_MESTRE",
+    "rolouParaEscolher": 0,
+    "rolouParaVoltar": 1
+   }
+  }
+ },
+ "consola": [
+  {
+   "s": 1.1,
+   "texto": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+  },
+  {
+   "s": 3.4,
+   "texto": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+  },
+  {
+   "s": 3.63,
+   "texto": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  },
+  {
+   "s": 4.12,
+   "texto": "entrada: porta HTML presente"
+  },
+  {
+   "s": 8.01,
+   "texto": "[floresta] pronta em 3841 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madeira\":17069},\"ancestral_tri\":92317,\"anel_arvores\":720,\"anel_longe_tri\":6912,\"anel_tri\":169596,\"arvores_arena\":24,\"arvores_orla\":244,\"arvores_tri\":225536,\"carga_ms\":3841,\"casas\":2500,\"casas_bloqueadas\":283,\"casas_livres\":2217,\"casas_livres_isoladas\":0,\"centro_livre\":true,\"erros\":0,\"estrato_arbustos\":96,\"estrato_fetos\":240,\"estrato_folhaslargas\":210,\"estrato_silvados\":44,\"estrato_tri\":162944,\"hastes_espiga\":1303,\"hastes_flor\":927,\"hastes_junco\":48,\"hastes_tri\":39998,\"lago_area_m2\":453.4,\"lago_estrato_tirado\":14,\"lago_funda_m2\":288.8,\"lago_fundura_max_m\":2.52,\"lago_nivel_m\":-1.522,\"lago_rasa_m2\":104.2,\"lago_tri\":6902,\"mapa_chao_cozeduras\":1,\"marcos_tri\":2116,\"relva_alto_malha\":[0.997865557670593,0.591062247753143],\"relva_blocos\":50,\"relva_tri\":771120,\"relva_tufos\":42840,\"rochas\":94,\"rochas_tri\":20160,\"sombra_lancadores\":2003,\"terreno_fino_tri\":25088,\"terreno_largo_tri\":12376,\"zona_tirados_arvores\":2,\"zona_tirados_estrato\":5,\"zona_tirados_rochas\":24,\"zona_tronco_tombado_m\":12.7}"
+  },
+  {
+   "s": 8.13,
+   "texto": "pronto"
+  },
+  {
+   "s": 8.18,
+   "texto": "pronto"
+  },
+  {
+   "s": 8.18,
+   "texto": "entrada: lobby ligado"
+  },
+  {
+   "s": 12.7,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 12.7,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 12.72,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 12.73,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 12.73,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 12.73,
+   "texto": "rede: ROOM_SNAPSHOT seq=5 fase=combate plataforma=Web"
+  },
+  {
+   "s": 12.81,
+   "texto": "[floresta] pronta em 57 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madeira\":17069},\"ancestral_tri\":92317,\"anel_arvores\":720,\"anel_longe_tri\":6912,\"anel_tri\":169596,\"arvores_arena\":24,\"arvores_orla\":244,\"arvores_tri\":225536,\"carga_ms\":57,\"casas\":2500,\"casas_bloqueadas\":283,\"casas_livres\":2217,\"casas_livres_isoladas\":0,\"centro_livre\":true,\"erros\":0,\"estrato_arbustos\":96,\"estrato_fetos\":240,\"estrato_folhaslargas\":210,\"estrato_silvados\":44,\"estrato_tri\":162944,\"hastes_espiga\":1303,\"hastes_flor\":927,\"hastes_junco\":48,\"hastes_tri\":39998,\"lago_area_m2\":453.4,\"lago_estrato_tirado\":14,\"lago_funda_m2\":288.8,\"lago_fundura_max_m\":2.52,\"lago_nivel_m\":-1.522,\"lago_rasa_m2\":104.2,\"lago_tri\":6902,\"mapa_chao_cozeduras\":1,\"marcos_tri\":2116,\"relva_alto_malha\":[0.997865557670593,0.591062247753143],\"relva_blocos\":50,\"relva_tri\":771120,\"relva_tufos\":42840,\"rochas\":94,\"rochas_tri\":20160,\"sombra_lancadores\":2003,\"terreno_fino_tri\":25088,\"terreno_largo_tri\":12376,\"zona_tirados_arvores\":2,\"zona_tirados_estrato\":5,\"zona_tirados_rochas\":24,\"zona_tronco_tombado_m\":12.7}"
+  },
+  {
+   "s": 12.94,
+   "texto": "pronto"
+  },
+  {
+   "s": 22.08,
+   "texto": "entrada: escondida"
+  },
+  {
+   "s": 23.1,
+   "texto": "Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org"
+  },
+  {
+   "s": 23.25,
+   "texto": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+  },
+  {
+   "s": 23.48,
+   "texto": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+  },
+  {
+   "s": 23.96,
+   "texto": "entrada: porta HTML presente"
+  },
+  {
+   "s": 27.87,
+   "texto": "[floresta] pronta em 3871 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madeira\":17069},\"ancestral_tri\":92317,\"anel_arvores\":720,\"anel_longe_tri\":6912,\"anel_tri\":169596,\"arvores_arena\":24,\"arvores_orla\":244,\"arvores_tri\":225536,\"carga_ms\":3871,\"casas\":2500,\"casas_bloqueadas\":283,\"casas_livres\":2217,\"casas_livres_isoladas\":0,\"centro_livre\":true,\"erros\":0,\"estrato_arbustos\":96,\"estrato_fetos\":240,\"estrato_folhaslargas\":210,\"estrato_silvados\":44,\"estrato_tri\":162944,\"hastes_espiga\":1303,\"hastes_flor\":927,\"hastes_junco\":48,\"hastes_tri\":39998,\"lago_area_m2\":453.4,\"lago_estrato_tirado\":14,\"lago_funda_m2\":288.8,\"lago_fundura_max_m\":2.52,\"lago_nivel_m\":-1.522,\"lago_rasa_m2\":104.2,\"lago_tri\":6902,\"mapa_chao_cozeduras\":1,\"marcos_tri\":2116,\"relva_alto_malha\":[0.997865557670593,0.591062247753143],\"relva_blocos\":50,\"relva_tri\":771120,\"relva_tufos\":42840,\"rochas\":94,\"rochas_tri\":20160,\"sombra_lancadores\":2003,\"terreno_fino_tri\":25088,\"terreno_largo_tri\":12376,\"zona_tirados_arvores\":2,\"zona_tirados_estrato\":5,\"zona_tirados_rochas\":24,\"zona_tronco_tombado_m\":12.7}"
+  },
+  {
+   "s": 27.93,
+   "texto": "pronto"
+  },
+  {
+   "s": 27.96,
+   "texto": "pronto"
+  },
+  {
+   "s": 27.96,
+   "texto": "entrada: lobby ligado"
+  },
+  {
+   "s": 31.19,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 31.2,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 31.21,
+   "texto": "entrada: ligando — Conectando à mesa..."
+  },
+  {
+   "s": 31.23,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 31.23,
+   "texto": "entrada: na_mesa — Esperando o Mestre começar..."
+  },
+  {
+   "s": 31.23,
+   "texto": "rede: ROOM_SNAPSHOT seq=6 fase=combate plataforma=Web"
+  },
+  {
+   "s": 31.46,
+   "texto": "[floresta] pronta em 60 ms | {\"ancestral_altura_m\":260.0,\"ancestral_cimo_medido_m\":259.8,\"ancestral_dist_m\":580.0,\"ancestral_largura_medida_m\":412.3,\"ancestral_outeiro_tri\":22820,\"ancestral_pagodes\":42,\"ancestral_pagodes_no_ar\":0,\"ancestral_partes\":{\"construcao\":15368,\"folha\":57720,\"luz\":2160,\"madeira\":17069},\"ancestral_tri\":92317,\"anel_arvores\":720,\"anel_longe_tri\":6912,\"anel_tri\":169596,\"arvores_arena\":24,\"arvores_orla\":244,\"arvores_tri\":225536,\"carga_ms\":60,\"casas\":2500,\"casas_bloqueadas\":283,\"casas_livres\":2217,\"casas_livres_isoladas\":0,\"centro_livre\":true,\"erros\":0,\"estrato_arbustos\":96,\"estrato_fetos\":240,\"estrato_folhaslargas\":210,\"estrato_silvados\":44,\"estrato_tri\":162944,\"hastes_espiga\":1303,\"hastes_flor\":927,\"hastes_junco\":48,\"hastes_tri\":39998,\"lago_area_m2\":453.4,\"lago_estrato_tirado\":14,\"lago_funda_m2\":288.8,\"lago_fundura_max_m\":2.52,\"lago_nivel_m\":-1.522,\"lago_rasa_m2\":104.2,\"lago_tri\":6902,\"mapa_chao_cozeduras\":1,\"marcos_tri\":2116,\"relva_alto_malha\":[0.997865557670593,0.591062247753143],\"relva_blocos\":50,\"relva_tri\":771120,\"relva_tufos\":42840,\"rochas\":94,\"rochas_tri\":20160,\"sombra_lancadores\":2003,\"terreno_fino_tri\":25088,\"terreno_largo_tri\":12376,\"zona_tirados_arvores\":2,\"zona_tirados_estrato\":5,\"zona_tirados_rochas\":24,\"zona_tronco_tombado_m\":12.7}"
+  },
+  {
+   "s": 31.6,
+   "texto": "mestre: MASTER_VIEW fase=combate"
+  },
+  {
+   "s": 33.35,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 33.35,
+   "texto": "mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386"
+  },
+  {
+   "s": 33.68,
+   "texto": "entrada: escondida"
+  },
+  {
+   "s": 33.87,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 35.13,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 37.21,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Agir rolagem=0/0 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 40.25,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Mesa rolagem=0/99 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 44.86,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Ambiente rolagem=0/270 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 48.26,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Registo rolagem=0/186 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 51.46,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Sala rolagem=0/344 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 54.51,
+   "texto": "mestre: ecra retrato texto_min_css=14.01 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 57.46,
+   "texto": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=19.16 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=nao"
+  },
+  {
+   "s": 57.46,
+   "texto": "mestre: abas_css Encolher=180,618 Entrar=95,36 Cartao=180,555"
+  },
+  {
+   "s": 57.73,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=nao"
+  },
+  {
+   "s": 57.96,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 400, 360, 240] tabuleiro=[0, 0, 360, 400] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=sim"
+  },
+  {
+   "s": 61.93,
+   "texto": "mestre: ecra retrato texto_min_css=8.06 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 61.93,
+   "texto": "mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386"
+  },
+  {
+   "s": 62.2,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 62.43,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 64.87,
+   "texto": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=3 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=camara_livre assente=nao"
+  },
+  {
+   "s": 64.87,
+   "texto": "mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Voltar=180,36 Cartao=180,386"
+  },
+  {
+   "s": 65.25,
+   "texto": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=camara_livre assente=nao"
+  },
+  {
+   "s": 65.48,
+   "texto": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=camara_livre assente=sim"
+  },
+  {
+   "s": 68.86,
+   "texto": "mestre: ecra retrato texto_min_css=14.43 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 68.86,
+   "texto": "mestre: abas_css Figuras=37,493 Agir=92,493 Mesa=139,493 Ambiente=204,493 Registo=276,493 Sala=331,493 Encolher=180,448 Entrar=95,36 Cartao=180,386"
+  },
+  {
+   "s": 69.36,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 230, 360, 410] tabuleiro=[0, 0, 360, 230] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/2 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 71.75,
+   "texto": "mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=40.75 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 71.75,
+   "texto": "mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Entrar=96,36 Cartao=455,160"
+  },
+  {
+   "s": 71.89,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 72.14,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 72.18,
+   "texto": "mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 72.43,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 72.68,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 73.7,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 76.32,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Agir rolagem=0/0 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 79.61,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Mesa rolagem=0/161 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 83.91,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Ambiente rolagem=0/336 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 86.93,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Registo rolagem=0/253 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 89.96,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Sala rolagem=0/407 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 93.01,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 95.98,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=nao"
+  },
+  {
+   "s": 95.98,
+   "texto": "mestre: abas_css Encolher=485,225 Entrar=96,36 Cartao=485,160"
+  },
+  {
+   "s": 96.25,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=nao"
+  },
+  {
+   "s": 96.49,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=nao"
+  },
+  {
+   "s": 96.78,
+   "texto": "mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=nao"
+  },
+  {
+   "s": 98.05,
+   "texto": "mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[336, 0, 304, 360] tabuleiro=[0, 0, 336, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada estado=abas_escondidas assente=sim"
+  },
+  {
+   "s": 100.74,
+   "texto": "mestre: ecra paisagem texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=1.68 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 100.74,
+   "texto": "mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Entrar=96,36 Cartao=455,160"
+  },
+  {
+   "s": 100.99,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 101.24,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 102.78,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 104.23,
+   "texto": "mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=81.44 (nome 3D «Arqueira de Bancada») nomes_sobre_caixas=3 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=camara_livre assente=nao"
+  },
+  {
+   "s": 104.23,
+   "texto": "mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Voltar=138,36 Cartao=455,160"
+  },
+  {
+   "s": 104.72,
+   "texto": "mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Sair) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=camara_livre assente=sim"
+  },
+  {
+   "s": 108.21,
+   "texto": "mestre: ecra paisagem texto_min_css=14.33 (CaixaOrdem/@VBoxContainer@81/Cabeca/ModoIniciativa) toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=0/3 nomes_colados=0/3 nomes_escondidos=3 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 108.21,
+   "texto": "mestre: abas_css Figuras=314,270 Agir=369,270 Mesa=416,270 Ambiente=480,270 Registo=552,270 Sala=607,270 Encolher=455,225 Entrar=96,36 Cartao=455,160"
+  },
+  {
+   "s": 108.69,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/3 nomes_colados=3/3 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/64 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 111.77,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/108 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 112.01,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/108 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 112.29,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/108 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 113.28,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=nenhum escolha=fechada aba=Figuras rolagem=0/108 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 114.66,
+   "texto": "Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character"
+  },
+  {
+   "s": 114.93,
+   "texto": "Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character"
+  },
+  {
+   "s": 115.18,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=dados escolha=fechada aba=Figuras rolagem=0/130 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 115.18,
+   "texto": "mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Cartao=454,171"
+  },
+  {
+   "s": 119.19,
+   "texto": "Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character"
+  },
+  {
+   "s": 119.39,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/130 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 119.39,
+   "texto": "mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Escolher=454,267 Cartao=454,182"
+  },
+  {
+   "s": 119.44,
+   "texto": "Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character"
+  },
+  {
+   "s": 123.44,
+   "texto": "mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Escolher=454,246 Cartao=454,150"
+  },
+  {
+   "s": 123.89,
+   "texto": "mestre: ecra paisagem texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[276, 0, 364, 360] tabuleiro=[0, 0, 276, 360] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/130 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 123.89,
+   "texto": "mestre: abas_css Figuras=314,292 Agir=369,292 Mesa=416,292 Ambiente=480,292 Registo=552,292 Sala=607,292 Entrar=96,36 Escolher=454,246 Cartao=454,150 TituloEscolha=454,280 ListaEscolha=458,315"
+  },
+  {
+   "s": 128.01,
+   "texto": "mestre: ecra retrato texto_min_css=6.17 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=4/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 128.01,
+   "texto": "mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335 TituloEscolha=176,561 ListaEscolha=180,595"
+  },
+  {
+   "s": 128.18,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,40.93) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 128.41,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.22) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 128.44,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.25) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 128.72,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.35) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 128.96,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.36) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 129.98,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.37) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=aberta aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 133.01,
+   "texto": "mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335 ListaEscolha=180,595"
+  },
+  {
+   "s": 133.54,
+   "texto": "mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,636 Cartao=180,335 ListaEscolha=180,595"
+  },
+  {
+   "s": 133.63,
+   "texto": "mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,618 Cartao=180,335 ListaEscolha=180,595"
+  },
+  {
+   "s": 136.03,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.37) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 136.03,
+   "texto": "mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335"
+  },
+  {
+   "s": 140.08,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.54) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 140.33,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,45.30) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 140.6,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,48.82) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 140.85,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 141.11,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Espadachim de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 141.63,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 141.89,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 142.93,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim"
+  },
+  {
+   "s": 143.92,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 144.18,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=3/4 nomes_colados=3/4 nomes_escondidos=1 nomes_fora=0 aviso_nomes=sim glifos_em_falta=0 textos_sob_caixa=0 descolados=nenhum aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 144.71,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,50.75) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 144.96,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,47.11) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 145.23,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,43.37) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 145.51,
+   "texto": "mestre: ecra retrato texto_min_css=14.00 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.43) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 145.76,
+   "texto": "mestre: ecra retrato texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.36) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=nao"
+  },
+  {
+   "s": 146.76,
+   "texto": "mestre: ecra retrato texto_min_css=13.99 (nome 3D «Arqueira de Bancada») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos_em_falta=0 textos_sob_caixa=0 descolados=«Arqueira de Bancada»(0.00,42.36) aviso_sobre=nenhum aviso_sitio_sobre=nenhum cartao=desgraca escolha=fechada aba=Figuras rolagem=0/124 estado=abas_visiveis assente=sim"
+  }
+ ],
+ "falhas": []
+}

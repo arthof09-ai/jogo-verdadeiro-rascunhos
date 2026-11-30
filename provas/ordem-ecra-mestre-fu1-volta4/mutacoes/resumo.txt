@@ -1,0 +1,16 @@
+# FU-1 VOLTA 4: as mutações que mordem a guarda nova (D-col). Código: c781eb3 (passo 1). Cada mutação aplicada numa
+# cópia de trabalho, sem commit, e reposta byte a byte depois («reposto: sim»).
+#
+# c1 — nomes empurrados sem precisar: cenas/comum/nomes_sem_sobrepor.gd, `caixa.position.x += dx` → `+= dx + 6.0`
+#      (cada nome desviado 6 px para o lado, caiba ou não). O diff: c1-nomes-empurrados-sem-precisar.diff
+#   teste sem cabeça (ecra_mestre_retrato): 813 de 825, exit=1 — c1-nomes-empurrados-sem-precisar-1.log
+#     (os «todos colados» da câmara do jogo por omissão, nas duas geometrias, e o «fora» dos nomes empurrados)
+#   navegador --gpu (export mutado 66a0f3cf…): PROVA WEB FALHOU (34) — ../f2-guarda/mutado-c1-gpu/consola-da-prova.txt
+#   passo do CI sobre esse relatório: exit=1 — ../f2-guarda/passo-ci-mestre-mutado-c1-gpu.txt
+#
+# O passo do CI sobre relatórios verdadeiros ADULTERADOS num só campo (ferramentas/relatorio-adulterado.py, a partir do
+# relatório final SwiftShader; ../f2-guarda/passo-ci-mestre-adulterado-*.txt):
+#   assente-nao        (a «aba Mesa» de retrato com assente=nao)                     exit=1 (follow-up 3)
+#   descolado-fora     (a «aba Agir» de retrato com 1 nome descolado, fora da cedência) exit=1 (follow-up 1)
+#   sem-desvio         (o «retrato: cartão de desgraça» com 1 colado a menos e sem o desvio) exit=1 (as contas)
+#   descolado-cedencia (o «retrato: cartão de desgraça» com mais 1 descolado E o desvio)  exit=0 — é a cedência declarada

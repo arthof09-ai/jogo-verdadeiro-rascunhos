@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/comum/nomes_sem_sobrepor.gd
++++ b/rascunhos/cliente/cenas/comum/nomes_sem_sobrepor.gd
+@@ -114,7 +114,7 @@
+ 					dx = area.position.x + FOLGA_PX - caixa.position.x
+ 				elif caixa.end.x > area.end.x - FOLGA_PX:
+ 					dx = area.end.x - FOLGA_PX - caixa.end.x
+-			caixa.position.x += dx
++			caixa.position.x += dx + 6.0
+ 			# (2) Para dentro do viewport por cima (o nome que subiu acima do topo desce até ele) e para baixo das caixas
+ 			# do ecrã (e dos nomes já postos que encontrar ao descer).
+ 			if dentro and area.size.y > 0.0 and caixa.position.y < area.position.y + FOLGA_PX:
