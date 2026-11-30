@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -2343,7 +2343,7 @@
+ 	if ligar:
+ 		if not b.has_meta("r1_filtro"):
+ 			b.set_meta("r1_filtro", b.mouse_filter)
+-		b.mouse_filter = Control.MOUSE_FILTER_PASS
++		pass
+ 	elif b.has_meta("r1_filtro"):
+ 		b.mouse_filter = b.get_meta("r1_filtro")
+ 		b.remove_meta("r1_filtro")

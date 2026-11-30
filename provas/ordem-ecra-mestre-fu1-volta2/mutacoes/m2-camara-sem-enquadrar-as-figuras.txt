@@ -1,0 +1,4 @@
+mutação: m2-camara-sem-enquadrar-as-figuras (exit 1)
+  FALHA abas visíveis, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 1 de 4 (desviados ["Heroína Teste", "Aliada Teste", "Orc Verdadeiro Teste 1 (Orc 1)"])
+  FALHA abas escondidas, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 3 de 4 (desviados ["Lobo Teste 1 (Lobo 1)"])
+291 de 293 verificações passaram.

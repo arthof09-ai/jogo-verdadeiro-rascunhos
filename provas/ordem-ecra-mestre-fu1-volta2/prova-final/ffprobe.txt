@@ -1,0 +1,9 @@
+== ecra-mestre-retrato-fu1v2.mp4  sha256 9fa40ca13866392e5aa4999c799f7c736a79ef4e9cd8cafe6b9441cdf4111922
+# comando: ffprobe -v error -show_entries format=duration,format_name:stream=codec_name,width,height,nb_frames -of compact <f>
+stream|codec_name=h264|width=720|height=1400|nb_frames=2064
+format|format_name=mov,mp4,m4a,3gp,3g2,mj2|duration=70.966667
+# caixas de topo (ffprobe -v trace): type:'ftyp' type:'moov' type:'mvhd' type:'trak' 
+# ffmpeg -v error -i <f> -f null - : 0 linhas de erro
+# gravado com o screencast do Chromium sem janela (--gpu), export web pck aef9c527…; 720x1280 do screencast + faixa de 120 px por baixo com as legendas (consola.srt, das linhas «mestre: ecra retrato» da consola: denominador = total de nomes da cena)
+# ffmpeg: concat da lista do screencast -> fps=30, scale=720:1280, pad=720:1400, subtitles=consola.srt, libx264 crf 23, +faststart
+# folha-video-retrato-fu1v2.jpg: MONTAGEM de 10 miniaturas (5x2) tiradas do mp4 a intervalos iguais — não é um fotograma

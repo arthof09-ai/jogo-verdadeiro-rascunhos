@@ -1,0 +1,3 @@
+mutação: m7-indicador-sem-os-nomes-fora-da-camara (exit 1)
+  FALHA abas visíveis, fixa nas figuras, zoom 3,0: nomes fora da vista 1 (0 escondidos + 1 com a figura fora da câmara), indicador apagado (nunca em silêncio)
+292 de 293 verificações passaram.

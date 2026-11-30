@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -2426,7 +2426,7 @@
+ 	if _caixa == null or _livre == null:
+ 		return
+ 	var margem := float(_fonte) * 0.5
+-	if retrato_web:
++	if false:
+ 		_posicionar_caixa_retrato(margem)
+ 		return
+ 	var y := margem * 2.0

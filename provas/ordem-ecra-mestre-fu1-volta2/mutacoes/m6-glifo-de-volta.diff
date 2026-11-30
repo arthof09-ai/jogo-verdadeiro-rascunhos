@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/textos_mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/textos_mestre.gd
+@@ -286,7 +286,7 @@
+ const CAMARA_LIVRE_DICA := "Arraste na tela para olhar · manípulo ou WASD para andar · + e − para subir e descer"
+ ## FU-1 (28/11/2026): a dica num tabuleiro apertado (o retrato do celular), numa linha que não toca nos controlos.
+ const CAMARA_LIVRE_DICA_CURTA := "Arraste na tela para olhar"
+-const CAMARA_LIVRE_SUBIR := "+"
++const CAMARA_LIVRE_SUBIR := "▲"
+ const CAMARA_LIVRE_DESCER := "−"
+ 
+ # ---------------------------------------------------------------- aviso da primeira entrada (emenda 2)

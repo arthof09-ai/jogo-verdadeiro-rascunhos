@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -2313,7 +2313,7 @@
+ ## FU-2: o conteúdo das listas que rolam na folha (as abas, o «Escolher outra») acaba 6 px CSS antes da borda
+ ## direita, onde a barra de rolar se desenha; desligada, o painel do tema de sempre.
+ func _margem_rolagem_retrato(ligar: bool) -> void:
+-	var lado := 6.0 / _px_css if (ligar and _px_css > 0.0) else 0.0
++	var lado := 0.0 / _px_css if (ligar and _px_css > 0.0) else 0.0
+ 	for no in _folha.find_children("*", "ScrollContainer", true, false):
+ 		var sc := no as ScrollContainer
+ 		# R1 (FU-1 volta 2): rolar uma lista volta a imprimir a medida na web (com a rolagem), para a prova no navegador.

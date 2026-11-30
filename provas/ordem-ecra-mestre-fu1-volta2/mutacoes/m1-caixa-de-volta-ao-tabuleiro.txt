@@ -1,0 +1,18 @@
+mutação: m1-caixa-de-volta-ao-tabuleiro (exit 1)
+  FALHA a caixa da ordem fica fora do tabuleiro, na faixa do topo da folha, sem tapar a folha (caixa [P: (80.0, 349.3333), S: (1445.0, 580.0)], tabuleiro [P: (0.0, 0.0), S: (1920.0, 1228.68)], folha [P: (0.0, 1228.68), S: (1920.0, 2184.32)], tapa [])
+  FALHA abas visíveis, câmara do jogo (por omissão): nenhum nome escondido por uma caixa (["Heroína Teste", "Orc Verdadeiro Teste 1 (Orc 1)"])
+  FALHA abas visíveis, câmara do jogo (por omissão): todos os nomes à vista menos os das figuras fora da câmara — 2 de 4 (fora [])
+  FALHA abas visíveis, câmara do jogo (por omissão): TODOS os nomes à vista — 2 de 4
+  FALHA abas visíveis, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 0 de 4 (desviados ["Aliada Teste", "Lobo Teste 1 (Lobo 1)"])
+  FALHA abas visíveis, fixa nas figuras, zoom 1,0: nenhum nome escondido por uma caixa (["Heroína Teste", "Orc Verdadeiro Teste 1 (Orc 1)"])
+  FALHA abas visíveis, fixa nas figuras, zoom 1,0: todos os nomes à vista menos os das figuras fora da câmara — 2 de 4 (fora [])
+  FALHA abas visíveis, fixa nas figuras, zoom 2,0: nenhum nome escondido por uma caixa (["Heroína Teste"])
+  FALHA abas visíveis, fixa nas figuras, zoom 2,0: todos os nomes à vista menos os das figuras fora da câmara — 3 de 4 (fora [])
+  FALHA abas visíveis, fixa nas figuras, zoom 3,0: nenhum nome escondido por uma caixa (["Orc Verdadeiro Teste 1 (Orc 1)"])
+  FALHA abas visíveis, fixa nas figuras, zoom 3,0: todos os nomes à vista menos os das figuras fora da câmara — 2 de 4 (fora ["Lobo Teste 1 (Lobo 1)"])
+  FALHA abas visíveis, 360° rodada: nenhum nome escondido por uma caixa (["Aliada Teste", "Lobo Teste 1 (Lobo 1)"])
+  FALHA abas visíveis, 360° rodada: todos os nomes à vista menos os das figuras fora da câmara — 2 de 4 (fora [])
+  FALHA abas visíveis, panorama: nenhum nome escondido por uma caixa (["Heroína Teste", "Orc Verdadeiro Teste 1 (Orc 1)"])
+  FALHA abas visíveis, panorama: todos os nomes à vista menos os das figuras fora da câmara — 2 de 4 (fora [])
+  FALHA abas escondidas, câmara do jogo (por omissão): todos os nomes colados às suas figuras — 2 de 4 (desviados ["Heroína Teste", "Orc Verdadeiro Teste 1 (Orc 1)"])
+277 de 293 verificações passaram.

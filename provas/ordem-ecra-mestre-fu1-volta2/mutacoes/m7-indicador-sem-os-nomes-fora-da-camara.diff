@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1839,7 +1839,7 @@
+ 		return r
+ 	for no in _arena._nos.values():
+ 		var l := (no as Node).get_node_or_null("Rotulo") as Label3D if is_instance_valid(no) else null
+-		if l != null and (l.has_meta(NomesSemSobrepor.META_OCULTO) or l.has_meta(NomesSemSobrepor.META_FORA)):
++		if l != null and l.has_meta(NomesSemSobrepor.META_OCULTO):
+ 			r.append(l.text)
+ 	return r
+ 

@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -1931,7 +1931,7 @@
+ 		for pt in pontos:
+ 			conjunto = Rect2(pt, Vector2.ZERO) if not tem_conjunto else conjunto.expand(pt)
+ 			tem_conjunto = true
+-	if n_fig == 0 or not tem_conjunto:
++	if true:
+ 		return
+ 	var meio := caixa.get_center()
+ 	if not Vector2(cam.foco.x, cam.foco.z).is_equal_approx(Vector2(meio.x, meio.z)):

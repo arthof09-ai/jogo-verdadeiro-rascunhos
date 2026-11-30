@@ -1,0 +1,47 @@
+# FU-1 volta 2 — as três curas da ordem original medidas ANTES de escolher (29/11/2026).
+# Código: HEAD 6468f20 (a cura da 1.ª volta), sem cabeça, 1080×1920 DPR 3 (= 360×640 px CSS), fixture do servidor
+# (mesa-mestre.json, 4 figuras), caixa da ordem ligada. Sonda: rascunhos/cliente/testes/sonda_fu1v2.gd na versão da
+# sessão anterior (a que mede (a), (b) e (c) com a caixa onde a 1.ª volta a deixava). Saída copiada tal como saiu.
+# (a) caixa opaca = os nomes cujo rectângulo natural não cruza a caixa; (b) a caixa nos 4 cantos do tabuleiro;
+# (c) a câmara deslocada na vertical (v_offset 0..6 m), com a caixa onde estava.
+== abas visíveis: tabuleiro css [0, 0, 360×230]
+   caixa por cima css [15, 66, 271×109]
+   caixa por cima css [14, 14, 163×44]
+   natural «Heroína Teste» nome css [48, 21, 102×23] figura css (112.0034, 61.00671)
+   natural «Aliada Teste» nome css [56, 44, 84×22] figura css (106.79, 72.64642)
+   natural «Orc Verdadeiro Teste 1 (Orc 1)» nome css [-43, -9, 249×27] figura css (109.5674, 66.77405)
+   natural «Lobo Teste 1 (Lobo 1)» nome css [101, 90, 145×22] figura css (173.9151, 110.2598)
+   (a) caixa opaca: nomes à vista 2 de 4
+   (b) caixa em cima-esq css [15, 66, 271×109]: nomes sem a cruzar 2 de 4
+   (b) caixa em cima-dir css [74, 66, 271×109]: nomes sem a cruzar 2 de 4
+   (b) caixa em baixo-esq css [15, 107, 271×109]: nomes sem a cruzar 3 de 4
+   (b) caixa em baixo-dir css [74, 107, 271×109]: nomes sem a cruzar 3 de 4
+   zona livre por baixo da caixa css [0, 174, 360×56]
+   (c) v_offset 0.0 m: à vista 2 de 4, colados (sem desvio) 0
+   (c) v_offset 1.0 m: à vista 2 de 4, colados (sem desvio) 0
+   (c) v_offset 2.0 m: à vista 2 de 4, colados (sem desvio) 0
+   (c) v_offset 3.0 m: à vista 2 de 4, colados (sem desvio) 0
+   (c) v_offset 4.0 m: à vista 2 de 4, colados (sem desvio) 0
+   (c) v_offset 5.0 m: à vista 2 de 4, colados (sem desvio) 0
+   (c) v_offset 6.0 m: à vista 2 de 4, colados (sem desvio) 0
+== abas escondidas: tabuleiro css [0, 0, 360×440]
+   caixa por cima css [15, 66, 271×109]
+   caixa por cima css [14, 14, 163×44]
+   natural «Heroína Teste» nome css [-13, 72, 96×22] figura css (49.91559, 116.6331)
+   natural «Aliada Teste» nome css [-19, 95, 84×22] figura css (39.94296, 138.886)
+   natural «Orc Verdadeiro Teste 1 (Orc 1)» nome css [-95, 48, 218×23] figura css (45.25578, 127.6591)
+   natural «Lobo Teste 1 (Lobo 1)» nome css [95, 183, 145×22] figura css (168.3443, 210.7955)
+   (a) caixa opaca: nomes à vista 1 de 4
+   (b) caixa em cima-esq css [15, 66, 271×109]: nomes sem a cruzar 1 de 4
+   (b) caixa em cima-dir css [74, 66, 271×109]: nomes sem a cruzar 2 de 4
+   (b) caixa em baixo-esq css [15, 317, 271×109]: nomes sem a cruzar 4 de 4
+   (b) caixa em baixo-dir css [74, 317, 271×109]: nomes sem a cruzar 4 de 4
+   zona livre por baixo da caixa css [0, 174, 360×266]
+   (c) v_offset 0.0 m … 6.0 m: à vista 4 de 4, colados (sem desvio) 1   [igual nas 7 linhas]
+
+# Leitura: com as abas visíveis (o estado por omissão) nenhuma das três, sozinha, mostra os 4 nomes: a caixa
+# tapa 271×109 de 360×230 px CSS e a zona livre por baixo dela tem 56 px CSS — os 3 nomes das figuras juntas
+# empilham-se ~110 px CSS. Escolha: (b) com a caixa FORA do tabuleiro (numa faixa no topo da folha) + (c) a câmara
+# a enquadrar as figuras (o meio delas e o conjunto figuras+nomes ao meio da zona livre).
+# Depois da escolha (sonda_fu1v2.gd actual, código c96cbec): abas visíveis 4/4 à vista e 4/4 colados; abas
+# escondidas 4/4 e 4/4 — estáveis a 20, 40 e 60 quadros.

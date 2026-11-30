@@ -1,0 +1,4 @@
+mutação: m6-glifo-de-volta (exit 1)
+  FALHA abas visíveis, câmara livre: todos os glifos existem na letra do jogo (em falta: ["CamaraLivre/Subir/Seta «▲» (U+25B2)"])
+  FALHA abas escondidas, câmara livre: todos os glifos existem na letra do jogo (em falta: ["CamaraLivre/Subir/Seta «▲» (U+25B2)"])
+291 de 293 verificações passaram.

@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/mestre/mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/mestre.gd
+@@ -2293,7 +2293,7 @@
+ 		if _folha.has_theme_stylebox_override("panel"):
+ 			_folha.remove_theme_stylebox_override("panel")
+ 		return
+-	var lado := 4.0 / _px_css if _px_css > 0.0 else 0.0
++	var lado := 0.0 / _px_css if _px_css > 0.0 else 0.0
+ 	if _folha.has_theme_stylebox_override("panel"):
+ 		var atual := _folha.get_theme_stylebox("panel")
+ 		if atual.get_meta("lado", -1.0) == lado and atual.get_meta("reserva", -1.0) == _reserva_caixa:

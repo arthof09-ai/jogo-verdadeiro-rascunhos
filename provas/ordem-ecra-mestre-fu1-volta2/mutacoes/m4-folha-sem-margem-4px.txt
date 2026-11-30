@@ -1,0 +1,3 @@
+mutação: m4-folha-sem-margem-4px (exit 1)
+  FALHA R10: a folha com ≥ 4 px CSS por dentro de cada lado (0.00 / 0.00)
+292 de 293 verificações passaram.

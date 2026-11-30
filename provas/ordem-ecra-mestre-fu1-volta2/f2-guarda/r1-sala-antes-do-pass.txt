@@ -1,0 +1,13 @@
+# R1 — a aba Sala NO NAVEGADOR antes da correcção (export pck 6c3147be…, código com a rolagem na consola mas sem o
+# PASS nos botões das listas). Roteiro: passos-mestre-sala-e-graficos.json na versão de 4 arrastos de dedo
+# (180,620)→(180,530) no meio da lista. Consola (o ecrã imprime a medida quando a lista rola):
+#   25.75 s  aba=Sala rolagem=0/344
+#   29.0 / 32.3 / 35.1 / 38.0 s  quatro arrastos de dedo no meio da lista
+#   (nenhuma medida nova: a lista NÃO rolou; o «Gráficos» continuou em y = 851 px CSS, abaixo do ecrã)
+# Na mesma sessão, um arrasto na margem de 6 px à direita (x = 355, onde não há botão) rolou a lista
+# (rolagem 340/344) e a roda também (344/344): o ScrollContainer rola no navegador; o que não deixava o dedo
+# rolar eram os botões da lista (mouse_filter STOP ficavam com o toque). A Sala é quase só botões.
+# Correcção (mestre.gd `_dedo_rola`): em retrato na web, os botões dentro das listas que rolam ficam PASS.
+# Depois (export final, pck aef9c527…): UM arrasto de dedo (180,620)→(180,530) no meio da lista rola
+# 0 → 63 → 72 → 135 → 144 → 254 → 271 → 302 → 344/344 (o arrasto e a inércia); a roda 344 → 332; e o arrasto de volta
+# (180,570)→(180,635) rola 287 → … → 0/344 (prova-final/mestre-sala-e-graficos/roteiro.json, fotos 11a–11d).

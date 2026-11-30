@@ -1,0 +1,11 @@
+--- a/rascunhos/cliente/cenas/comum/nomes_sem_sobrepor.gd
++++ b/rascunhos/cliente/cenas/comum/nomes_sem_sobrepor.gd
+@@ -135,7 +135,7 @@
+ 			# indicador à vista — nunca se esconde em silêncio; mestre.gd `_indicar_nomes_escondidos`).
+ 			if not cabe:
+ 				l.visible = false
+-				l.set_meta(META_OCULTO, true)
++				pass
+ 				continue
+ 			# Tudo no ecrã, pelo `offset` (px da letra, no plano virado para a câmara): linear no ecrã. Mexer na altura
+ 			# do mundo não serve aqui — com a câmara inclinada, descer o nome uns metros quase não o mexe no ecrã
