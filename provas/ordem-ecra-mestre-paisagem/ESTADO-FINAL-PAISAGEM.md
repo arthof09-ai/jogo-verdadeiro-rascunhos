@@ -69,14 +69,18 @@ Os runs da ponta correram com o código desses commits.
 **A porta HTML no `0a3e846`** *(errata da volta 2)*: é **outra** falha, não a transitória do Mestre. A prova espera 4 s
 fixos depois do `ROOM_SNAPSHOT` e lê se a porta saiu da frente. Nesse runner a porta só se escondeu a 29,3 s, depois da
 verificação (o `ROOM_SNAPSHOT` foi a 19,5 s). Destino: **não voltou** em `a3dac82` nem em `7d90671` (os dois com «ok»),
-e está verde desde `e55e656`. Em **27** corridas dos Aparelhos deste ramo com log, **26 «ok» e 1 «FALHA»** (a do
+e está verde desde `e55e656`. Em **27** corridas dos Aparelhos deste ramo em que a verificação existe no log *(errata da volta 3: dizia «27 corridas
+com log»; a série tem 40 corridas com log, e em 13 delas a linha da verificação não existe)*, **26 «ok» e 1 «FALHA»** (a do
 `0a3e846`), e em todas as 26 a linha «entrada: escondida» sai antes da verificação; só no `0a3e846` sai depois
 (`../ordem-ecra-mestre-paisagem-volta2/ci/porta-html-serie.txt`; excerto do log em `…/ci/aparelhos-46332018349-0a3e846-porta.txt`).
 É da mesma família da do Mestre (uma espera por tempo fixo num runner lento), mas noutra verificação e com outra cura
 por fazer: a espera de 4 s da porta não foi mexida nesta ordem nem na volta 2.
 
-**A transitória:** os três chumbos dos Aparelhos foram no **retrato**, «abas escondidas», a ler a medida a meio do
-reenquadramento (no SwiftShader do CI um quadro pode levar segundos). A cura não ganhou tolerância nenhuma: o ecrã
+**A transitória:** a transitória do Mestre aparece nos três chumbos dos Aparelhos (`0a3e846`, `a3dac82`, `7d90671`),
+sempre no **retrato**, «abas escondidas», a ler a medida a meio do reenquadramento (no SwiftShader do CI um quadro pode
+levar segundos). *(Errata da volta 3: dizia «os três chumbos dos Aparelhos foram no retrato, "abas escondidas"», como se
+fosse a única falha dos três. No `0a3e846` o chumbo tem também a falha da porta HTML, que é outra verificação e não a
+transitória: ver a tabela acima e a secção da porta.)* A cura não ganhou tolerância nenhuma: o ecrã
 diz quando está assente (`assente=sim`: câmara, offsets, tabuleiro e nomes parados há 10 quadros) e a prova só lê a
 medida depois disso (`ESTADO.md`, fim do passo 2). O excerto do CI verde está em `ci/aparelhos-46339332497-mestre.txt`.
 

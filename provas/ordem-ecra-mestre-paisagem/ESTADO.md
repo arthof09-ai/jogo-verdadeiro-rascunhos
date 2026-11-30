@@ -128,7 +128,13 @@ medir_painel_config «0 falha(s)», abrir_clareira 22/22, servidor **459/459**.
 
 **Retoque da guarda web: medir no ecrã ASSENTE, que o próprio ecrã declara.** Os CI de `0a3e846`, `a3dac82` e
 `7d90671` (Aparelhos) chumbaram no **retrato**, «abas escondidas»: 19,7–19,8 px fora, 2/3 nomes, um nome com a figura
-fora da câmara sem indicador. `4b28fa1` passou com o mesmo código. Pelo relatório do CI de `a3dac82`
+fora da câmara sem indicador. *(Nota da volta 3, sobre a porta HTML: o chumbo do `0a3e846` (Aparelhos `46332018349`)
+não foi só este. Teve também «na arena, a porta HTML saiu da frente (o toque é do jogo)». É **outra** verificação, não
+a transitória do Mestre: a prova espera 4 s fixos depois do `ROOM_SNAPSHOT` (19,5 s) e a porta só se escondeu a 29,3 s.
+Em **27** corridas dos Aparelhos deste ramo em que a verificação existe no log: **26 «ok» e 1 «FALHA»** (a do
+`0a3e846`). Não voltou em `a3dac82` nem em `7d90671`. A espera de 4 s não foi mexida
+(`../ordem-ecra-mestre-paisagem-volta2/ci/porta-html-serie.txt`, `…/ci/aparelhos-46332018349-0a3e846-porta.txt`;
+ESTADO-FINAL, secção da porta).)* `4b28fa1` passou com o mesmo código. Pelo relatório do CI de `a3dac82`
 (`f2-guarda/ci-a3dac82/prova-web.json`) é uma **transitória**: às 342,7 s a medida é má, e a seguinte, às 350,3 s, dá
 3/3 e 0,00. No SwiftShader do CI um quadro pode levar segundos, por isso nenhuma espera por tempo chega (a da volta 2
 eram 3,5 s fixos; uma regra «2,5 s sem medida nova» que tentei também não chegava). **Cura:** o ecrã declara quando
