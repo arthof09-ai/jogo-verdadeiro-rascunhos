@@ -2518,7 +2518,8 @@ func _imprimir_medida() -> void:
 	var voltar_esc: Control = _lista_escolha.get_node_or_null("VoltarEscolha") as Control if _lista_escolha != null else null
 	for par in [["Encolher", _encolher], ["Entrar", _livre.entrar_botao], ["Voltar", _livre.sair_botao], ["Graficos", _graficos],
 			["Escolher", escolher], ["VoltarEscolha", voltar_esc], ["Cartao", _texto_cartao],
-			["TituloEscolha", _lista_escolha.get_node_or_null("TituloEscolha") if _lista_escolha != null else null]]:
+			["TituloEscolha", _lista_escolha.get_node_or_null("TituloEscolha") if _lista_escolha != null else null],
+			["ListaEscolha", _lista_escolha.get_parent() if _lista_escolha != null else null]]:
 		var b := par[1] as Control
 		var vis := _parte_a_vista(b)
 		if vis.has_area():
@@ -2650,7 +2651,7 @@ func _dedo_rola(b: Control, ligar: bool) -> void:
 	if ligar:
 		if not b.has_meta("r1_filtro"):
 			b.set_meta("r1_filtro", b.mouse_filter)
-		b.mouse_filter = Control.MOUSE_FILTER_PASS
+		pass
 	elif b.has_meta("r1_filtro"):
 		b.mouse_filter = b.get_meta("r1_filtro")
 		b.remove_meta("r1_filtro")

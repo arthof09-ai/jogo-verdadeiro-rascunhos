@@ -430,7 +430,8 @@ try {
       const fr = ferramentas('retrato', desdeRetrato2);
       fr.estados = cartoes.estados;
       await fr.medirDepois(desdeRetrato2, fr.reGeo('.* cartao=desgraca .*escolha=aberta'), 'retrato: «Escolher outra» aberto', false, 'web-16-mestre-retrato-escolher-outra.png');
-      cartoes.rolouParaVoltar = await fr.rolarAte('VoltarEscolha', 'TituloEscolha');
+      // a pega é a parte à vista da própria lista (que rola): os botões dela deixam o dedo rolar (R1)
+      cartoes.rolouParaVoltar = await fr.rolarAte('VoltarEscolha', 'ListaEscolha');
       await fr.tocarNome('VoltarEscolha', fr.reGeo('.* cartao=desgraca .*escolha=fechada'), 'retrato: cartão de desgraça', false, 'web-17-mestre-retrato-cartao-desgraca.png');
       const nomes = cartoes.estados.map((e) => e.onde);
       conferir(nomes.length === 6, `Mestre, cartões: a guarda web mediu ${nomes.length} estados com cartão (${nomes.join(', ')})`);
