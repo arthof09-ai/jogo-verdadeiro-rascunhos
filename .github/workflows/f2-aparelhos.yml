@@ -123,7 +123,7 @@ jobs:
   web-chromium:
     needs: exportar
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30  # duas geometrias × espera pelo ecrã assente: um runner lento passou dos 15 (46354256793)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -64,8 +64,14 @@ reenquadramento (no SwiftShader do CI um quadro pode levar segundos). A cura nã
 diz quando está assente (`assente=sim`: câmara, offsets, tabuleiro e nomes parados há 10 quadros) e a prova só lê a
 medida depois disso (`ESTADO.md`, fim do passo 2). O excerto do CI verde está em `ci/aparelhos-46339332497-mestre.txt`.
 
-O commit deste ESTADO-FINAL só traz documentos (este ficheiro, os registos das suites e o excerto do CI) e não se pode
-citar a si próprio; o CI dele vai no relatório da corrida.
+| `221a3ae` 1.ª versão deste ESTADO-FINAL (só documentos) | `46354256862` success | `46354256793` **cancelled**: o job `web-chromium` bateu no tecto de **15 min** a meio da paisagem (aba Ambiente), com tudo «ok» até lá. Este runner foi cerca de 2× mais lento: o Mestre começou aos 240 s e ia nos 837 s; em `e55e656` foi de 189 a 512 s. Não foi uma medida a falhar | `46354256831` success |
+
+**Tecto do job, não do critério:** com as duas geometrias e a espera pelo ecrã assente (até 45 s por estado), 15 min
+não chegam num runner lento. O `web-chromium` passou para **30 min** (`f2-aparelhos.yml`, como o `exportar` e o
+`android`). A medida, os mínimos e a espera não mudaram.
+
+O commit desta versão do ESTADO-FINAL (o tecto + documentos) não se pode citar a si próprio. O CI dele vai no relatório
+da corrida.
 
 ## Exports guardados (F9)
 
