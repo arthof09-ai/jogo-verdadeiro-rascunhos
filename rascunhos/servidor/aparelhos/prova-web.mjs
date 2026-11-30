@@ -180,7 +180,7 @@ try {
         ecra: texto, textoMinCss: n(/texto_min_css=([\d.]+)/), toqueMinCss: n(/toque_min_css=([\d.]+)/),
         folha: (/folha=\[([^\]]*)\]/.exec(texto) || [, ''])[1].split(',').map(Number), foraCss: n(/fora_css=([\d.]+)/),
         nomesSobreCaixas: n(/nomes_sobre_caixas=(\d+)/), vistos: par(/nomes_vistos=(\d+)\/(\d+)/),
-        colados: par(/nomes_colados=(\d+)\/(\d+)/), escondidos: n(/nomes_escondidos=(\d+)/),
+        colados: par(/nomes_colados=(\d+)\/(\d+)/), escondidos: n(/nomes_escondidos=(\d+)/), foraNomes: n(/nomes_fora=(\d+)/),
         aviso: (/aviso_nomes=(\w+)/.exec(texto) || [])[1], glifos: n(/glifos_em_falta=(\d+)/),
         aba: (/ aba=(\S+)/.exec(texto) || [])[1] || null, estado: (/ estado=(\S+)/.exec(texto) || [])[1] || null,
       };
@@ -192,7 +192,9 @@ try {
       conferir(m.foraCss === 0, `Mestre em retrato, ${onde}: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (${m.foraCss} px CSS fora)`);
       conferir(m.nomesSobreCaixas === 0, `Mestre em retrato, ${onde}: nenhum nome de figura cruza uma caixa (${m.nomesSobreCaixas})`);
       conferir(m.glifos === 0, `Mestre em retrato, ${onde}: todas as letras existem na letra do jogo (${m.glifos} em falta)`);
-      conferir(m.escondidos === 0 || m.aviso === 'sim', `Mestre em retrato, ${onde}: nenhum nome escondido em silêncio (${m.escondidos} escondidos, indicador ${m.aviso})`);
+      // (retoma) os nomes das figuras que a câmara não apanha (`nomes_fora`) também precisam do indicador
+      conferir(Number.isFinite(m.foraNomes), `Mestre em retrato, ${onde}: a consola dá nomes_fora`);
+      conferir(m.escondidos + m.foraNomes === 0 || m.aviso === 'sim', `Mestre em retrato, ${onde}: nenhum nome fora da vista em silêncio (${m.escondidos} escondidos + ${m.foraNomes} com a figura fora da câmara, indicador ${m.aviso})`);
       if (todos) {
         conferir(m.vistos[1] > 0 && m.vistos[0] === m.vistos[1], `Mestre em retrato, ${onde}: todos os nomes das figuras à vista (${m.vistos[0]} de ${m.vistos[1]})`);
         conferir(m.colados[0] === m.colados[1] && m.colados[1] === m.vistos[1], `Mestre em retrato, ${onde}: todos os nomes colados às suas figuras (${m.colados[0]} de ${m.colados[1]})`);
@@ -222,11 +224,23 @@ try {
       if (!c) throw new Error(`a consola não deu o centro de «${nome}»: ${linhaCentros}`);
       const desde = p.consola.length;
       await tocarEm(Number(c[1]), Number(c[2]));
-      const medida = await p.esperarConsola(reMedida, 15000, desde);
+      const primeira = await p.esperarConsola(reMedida, 15000, desde);
+      // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
+      // figuras: no SwiftShader do CI viu-se 2/3 nomes e 19,72 px fora num quadro e 3/3 / 0,00 três segundos depois).
+      // O critério é o ecrã assente: espera-se 3,5 s (o ecrã reimprime a medida a cada segundo se mudar) e lê-se a
+      // última medida deste estado. A transitória fica no relatório (`transitoria`).
+      await new Promise((r) => setTimeout(r, 3500));
+      const doEstado = p.consola.slice(desde).filter((x) => reMedida.test(x.texto));
+      const medida = doEstado.length ? doEstado[doEstado.length - 1] : primeira;
       const m = ler(medida.texto);
+      if (medida !== primeira) m.transitoria = primeira.texto;
       relatorio.resultados.mestre.estados.push({ onde, ...m });
       criterio(onde, m, todos);
-      try { linhaCentros = await centros(desde); } catch { /* o mesmo de antes */ }
+      // os centros mudam com o estado (ex.: as abas escondidas): o ecrã só reimprime a linha quando ela muda — usa-se
+      // a última que chegou (sem esperar por uma nova que pode não vir)
+      await new Promise((r) => setTimeout(r, 1200));
+      const ultimas = p.consola.filter((x) => /^mestre: abas_css /.test(x.texto));
+      if (ultimas.length) linhaCentros = ultimas[ultimas.length - 1].texto;
       if (foto) {
         await new Promise((r) => setTimeout(r, 800));
         writeFileSync(path.join(saida, foto), await p.captura());

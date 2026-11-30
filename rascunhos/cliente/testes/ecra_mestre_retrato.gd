@@ -105,7 +105,9 @@ func _criterio(c: Node, onde: String) -> void:
 	# FU-1 volta 2: nunca um nome escondido em silêncio — com 1 ou mais escondidos, o indicador vê-se; e as contas
 	# fecham sobre o TOTAL de nomes da cena (vistos + escondidos + fora do tabuleiro).
 	var esc: Array = m["nomes_escondidos"]
-	_ok((esc.size() > 0) == m["aviso_nomes"], "%s: nomes escondidos %d, indicador %s (nunca em silêncio)" % [onde, esc.size(), "à vista" if m["aviso_nomes"] else "apagado"])
+	# (retoma) os nomes das figuras que a câmara não apanha também têm o indicador.
+	var n_fora := esc.size() + (m["nomes_fora_do_tabuleiro"] as Array).size()
+	_ok((n_fora > 0) == m["aviso_nomes"], "%s: nomes fora da vista %d (%d escondidos + %d com a figura fora da câmara), indicador %s (nunca em silêncio)" % [onde, n_fora, esc.size(), n_fora - esc.size(), "à vista" if m["aviso_nomes"] else "apagado"])
 	_ok(m["n_nomes"] + esc.size() + (m["nomes_fora_do_tabuleiro"] as Array).size() == m["n_nomes_total"],
 		"%s: as contas dos nomes fecham sobre o total (%d vistos + %d escondidos + %d fora = %d)" % [onde, m["n_nomes"], esc.size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), m["n_nomes_total"]])
 
@@ -391,6 +393,15 @@ func _margens(c: Node) -> void:
 		var folga := (sc.get_global_rect().end.x - dentro.get_global_rect().end.x) * k
 		if folga < 6.0 - 0.01:
 			piores.append("%s %.2f" % [sc.name, folga])
+	# R1 (FU-1 volta 2): os botões dentro das listas que rolam deixam o dedo rolar a lista (PASS, não STOP).
+	var parados: Array = []
+	var n_botoes := 0
+	for no in c._folha.find_children("*", "ScrollContainer", true, false):
+		for b in (no as Node).find_children("*", "BaseButton", true, false):
+			n_botoes += 1
+			if (b as Control).mouse_filter == Control.MOUSE_FILTER_STOP:
+				parados.append(str(b.name))
+	_ok(n_botoes > 0 and parados.is_empty(), "R1: os %d botões das listas que rolam deixam o dedo rolar a lista (a parar o toque: %s)" % [n_botoes, parados])
 	_ok(listas > 0 and piores.is_empty(), "R10: as listas que rolam acabam ≥ 6 px CSS antes da borda direita (%d listas; abaixo: %s)" % [listas, piores])
 
 

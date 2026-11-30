@@ -127,6 +127,7 @@ var _repassar := false
 ## ordem (0 = caixa apagada). A caixa saiu de cima do tabuleiro: as figuras e os nomes ficam com o tabuleiro todo.
 var _reserva_caixa := 0.0
 var _doca_sem_cartao := false
+var _relogio_medida := 0.0
 ## ORDEM-D-AUD-14-LARGURA: o mínimo da barra das abas com que a folha foi medida da última vez (-1 = ainda não medida).
 ## A barra só sabe a letra nova um pouco depois de o tema mudar; quando o mínimo dela muda, a folha volta a medir-se.
 var _abas_medidas := -1.0
@@ -210,8 +211,9 @@ var _aviso_primeira: PanelContainer
 ## tabuleiro e diz quantos.
 var _aviso_nomes: PanelContainer
 var _aviso_nomes_texto: Label
-const AVISO_NOMES_1 := "+1 nome escondido"
-const AVISO_NOMES_N := "+%d nomes escondidos"
+## FU-1 volta 2 (retoma): o indicador conta os nomes escondidos por uma caixa E os das figuras que a câmara não apanha.
+const AVISO_NOMES_1 := "+1 nome oculto"
+const AVISO_NOMES_N := "+%d nomes ocultos"
 ## Ordem 34 (N32-1): o bloco dos avisos de quando o Mestre estava fora (um bloco, um toque para fechar).
 var _bloco_avisos: PanelContainer
 var _bloco_rolar: ScrollContainer
@@ -285,6 +287,13 @@ func _process(delta: float) -> void:
 		if _espera_vista < 0.0:
 			_tentar_vista()
 	_dar_caixas_aos_nomes()
+	# FU-1 volta 2: na web em retrato, a medida volta a imprimir-se a cada segundo se mudou (a pinça e o arrasto da
+	# câmara mudam os nomes sem nenhum evento do ecrã): cada foto da prova tem a medida dela na consola.
+	if retrato_web and OS.has_feature("web"):
+		_relogio_medida += delta
+		if _relogio_medida >= 1.0:
+			_relogio_medida = 0.0
+			_imprimir_medida()
 
 
 ## Ordem 35 (trabalho 2): o pedido que não saiu (`false`: o limite de 10 envios/s do aparelho, ou fora da mesa) volta
@@ -1760,6 +1769,14 @@ func _ao_no_novo(n: Node) -> void:
 	if _retratos != null and _retratos.is_ancestor_of(n):
 		return
 	_ajustar_toque.call_deferred(n)
+	# R1 (FU-1 volta 2): o botão novo dentro de uma lista que rola da folha deixa o dedo rolar a lista.
+	if retrato_web and n is BaseButton and _folha.is_ancestor_of(n):
+		var pai := n.get_parent()
+		while pai != null and pai != _folha:
+			if pai is ScrollContainer:
+				_dedo_rola(n as Control, true)
+				break
+			pai = pai.get_parent()
 
 
 ## FU-1: as caixas 2D que estão à vista por cima do tabuleiro (unidades do ecrã): a caixa da ordem, os controlos da
@@ -1813,15 +1830,16 @@ func _dar_caixas_aos_nomes() -> void:
 	_indicar_nomes_escondidos(tr)
 
 
-## FU-1 volta 2: quantos nomes de figuras estão escondidos agora por não caberem entre as caixas (o meta que
-## nomes_sem_sobrepor.gd põe).
+## FU-1 volta 2: quantos nomes de figuras estão fora da vista agora — escondidos por não caberem entre as caixas
+## (META_OCULTO) ou com a figura fora da câmara (META_FORA, ex.: o Mestre arrastou o tabuleiro): os metas que
+## nomes_sem_sobrepor.gd põe. Nenhum deles fica sem o indicador.
 func nomes_escondidos() -> Array:
 	var r: Array = []
 	if _arena == null:
 		return r
 	for no in _arena._nos.values():
 		var l := (no as Node).get_node_or_null("Rotulo") as Label3D if is_instance_valid(no) else null
-		if l != null and l.has_meta(NomesSemSobrepor.META_OCULTO):
+		if l != null and (l.has_meta(NomesSemSobrepor.META_OCULTO) or l.has_meta(NomesSemSobrepor.META_FORA)):
 			r.append(l.text)
 	return r
 
@@ -2209,16 +2227,22 @@ func _imprimir_medida() -> void:
 	# «13.99» e o CI nunca lê um mínimo maior do que o medido); o `fora`, para cima. FU-2 / FU-1: o `fora` (glifos) e
 	# os nomes 3D que cruzam uma caixa, para o passo do CI os ler.
 	# FU-1 volta 2: os nomes contam-se sobre o TOTAL da cena (vistos/total, colados/total, escondidos com indicador).
-	var linha := "mestre: ecra retrato texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d aviso_nomes=%s glifos_em_falta=%d" % [
+	var linha := "mestre: ecra retrato texto_min_css=%.2f (%s) toque_min_css=%.2f (%s) folha=%s tabuleiro=%s fora_css=%.2f (%s) nomes_sobre_caixas=%d nomes_vistos=%d/%d nomes_colados=%d/%d nomes_escondidos=%d nomes_fora=%d aviso_nomes=%s glifos_em_falta=%d" % [
 		floorf(m["texto_min_css"] * 100.0) / 100.0, m["texto_min_no"], floorf(m["toque_min_css"] * 100.0) / 100.0,
 		m["toque_min_no"], m["folha"], m["tabuleiro"], ceilf(m["fora_css"] * 100.0) / 100.0, m["fora_no"],
 		m["nomes_sobre_caixas"], m["n_nomes"], m["n_nomes_total"], m["n_nomes_colados"], m["n_nomes_total"],
-		(m["nomes_escondidos"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size()]
+		(m["nomes_escondidos"] as Array).size(), (m["nomes_fora_do_tabuleiro"] as Array).size(), "sim" if m["aviso_nomes"] else "nao", (m["glifos_em_falta"] as Array).size()]
 	# FU-2: com a aba à vista (as filas das abas só se medem quando se vêem) e, numa linha à parte, o centro de cada
 	# aba em px CSS — a prova web do CI toca na «Mesa» por aí e lê a medida dela.
 	if not _encolhida and _abas.get_current_tab_control() != null:
 		linha += " aba=%s" % _abas.get_current_tab_control().name
 	# R5 (FU-1 volta 2): o estado do ecrã, para a prova web medir cada um (abas visíveis/escondidas, câmara livre).
+	# R1 (FU-1 volta 2): a rolagem da aba à vista (px CSS: onde está / quanto pode rolar), para a prova web ver se rola.
+	if not _encolhida and _abas.get_current_tab_control() is ScrollContainer:
+		var sc := _abas.get_current_tab_control() as ScrollContainer
+		var vb := sc.get_v_scroll_bar()
+		var kk := get_viewport().get_final_transform().get_scale().y / (dpr_web if dpr_web > 0.0 else 1.0)
+		linha += " rolagem=%d/%d" % [roundi(sc.scroll_vertical * kk), roundi(maxf(0.0, vb.max_value - vb.page) * kk)]
 	linha += " estado=%s" % ("camara_livre" if _arena.camara_livre_ativa() else ("abas_escondidas" if _encolhida else "abas_visiveis"))
 	if linha != _ultima_medida_impressa:
 		_ultima_medida_impressa = linha
@@ -2234,7 +2258,7 @@ func _imprimir_medida() -> void:
 			centros.append("%s=%d,%d" % [_abas.get_tab_control(i).name, roundi(c.x * k), roundi(c.y * k)])
 	# R5 (FU-1 volta 2): os centros dos toques que mudam de estado — «Esconder/Mostrar as abas», «Entrar na câmera
 	# livre» e «Voltar à câmera do jogo» —, para a prova web passar por todos os estados.
-	for par in [["Encolher", _encolher], ["Entrar", _livre.entrar_botao], ["Voltar", _livre.sair_botao]]:
+	for par in [["Encolher", _encolher], ["Entrar", _livre.entrar_botao], ["Voltar", _livre.sair_botao], ["Graficos", _graficos]]:
 		var b := par[1] as Control
 		if b != null and b.is_visible_in_tree():
 			var cb := b.get_global_rect().get_center()
@@ -2255,6 +2279,12 @@ func _afastar_menu_da_borda(pm: Window) -> void:
 	var limite := get_viewport_rect().size.y - MARGEM_MENU_CSS / _px_css
 	if float(pm.position.y + pm.size.y) > limite:
 		pm.position.y = maxi(0, floori(limite) - pm.size.y)
+	# R2: a medida do menu aberto na consola (px CSS), para a prova no navegador.
+	if OS.has_feature("web"):
+		var k := get_viewport().get_final_transform().get_scale().y / dpr_web
+		var r := Rect2(Vector2(pm.position), Vector2(pm.size))
+		print("mestre: menu graficos css=[%.2f, %.2f, %.2f, %.2f] folga_baixo_css=%.2f linhas=%d" % [r.position.x * k, r.position.y * k,
+			r.size.x * k, r.size.y * k, (get_viewport_rect().size.y - r.end.y) * k, (pm as PopupMenu).item_count])
 
 
 ## FU-2: a margem interior da folha em retrato (4 px CSS de cada lado); desligada, o painel do tema de sempre.
@@ -2286,6 +2316,12 @@ func _margem_rolagem_retrato(ligar: bool) -> void:
 	var lado := 6.0 / _px_css if (ligar and _px_css > 0.0) else 0.0
 	for no in _folha.find_children("*", "ScrollContainer", true, false):
 		var sc := no as ScrollContainer
+		# R1 (FU-1 volta 2): rolar uma lista volta a imprimir a medida na web (com a rolagem), para a prova no navegador.
+		if not sc.has_meta("r1_ligada"):
+			sc.set_meta("r1_ligada", true)
+			sc.get_v_scroll_bar().value_changed.connect(func(_v: float): _ao_mudar_aba(-1))
+		for b in sc.find_children("*", "BaseButton", true, false):
+			_dedo_rola(b as Control, lado > 0.0)
 		if lado <= 0.0:
 			if sc.has_theme_stylebox_override("panel"):
 				sc.remove_theme_stylebox_override("panel")
@@ -2295,6 +2331,22 @@ func _margem_rolagem_retrato(ligar: bool) -> void:
 		var sb := StyleBoxEmpty.new()
 		sb.content_margin_right = lado
 		sc.add_theme_stylebox_override("panel", sb)
+
+
+## R1 (FU-1 volta 2): numa lista que rola (as abas: a Sala é quase só botões), o dedo que arrasta em cima de um botão
+## não rolava — o botão (mouse_filter STOP) ficava com o toque e a lista nunca o via (no navegador só rolava pela
+## margem de 6 px à direita, onde não há botão). Em retrato na web, os botões dentro das listas deixam o toque passar
+## para a lista (PASS): arrastar rola, tocar sem arrastar continua a carregar no botão. Fora do retrato, o de sempre.
+func _dedo_rola(b: Control, ligar: bool) -> void:
+	if b == null:
+		return
+	if ligar:
+		if not b.has_meta("r1_filtro"):
+			b.set_meta("r1_filtro", b.mouse_filter)
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
+	elif b.has_meta("r1_filtro"):
+		b.mouse_filter = b.get_meta("r1_filtro")
+		b.remove_meta("r1_filtro")
 
 
 ## FU-2: mudar de aba em retrato na web volta a imprimir a medida (com a aba à vista).

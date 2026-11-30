@@ -194,7 +194,9 @@ jobs:
                 if (!(e.foraCss === 0)) doMestre.push(o + ": fora " + e.foraCss);
                 if (!(e.nomesSobreCaixas === 0)) doMestre.push(o + ": nomes sobre caixas " + e.nomesSobreCaixas);
                 if (!(e.glifos === 0)) doMestre.push(o + ": glifos em falta " + e.glifos);
-                if (!(e.escondidos === 0 || e.aviso === "sim")) doMestre.push(o + ": nomes escondidos sem indicador");
+                // (retoma FU-1 volta 2): os nomes das figuras fora da câmara (nomes_fora) também levam o indicador
+                if (!Number.isFinite(e.foraNomes)) doMestre.push(o + ": sem nomes_fora na consola");
+                else if (!(e.escondidos + e.foraNomes === 0 || e.aviso === "sim")) doMestre.push(o + ": nomes fora da vista sem indicador");
                 if (!(e.textoMinCss >= 13 && e.toqueMinCss >= 44)) doMestre.push(o + ": letra/toque " + e.textoMinCss + "/" + e.toqueMinCss);
               }
               const esc = est.find((x) => x.onde === "abas escondidas (câmara do jogo)");

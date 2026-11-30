@@ -221,7 +221,7 @@
   },
   {
    "passo": {
-    "estado": "11b-aba-sala-rolada"
+    "estado": "11b-aba-sala-depois-da-roda-nao-rolou"
    },
    "estado": {
     "focado": "CANVAS#canvas",
