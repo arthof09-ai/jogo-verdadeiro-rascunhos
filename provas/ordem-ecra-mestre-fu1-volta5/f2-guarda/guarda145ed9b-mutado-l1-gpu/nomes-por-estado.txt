@@ -1,0 +1,31 @@
+retrato   ao entrar                                     vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 3 medidas, maior fora 0
+retrato   aba Agir                                      vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+retrato   aba Mesa                                      vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+retrato   aba Ambiente                                  vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+retrato   aba Registo                                   vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+retrato   aba Sala                                      vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+retrato   aba Figuras                                   vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+retrato   abas escondidas (câmara do jogo)              vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 2 medidas, maior fora 19.19
+retrato   abas visíveis outra vez                       vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 2 medidas, maior fora 0
+retrato   câmara livre                                  vistos 0/3 colados 0/3 escondidos 3 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 2 medidas, maior fora 0
+retrato   de volta à câmara do jogo                     vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 1 medidas, maior fora 0
+paisagem  ao entrar                                     vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 4 medidas, maior fora 40.75
+paisagem  aba Agir                                      vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+paisagem  aba Mesa                                      vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+paisagem  aba Ambiente                                  vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+paisagem  aba Registo                                   vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+paisagem  aba Sala                                      vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+paisagem  aba Figuras                                   vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+paisagem  abas escondidas (câmara do jogo)              vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 5 medidas, maior fora 0
+paisagem  abas visíveis outra vez                       vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 4 medidas, maior fora 1.69
+paisagem  câmara livre                                  vistos 0/3 colados 0/3 escondidos 3 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 1 medidas, maior fora 81.44
+paisagem  de volta à câmara do jogo                     vistos 3/3 colados 3/3 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 1 medidas, maior fora 0
+cartões   com o Lobo posto (sem cartão)                 vistos 4/4 colados 4/4 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 3 medidas, maior fora 0
+cartões   cartão de dados                               vistos 4/4 colados 4/4 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+cartões   cartão de desgraça                            vistos 4/4 colados 4/4 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+cartões   «Escolher outra» aberto                       vistos 4/4 colados 4/4 escondidos 0 fora_css 0 assente=sim  descolados: nenhum | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+cartões   retrato: «Escolher outra» aberto              vistos 4/4 colados 3/4 escondidos 0 fora_css 0 assente=sim [cedência] descolados: «Arqueira de Bancada» [SEM ID; lugar ?] (0.00, 42.37) | escondidos: SEM CAMPO | rasto 6 medidas, maior fora 0
+cartões   retrato: cartão de desgraça                   vistos 4/4 colados 3/4 escondidos 0 fora_css 0 assente=sim [cedência] descolados: «Arqueira de Bancada» [SEM ID; lugar ?] (0.00, 42.37) | escondidos: SEM CAMPO | rasto 0 medidas, maior fora None
+cartões   retrato: pinça com o cartão de desgraça       vistos 4/4 colados 3/4 escondidos 0 fora_css 0 assente=sim [cedência] descolados: «Arqueira de Bancada» [SEM ID; lugar ?] (0.00, 42.36) | escondidos: SEM CAMPO | rasto 13 medidas, maior fora 0 | PINÇA 60→110→60 px CSS em [180, 79.5], 6 medidas a meio (dedos afastados), maior fora a meio 0, no rasto 0
+# figuras da mesa (id → nome, ficha, casa, lugar): {}
+# 29 medidas que valem; com nomes descolados: 3 (todos na cedência ou na câmara livre de retrato: True); com 0 nomes à vista: 2; falhas: ['na arena, a porta HTML saiu da frente (o toque é do jogo)']

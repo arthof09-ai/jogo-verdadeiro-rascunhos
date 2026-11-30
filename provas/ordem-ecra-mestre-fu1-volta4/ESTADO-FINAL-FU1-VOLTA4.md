@@ -17,7 +17,7 @@ teste dele, a prova web e o passo do CI.
 | # | Pedido | Feito | Prova |
 |---|---|---|---|
 | 1 | D-col: exigir `colados == total` com cartão e na câmara livre, **ou** declarar a cedência (nome empurrado + desvio medido) | **Declarada, e a guarda apertada em todo o resto.** Ver «A cedência», abaixo | `suites/cedencia-no-teste.txt`, `f2-guarda/final-*/nomes-por-estado.txt`, `prova-final/` |
-| 2 | D-pinca: pinça na guarda web e re-executar o 6,11 | A guarda faz uma pinça (60 → 110 → 60 px CSS, 2,5 s com os dedos afastados) e mede a meio. SwiftShader: **16** medidas a meio; `--gpu`: **7**; CI: **14**. O maior `fora` a meio é **0** em todas. A pinça da volta 2 foi corrida à letra (o roteiro até lá, `[300,300,40,140,14]`, abas escondidas): o maior `fora` nas janelas dos 5 gestos é **0,0**. O 6,11 não se reproduziu | `f2-guarda/final-*/`, `pinca-6-11/mestre-retrato/gestos.txt` |
+| 2 | D-pinca: pinça na guarda web e re-executar o 6,11 | A guarda faz uma pinça (60 → 110 → 60 px CSS, 2,5 s com os dedos afastados) e mede a meio. SwiftShader: **16** medidas a meio; `--gpu`: **7**; CI: **14**. O maior `fora` a meio é **0** em todas. A pinça da volta 2 foi corrida à letra (o roteiro até lá, `[300,300,40,140,14]`, abas escondidas): o maior `fora` nas janelas dos 5 gestos é **0,0** *(errata, FU-1 volta 5: 4 janelas com medidas + 1 sem medidas — a 45,1–48,7 s tem 0; a foto 04d a seguir dá fora 0,0)*. O 6,11 não se reproduziu | `f2-guarda/final-*/`, `pinca-6-11/mestre-retrato/gestos.txt` |
 | 3 | D-ci: `assente=sim` no `confereEstado`/`confere` do CI (e no `criterio`) | Feito nos três. **Mordeu logo no CI:** `0e60aff` chumbou 6 medidas lidas no tecto de 45 s com `assente=nao`. O ecrã assentava depois (48 a 61 s nesse runner). O CI **verde** de `d456bec` já tinha passado uma destas sem a ver. O tecto passou a 120 s; o critério não mudou | `ci/ci-assente-tecto.txt`; adulterado `assente-nao` → exit=1 |
 | 4 | D-ci/D-exit/D-suites: secção «## CI»; o exit nos txt; o hash nos logs das suites | Secção abaixo, e também na volta 3 (errata). `exit=` em todos os `passo-ci-mestre-*.txt` desta volta e nos 2 da volta 3: corri o passo dela outra vez e deu a mesma saída byte a byte, exit=0. Cada log de suite tem o `git rev-parse HEAD` na 1.ª linha e o `exit=` na última | `f2-guarda/`, `../ordem-ecra-mestre-fu1-volta3/f2-guarda/final-*/passo-ci-mestre.txt`, `suites/` |
 | 5 | Arrumação | **Comentário stale:** já corrigido pela PAISAGEM-VOLTA2 (`9a6ef8c`), hoje l.1954 «canto de cima, à direita»; não lhe toquei. **m13:** errata, 731 de 733. **Vídeo:** o `ffprobe.txt` diz agora «código d6eb512». Refiz o export do cliente de `d6eb512`, que deu o mesmo `92454e02…` byte a byte. **Acidentes de CI:** **3** runs em falha na volta 3, não 1: o `989436e` Aparelhos (a ferramenta, corrigida em `e6b8079`, e não estava em documento nenhum), e no `4f78345` o Testes **e** o Aparelhos. **NUL:** origem achada e reproduzida, sem efeito em nenhuma medida (abaixo) | `../ordem-ecra-mestre-fu1-volta3/ESTADO-FINAL-FU1-VOLTA3.md` (erratas), `ci/volta3-runs-em-falha.txt`, `origem-do-nul/` |
@@ -37,7 +37,11 @@ empurrado para dentro pela borda, ou para baixo de uma caixa. A cedência cobre 
 pinça, arrasto, 360°, panorama), a câmara livre e o cartão aberto em retrato. Nunca é em silêncio: cada descolado
 tem o desvio medido em px CSS (x para a direita, y para baixo), a consola dá `descolados=«nome»(dx,dy)`, e as contas
 fecham (colados + descolados = à vista). O nome continua dentro do tabuleiro (`fora` 0), sem cruzar caixas, e
-legível. A subida por cima do nome da figura da frente não é desvio: é o arranjo de sempre.
+legível. A subida por cima do nome da figura da frente não é desvio: é o arranjo de sempre. *(Errata, FU-1 volta 5:
+a frase estava incompleta. O arranjo tem um 3.º passo (`nomes_sem_sobrepor.gd`, `_subir`): quando em baixo da caixa
+não cabe, o nome **sobe por cima das caixas** — e isso é desvio, para cima (dy negativo). Medido no teste sem cabeça:
+dy até −32,77 px CSS, o Lobo em «abas escondidas, câmara livre» (`suites/cedencia-no-teste.txt`). A cedência é:
+empurrado para dentro pela borda, para baixo de uma caixa, ou para cima das caixas.)*
 
 **O que a guarda exige agora.**
 - **Teste sem cabeça:** em todos os 30 estados, as contas fecham e cada desvio está medido (+30 verificações,
@@ -53,7 +57,7 @@ legível. A subida por cima do nome da figura da frente não é desvio: é o arr
 | Onde | Nome descolado | Desvio (px CSS) | Fonte |
 |---|---|---|---|
 | Web, retrato, «Escolher outra» aberto / cartão de desgraça / pinça (SwiftShader, `--gpu` e CI) | «Arqueira de Bancada» | (0,00; 42,36–42,37), para baixo | `f2-guarda/final-*/nomes-por-estado.txt`, `ci/ci-bf25e57/` |
-| Web, retrato, os mesmos estados (corridas intermédias) | a Arqueira ou o Lobo | 35,55 a 42,37, para baixo | `ESTADO.md` |
+| Web, retrato, os mesmos estados (corridas intermédias) | a Arqueira ou o Lobo | 35,55 a 42,37, para baixo | `ESTADO.md`; *errata, FU-1 volta 5: os ficheiros em `../ordem-ecra-mestre-fu1-volta5/volta4-intermedias/` (t1 e t2: o Lobo, 35,55 e 39,02)* |
 | Foto 08d retrato (câmara livre, abas escondidas) | «Espadachim de Bancada» | (0,00; 51,10), por baixo do peão | `prova-final/mestre-retrato/roteiro.json` |
 | Foto 08d paisagem | nenhum (2/3 à vista, 2/3 colados, 1 escondido com o indicador) | — | `prova-final/mestre-paisagem/roteiro.json` |
 | Teste sem cabeça, 21 estados | 43 nomes | até 179,71 | `suites/cedencia-no-teste.txt` |

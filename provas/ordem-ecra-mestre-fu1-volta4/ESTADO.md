@@ -60,7 +60,9 @@ CI não vão no export.
   «VoltarEscolha» nem «TituloEscolha» à vista»: era a ferramenta, corrigida em `e6b8079`) e, no `4f78345`, o Testes
   `46367396429` (a m8, as duas R1) **e** o Aparelhos `46367396558` (com a m8 a lista não rola: «a consola não deu o
   centro de «VoltarEscolha»»). A sentença viu os dois do `4f78345`; o do `989436e` não estava em documento nenhum,
-  só na mensagem do `e6b8079`.
+  só na mensagem do `e6b8079`. *(Errata, FU-1 volta 5: não. A mensagem do `e6b8079` descreve a correcção da
+  ferramenta — «no SwiftShader o título saía da vista antes de o «Voltar» aparecer» — mas nunca cita o run `46365980101`
+  nem o commit `989436e`. O do `989436e` não estava em documento nenhum.)*
 - **D-ci (volta 3).** A secção «## CI» do ESTADO-FINAL da volta 3 ficou preenchida com a tabela dos runs (errata
   marcada).
 - **D-m13.** O parêntese passa a dizer que a m13 é **731 de 733**.
@@ -91,14 +93,18 @@ CI não vão no export.
   **29 medidas que valem**: 11 em retrato, 11 em paisagem e 7 com cartão. Todas têm `assente=sim` e `fora` 0, e
   só 3 têm nomes descolados, todas na cedência (`f2-guarda/final-*/nomes-por-estado.txt`). Os desvios na cedência:
   a «Arqueira de Bancada», (0,00; 42,36) a (0,00; 42,37) px CSS para baixo, nos dois modos. Nas corridas
-  intermédias foi de 35,55 a 42,37 px, e numa delas o descolado era o Lobo.
+  intermédias foi de 35,55 a 42,37 px, e numa delas o descolado era o Lobo. *(Errata, FU-1 volta 5: em duas — t1, o Lobo
+  (0; 35,55), e t2, o Lobo (0; 39,02); as corridas estão guardadas em `../ordem-ecra-mestre-fu1-volta5/volta4-intermedias/`.)*
 - **Pinça na guarda:** SwiftShader com **16** medidas a meio (dedos afastados) e maior `fora` **0**; `--gpu` com 7
-  medidas e 0. O `fora` do rasto inteiro também é 0. As corridas com o tecto de 45 s deram 18 e 8 medidas, também
+  medidas e 0. O `fora` do rasto inteiro também é 0. As corridas com o tecto de 45 s deram 18 e 8 medidas *(guardadas na FU-1 volta 5:
+  `../ordem-ecra-mestre-fu1-volta5/volta4-intermedias/prova-web-final-swiftshader` e `-final-gpu`)*, também
   com 0.
 - **A pinça do 6,11, à letra:** o roteiro da volta 2 até à pinça (`ferramentas/passos-pinca-6-11-retrato.json`, os
   53 primeiros passos do `roteiro.json` da volta 2), corrido em `--gpu` com o export final (`pinca-6-11/`). O
   6,11 da volta 2 saiu a 36,86 s, depois da pinça `[300,300,40,140,14]` com as abas escondidas. Agora, nas janelas
-  dos 5 gestos (3 pinças e 2 arrastos), o maior `fora` é **0,0** (`pinca-6-11/mestre-retrato/gestos.txt`). O
+  dos 5 gestos (3 pinças e 2 arrastos), o maior `fora` é **0,0** (`pinca-6-11/mestre-retrato/gestos.txt`). *(Errata, FU-1
+  volta 5: 4 janelas com medidas + 1 sem medidas — a da pinça `[300,150,40,150,16]`, 45,1–48,7 s, tem 0 medidas; a
+  foto 04d, a seguir, dá fora 0,0.)* O
   roteiro mostra também a cedência na câmara que o Mestre mexeu. Depois da pinça, com as abas escondidas, ficam 2
   nomes descolados de lado, (−57,51; 0) e (115,28; 0). Depois do arrasto e das pinças com as abas visíveis, ficam
   até 3 descolados, o maior (0,00; 131,62) px CSS para baixo. Tudo com `fora` 0 e as contas a fechar.
