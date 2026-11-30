@@ -2651,7 +2651,7 @@ func _dedo_rola(b: Control, ligar: bool) -> void:
 	if ligar:
 		if not b.has_meta("r1_filtro"):
 			b.set_meta("r1_filtro", b.mouse_filter)
-		pass
+		b.mouse_filter = Control.MOUSE_FILTER_PASS
 	elif b.has_meta("r1_filtro"):
 		b.mouse_filter = b.get_meta("r1_filtro")
 		b.remove_meta("r1_filtro")
