@@ -520,9 +520,11 @@ try {
             if (!ce) throw new Error(`sem o centro de «Entrar»: ${linha0}`);
             const dE = p.consola.length;
             await tocarEm(ce[0], ce[1]);
-            await p.esperarConsola(reGeo('.* estado=camara_livre'), 20000, dE);
-            await assente(dE, reGeo('.* estado=camara_livre'));
-            const lc = (await p.esperarConsola(/^mestre: abas_css .*Olhar=/, 20000, dE)).texto;
+            // Sem esperar o ecrã assente antes do gesto: a câmara livre fica na pose de entrada no próprio toque
+            // (`camara_livre.gd` `entrar`, sem animação); o que vale é a medida assente DEPOIS do gesto. No SwiftShader
+            // do PC cada espera pelo assente leva 13–30 s (a grelha passava de 2 h).
+            await p.esperarConsola(reGeo('.* estado=camara_livre'), 60000, dE);
+            const lc = (await p.esperarConsola(/^mestre: abas_css .*Olhar=/, 60000, dE)).texto;
             const ol = centro(lc, 'Olhar');
             r.olhar = ol;
             const dG = p.consola.length;
@@ -573,9 +575,9 @@ try {
             if (!cv) throw new Error(`sem o centro de «Voltar»: ${f.ultimosCentros()}`);
             const dV = p.consola.length;
             await tocarEm(cv[0], cv[1]);
-            await p.esperarConsola(reVolta, 20000, dV);
-            await assente(dV, reVolta);
-            await p.esperarConsola(/^mestre: abas_css .*Entrar=/, 20000, dV);
+            // sem esperar a câmara do jogo assente: a próxima entrada na livre não depende dela (a pose de entrada é fixa)
+            await p.esperarConsola(reVolta, 60000, dV);
+            await p.esperarConsola(/^mestre: abas_css .*Entrar=/, 60000, dV);
           } catch (e) {
             r.erro = e.message;
           }

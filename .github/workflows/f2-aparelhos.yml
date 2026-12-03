@@ -341,7 +341,7 @@ jobs:
   web-grelha:
     needs: exportar
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360  # no SwiftShader do PC a grelha (132 variações) levava ~67 s por variação com as esperas pelo ecrã assente antes do gesto e depois do «Voltar» (tiradas); o tecto é o máximo de um runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
