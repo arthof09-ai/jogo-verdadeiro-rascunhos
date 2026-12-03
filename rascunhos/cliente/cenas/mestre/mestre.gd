@@ -2238,7 +2238,7 @@ func medir_ecra() -> Dictionary:
 		"n_nomes": 0, "nomes_sobre_caixas": 0, "nome_sobre_caixa": "", "nomes": [],
 		"n_nomes_total": 0, "nomes_escondidos": [], "nomes_fora_do_tabuleiro": [], "n_nomes_colados": 0,
 		"nomes_descolados": [], "aviso_nomes": false, "glifos_em_falta": [], "textos_sob_caixa": 0, "texto_sob_caixa": "", "aviso_sobre": "",
-		"aviso_sitio_sobre": "", "aviso_sitio": [], "nomes_desvio": [], "escondidos_id": []}
+		"aviso_sitio_sobre": "", "aviso_sitio": [], "nomes_desvio": [], "escondidos_id": [], "colados_id": []}
 	var k := get_viewport().get_final_transform().get_scale().y / dpr  # unidades → px CSS
 	_medir_no(self, k, r, get_viewport_rect(), false)
 	_textos_sob_caixa(r)
@@ -2294,6 +2294,9 @@ func medir_ecra() -> Dictionary:
 		if vistos.has(l):
 			if absf(l.offset.x) < 0.5 and l.offset.y > -0.5:
 				r["n_nomes_colados"] += 1
+				# FU-1 VOLTA 6 (02/12/2026, FU-2): o colado também com o id da figura e o desvio (o mesmo `_desvio_css`): quem
+				# está à vista diz-se por medida directa, não por eliminação dos descolados e escondidos.
+				r["colados_id"].append(_desvio_css(l, cam, tr, k, str(fid)))
 			else:
 				r["nomes_descolados"].append(l.text)
 				# FU-1 VOLTA 4 (30/11/2026, D-col): o desvio do nome descolado, medido — o `offset` do Label3D (o
@@ -2526,6 +2529,11 @@ func _imprimir_medida() -> void:
 	for e in m["escondidos_id"]:
 		escs += "«%s»[%s]" % [e["nome"], e["id"]]
 	linha += " escondidos=%s" % ("nenhum" if escs == "" else escs)
+	# FU-1 VOLTA 6 (FU-2): cada colado com o id da figura, no formato dos descolados («nome»[id](dx,dy)).
+	var cols := ""
+	for cv in m["colados_id"]:
+		cols += "«%s»[%s](%.2f,%.2f)" % [cv["nome"], cv["id"], cv["dx"], cv["dy"]]
+	linha += " colados_id=%s" % ("nenhum" if cols == "" else cols)
 	linha += " aviso_sobre=%s" % ("nenhum" if str(m["aviso_sobre"]) == "" else "«%s»" % m["aviso_sobre"])
 	# PAISAGEM VOLTA 2 (F1): o controlo que o SÍTIO do indicador cobre, à vista ou não («nenhum» ou o nome entre «»).
 	linha += " aviso_sitio_sobre=%s" % ("nenhum" if str(m["aviso_sitio_sobre"]) == "" else "«%s»" % m["aviso_sitio_sobre"])
@@ -2573,10 +2581,47 @@ func _imprimir_medida() -> void:
 		if vis.has_area():
 			var cb := vis.get_center()
 			centros.append("%s=%d,%d" % [par[0], roundi(cb.x * k), roundi(cb.y * k)])
+	# FU-1 VOLTA 6 (03/12/2026, FU-4): na câmara livre, também os centros do «+» (Subir), do «−» (Descer) e do manípulo,
+	# e «Olhar»: o ponto do tabuleiro mais longe de todos os controlos (e das bordas) — onde um dedo arrasta para olhar
+	# sem tocar em nenhum. A grelha de enquadramentos da prova web (`--grelha`) toca por aqui, como o Mestre.
+	if _livre != null and _arena.camara_livre_ativa():
+		for par in [["Subir", _livre.sobe_botao], ["Descer", _livre.desce_botao], ["Manipulo", _livre.manipulo]]:
+			var vis2 := _parte_a_vista(par[1] as Control)
+			if vis2.has_area():
+				var cb2 := vis2.get_center()
+				centros.append("%s=%d,%d" % [par[0], roundi(cb2.x * k), roundi(cb2.y * k)])
+		var ol := _ponto_livre_para_olhar()
+		if ol.is_finite():
+			centros.append("Olhar=%d,%d" % [roundi(ol.x * k), roundi(ol.y * k)])
 	var linha_abas := "mestre: abas_css " + " ".join(centros)
 	if not centros.is_empty() and linha_abas != _ultimas_abas_impressas:
 		_ultimas_abas_impressas = linha_abas
 		print(linha_abas)
+
+
+## FU-1 VOLTA 6 (FU-4): o ponto do tabuleiro (em unidades do ecrã) mais longe de todos os controlos do tabuleiro e das
+## bordas dele, numa grelha de 4 % do tabuleiro — determinístico. INF se o tabuleiro não tem área.
+func _ponto_livre_para_olhar() -> Vector2:
+	var tr := _tabuleiro.get_global_rect()
+	if not tr.has_area():
+		return Vector2.INF
+	var ctl := _controlos_do_tabuleiro()
+	if _aviso_nomes != null and _aviso_nomes.is_visible_in_tree():
+		ctl.append(["aviso", _aviso_nomes.get_global_rect()])
+	var melhor := Vector2.INF
+	var melhor_d := -1.0
+	for iy in range(1, 25):
+		for ix in range(1, 25):
+			var p := tr.position + tr.size * Vector2(ix / 25.0, iy / 25.0)
+			var d := minf(minf(p.x - tr.position.x, tr.end.x - p.x), minf(p.y - tr.position.y, tr.end.y - p.y))
+			for par in ctl:
+				var rc := par[1] as Rect2
+				var q := Vector2(clampf(p.x, rc.position.x, rc.end.x), clampf(p.y, rc.position.y, rc.end.y))
+				d = minf(d, p.distance_to(q))
+			if d > melhor_d + 0.001:
+				melhor_d = d
+				melhor = p
+	return melhor
 
 
 ## FU-1 VOLTA 3 (F5): a parte de um controlo que está à vista — dentro do ecrã e de cada lista que rola por onde ele

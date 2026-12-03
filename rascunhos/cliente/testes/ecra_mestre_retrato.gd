@@ -493,18 +493,21 @@ func _descolados_medidos(m: Dictionary, onde: String) -> void:
 		onde, m["n_nomes_colados"], dv.size(), m["n_nomes"], _desvios(m)])
 	# FU-1 VOLTA 5 (30/11/2026, FU-2): cada descolado e cada escondido identificado pela FIGURA (o id), não só pelo
 	# texto — com duas figuras do mesmo nome, o relatório tem de dizer qual descolou. Os ids não se repetem.
+	# FU-1 VOLTA 6 (02/12/2026, FU-2): e cada COLADO também (`colados_id`, o mesmo formato dos descolados): na mesma
+	# verificação (a contagem não muda), um id por colado, sem repetir entre colados, descolados e escondidos.
 	var ids := {}
 	var com_id := true
-	var lista: Array = dv + (m["escondidos_id"] as Array)
+	var cl: Array = m["colados_id"]
+	var lista: Array = cl + dv + (m["escondidos_id"] as Array)
 	for d in lista:
 		var id := str(d.get("id", ""))
 		com_id = com_id and id != "" and not ids.has(id) and str(d.get("nome", "")) != ""
 		ids[id] = true
-	_ok(com_id and (m["escondidos_id"] as Array).size() == (m["nomes_escondidos"] as Array).size(),
-		"%s: cada descolado e cada escondido com o id da sua figura — %d descolados + %d escondidos, %d ids distintos" % [
-		onde, dv.size(), (m["escondidos_id"] as Array).size(), ids.size()])
+	_ok(com_id and cl.size() == m["n_nomes_colados"] and (m["escondidos_id"] as Array).size() == (m["nomes_escondidos"] as Array).size(),
+		"%s: cada colado, cada descolado e cada escondido com o id da sua figura — %d colados + %d descolados + %d escondidos, %d ids distintos" % [
+		onde, cl.size(), dv.size(), (m["escondidos_id"] as Array).size(), ids.size()])
 	_medidas.append({"onde": "%s: desvios" % onde, "colados": m["n_nomes_colados"], "vistos": m["n_nomes"], "desvios": dv,
-		"escondidos_id": m["escondidos_id"]})
+		"escondidos_id": m["escondidos_id"], "colados_id": cl})
 
 
 func _desvios(m: Dictionary) -> String:

@@ -108,10 +108,31 @@ try {
   const snap = await p.esperarConsola(/^rede: ROOM_SNAPSHOT seq=/, 30000);
   relatorio.resultados.snapshot = snap.texto;
   conferir(/fase=combate/.test(snap.texto), `a web recebeu o ROOM_SNAPSHOT do combate («${snap.texto}»)`);
-  await new Promise((r) => setTimeout(r, 4000));
+  // FU-1 VOLTA 6 (03/12/2026, FU-7): a porta ASSENTE, em vez da espera fixa de 4 s. Na volta 5 a verificação falhou
+  // em 3 de 6 corridas no PC: o jogo esconde a porta («entrada: escondida» na consola, a classe `entrada-visivel` sai
+  // do <html>) só depois de carregar a arena, e isso levou de 2,9 a 10,4 s depois do ROOM_SNAPSHOT nas 6 corridas da
+  // volta 5 (`--gpu` ~10 s). Agora espera-se pela porta escondida (o registo e a classe) e, assente, que continue
+  // escondida PORTA_ASSENTE_MS seguidos; tecto PORTA_TECTO_MS (60 s: 6 × o maior medido). O critério não muda: a
+  // porta tem de sair da frente; o tempo que levou fica no relatório (`portaEscondidaS`).
+  const PORTA_ASSENTE_MS = 1500, PORTA_TECTO_MS = 60000;
+  const portaEscondida = () => avaliar('!document.documentElement.classList.contains("entrada-visivel")');
+  const tPorta = Date.now();
+  let portaFora = false;
+  let desdeFora = null;
+  for (;;) {
+    const fora = (await portaEscondida()) && p.consola.slice(snap.indice + 1).some((c) => /^entrada: escondida/.test(c.texto));
+    const agora = Date.now();
+    desdeFora = fora ? (desdeFora ?? agora) : null;
+    if (desdeFora !== null && agora - desdeFora >= PORTA_ASSENTE_MS) { portaFora = true; break; }
+    if (agora - tPorta >= PORTA_TECTO_MS) break;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  const portaS = Number(((Date.now() - tPorta) / 1000).toFixed(2));
+  const linhaEsc = p.consola.slice(snap.indice + 1).find((c) => /^entrada: escondida/.test(c.texto));
+  relatorio.resultados.porta = { assente: portaFora, esperouS: portaS, escondidaS: linhaEsc ? Number(((linhaEsc.t - snap.t) / 1000).toFixed(2)) : null,
+    assenteMs: PORTA_ASSENTE_MS, tectoMs: PORTA_TECTO_MS };
   writeFileSync(path.join(saida, 'web-02-arena-na-mesa.png'), await p.captura());
-  const portaFora = await avaliar('!document.documentElement.classList.contains("entrada-visivel")');
-  conferir(portaFora, 'na arena, a porta HTML saiu da frente (o toque é do jogo)');
+  conferir(portaFora && (await portaEscondida()), `na arena, a porta HTML saiu da frente (o toque é do jogo) — escondida ${relatorio.resultados.porta.escondidaS ?? '?'} s depois do ROOM_SNAPSHOT, assente ${PORTA_ASSENTE_MS} ms (esperou ${portaS} s; tecto ${PORTA_TECTO_MS / 1000} s)`);
   // A medição V1.0 é a de sempre: o ecrã do navegador sem a emulação do celular.
   await p.enviar('Emulation.clearDeviceMetricsOverride');
   await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: false });
@@ -204,6 +225,11 @@ try {
         escondidosIds: ((d) => (d == null ? null : d === 'nenhum' ? []
           : [...d.matchAll(/«([^»]*)»\[([^\]]+)\]/g)].map((x) => ({ nome: x[1], id: x[2] }))))(
           (/ escondidos=(nenhum|(?:«[^»]*»\[[^\]]+\])+)/.exec(texto) || [])[1]),
+        // FU-1 VOLTA 6 (03/12/2026, FU-2): cada COLADO também com o id da figura e o desvio, no formato dos descolados
+        // («nome»[id](dx,dy)): quem está à vista diz-se por medida directa. Sem o campo, null (fail-closed).
+        coladosIds: ((d) => (d == null ? null : d === 'nenhum' ? []
+          : [...d.matchAll(/«([^»]*)»\[([^\]]+)\]\((-?[\d.]+),(-?[\d.]+)\)/g)].map((x) => ({ nome: x[1], id: x[2], dx: Number(x[3]), dy: Number(x[4]) }))))(
+          (/ colados_id=(nenhum|(?:«[^»]*»\[[^\]]+\]\(-?[\d.]+,-?[\d.]+\))+)/.exec(texto) || [])[1]),
       };
     };
     const tocarEm = async (x, y) => {
@@ -234,6 +260,12 @@ try {
       paisagem: { onde: 'câmara livre (abas escondidas)', vistosMin: 2, coladosMin: 2, soParaBaixo: false },
       retrato: { onde: 'câmara livre (abas escondidas)', vistosMin: 2, coladosMin: 1, soParaBaixo: true },
     };
+    // FU-1 VOLTA 6 (03/12/2026, FU-4 → FU-1): a grelha de enquadramentos desta volta (132 medidas no PC) achou em
+    // retrato o que a volta 5 dava por inexistente: a partir da 08d, um arrasto de dedo na diagonal, 20 px para a
+    // direita e 20 para cima, dá 2 de 3 nomes à vista e OS DOIS COLADOS (o 3.º com a figura fora da câmara, com o
+    // indicador). É um arrasto (0,0045 rad por px, sem tempo): dá o mesmo no CI. A guarda mede-o a seguir à 08d, em
+    // retrato, com o critério da paisagem: ≥ 2 à vista e todos colados (sem cedência).
+    const LIVRE_OLHAR = { onde: 'câmara livre (abas escondidas), olhar arrastado (20,-20)', arrasto: [20, -20], vistosMin: 2, coladosMin: 2, soParaBaixo: false };
     // FU-1 VOLTA 5 (FU-2): quem é cada id — da vista do Mestre-bot: o nome, a ficha, a casa, e o lugar (a jogadora cuja
     // casa inicial é a da figura). null enquanto o Mestre-bot não tem a vista.
     const figurasDaMesa = () => {
@@ -275,7 +307,7 @@ try {
         const m = ler(x.texto);
         return { s: Number(((x.t - t0) / 1000).toFixed(2)), foraCss: m.foraCss, vistos: m.vistos, colados: m.colados,
           escondidos: m.escondidos, foraNomes: m.foraNomes, assente: m.assente, estado: m.estado, cartao: m.cartao, descolados: m.descolados,
-          escondidosIds: m.escondidosIds };
+          escondidosIds: m.escondidosIds, coladosIds: m.coladosIds };
       });
       // O critério de cada estado medido no navegador: letra ≥ 13, toque ≥ 44, fora 0,0, nenhum nome sobre uma caixa,
       // nenhuma letra sem glifo, nenhum nome escondido sem o indicador; `todos`: todos os nomes à vista e colados.
@@ -290,13 +322,17 @@ try {
           `${G}, ${onde}: cada nome à vista colado à figura ou com o desvio medido (${m.colados[0]} colados + ${dsc ? dsc.length : '?'} descolados = ${m.vistos[0]} à vista)`);
         // FU-1 VOLTA 5 (FU-2): cada descolado e cada escondido identificado pela figura (o id), ids sem repetir, e (com a
         // vista do Mestre-bot) cada id é de uma figura da mesa.
+        // FU-1 VOLTA 6 (FU-2): e cada COLADO (`colados_id`): um por colado, e nenhum id repetido entre os três.
         const esIds = m.escondidosIds;
-        const ids = [...(dsc || []), ...(esIds || [])].map((x) => x.id);
+        const clIds = m.coladosIds;
+        const ids = [...(clIds || []), ...(dsc || []), ...(esIds || [])].map((x) => x.id);
         const daMesa = figurasDaMesa();
-        conferir(Array.isArray(esIds) && esIds.length === m.escondidos && ids.every((x) => typeof x === 'string' && x !== '')
+        conferir(Array.isArray(esIds) && esIds.length === m.escondidos && Array.isArray(clIds) && clIds.length === m.colados[0]
+          && ids.every((x) => typeof x === 'string' && x !== '')
           && new Set(ids).size === ids.length && (!daMesa || ids.every((x) => x in daMesa)),
-          `${G}, ${onde}: cada descolado e cada escondido com o id da sua figura (${dsc ? dsc.length : '?'} descolados + ${esIds ? esIds.length : '?'} de ${m.escondidos} escondidos: ${JSON.stringify(ids)})`);
-        const livre = LIVRE_COM_NOMES[geo] && onde === LIVRE_COM_NOMES[geo].onde ? LIVRE_COM_NOMES[geo] : null;
+          `${G}, ${onde}: cada colado, cada descolado e cada escondido com o id da sua figura (${clIds ? clIds.length : '?'} de ${m.colados[0]} colados + ${dsc ? dsc.length : '?'} descolados + ${esIds ? esIds.length : '?'} de ${m.escondidos} escondidos: ${JSON.stringify(ids)})`);
+        const livre = LIVRE_COM_NOMES[geo] && onde === LIVRE_COM_NOMES[geo].onde ? LIVRE_COM_NOMES[geo]
+          : geo === 'retrato' && onde === LIVRE_OLHAR.onde ? LIVRE_OLHAR : null;
         if (livre) {
           // FU-1 VOLTA 5 (FU-1): a câmara livre COM nomes à vista (a da foto 08d). Sem isto, os dois estados de câmara
           // livre davam 0 nomes à vista e o «colados = à vista» era 0 = 0: uma regressão no arranjo passava.
@@ -384,6 +420,25 @@ try {
         }
         return rolou;
       };
+      // FU-1 VOLTA 6: um arrasto de dedo na câmara livre, a partir do ponto «Olhar» que o ecrã imprime (o do tabuleiro
+      // mais longe dos controlos), em 10 passos — como o Mestre a olhar à volta.
+      f.arrastarOlhar = async ([dx, dy], reMedida, onde, todos, foto) => {
+        const lc = ultimosCentros();
+        const c = / Olhar=(\d+),(\d+)/.exec(lc || '');
+        if (!c) throw new Error(`${G}: a consola não deu o ponto «Olhar»: ${lc}`);
+        const x = Number(c[1]), y = Number(c[2]);
+        const d = p.consola.length;
+        await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        for (let k = 1; k <= 10; k++) {
+          await new Promise((r) => setTimeout(r, 40));
+          await p.enviar('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: x + (dx * k) / 10, y: y + (dy * k) / 10 }] });
+        }
+        await new Promise((r) => setTimeout(r, 40));
+        await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        const m = await f.medirDepois(d, reMedida, onde, todos, foto);
+        f.estados[f.estados.length - 1].olhar = m.olhar = { de: [x, y], arrasto: [dx, dy] };
+        return m;
+      };
       f.tocarNome = async (nome, reMedida, onde, todos, foto) => {
         f.linhaCentros = ultimosCentros() || f.linhaCentros || (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
         const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(f.linhaCentros);
@@ -430,6 +485,121 @@ try {
       };
       return f;
     };
+    // FU-1 VOLTA 6 (03/12/2026, FU-4): a GRELHA DE ENQUADRAMENTOS da câmara livre (`--grelha`; só exploração: não entra
+    // no critério, fica no relatório `grelha` e o passo do CI da grelha conta-a). A volta 5 tentou 23 enquadramentos só
+    // a partir da 08d de retrato (arrastos de 10–60 px nos 4 sentidos e subidas por tempo). Aqui, nas DUAS geometrias e
+    // a partir das DUAS entradas (abas visíveis e abas escondidas), as mesmas VARIACOES: a câmara de entrada; arrastos
+    // de 5, 15 e 30 px CSS nos 4 sentidos; a diagonal fina (5, 10 e 20 px nas 4 diagonais); o «zoom» — a câmara livre
+    // não tem zoom (a pinça é engolida de propósito, `camara_livre.gd`: «aproxima-se andando»): mede-se a pinça a
+    // afastar e a aproximar (prova que não muda nada) e o andar com o manípulo, 400 ms para a frente e para trás; e
+    // arrasto + subida/descida combinados (±10 px na vertical e o «+» ou o «−» seguro 300 ms). Cada variação parte da
+    // câmara de entrada («Voltar» e «Entrar» outra vez: a entrada é sempre a mesma, `camara_livre.gd` `entrar`) e
+    // mede-se com o ecrã assente. O manípulo e o «+/−» andam por tempo: no CI (poucos quadros por segundo) não dão o
+    // mesmo que no PC — ficam medidos, não se comparam.
+    const VARIACOES = (() => {
+      const v = [{ nome: 'entrada (sem gesto)' }];
+      for (const d of [5, 15, 30]) for (const [sx, sy, s] of [[0, -1, 'para cima'], [0, 1, 'para baixo'], [-1, 0, 'para a esquerda'], [1, 0, 'para a direita']]) v.push({ nome: `arrasto ${s} ${d} px`, arrasto: [sx * d, sy * d] });
+      for (const d of [5, 10, 20]) for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) v.push({ nome: `diagonal (${sx * d},${sy * d}) px`, arrasto: [sx * d, sy * d] });
+      v.push({ nome: 'pinça a afastar 60→110 px', pinca: [60, 110] }, { nome: 'pinça a aproximar 110→60 px', pinca: [110, 60] });
+      v.push({ nome: 'manípulo para a frente 400 ms', manipulo: [0, -1], ms: 400 }, { nome: 'manípulo para trás 400 ms', manipulo: [0, 1], ms: 400 });
+      for (const [dy, b] of [[-10, 'Subir'], [10, 'Subir'], [-10, 'Descer'], [10, 'Descer']]) v.push({ nome: `arrasto (0,${dy}) px + «${b === 'Subir' ? '+' : '−'}» 300 ms`, arrasto: [0, dy], botao: b, ms: 300 });
+      return v;
+    })();
+    const grelhaLivre = async (f) => {
+      const { G, reGeo, assente } = f;
+      const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+      const centro = (linha, nome) => { const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(linha || ''); return c ? [Number(c[1]), Number(c[2])] : null; };
+      const toque = (tipo, pts) => p.enviar('Input.dispatchTouchEvent', { type: tipo, touchPoints: pts });
+      const out = [];
+      const correr = async (entrada, reVolta) => {
+        for (const v of VARIACOES) {
+          const r = { entrada, variacao: v.nome };
+          try {
+            const linha0 = f.ultimosCentros();
+            const ce = centro(linha0, 'Entrar');
+            if (!ce) throw new Error(`sem o centro de «Entrar»: ${linha0}`);
+            const dE = p.consola.length;
+            await tocarEm(ce[0], ce[1]);
+            await p.esperarConsola(reGeo('.* estado=camara_livre'), 20000, dE);
+            await assente(dE, reGeo('.* estado=camara_livre'));
+            const lc = (await p.esperarConsola(/^mestre: abas_css .*Olhar=/, 20000, dE)).texto;
+            const ol = centro(lc, 'Olhar');
+            r.olhar = ol;
+            const dG = p.consola.length;
+            if (v.arrasto) {
+              await toque('touchStart', [{ x: ol[0], y: ol[1] }]);
+              for (let k = 1; k <= 10; k++) { await espera(40); await toque('touchMove', [{ x: ol[0] + (v.arrasto[0] * k) / 10, y: ol[1] + (v.arrasto[1] * k) / 10 }]); }
+              await espera(40);
+              await toque('touchEnd', []);
+            }
+            if (v.botao) {
+              const cb = centro(lc, v.botao);
+              if (!cb) throw new Error(`sem o centro de «${v.botao}»: ${lc}`);
+              await espera(300);
+              await toque('touchStart', [{ x: cb[0], y: cb[1] }]);
+              await espera(v.ms);
+              await toque('touchEnd', []);
+            }
+            if (v.pinca) {
+              const pts = (dd) => [{ x: ol[0] - dd / 2, y: ol[1], id: 0 }, { x: ol[0] + dd / 2, y: ol[1], id: 1 }];
+              await toque('touchStart', pts(v.pinca[0]));
+              for (let k = 1; k <= 15; k++) { await espera(40); await toque('touchMove', pts(v.pinca[0] + ((v.pinca[1] - v.pinca[0]) * k) / 15)); }
+              await espera(40);
+              await toque('touchEnd', []);
+            }
+            if (v.manipulo) {
+              const cm = centro(lc, 'Manipulo');
+              if (!cm) throw new Error(`sem o centro do manípulo: ${lc}`);
+              await toque('touchStart', [{ x: cm[0], y: cm[1] }]);
+              for (let k = 1; k <= 5; k++) { await espera(20); await toque('touchMove', [{ x: cm[0] + v.manipulo[0] * 6 * k, y: cm[1] + v.manipulo[1] * 6 * k }]); }
+              await espera(v.ms);
+              await toque('touchEnd', []);
+            }
+            // a medida depois do gesto: espera-se uma linha nova do ecrã (até 8 s; sem ela, o gesto não mudou a medida)
+            // e o ecrã assente.
+            let mudou = false;
+            if (v.arrasto || v.botao || v.pinca || v.manipulo) {
+              try { await p.esperarConsola(reGeo(''), 8000, dG); mudou = true; } catch { mudou = false; }
+            }
+            r.mudou = mudou;
+            r.esperouMs = await assente(dE, reGeo('.* estado=camara_livre'));
+            const ls = p.consola.slice(dE).filter((x) => reGeo('.* estado=camara_livre').test(x.texto));
+            const m = ler(ls[ls.length - 1].texto);
+            Object.assign(r, { vistos: m.vistos, colados: m.colados, escondidos: m.escondidos, foraNomes: m.foraNomes, foraCss: m.foraCss,
+              assente: m.assente, aviso: m.aviso, descolados: m.descolados, coladosIds: m.coladosIds, escondidosIds: m.escondidosIds,
+              nomesSobreCaixas: m.nomesSobreCaixas, todosColados: Array.isArray(m.descolados) && m.descolados.length === 0 });
+            // de volta à câmara do jogo (a mesma entrada para a variação seguinte)
+            const cv = centro(f.ultimosCentros(), 'Voltar');
+            if (!cv) throw new Error(`sem o centro de «Voltar»: ${f.ultimosCentros()}`);
+            const dV = p.consola.length;
+            await tocarEm(cv[0], cv[1]);
+            await p.esperarConsola(reVolta, 20000, dV);
+            await assente(dV, reVolta);
+            await p.esperarConsola(/^mestre: abas_css .*Entrar=/, 20000, dV);
+          } catch (e) {
+            r.erro = e.message;
+          }
+          out.push(r);
+          console.log(`  grelha ${G}, ${entrada}, ${v.nome}: ${r.erro ? 'ERRO ' + r.erro : `à vista ${r.vistos.join('/')}, colados ${r.colados[0]}, escondidos ${r.escondidos}, fora da câmara ${r.foraNomes}, descolados ${JSON.stringify(r.descolados)}${r.mudou === false && v.nome !== VARIACOES[0].nome ? ' (o gesto não mudou a medida)' : ''}`}`);
+          if (r.erro) break;
+        }
+      };
+      // as abas visíveis (o estado em que a bateria acaba: «de volta à câmara do jogo»)
+      await correr('abas visíveis', reGeo('.* estado=abas_visiveis'));
+      // as abas escondidas, e de volta às visíveis (a fase dos cartões começa daí)
+      let c = centro(f.ultimosCentros(), 'Encolher');
+      let d = p.consola.length;
+      await tocarEm(c[0], c[1]);
+      await p.esperarConsola(reGeo('.* estado=abas_escondidas'), 20000, d);
+      await assente(d, reGeo('.* estado=abas_escondidas'));
+      await correr('abas escondidas', reGeo('.* estado=abas_escondidas'));
+      c = centro(f.ultimosCentros(), 'Encolher');
+      d = p.consola.length;
+      await tocarEm(c[0], c[1]);
+      await p.esperarConsola(reGeo('.* estado=abas_visiveis'), 20000, d);
+      await assente(d, reGeo('.* estado=abas_visiveis'));
+      return { variacoes: VARIACOES.length, medidas: out };
+    };
     const bateria = async (geo, desde, fotos) => {
       const f = ferramentas(geo, desde);
       const { G, reGeo, assente, rasto, criterio, tocarNome } = f;
@@ -462,16 +632,20 @@ try {
       await tocarNome('Encolher', reGeo('.* estado=abas_escondidas'), 'abas escondidas (câmara do jogo)', true, fotos.escondidas);
       // FU-1 VOLTA 5 (FU-1): a câmara livre com nomes à vista (LIVRE_COM_NOMES), e de volta às abas escondidas.
       await tocarNome('Entrar', reGeo('.* estado=camara_livre'), LIVRE_COM_NOMES[geo].onde, false, fotos.livreNomes);
+      // FU-1 VOLTA 6: em retrato, o olhar arrastado (20,−20) — 2 nomes à vista, todos colados (LIVRE_OLHAR).
+      if (geo === 'retrato') await f.arrastarOlhar(LIVRE_OLHAR.arrasto, reGeo('.* estado=camara_livre'), LIVRE_OLHAR.onde, false, fotos.livreOlhar);
       await tocarNome('Voltar', reGeo('.* estado=abas_escondidas'), 'de volta às abas escondidas', true, null);
       await tocarNome('Encolher', reGeo('.* estado=abas_visiveis'), 'abas visíveis outra vez', true, null);
       await tocarNome('Entrar', reGeo('.* estado=camara_livre'), 'câmara livre', false, fotos.livre);
       await tocarNome('Voltar', reGeo('.* estado=abas_visiveis'), 'de volta à câmara do jogo', false, null);
       const vistos = res.estados.map((e) => e.onde);
-      conferir(vistos.length === ABAS.length + 6, `${G}: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
+      conferir(vistos.length === ABAS.length + 6 + (geo === 'retrato' ? 1 : 0), `${G}: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
+      if (a.grelha) res.grelha = await grelhaLivre(f);
       return res;
     };
     const mRetrato = await bateria('retrato', desdeMestre, { entrar: 'web-05-ecra-do-mestre.png', mesa: 'web-06-mestre-aba-mesa.png',
-      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png', livreNomes: 'web-08b-mestre-camara-livre-com-nomes.png' });
+      escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png', livreNomes: 'web-08b-mestre-camara-livre-com-nomes.png',
+      livreOlhar: 'web-08c-mestre-camara-livre-olhar-arrastado.png' });
     relatorio.resultados.mestre = { vista: vistaM.texto, ...mRetrato };
     // ORDEM PAISAGEM: o mesmo celular deitado (640×360 px CSS, DPR 3) — o ecrã volta a arranjar-se e mede-se outra vez,
     // com a mesma bateria. Fail-closed: sem a paisagem no relatório, o passo do CI chumba.
