@@ -1,7 +1,7 @@
 #!/bin/bash
 # retoma 04/12: as 3 corridas que faltam, dentro do orçamento; se o dono abrir um jogo a meio, mata a corrida, põe-na de lado e refaz depois
-S=/c/Users/txcga/fable-mapa/_scripts-fu1v6; F=/c/Users/txcga/fable-mapa/build-ecra-mestre-fu1v6-final/web; M=/c/Users/txcga/fable-mapa/build-ecra-mestre-fu1v6-mutado-l1/web
-med() { powershell -NoProfile -ExecutionPolicy Bypass -File "C:\Users\txcga\fable-mapa\_scripts-fu1v6\orcamento.ps1" | tr -d '\r'; }
+S=${CASA:?a pasta-mãe do clone, na forma do Git Bash}/_scripts-fu1v6; F=${CASA:?a pasta-mãe do clone, na forma do Git Bash}/build-ecra-mestre-fu1v6-final/web; M=${CASA:?a pasta-mãe do clone, na forma do Git Bash}/build-ecra-mestre-fu1v6-mutado-l1/web
+med() { powershell -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$CASA")\_scripts-fu1v6\orcamento.ps1" | tr -d '\r'; }
 espera() { while :; do l=$(med); echo "$l" >> $S/orcamento.log; [[ $l == *" DENTRO "* ]] && break; sleep 60; done; }
 mata() { powershell -NoProfile -Command "Get-CimInstance Win32_Process -Filter \"Name='node.exe'\" | ? { \$_.CommandLine -like '*prova-web.mjs*_scripts-fu1v6*' } | % { taskkill /T /F /PID \$_.ProcessId }" >> $S/orcamento.log 2>&1; }
 uma() { N=$1; shift

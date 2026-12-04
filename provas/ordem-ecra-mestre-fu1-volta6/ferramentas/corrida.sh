@@ -1,7 +1,7 @@
 #!/bin/bash
 # uso: corrida.sh <nome> <export web> [--gpu] [--grelha]   — uma corrida da guarda, numa pasta própria (nada por cima)
-S=/c/Users/txcga/fable-mapa/_scripts-fu1v6; N=$1; E=$2; shift 2
-cd /c/Users/txcga/fable-mapa/repo/rascunhos/servidor
+S=${CASA:?a pasta-mãe do clone, na forma do Git Bash}/_scripts-fu1v6; N=$1; E=$2; shift 2
+cd ${CASA:?a pasta-mãe do clone, na forma do Git Bash}/repo/rascunhos/servidor
 [ -e "$S/prova-web-$N" ] && { echo "já existe $N"; exit 2; }
 echo "# $(date '+%F %T') HEAD $(git rev-parse --short HEAD) export $(sha256sum $E/index.pck | cut -c1-16) args $*" > $S/prova-web-$N.txt
 node aparelhos/prova-web.mjs --estatica=$E --saida=$S/prova-web-$N "$@" >> $S/prova-web-$N.txt 2>&1; echo "exit=$?" >> $S/prova-web-$N.txt
