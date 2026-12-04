@@ -43,3 +43,17 @@ sai vazio, por isso os dois documentos continuam como `145ed9b` os deixou.
 Código, testes, provas, export e abas ficaram sem mudança (a FU-7 espera a palavra do Mestre). Estes ficam para a
 próxima ordem: (3) amostrar durante a espera de `assente`, (4) uma linha `exit=` no fim de cada log do intermitente e
 (5) curar a espera fixa de 4 s da porta HTML.
+
+## Retoma de 04/12 (~08:55): CI do push de `2b6aeed`
+
+A sessão de 03/12 parou às 14:41 (o PC desligou-se ~14:46) com o CI de `2b6aeed` ainda a correr. Na retoma
+(`RETOMA-04-12.md`), `git ls-remote origin refs/heads/fable/integracao-50` = **`2b6aeed`** = `git rev-parse HEAD`.
+Não chegou nenhum commit novo depois deste (a FU-1 volta 6 não mexeu na ponta).
+
+`gh run list --branch fable/integracao-50 --limit 6` e `gh run view 47159221085` (headSha `2b6aeed…`), todos lançados a 2026-12-03T17:10:01Z:
+
+- Sonda de privacidade `47159221190`: **success** (1m1s).
+- Testes dos rascunhos `47159221444`: **success** (3m13s).
+- Aparelhos (F2) `47159221085`: **success** (5h43m11s).
+
+O resultado é verde 3/3. O fecho da volta está em `ESTADO-FINAL.md` (esta pasta).
