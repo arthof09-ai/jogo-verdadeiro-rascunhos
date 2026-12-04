@@ -88,3 +88,4 @@ Pasta de trabalho fora do repo: `<casa>/fable-mapa/_scripts-fu1v6/`. Export g1: 
   grelha do `254ac38`, check-runs 18/18 success por API a 04/12), `suites/`, resumo da grelha do CI. `conferir-resumos.py`:
   6 resumos, 428 linhas, 157 com descolado, 0 a meio.
 - `ESTADO-FINAL-FU1-VOLTA6.md` escrito. Commits de provas e papéis a seguir (sem código).
+- Commits `f8c64fe` (provas) e `c0979c0` (papel), empurrados (origin = `c0979c0`); pacote copiado para a casa (área 13). VOLTA FEITA.
