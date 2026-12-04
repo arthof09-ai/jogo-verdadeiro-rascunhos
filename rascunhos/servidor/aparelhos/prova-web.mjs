@@ -72,8 +72,38 @@ try {
   relatorio.resultados.prontoS = sPronto;
   conferir(sPronto <= LIMITE_PRONTO_S, `o export web disse «pronto» em ${sPronto.toFixed(1)} s (≤ ${LIMITE_PRONTO_S} s)`);
   // A arena pede a entrada e o lobby abre (o 2.º «pronto»).
-  await p.esperarConsola(/^pronto$/, 20000, pronto.indice + 1);
-  await new Promise((r) => setTimeout(r, 1500));
+  const pronto2 = await p.esperarConsola(/^pronto$/, 20000, pronto.indice + 1);
+  // FU-1 VOLTA 7 (04/12/2026): sem esperas fixas no caminho da porta. Antes, 1,5 s depois do 2.º «pronto» (e 0,8 s
+  // depois de pôr o celular) e só então se tocava; agora espera-se pela PORTA PRONTA: o lobby ligado à porta
+  // («entrada: lobby ligado»), a classe `entrada-visivel` no <html> e o botão a tocar à vista com a caixa parada
+  // PORTA_PRONTA_MS seguidos; tecto PORTA_PRONTA_TECTO_MS. O tempo fica no relatório (`portaPronta`).
+  const avaliar = async (expr) => (await p.enviar('Runtime.evaluate', { returnByValue: true, expression: expr })).result.value;
+  const PORTA_PRONTA_MS = 500, PORTA_PRONTA_TECTO_MS = 30000;
+  const portaPronta = async (desde, sel, nome) => {
+    const t0 = Date.now();
+    let caixa = null, desdeParada = null;
+    for (;;) {
+      const ligado = p.consola.slice(desde).some((c) => /^entrada: lobby ligado/.test(c.texto));
+      const c = await avaliar(`(() => { if (!document.documentElement.classList.contains("entrada-visivel")) return null; const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const b = e.getBoundingClientRect(); return b.width > 0 && b.height > 0 ? [b.x, b.y, b.width, b.height].map((v) => Math.round(v)).join(",") : null; })()`);
+      const agora = Date.now();
+      const ok = ligado && c !== null;
+      desdeParada = ok && c === caixa ? (desdeParada ?? agora) : (ok ? agora : null);
+      caixa = c;
+      if (desdeParada !== null && agora - desdeParada >= PORTA_PRONTA_MS) {
+        const r = { pronta: true, esperouS: Number(((agora - t0) / 1000).toFixed(2)), caixa: c };
+        (relatorio.resultados.portaPronta ??= {})[nome] = r;
+        return r;
+      }
+      if (agora - t0 >= PORTA_PRONTA_TECTO_MS) {
+        const r = { pronta: false, esperouS: Number(((agora - t0) / 1000).toFixed(2)), caixa: c, ligado };
+        (relatorio.resultados.portaPronta ??= {})[nome] = r;
+        conferir(false, `a porta ficou pronta para o toque (${nome}: ${sel}) em ${PORTA_PRONTA_TECTO_MS / 1000} s (ligado=${ligado}, caixa=${c})`);
+        return r;
+      }
+      await new Promise((r) => setTimeout(r, 100));
+    }
+  };
+  await portaPronta(pronto2.indice + 1, '#ent-jogadora', 'jogadora (lobby)');
   writeFileSync(path.join(saida, 'web-01-pronto-lobby.png'), await p.captura());
 
   // 3. A entrada como jogadora, como num celular (ORDEM CORRECÇÃO DA ENTRADA, 27/11): ecrã 360×640 com DPR 3 e
@@ -82,8 +112,7 @@ try {
   //    celular não existe, e por isso o CI passava com a caixa morta ao toque.
   await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true });
   await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
-  await new Promise((r) => setTimeout(r, 800));
-  const avaliar = async (expr) => (await p.enviar('Runtime.evaluate', { returnByValue: true, expression: expr })).result.value;
+  await portaPronta(pronto2.indice + 1, '#ent-jogadora', 'jogadora (celular)');
   const tocar = async (sel) => {
     const c = await avaliar(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return null; const b = e.getBoundingClientRect(); return b.width > 0 ? [b.x + b.width / 2, b.y + b.height / 2] : null; })()`);
     if (!c) throw new Error(`a porta não mostra ${sel}`);
@@ -180,7 +209,7 @@ try {
     await p.enviar('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
     await p.navegar(origem + '/');
     await p.esperarConsola(/^entrada: lobby ligado/, 90000, desdeMestre);
-    await new Promise((r) => setTimeout(r, 1500));
+    await portaPronta(desdeMestre, '#ent-mestre', 'Mestre');
     await tocar('#ent-mestre');
     await tocar('#ent-pin');
     const fPin = await focado();
