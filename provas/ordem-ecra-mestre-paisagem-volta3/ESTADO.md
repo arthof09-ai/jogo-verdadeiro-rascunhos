@@ -57,3 +57,5 @@ Não chegou nenhum commit novo depois deste (a FU-1 volta 6 não mexeu na ponta)
 - Aparelhos (F2) `47159221085`: **success** (5h43m11s).
 
 O resultado é verde 3/3. O fecho da volta está em `ESTADO-FINAL.md` (esta pasta).
+
+- 04/12 ~08:57: commit `b045dad` (esta secção) e depois `36fa828` (`ESTADO-FINAL.md`). Os dois foram empurrados, e `git ls-remote` dá `36fa828`.
