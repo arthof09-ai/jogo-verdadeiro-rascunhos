@@ -1,0 +1,5898 @@
+{
+ "origem": "prova-web-final-swiftshader-1",
+ "figuras": {
+  "fc430303c26d01e0e": {
+   "nome": "Espadachim de Bancada",
+   "fichaId": "espadachim-bancada",
+   "casa": [
+    8,
+    5
+   ],
+   "lugar": "Espadachim de Bancada"
+  },
+  "f3d45c22cbf6c016c": {
+   "nome": "Arqueira de Bancada",
+   "fichaId": "arqueira-bancada",
+   "casa": [
+    11,
+    4
+   ],
+   "lugar": "Arqueira de Bancada"
+  },
+  "fd36f5d12651ccfb0": {
+   "nome": "Arqueira de Bancada",
+   "fichaId": "arqueira-bancada",
+   "casa": [
+    5,
+    6
+   ],
+   "lugar": "Batedora de Bancada"
+  },
+  "f4633014ec4833a13": {
+   "nome": "Lobo de Bancada 1",
+   "fichaId": "lobo-bancada",
+   "casa": [
+    13,
+    4
+   ],
+   "lugar": null
+  }
+ },
+ "medidas": [
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|entrada (sem gesto)",
+   "entrada": "abas visíveis",
+   "variacao": "entrada (sem gesto)",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 13299,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para cima 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para cima 5 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10450,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para baixo 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para baixo 5 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 2880,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para a esquerda 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a esquerda 5 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 9877,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para a direita 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a direita 5 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 1854,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para cima 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para cima 15 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10398,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para baixo 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para baixo 15 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 1826,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para a esquerda 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a esquerda 15 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 9882,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para a direita 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a direita 15 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 11476,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 28.94
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para cima 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para cima 30 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10363,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para baixo 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para baixo 30 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 11495,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para a esquerda 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a esquerda 30 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10354,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 28.18
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto para a direita 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a direita 30 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10289,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (5,5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (5,5) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 9963,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (5,-5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (5,-5) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 1537,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (-5,5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-5,5) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10946,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (-5,-5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-5,-5) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 11168,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (10,10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (10,10) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 12659,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 51.45
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (10,-10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (10,-10) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10579,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 6.72
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (-10,10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-10,10) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 12000,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 51.81
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (-10,-10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-10,-10) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10626,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (20,20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (20,20) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10793,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (20,-20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (20,-20) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 11002,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (-20,20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-20,20) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 11933,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|diagonal (-20,-20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-20,-20) px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 9623,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|pinça a afastar 60→110 px",
+   "entrada": "abas visíveis",
+   "variacao": "pinça a afastar 60→110 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 10488,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 3,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|pinça a aproximar 110→60 px",
+   "entrada": "abas visíveis",
+   "variacao": "pinça a aproximar 110→60 px",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 9883,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|manípulo para a frente 400 ms",
+   "entrada": "abas visíveis",
+   "variacao": "manípulo para a frente 400 ms",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 12244,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|manípulo para trás 400 ms",
+   "entrada": "abas visíveis",
+   "variacao": "manípulo para trás 400 ms",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 4423,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto (0,-10) px + «+» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,-10) px + «+» 300 ms",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 4683,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto (0,10) px + «+» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,10) px + «+» 300 ms",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": true,
+   "esperouMs": 13309,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto (0,-10) px + «−» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,-10) px + «−» 300 ms",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 4925,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas visíveis|arrasto (0,10) px + «−» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,10) px + «−» 300 ms",
+   "olhar": [
+    317,
+    46
+   ],
+   "mudou": false,
+   "esperouMs": 5138,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|entrada (sem gesto)",
+   "entrada": "abas escondidas",
+   "variacao": "entrada (sem gesto)",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": false,
+   "esperouMs": 13951,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 51.1
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para cima 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para cima 5 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11715,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 31.78
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para baixo 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para baixo 5 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 12499,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 70.53
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para a esquerda 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a esquerda 5 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11243,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para a direita 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a direita 5 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11738,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 51.12
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 8.41,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para cima 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para cima 15 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 10171,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para baixo 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para baixo 15 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13171,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 110.03
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 27.58
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para a esquerda 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a esquerda 15 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11573,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 49.19
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para a direita 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a direita 15 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11379,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 51.03,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": -21.24
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para cima 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para cima 30 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11799,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -59.22
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para baixo 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para baixo 30 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 12085,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 172.19
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 89.61
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para a esquerda 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a esquerda 30 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11834,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto para a direita 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a direita 30 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 10671,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 22.58,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 50.5
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (5,5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (5,5) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11696,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 70.55
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 8.82,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (5,-5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (5,-5) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 10777,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 31.79
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 8.24,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (-5,5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-5,5) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11509,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (-5,-5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-5,-5) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11338,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (10,10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (10,10) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11442,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 90.2
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 30.67,
+     "dy": 7.98
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (10,-10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (10,-10) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11511,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 29.28,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (-10,10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-10,10) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 12560,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 7.55
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (-10,-10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-10,-10) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 11207,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (20,20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (20,20) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 12795,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 49.78
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 129.61
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (20,-20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (20,-20) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 10206,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": -40.17
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -18.38
+    }
+   ],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (-20,20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-20,20) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13059,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 128.22
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|diagonal (-20,-20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-20,-20) px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 12972,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -19.7
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|pinça a afastar 60→110 px",
+   "entrada": "abas escondidas",
+   "variacao": "pinça a afastar 60→110 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 6324,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 3,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|pinça a aproximar 110→60 px",
+   "entrada": "abas escondidas",
+   "variacao": "pinça a aproximar 110→60 px",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13235,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 2,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|manípulo para a frente 400 ms",
+   "entrada": "abas escondidas",
+   "variacao": "manípulo para a frente 400 ms",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13260,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 51.63
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|manípulo para trás 400 ms",
+   "entrada": "abas escondidas",
+   "variacao": "manípulo para trás 400 ms",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13589,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 50.53
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto (0,-10) px + «+» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,-10) px + «+» 300 ms",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13795,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto (0,10) px + «+» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,10) px + «+» 300 ms",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13893,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 75.78
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto (0,-10) px + «−» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,-10) px + «−» 300 ms",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 14362,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 26.56
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "retrato",
+   "chave": "retrato|abas escondidas|arrasto (0,10) px + «−» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,10) px + «−» 300 ms",
+   "olhar": [
+    216,
+    304
+   ],
+   "mudou": true,
+   "esperouMs": 13755,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": 104.64
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 22.91
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|entrada (sem gesto)",
+   "entrada": "abas visíveis",
+   "variacao": "entrada (sem gesto)",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": false,
+   "esperouMs": 8640,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para cima 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para cima 5 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6774,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para baixo 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para baixo 5 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6298,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para a esquerda 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a esquerda 5 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6834,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para a direita 5 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a direita 5 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 7067,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para cima 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para cima 15 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6818,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para baixo 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para baixo 15 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 1559,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para a esquerda 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a esquerda 15 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 1548,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para a direita 15 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a direita 15 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6496,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para cima 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para cima 30 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 1572,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para baixo 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para baixo 30 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6591,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para a esquerda 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a esquerda 30 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 7063,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto para a direita 30 px",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto para a direita 30 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6088,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (5,5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (5,5) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 1587,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (5,-5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (5,-5) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 7298,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (-5,5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-5,5) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 7051,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (-5,-5) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-5,-5) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6234,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (10,10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (10,10) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6789,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (10,-10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (10,-10) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 1586,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (-10,10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-10,10) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6496,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (-10,-10) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-10,-10) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6258,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (20,20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (20,20) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6261,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (20,-20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (20,-20) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6497,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (-20,20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-20,20) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6499,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|diagonal (-20,-20) px",
+   "entrada": "abas visíveis",
+   "variacao": "diagonal (-20,-20) px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 6815,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|pinça a afastar 60→110 px",
+   "entrada": "abas visíveis",
+   "variacao": "pinça a afastar 60→110 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 7521,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 2,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|pinça a aproximar 110→60 px",
+   "entrada": "abas visíveis",
+   "variacao": "pinça a aproximar 110→60 px",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 8934,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 2,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|manípulo para a frente 400 ms",
+   "entrada": "abas visíveis",
+   "variacao": "manípulo para a frente 400 ms",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 8330,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|manípulo para trás 400 ms",
+   "entrada": "abas visíveis",
+   "variacao": "manípulo para trás 400 ms",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 8673,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto (0,-10) px + «+» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,-10) px + «+» 300 ms",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 8367,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto (0,10) px + «+» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,10) px + «+» 300 ms",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 8098,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto (0,-10) px + «−» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,-10) px + «−» 300 ms",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": false,
+   "esperouMs": 1563,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas visíveis|arrasto (0,10) px + «−» 300 ms",
+   "entrada": "abas visíveis",
+   "variacao": "arrasto (0,10) px + «−» 300 ms",
+   "olhar": [
+    166,
+    274
+   ],
+   "mudou": true,
+   "esperouMs": 8110,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 3,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|entrada (sem gesto)",
+   "entrada": "abas escondidas",
+   "variacao": "entrada (sem gesto)",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": false,
+   "esperouMs": 9691,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -22.9
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para cima 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para cima 5 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8640,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -40.29
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para baixo 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para baixo 5 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 7598,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -5.42
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para a esquerda 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a esquerda 5 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8136,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -1.42,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -22.98
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para a direita 5 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a direita 5 px",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 8834,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 9.25,
+     "dy": -22.8
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -21.81
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para cima 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para cima 15 px",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 8427,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -33.92
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -75.1
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para baixo 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para baixo 15 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8664,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 29.34
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para a esquerda 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a esquerda 15 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8529,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -39.29,
+     "dy": 1.88
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -23.09
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para a direita 15 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a direita 15 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 7622,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 47.61,
+     "dy": -22.52
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para cima 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para cima 30 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 7848,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -87.22
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -128.44
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para baixo 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para baixo 30 px",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 8688,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 85.27
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 55.47
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para a esquerda 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a esquerda 30 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8322,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": -23.13,
+     "dy": 2.25
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -23.11
+    }
+   ],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto para a direita 30 px",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto para a direita 30 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 7068,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 1,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 23.13,
+     "dy": -44.17
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -21.91
+    }
+   ],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (5,5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (5,5) px",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 8450,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 9.62,
+     "dy": -5.32
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -4.32
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (5,-5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (5,-5) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 7862,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 9.1,
+     "dy": -40.19
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -39.21
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (-5,5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-5,5) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8334,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -1.73,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -5.51
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (-5,-5) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-5,-5) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8607,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -1.26,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -40.37
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (10,10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (10,10) px",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 8381,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 29.28,
+     "dy": 0
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (10,-10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (10,-10) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8383,
+   "vistos": [
+    1,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 2,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 28.03,
+     "dy": -57.44
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (-10,10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-10,10) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8459,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -21.16,
+     "dy": 11.7
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 10.11
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (-10,-10) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-10,-10) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8074,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -19.93,
+     "dy": -16.26
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -57.81
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (20,20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (20,20) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8127,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 47.34
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 72.13,
+     "dy": 18.4
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (20,-20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (20,-20) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 7904,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 68.7,
+     "dy": -92.1
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e",
+     "dx": 0,
+     "dy": -114.13
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (-20,20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-20,20) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8199,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -63.37,
+     "dy": 71.37
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 46.09
+    }
+   ],
+   "coladosIds": [],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|diagonal (-20,-20) px",
+   "entrada": "abas escondidas",
+   "variacao": "diagonal (-20,-20) px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 8364,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": -59.95,
+     "dy": -50.88
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -92.87
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|pinça a afastar 60→110 px",
+   "entrada": "abas escondidas",
+   "variacao": "pinça a afastar 60→110 px",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 6814,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 3,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|pinça a aproximar 110→60 px",
+   "entrada": "abas escondidas",
+   "variacao": "pinça a aproximar 110→60 px",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 10161,
+   "vistos": [
+    0,
+    3
+   ],
+   "colados": [
+    0,
+    3
+   ],
+   "escondidos": 0,
+   "foraNomes": 3,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [],
+   "escondidosIds": [],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|manípulo para a frente 400 ms",
+   "entrada": "abas escondidas",
+   "variacao": "manípulo para a frente 400 ms",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 9843,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -22.34
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|manípulo para trás 400 ms",
+   "entrada": "abas escondidas",
+   "variacao": "manípulo para trás 400 ms",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 10011,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -23.43
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto (0,-10) px + «+» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,-10) px + «+» 300 ms",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 9810,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -28.66
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -71.04
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto (0,10) px + «+» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,10) px + «+» 300 ms",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 9522,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 0
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -1.34
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto (0,-10) px + «−» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,-10) px + «−» 300 ms",
+   "olhar": [
+    202,
+    173
+   ],
+   "mudou": true,
+   "esperouMs": 10146,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    2,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": -4.38
+    },
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": -44.35
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": true
+  },
+  {
+   "geo": "paisagem",
+   "chave": "paisagem|abas escondidas|arrasto (0,10) px + «−» 300 ms",
+   "entrada": "abas escondidas",
+   "variacao": "arrasto (0,10) px + «−» 300 ms",
+   "olhar": [
+    283,
+    130
+   ],
+   "mudou": true,
+   "esperouMs": 9763,
+   "vistos": [
+    2,
+    3
+   ],
+   "colados": [
+    1,
+    3
+   ],
+   "escondidos": 1,
+   "foraNomes": 0,
+   "foraCss": 0,
+   "assente": "sim",
+   "aviso": "sim",
+   "descolados": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "f3d45c22cbf6c016c",
+     "dx": 0,
+     "dy": 19.74
+    }
+   ],
+   "coladosIds": [
+    {
+     "nome": "Arqueira de Bancada",
+     "id": "fd36f5d12651ccfb0",
+     "dx": 0,
+     "dy": 0
+    }
+   ],
+   "escondidosIds": [
+    {
+     "nome": "Espadachim de Bancada",
+     "id": "fc430303c26d01e0e"
+    }
+   ],
+   "nomesSobreCaixas": 0,
+   "todosColados": false
+  }
+ ]
+}

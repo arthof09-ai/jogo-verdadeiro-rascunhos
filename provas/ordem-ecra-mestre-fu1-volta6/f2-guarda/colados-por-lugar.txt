@@ -1,0 +1,24 @@
+final-gpu-1
+  retrato: câmara livre (abas escondidas) → Batedora de Bancada[f0061eeb19d99b9aa]
+  retrato: câmara livre (abas escondidas), olhar arrastado (20,-20) → Espadachim de Bancada[f26115c7c67bbe6e0] + Arqueira de Bancada[f1c55dd34459cb4f2]
+  paisagem: câmara livre (abas escondidas) → Arqueira de Bancada[f1c55dd34459cb4f2] + Batedora de Bancada[f0061eeb19d99b9aa]
+final-swiftshader-1
+  retrato: câmara livre (abas escondidas) → Batedora de Bancada[fd36f5d12651ccfb0]
+  retrato: câmara livre (abas escondidas), olhar arrastado (20,-20) → Espadachim de Bancada[fc430303c26d01e0e] + Arqueira de Bancada[f3d45c22cbf6c016c]
+  paisagem: câmara livre (abas escondidas) → Arqueira de Bancada[f3d45c22cbf6c016c] + Batedora de Bancada[fd36f5d12651ccfb0]
+final-gpu-2
+  retrato: câmara livre (abas escondidas) → Batedora de Bancada[f9a7139f5b40041f4]
+  retrato: câmara livre (abas escondidas), olhar arrastado (20,-20) → Espadachim de Bancada[f44484894d10521ca] + Arqueira de Bancada[f3c3b087fb069538a]
+  paisagem: câmara livre (abas escondidas) → Arqueira de Bancada[f3c3b087fb069538a] + Batedora de Bancada[f9a7139f5b40041f4]
+final-swiftshader-2
+  retrato: câmara livre (abas escondidas) → Batedora de Bancada[f152e94c2740449ab]
+  retrato: câmara livre (abas escondidas), olhar arrastado (20,-20) → Espadachim de Bancada[fe527a111fc19c9d5] + Arqueira de Bancada[f2fe7c40ec0ff01c1]
+  paisagem: câmara livre (abas escondidas) → Arqueira de Bancada[f2fe7c40ec0ff01c1] + Batedora de Bancada[f152e94c2740449ab]
+final-gpu-3
+  retrato: câmara livre (abas escondidas) → Batedora de Bancada[ffb3de8a23dba38e1]
+  retrato: câmara livre (abas escondidas), olhar arrastado (20,-20) → Espadachim de Bancada[f512a9f18d8c288c0] + Arqueira de Bancada[f28014dc6b5992d0b]
+  paisagem: câmara livre (abas escondidas) → Arqueira de Bancada[f28014dc6b5992d0b] + Batedora de Bancada[ffb3de8a23dba38e1]
+final-gpu-4
+  retrato: câmara livre (abas escondidas) → Batedora de Bancada[f8b393231366dd3b4]
+  retrato: câmara livre (abas escondidas), olhar arrastado (20,-20) → Espadachim de Bancada[fff1ef858d42db595] + Arqueira de Bancada[f70186e10bc2fa37a]
+  paisagem: câmara livre (abas escondidas) → Arqueira de Bancada[f70186e10bc2fa37a] + Batedora de Bancada[f8b393231366dd3b4]

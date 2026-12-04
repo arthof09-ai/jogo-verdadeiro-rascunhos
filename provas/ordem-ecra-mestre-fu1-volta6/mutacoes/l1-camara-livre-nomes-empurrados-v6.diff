@@ -1,0 +1,14 @@
+diff --git a/rascunhos/cliente/cenas/mestre/arena_mestre.gd b/rascunhos/cliente/cenas/mestre/arena_mestre.gd
+index 51baa43..0719aec 100644
+--- a/rascunhos/cliente/cenas/mestre/arena_mestre.gd
++++ b/rascunhos/cliente/cenas/mestre/arena_mestre.gd
+@@ -216,6 +216,9 @@ func arrumar_nomes() -> Array[Rect2]:
+ 		# FU-1: com as caixas do ecrã, arruma-se outra vez com a letra que ficou (a folga contra as caixas é de 4 px).
+ 		if nomes_dentro or not obstaculos_nomes.is_empty():
+ 			caixas = NomesSemSobrepor.arrumar(rotulos, cam, obstaculos_nomes, nomes_dentro)
++	if camara_livre_ativa():
++		for l in rotulos:
++			(l as Label3D).offset.x += 8.0
+ 	return caixas
+ 
+ 

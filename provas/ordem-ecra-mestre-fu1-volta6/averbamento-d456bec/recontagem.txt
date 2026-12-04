@@ -1,0 +1,5 @@
+# python -I ferramentas/recontar-assente.py averbamento-d456bec/prova-web-46399769292.json  (03/12/2026)
+# artefacto prova-web 15370481705 do run 46399769292 (Aparelhos (F2), head_sha d456bec68b93a36a217acbd339f34eac2c33b768, success, 2026-11-30T10:24:58Z), zip SHA-256 96d6c9b3e69ba1e641edf7379b55a5f98a7843e5d578a2a49bce67b0ac776c81, prova-web.json SHA-256 3c5087aae734b51e39ffadf5b3ced52a3bb2c52f88aace0fe7f353943253e6a5
+28 medidas que valem; lidas sem o ecrã assente: 1
+   ('retrato', 'abas escondidas (câmara do jogo)', 'nao', 45071)
+falhas do relatório: 0 []
