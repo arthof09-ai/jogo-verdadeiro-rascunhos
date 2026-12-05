@@ -131,7 +131,8 @@ antes (`:393`, `:419`, `:626`) estavam erradas. Todas ficam depois da porta (ecr
 **Sonda de privacidade — contagem final.** **347 ocorrências no total / 347 na base de 348 / 0 novas.** (A entrada da base
 que já não existe é só informada pela Sonda; não é falha.)
 - Run da Sonda na ponta `217549cb7154f0dfde42bcc948085fec662b9c72`: **47381871241 — success**.
-- Run da Sonda na ponta nova (o commit das provas e do papel): ver `ESTADO.md`, etapa «Fecho», com número e estado.
+- Run da Sonda na ponta nova, `ba5325e5bd9f0724902f2648c5e207fd9f282b8a` (o commit das provas e do papel): **47461325822 — success**. Na mesma ponta, «Testes dos rascunhos» 47461325864 success; «Aparelhos (F2)» 47461326081 com 17 de 18 check-runs success e o `web-grelha` ainda a correr às 03:18 UTC de 05/12 (o job leva ~4,5 h no SwiftShader; no `217549c` foram 4 h 32 min). 0 check-runs em falha.
+- Este parágrafo vai num segundo commit de papel, por cima do `ba5325e`; o run da Sonda desse commit fica no `ESTADO.md` da sede e no relatório final.
 
 **O que entra no commit das provas e do papel:** as 92 provas que estavam staged (`ci/`, `f2-guarda/`, `suites/`,
 `ferramentas/`, `orcamento.log`), o `ESTADO.md`, este `ESTADO-FINAL-FU1-VOLTA7.md`, o `EMENDA.md` e o `ORDEM-FECHO.md`

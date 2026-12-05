@@ -40,3 +40,8 @@ Executor: conta 2 (Opus 5.5), sessão de 04/12/2026 a partir das 09:43. Base `df
   run 47381871241 success na ponta `217549cb7154f0dfde42bcc948085fec662b9c72`).
 - Sonda corrida em local sobre a árvore do índice (`git checkout-index`) antes do commit: 347 / 347 na base de 348 / 0 novas, exit=0.
 - Commit das provas e do papel (sem código): 92 provas + `ESTADO.md` + `ESTADO-FINAL-FU1-VOLTA7.md` + `EMENDA.md` + `ORDEM-FECHO.md`.
+- Empurrado `ba5325e5bd9f0724902f2648c5e207fd9f282b8a` (96 ficheiros, só a sede). Árvore pela API: 97 ficheiros na pasta
+  (EMENDA, ESTADO, ESTADO-FINAL, ORDEM, ORDEM-FECHO, orcamento.log, ci 4, f2-guarda 61, ferramentas 10, suites 16).
+  `git status` da sede: 0 linhas. CI: Sonda 47461325822 success; Testes dos rascunhos 47461325864 success; Aparelhos (F2)
+  47461326081: 17/18 success, `web-grelha` a correr (~4,5 h); 0 em falha.
+- Segundo commit de papel (este parágrafo e o run da Sonda no § 6): o SHA e o run da Sonda dele vão no relatório final.
