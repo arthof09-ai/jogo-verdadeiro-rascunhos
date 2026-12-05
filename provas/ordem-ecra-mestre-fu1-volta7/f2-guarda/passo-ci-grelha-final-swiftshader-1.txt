@@ -1,0 +1,6 @@
+grelha retrato, abas visíveis: 33 variações; máximo à vista 1; máximo à vista com todos colados 0
+grelha retrato, abas escondidas: 33 variações; máximo à vista 2; máximo à vista com todos colados 2 (diagonal (20,-20) px)
+grelha paisagem, abas visíveis: 33 variações; máximo à vista 0; máximo à vista com todos colados 0
+grelha paisagem, abas escondidas: 33 variações; máximo à vista 2; máximo à vista com todos colados 2 (entrada (sem gesto), arrasto para cima 5 px, arrasto para baixo 5 px, arrasto para cima 15 px, arrasto para cima 30 px, manípulo para a frente 400 ms, manípulo para trás 400 ms, arrasto (0,-10) px + «+» 300 ms, arrasto (0,10) px + «+» 300 ms, arrasto (0,-10) px + «−» 300 ms)
+grelha: 132 medidas
+exit=0

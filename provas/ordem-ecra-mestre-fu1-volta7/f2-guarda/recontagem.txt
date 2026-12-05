@@ -1,0 +1,7 @@
+final-gpu-1: porta assente=True escondida=9.72 s esperou=11.28 s | falhas=0 do Mestre=0 | passo exit=0 | FALHA: -
+final-swiftshader-1: porta assente=True escondida=2.95 s esperou=16.68 s | falhas=0 do Mestre=0 | passo exit=0 | FALHA: -
+final-swiftshader-2: porta assente=True escondida=2.6 s esperou=15.23 s | falhas=0 do Mestre=0 | passo exit=0 | FALHA: -
+final-gpu-3: porta assente=True escondida=8.9 s esperou=10.4 s | falhas=0 do Mestre=0 | passo exit=0 | FALHA: -
+final-gpu-4: porta assente=True escondida=8.8 s esperou=10.29 s | falhas=0 do Mestre=0 | passo exit=0 | FALHA: -
+final-gpu-2: porta assente=True escondida=8.89 s esperou=10.37 s | falhas=0 do Mestre=0 | passo exit=0 | FALHA: -
+mutado-l1-gpu: porta assente=True escondida=9.11 s esperou=10.6 s | falhas=6 do Mestre=6 | passo exit=1 | FALHA: 6 cadeias = as falhas do relatório, uma a uma

@@ -1,0 +1,8 @@
+final-gpu-1	2026-12-04 09:48:11	OK	exit=0	porta PASSOU	assente=true escondida=9.72s esperou=11.28s	pronta: jogadora (lobby)=0.56s, jogadora (celular)=0.56s, Mestre=0.58s	passo-ci exit=0
+final-swiftshader-1	2026-12-04 09:58:46	OK	exit=0	porta PASSOU	assente=true escondida=2.95s esperou=16.68s	pronta: jogadora (lobby)=0.57s, jogadora (celular)=0.56s, Mestre=0.55s	passo-ci exit=0
+final-swiftshader-2	2026-12-04 13:29:10	OK	exit=0	porta PASSOU	assente=true escondida=2.6s esperou=15.23s	pronta: jogadora (lobby)=0.68s, jogadora (celular)=0.54s, Mestre=0.61s	passo-ci exit=0
+final-gpu-3	2026-12-04 13:40:18	OK	exit=0	porta PASSOU	assente=true escondida=8.9s esperou=10.4s	pronta: jogadora (lobby)=0.55s, jogadora (celular)=0.56s, Mestre=0.56s	passo-ci exit=0
+final-gpu-4	2026-12-04 13:43:05	OK	exit=0	porta PASSOU	assente=true escondida=8.8s esperou=10.29s	pronta: jogadora (lobby)=0.56s, jogadora (celular)=0.55s, Mestre=0.59s	passo-ci exit=0
+final-gpu-2	2026-12-04 13:45:52	OK	exit=0	porta PASSOU	assente=true escondida=8.89s esperou=10.37s	pronta: jogadora (lobby)=0.56s, jogadora (celular)=0.58s, Mestre=0.58s	passo-ci exit=0
+mutado-l1-gpu	2026-12-04 13:48:37	FALHA	exit=1	porta PASSOU	assente=true escondida=9.11s esperou=10.6s	pronta: jogadora (lobby)=0.7s, jogadora (celular)=0.56s, Mestre=0.59s	passo-ci exit=1
+ensaio-gpu-1	2026-12-04 09:45:01	OK	exit=0	porta PASSOU	assente=true escondida=10.09s esperou=11.61s	pronta: jogadora (lobby)=0.56s, jogadora (celular)=0.57s, Mestre=0.59s	passo-ci exit=0

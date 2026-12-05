@@ -18,5 +18,25 @@ Executor: conta 2 (Opus 5.5), sessão de 04/12/2026 a partir das 09:43. Base `df
 - Ensaio `ensaio-gpu-1` (não conta): PROVA WEB OK, passo do CI exit=0; porta pronta em 0,56/0,57/0,59 s; porta escondida a 10,09 s
   e assente com 11,61 s de espera.
 
-## Etapa 3 — as 7 corridas (lançadas 09:55, `_scripts-fu1v7/lote.sh`, orçamento antes de cada uma)
-(em curso)
+## Etapa 2b — CI e privacidade (10:00–10:40)
+- O `df052e7` (base) tinha a **sonda de privacidade vermelha** (run 47332014598): 9 linhas com caminhos do PC em 4
+  ferramentas da volta 6. Redigidas para `$CASA`/`$GODOT_EXE` no `3ad420d` (papel); a sonda fica verde no `3ad420d` e no `0d9f52b`.
+- O `retoma-pc` (Testes dos rascunhos) chumbou o `4a868e6`/`3ad420d`: esqueci-me de refazer as listas da retoma depois de mudar o
+  `prova-web.mjs`. Refeitas no `0d9f52b` (código: `MANIFESTO-SHA256.txt` + `retoma-i0004/depois.txt`, 1 linha cada); os Testes dos rascunhos ficam verdes.
+
+## Etapa 3 — as 7 corridas (`_scripts-fu1v7/lote.sh`, orçamento antes de cada uma)
+- final-gpu-1 (09:48, `--grelha`) e final-swiftshader-1 (09:58, `--grelha`): PROVA WEB OK, passo do CI exit=0 e grelha exit=0,
+  porta PASSOU, «falhas do Mestre: []».
+- 11:32: **PAUSA** (gta_sa + obs64 abertos: regra da casa). Nenhuma corrida ficou a meio. O lote foi morto em pausa às 11:48, quando chegou
+  ao limite da tarefa; relançado com as 5 que faltam (`lote-r.sh`), também à espera do orçamento.
+
+## Etapa 4 — as 5 corridas que faltavam e o fecho do papel (13:29–14:40)
+- final-swiftshader-2, final-gpu-3, final-gpu-4, final-gpu-2 e mutado-l1-gpu: todas a porta PASSOU; o mutado dá exit=1 com as
+  6 falhas do Mestre (as mesmas 6 cadeias). Contagem e tabela no `ESTADO-FINAL-FU1-VOLTA7.md` § 3.
+
+## Fecho (04/12/2026, a partir das 22:24, conta 1, ordem `ORDEM-FECHO.md`)
+- Conferência da volta 7: NÃO APROVADO 928, 1 FALHA — as provas e o ESTADO-FINAL estavam só no clone. Nenhuma corrida refeita.
+- ESTADO-FINAL: linhas das esperas corrigidas (422/425/448/655) e § 6 novo (errata + Sonda 347/347 na base de 348, 0 novas;
+  run 47381871241 success na ponta `217549cb7154f0dfde42bcc948085fec662b9c72`).
+- Sonda corrida em local sobre a árvore do índice (`git checkout-index`) antes do commit: 347 / 347 na base de 348 / 0 novas, exit=0.
+- Commit das provas e do papel (sem código): 92 provas + `ESTADO.md` + `ESTADO-FINAL-FU1-VOLTA7.md` + `EMENDA.md` + `ORDEM-FECHO.md`.

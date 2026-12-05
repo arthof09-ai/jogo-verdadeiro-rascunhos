@@ -1,0 +1,2 @@
+prova-web-final-gpu-1/prova-web.json: 132 medidas, 132 assentes
+prova-web-final-swiftshader-1/prova-web.json: 132 medidas, 132 assentes
