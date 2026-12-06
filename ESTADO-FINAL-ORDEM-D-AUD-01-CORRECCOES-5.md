@@ -242,3 +242,11 @@ persistente do B2, que foi decidido pelo coordenador.
 O workflow «Aparelhos (F2)» de `0a53953` (run `45820067614`) ainda estava a correr quando escrevi esta nota. Fica
 fora do critério desta ordem, que é Testes + Sonda. (Actualização: o run `45820067614` terminou `success`
 depois desta nota, 6/6 jobs, incluindo `qr` e `android`.)
+
+**Nota do CI das erratas de registo (sentença 820):** erratas J2, J3, J5, J6, J9, J10, J11 e J12 aplicadas em
+`a24a0979` (06/12/2026, pelo coordenador, por API). CI sobre esse commit: **Testes `47663660044` success** +
+**Sonda `47663660082` success** — o critério desta ordem (Testes + Sonda) está verde. **Aparelhos (F2)
+`47663660116`: 6/7 jobs success** (exportar, rede-3-bots, qr, windows, android, web-chromium); o job
+`web-grelha` ficou por concluir à data desta nota — o mesmo sintoma em todos os runs do Aparelhos de hoje
+desde as 14:41Z, incluindo runs de commits anteriores a estas erratas: paragem do workflow, alheia a este
+registo.
