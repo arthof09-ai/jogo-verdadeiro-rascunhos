@@ -107,8 +107,9 @@ confessava, e tira só a linha em branco, que ninguém tinha descrito. Em qualqu
 - **A reprodução já dá 10/11 na partida.** A ordem pede «continua a reproduzir os 11 registos limpos byte a byte».
   Enquanto o ponto aberto 2 da F97 não for decidido, a próxima corrida só pode provar «continua 10/11, com a mesma
   linha 6».
-- **A sentença e o JUIZ não estão neste PC** (§1). Se o JUIZ (§3, D-J3) fixar a leitura das 3 linhas, isso decide
-  entre a opção 1 e a 2.
+- **A sentença e o JUIZ não estão neste PC** (§1). O JUIZ (§3, D-J3) não fixa a leitura das 3 linhas nem
+  decide entre a opção 1 e a 2: a decisão entre as opções é do coordenador (F114), revista e confirmada
+  pela conferência da F108 (opção 1). (Correcção C-J1 da sentença da F108, coordenador, 06/12/2026.)
 
 ## 5. Privacidade e listas
 
@@ -121,3 +122,12 @@ confessava, e tira só a linha em branco, que ninguém tinha descrito. Em qualqu
 ## 6. Commits
 
 - Este ESTADO-FINAL, sobre `4ca3812`. Não há commit da obra nem nota do CI, porque não houve obra.
+
+## Nota do CI (C-J2 da sentença da F108 — coordenador, 06/12/2026)
+
+- **CI da ponta `5bf8ca1` (este ESTADO-FINAL): verde.** Testes dos rascunhos, run `45173473001`,
+  `success`; Sonda de privacidade, run `45173473055`, `success` — 11/11 check-runs verdes, verificados
+  por API.
+- **Os números «antes», herdados da F97:** canário 26/26; suites `rodar_testes` 321/321, `caixa_janela`
+  123/123, `caixa_jogadora` 70/70, mutação 114/123.
+- Os 2 casos de guarda não foram criados nesta corrida — ficam para a F114 (28/28 lá).
