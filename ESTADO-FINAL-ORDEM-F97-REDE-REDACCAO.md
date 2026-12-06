@@ -197,3 +197,11 @@ lista da retoma (`RETOMA-*`, `retoma-pc`) cita estes ficheiros, por isso não ho
 4. **O log da mutação da F51** (`provas/ordem-f51-mutacao/teste-nomes-relato.mutacao.log`) não foi regenerado. A
    linha do caso 1 tem o texto antigo, redigido, e a próxima corrida do guião muda-a. Não há comparação que o use.
 5. **A linha do registo**: a ordem fala da linha 7; a que muda é a 6.ª do ficheiro (§1, item 1.2).
+
+## Errata do coordenador (06/12/2026) — F127: o âmbito da privacidade para o repo inteiro (F104)
+
+Fica decidido e registado o âmbito para o repo inteiro: **0 nomes inteiros nos ficheiros cometidos fora
+dos 57 pares por desenho (fichas 2 + canário 33 + RELATO_VELHO 22)** — a contagem da F52 mediu 57 pares
+em 3 ficheiros, e o canário tem 33, não 34. O `RELATO_VELHO` fica congelado, como estava. A formulação
+do §7 deste ESTADO-FINAL («registos limpos e saídas do relato») é o âmbito da prova desta ordem; para o
+repo inteiro vale o âmbito desta errata.
