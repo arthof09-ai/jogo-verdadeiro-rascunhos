@@ -75,9 +75,10 @@ no tabuleiro → a jogadora encerra → vez do orc#1 → Agir → Mover → cliq
   passos intermédios.
 - **Logs dos clientes da corrida «depois»:** 0 `SCRIPT ERROR / Parse Error / Compile Error` (jogadora 6 linhas,
   Mestre 10 linhas).
-- **Teste de unidade, antes e depois:** `pecas_mestre` sem a correcção deu **14 FALHA**: as 4 novas e mais 10 em
-  cascata, porque o toque do Mover ia para o Colocar (`suites/pecas_mestre-ANTES-da-correccao.log`). Com a correcção
-  dá **290 de 290**.
+- **Teste de unidade, antes e depois:** `pecas_mestre` sem a correcção deu **16 FALHA — 3 das 4 novas D-AUD-01 +
+  13 outras; 274 de 290** (`suites/pecas_mestre-ANTES-da-correccao.log`). As 3 novas que falham são l. 63, 64 e
+  69; a pré-condição (l. 62) passou. As 13 outras passam todas depois da correcção (290/290); a ligação causal de
+  cada uma não foi isolada, por isso não se afirma que sejam "em cascata".
 
 ## 4. Suites (com a correcção, neste PC, Godot 4.7.2 `--headless`, Node 26)
 
