@@ -13,7 +13,7 @@ ponta da obra deu **10/10 + Sonda**.
 ## 1. A decisão, e porquê
 
 É a **opção 1 da F108: a rota 1 com o protótipo A**, lavrada pelo coordenador na ordem F114. A conferência da F108
-está a rever esta decisão.
+está a rever esta decisão. A sentença da F108 confirmou a opção 1 (965, unânime).
 
 - **Porquê** (da ordem): bate com o exemplo da ordem F108, que pede no máximo um `\n` em qualquer separador. Bate
   também com o J10 como o README o descreve («o espaço à volta da palavra do meio pode ser uma quebra de linha»).
@@ -74,6 +74,11 @@ linha da variante). Bate com a coluna A da tabela da F108:
 | linha em branco antes do apelido | 0/0/0/0 | 0/0/0/0 |
 | linha só de espaços | 0/1/0/0 @1 | 0/0/0/0 |
 
+A medida é `sus()` sobre o texto redigido, como a ferramenta faz — a rede só se chama sobre o texto já
+redigido. No caso «linha em branco antes do apelido», o 0 vem da redacção: a linha 1 (`início +
+preposição`) chega ao mínimo do corte e é redigida como corte na origem, por isso a rede já não vê
+variante nenhuma; no texto cru, com o padrão antigo, o caso daria 1 variante @1.
+
 Nenhuma outra parte da rede apanha o caso da linha em branco: o pedaço que fica no fim da primeira linha não chega ao mínimo do
 corte, e o nome sem a preposição não casa porque a preposição está lá.
 
@@ -85,7 +90,8 @@ Mudei o `provas/ordem-caixa-relato/README.md` em três sítios:
   máximo uma quebra de linha. A quebra de linha pode estar antes ou depois da palavra do meio, ou nos dois lados (o
   nome partido por 3 linhas continua a contar), **nunca uma linha em branco** (nem uma linha só de espaços)…».
 - **Um «Limite (F114, J10)»** a seguir ao «Limite (F97)», com a mesma frase e porque a linha em branco não dá
-  suspeito.
+  suspeito. A frase do «Limite» corrige-se na F128 (ordem futura ao PC, depois da F116): dizer «a variante»
+  em vez de «o nome», e a razão certa por sub-caso.
 - **Nos usos:** «corre 28 verificações». A lista do que o auto-teste cobre ganhou a linha da F114, e a lista das
   dependências das fichas (F96) também: os 2 casos novos precisam de o nome n.º 1 ter uma preposição da lista no meio.
 
@@ -137,7 +143,8 @@ nada a sincronizar.**
 
 ## 7. Pontos abertos
 
-1. **A conferência da F108 está a rever a decisão** (opção 1). Se a sentença mandar a opção 2 ou a 3, o padrão e os
+1. Fechado: a sentença da F108 confirmou a opção 1 (965, unânime); os ramos «opção 2» e «opção 3» abaixo
+   ficam sem efeito. **A conferência da F108 está a rever a decisão** (opção 1). Se a sentença mandar a opção 2 ou a 3, o padrão e os
    2 casos mudam numa ordem nova:
    - na opção 2, o caso (a) passa a afirmar 0;
    - na opção 3, o caso (b) passa a afirmar rc=3 e volta o `\s+`.
