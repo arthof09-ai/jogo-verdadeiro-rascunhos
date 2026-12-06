@@ -4,12 +4,12 @@
 
 ## Base e commits
 
-- 1.ª sessão (30/11): partiu de `61cb90b`. Fez **`145ed9b`**, que só mexe em
+- 1.ª sessão (30/11): partiu de `a0741af`. Fez **`145ed9b`**, que só mexe em
   `provas/ordem-ecra-mestre-paisagem/ESTADO-FINAL-PAISAGEM.md` e `provas/ordem-ecra-mestre-paisagem/ESTADO.md`
   (a frase da transitória, a nota da porta HTML e «27 corridas em que a verificação existe no log»).
 - 2.ª sessão (03/12): base **`254ac38`**, a ponta de então, já com a FU-1 volta 6 por cima. Fez **`2b6aeed`**,
   que só junta o `ESTADO.md` desta pasta.
-- Retoma (04/12): `b045dad` junta ao `ESTADO.md` o CI do `2b6aeed`. Este ficheiro vem no commit seguinte.
+- Retoma (04/12): três commits — `b045dad` junta ao `ESTADO.md` o CI do `2b6aeed`; `36fa828` traz este ficheiro; `8349c88` junta a última linha ao `ESTADO.md`. A ponta do ramo ficou `8349c88`.
 
 ## Conferência da série da porta HTML
 
