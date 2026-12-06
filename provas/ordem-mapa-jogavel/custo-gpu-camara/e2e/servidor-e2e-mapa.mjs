@@ -45,7 +45,7 @@ async function motorReal() {
 const motor = MOTOR_MJS ? await motorReal() : criarMotorFalso({ resultado: 'falha_critica' });
 console.log(`[servidor] motor ${MOTOR_MJS ? 'REAL ' + String(motor.MOTOR_SHA256).slice(0, 12) : 'falso'}`);
 // Ordem 44: o servidor de verdade conhece o terreno do mapa (o pacote gerado pelo cliente). Na grelha desta corrida
-// (20 × 20 de 1,5 m, a zona livre) não há casas bloqueadas: a corrida é a mesma de antes.
+// nesta cópia: 50×50 @ 1,5 m, 152 bloqueadas no servidor.
 const terreno = JSON.parse(readFileSync(new URL('../../../../rascunhos/servidor/dados/terreno-floresta.json', import.meta.url), 'utf8'));
 const sala = criarSala({
   terreno,

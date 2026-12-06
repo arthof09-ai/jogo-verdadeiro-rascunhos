@@ -23,7 +23,7 @@ Render: NVIDIA GeForce RTX 4060 · base `5ab2aea` · 1920×1080 · sem vsync · 
 
 | grelha | casa da figura | casa de água | água acima do pé (m) | FPS médio (banda) | ms mediana (banda) | chamadas | primitivas | lago µs (banda) |
 |---|---|---|---|---|---|---|---|---|
-| 20×20 @ 1,5 m (referência) | (19,0) | não | 0,567 | 584,367 (3,0) | 1,674 (0,012) | 80,0 | 1126947 | 19,567 (1,49) |
+| 20×20 @ 1,5 m (referência) | (19,0) | não | — (sem significado: não há água nessa casa) | 584,367 (3,0) | 1,674 (0,012) | 80,0 | 1126947 | 19,567 (1,49) |
 | 50×50 @ 1,5 m | (36,9) | sim | 1,918 | 562,6 (9,7) | 1,745 (0,032) | 103,0 | 1233575 | 19,183 (1,2) |
 | 75×75 @ 1 m | (54,14) | sim | 1,974 | 557,9 (5,3) | 1,755 (0,026) | 103,0 | 1258775 | 20,29 (1,63) |
 | 37×37 @ 2 m | (27,6) | sim | 1,803 | 561,633 (1,8) | 1,743 (0,012) | 103,0 | 1224756 | 19,763 (1,65) |
@@ -40,14 +40,14 @@ Render: NVIDIA GeForce RTX 4060 · base `5ab2aea` · 1920×1080 · sem vsync · 
 
 ## A2 — a câmara em Panorama (1920×1080), os 16 pontos de `_recalcular_panorama` na câmara real
 
-| grelha | pontos no frustum | `_dist_panorama` (m) | distância real câmara–centro (m) | d0 = max/2 (m) | crescimentos ×1,06 | iterações do ciclo | tecto 60 | folga mínima ao bordo (px) | igual nas 6 leituras |
+| grelha | pontos no frustum | `_dist_panorama` (m) | distância real câmara–centro (m) | d0 = max/2 (m) | crescimentos ×1,06 | iterações do ciclo | tecto 60 | folga mínima ao bordo (px) | igual nas 8 leituras |
 |---|---|---|---|---|---|---|---|---|---|
 | 20×20 @ 1,5 m (referência) | **16/16** | 26,102 | 26,102 | 15,0 | 9 | 10 | não | 51,2 | sim |
 | 50×50 @ 1,5 m | **16/16** | 61,562 | 61,562 | 37,5 | 8 | 9 | não | 38,6 | sim |
 | 75×75 @ 1 m | **16/16** | 61,562 | 61,562 | 37,5 | 8 | 9 | não | 38,6 | sim |
 | 37×37 @ 2 m | **16/16** | 60,742 | 60,742 | 37,0 | 8 | 9 | não | 38,3 | sim |
 
-«6 leituras» = antes e depois da medição do custo, nas 3 corridas. A 20×20 é a referência, fora do critério (só as 3 grelhas-mapa contam).
+«8 leituras por grelha-mapa» = 6 leituras das corridas (antes e depois da medição do custo, nas 3 corridas) + 2 da corrida de controlo, todas 16/16 e iguais. A 20×20 é a referência, fora do critério (só as 3 grelhas-mapa contam).
 
 ## A3 — `provar_terreno_servidor.gd` (original), 18 grelhas: o resíduo de cobertura
 
