@@ -603,7 +603,14 @@ Usos (na raiz do repo):
   - (F97) a do nome sem a preposição na rede, a da 5.ª forma no nome n.º 1 e as duas da F89 precisam de o nome n.º 1
     ter uma preposição da lista no meio; a da 5.ª forma no nome n.º 2 precisa do mesmo no nome n.º 2;
   - (F114) as duas do J10 travado (3 linhas e linha em branco), (F116) a da linha só de espaços e (F109) a do
-    J9-antes precisam de o nome n.º 1 ter uma preposição da lista no meio.
+    J9-antes precisam de o nome n.º 1 ter uma preposição da lista no meio;
+  - a 6.ª precisa de o nome n.º 2 ser maior do que o mínimo do corte (a mesma condição da 14.ª); a 7.ª e a 9.ª
+    precisam de o nome n.º 1 ser maior do que o nome público por mais de 2 caracteres (a 7.ª precisa ainda de
+    o público ter pelo menos 2); a 3.ª precisa de o nome n.º 1 ter pelo menos uma maiúscula — se fosse todo
+    em minúsculas, a forma em minúsculas era o próprio nome e contava como inteiro (F107);
+  - as listas de dependências medem-se com fichas fictícias construídas como as verdadeiras — 3 palavras,
+    com a preposição substituída por uma palavra fora da lista; tirar a preposição (2 palavras) é outra
+    construção e muda os resultados, como se vê no J8 (F126).
 
   Se as fichas mudarem e uma destas condições deixar de valer, o caso falha. Falhar alto é o certo, e a dependência
   fica escrita aqui e no código.
