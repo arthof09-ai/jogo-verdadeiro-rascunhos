@@ -24,6 +24,8 @@ do Mover).
   na ponta `cdc08be`). Dá **291 de 292**, e a única FALHA é «cancelar repõe» (`0 MASTER_PLACE []`). O 5.º caso já
   passa sem a correcção, como a conferência disse: o código tratava-o bem e faltava só a prova.
 - `suites/pecas_mestre.log`: com a correcção dá **292 de 292**.
+- O ficheiro de comandos da corrida ANTES (`pecas_mestre-ANTES-da-correccao.log`) não foi guardado; a contagem de
+  27 mensagens dessa corrida não se reconta a partir dos artefactos.
 
 ## Suites (`suites/`, resumo em `suites/resumo.txt`)
 
