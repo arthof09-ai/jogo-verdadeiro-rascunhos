@@ -163,3 +163,12 @@ Apagá-los dali seria reescrever a história de um repo público, e isso depende
 5. **Os 11 já não são saída crua.** Quem voltar a correr o canário e comparar byte a byte com estes registos vai
    achar diferenças nas linhas redigidas (4 por registo do canário). Para comparar, aplica-se primeiro a mesma redacção à saída
    nova (§3).
+
+## Errata do coordenador (06/12/2026) — F123 (D-J3 da conferência da F97)
+
+- A igualdade do §2 já não vale para o `-6`: os registos de `cobertura-correcoes-4` e `-5` continuam
+  iguais byte a byte (blob `17ccd06ac2e6`, 3.500 B), mas o de `cobertura-correcoes-6` foi regenerado na
+  F97 e é agora o blob `2128cc9…` (3.473 B; sha256 `03c8928b1bb2…`). A frase «continuam a ser» fica falsa
+  para o `-6`.
+- Regista-se que o §7 do ESTADO-FINAL da F97 descreveu isto ao contrário: o que aparece neste ficheiro é
+  o blob antigo (`17ccd06ac2e6`, 1 vez, no §2) — o sha256 antigo do registo não aparece nenhuma vez.
