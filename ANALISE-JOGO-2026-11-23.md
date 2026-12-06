@@ -1,7 +1,7 @@
 # ANÁLISE DO JOGO — 2026-11-23 (ORDEM-ANALISE-PLANO-2)
 
 **Cadeira:** Claude conta 1 (PC), Opus 5.5. **Linha:** `fable/integracao-50`, ponta `8e9bf81` (conferida por
-`git ls-remote` no arranque; ver o ESTADO-FINAL). **Método:** só leitura (código, documentos, histórico de 821
+`git ls-remote` no arranque; ver o ESTADO-FINAL). **Método:** só leitura (código, documentos, histórico de 822
 commits). Não corri o jogo, as suites, o servidor nem o Godot. Os números «a correr» que cito são da auditoria da
 conta 2 de hoje (`ESTADO-FINAL-ORDEM-AUDITORIA-LINHA.md`, commit `e37e16f`), e digo-o sempre que os uso.
 
@@ -27,9 +27,29 @@ Trato **P1 + P2 + P3 como «o plano original»** (P4 é a visão que eles servem
 **entrar no jogo** (a V3.1 do Plano B).
 
 **Âncora da nota:** a auditoria de 30/10/2026 deu **4,7/10** à v3 (é anterior ao plano, que é de 06/11). Os eixos
-dessa nota e o `GOAL.md` com a «Régua crítica» **[FALTA]**: não estão no PC, segundo a auditoria de hoje
-(`ESTADO-FINAL-ORDEM-AUDITORIA-LINHA.md` §2, «Ressalva sobre a régua»). A auditoria de hoje deu **4,6/10** à
-linha (mesmo ficheiro, §2).
+dessa nota e o `GOAL.md` com a «Régua crítica» **existem na VM do Muse**
+(`goals/jogo-campo-de-batalha-do-rpg-assimila-o/GOAL.md`, secção «Régua crítica» e resultado da v3); o que falta
+é estarem no repositório ou no PC — a auditoria de hoje não os tinha (`ESTADO-FINAL-ORDEM-AUDITORIA-LINHA.md`
+§2, «Ressalva sobre a régua»). A auditoria de hoje deu **4,6/10** à linha (mesmo ficheiro, §2).
+
+**Comparação por eixo — v3 (30/10) contra auditoria (23/11)** (a auditoria deixou-a à conferência; entra por
+esta errata):
+
+| Eixo | v3 | Auditoria | Δ |
+|---|---|---|---|
+| Movimentação | 5,5 | 6 | +0,5 |
+| Ataques | 4,5 | 3 | −1,5 |
+| Animações | 4,8 | 2 | −2,8 |
+| Estética | 5,4 | 5 | −0,4 |
+| HUD | 4,2 | 4 | −0,2 |
+| Continuidade (visual) | 3,8 | 5 | +1,2 |
+| Código/Sistemas | 5,0 | 7 | +2,0 |
+| **Geral** | **4,7** | **4,6** | **−0,1** |
+
+O total quase não mexe (−0,1), mas a composição trocou: Código/Sistemas (+2,0) e Continuidade (+1,2)
+subiram; Animações (−2,8) e Ataques (−1,5) desceram — a fundação melhorou e o que o jogador vê piorou.
+(As notas de Ataques e Animações da auditoria estão limitadas pela bancada, que não consegue acertar:
+D-AUD-04.)
 
 ---
 
@@ -93,13 +113,20 @@ As marcas são estas:
 - **NÃO COMEÇADO** — não há código nem documento no repositório.
 - **DESVIADO** — foi feito outra coisa no lugar.
 
+**Desenhos governantes usados nesta leitura** (citados por esta errata; a entrega original tinha 0 menções):
+**IBX-190** (HUD Dunloc), com as etiquetas **R05** (a ficha base interactiva: 26 perícias, títulos
+cumulativos, atributos, Vida/Alma, PA, equipamentos, formas alternantes, secção Mestre-only) e **R06** (a
+fórmula do dado à vista); **F-37**; o **DESENHO-CONTADOR-VD-v2** (§2: a plaquinha com nome, Vida e Alma;
+§7.3: a fórmula da rolagem; §9: as P-VD-1 a 4 respondidas); o desenho da prévia de tiro v2 (§7.1: a Q-02
+decidida «não»).
+
 ### 2.1 Plano A — A0, o que é «pronto» na v1 (P2 §A0)
 
 | Critério | Marca | Prova |
 |---|---|---|
 | Sessão real: o Mestre narra e comanda, as jogadoras jogam cada uma no seu aparelho | **NÃO COMEÇADO** | Não há export nem prova em aparelhos (JV2.1b, JV3.4b e JV4.4, abaixo); a bancada usa 2 clientes no mesmo PC (auditoria §1) |
 | Batalha completa em 20×20 com as regras oficiais e zero dados do Mestre no aparelho das jogadoras | **EM PARTE** | Corre do princípio ao fim (auditoria §1) e a projecção tem canários a 10/10 (auditoria §5). Faltam os consumíveis e as reacções (`sala.js:947`), e não é possível acertar na bancada (D-AUD-04) |
-| Visual: a Clareira de prova aprovada pelo olho do Mestre | **NÃO COMEÇADO** (aprovação) | A `arte/cenas/clareira_prova.gd` é «tudo PLACEHOLDER» (README do cliente §Clareira). Uma aprovação do Mestre **[FALTA]**: procurei «o Mestre aprov…», «Aprovo» e «olho do Mestre aprov…» em todo o repositório e não há nenhuma sobre a cena |
+| Visual: a Clareira de prova aprovada pelo olho do Mestre | **NÃO COMEÇADO** (aprovação) | A `arte/cenas/clareira_prova.gd` é «tudo PLACEHOLDER» (README do cliente §Clareira). A aprovação **da cena** **[FALTA]**: não há aprovação dele sobre a cena. Há uma aprovação visual dele: a referência **REF_23** («Boa. Perfeito»), aprovada pelo olho do Mestre para a Clareira final (README do cliente, l. 102) — é da referência, não da cena. (Correcção de método, por errata: a busca por «o Mestre aprov…» casa com `estado.gd:510` — «o Mestre aprovou “números de dano por tipo”» —, pelo que o «não há nenhuma» da entrega era falso como estava escrito.) |
 
 ### 2.2 Plano A — as 28 missões (P2 §A3)
 
@@ -108,7 +135,7 @@ As marcas são estas:
 | JV0.1 | Régua R0 (inventário do site, 44 itens + fotos) | **EM PARTE** | O site foi lido aos bocados, por «sondas temporárias» (commits `6b06182`, `bd2393a`, `0396f60`) e referências REF_n no código. A página «Régua R0» **[FALTA]**: a busca no Notion não a encontrou. O código ainda tem perguntas R0 abertas (`sala.js:820, 931, 935, 1443, 1462, 1586, 1594, 1599, 1676`) |
 | JV0.2 | Repositório e CI | **EM PARTE** | O repositório privado é provisório (`README.md`: «A decisão definitiva do repositório fica na JV0.5»). Tem CI de testes e sonda (`.github/workflows/testes.yml`, `privacidade.yml`). **Faltam** o export web de prévia e o «pronto» no Chromium (aceite da ficha), e o repositório público de builds |
 | JV0.3 | Vetores-ouro (≥500 casos, 9 grupos) | **NÃO COMEÇADO** | Nenhum `vetores-ouro` no repositório (`git ls-files`). No lugar deles o CI baixa o motor vivo e corre a integração (`testes.yml:49-55`). O `servidor/README.md:39` continua a dizer «confirmar nos vetores-ouro» |
-| JV0.4 | Protocolo v2 | **EM PARTE** | Há 32 schemas e exemplos em `rascunhos/protocolo/v2/`, validados no CI (`testes.yml:76-80`). **Falta** o `VISIBILIDADE.md` (não existe; a visibilidade vive em `servidor/nucleo/projecao.js`) |
+| JV0.4 | Protocolo v2 | **EM PARTE** | Há 33 schemas e exemplos em `rascunhos/protocolo/v2/`, validados no CI (`testes.yml:76-80`). **Falta** o `VISIBILIDADE.md` (não existe; a visibilidade vive em `servidor/nucleo/projecao.js`) |
 | JV0.5 | Bancada da fundação (5 sentenças) | **EM PARTE** | Dono: o Muse. As sentenças **[FALTA]**. Na prática: o repositório ficou provisório (README) e o papel do Mestre foi para dentro do app Godot (JV3.2, abaixo), sem a sentença (c) à vista |
 | JV0.6a | Fichas: formato e carregador | **FEITO** | `servidor/nucleo/carregar-fichas.js` (543 linhas), `testes/fichas.test.mjs`, `dados-exemplo/fichas-ficticias.json`. O ficheiro `schema-fichas.json` pedido não existe: o validador está no carregador |
 | JV0.6b | Fichas: pacote real | **[FALTA]** | Dono: o Muse, fora do repositório por regra. Não há nenhuma prova de que exista. A bancada só tem fichas-canário (D-AUD-04) |
@@ -123,9 +150,9 @@ As marcas são estas:
 | JV2.3 | HUD da régua | **EM PARTE** | Há a barra, a ⚙, a tela vermelha e os números de dano (`hud.gd`). **Falham** o «na vez» atrasado (D-AUD-03), a vida e os PA que a jogadora não vê (D-AUD-09) e o dano por tipo, porque o servidor manda um só valor (`estado/estado.gd:510`, «DIVERGÊNCIA»). A checklist R0 **[FALTA]** |
 | JV2.4 | Batalha completa contra o servidor | **EM PARTE** | Lobby → fim na bancada (auditoria §1) e morte no autojogo (`provas/ordem-autojogo/ESTADO-FINAL.md`). **Faltam** os consumíveis e as reacções (`sala.js:947, 2227`) e a batalha roteirizada contra os vetores-ouro (que não existem) |
 | JV3.1 | Lobby e entrada | **FEITO** | Nome e senha (`lobby.gd`). O Mestre escolhe o mapa, as criaturas e os NPCs (`MASTER_LOBBY_SET`, `sala.js:2516-2517, 2585`) e coloca cada uma (`MASTER_PLACE`), também por esquema (L5, README do cliente) |
-| JV3.2 | Ligação da superfície do Mestre (C-17) | **DESVIADO** | Em vez de ligar a C-17 da Cloudflare, o ecrã do Mestre foi feito **dentro do app Godot** (`cenas/mestre/`, 1453 linhas só no `mestre.gd`), pelo desenho «JV3.1 — Ecrã do Mestre no cliente», aprovado com emendas (Notion `412c2b32-4ede-817c-9c60-e3738c621ef6`). O conteúdo pedido existe: modos H10, cartões, dados físicos, voltar e exportar, pesquisa. A sentença JV0.5 (c) que o autorizava **[FALTA]**. Os testes HUD-SM-01 a 12 **[FALTA]** |
+| JV3.2 | Ligação da superfície do Mestre (C-17) | **DESVIADO** | Em vez de ligar a C-17 da Cloudflare, o ecrã do Mestre foi feito **dentro do app Godot** (`cenas/mestre/`, 1453 linhas só no `mestre.gd`), pelo desenho «JV3.1 — Ecrã do Mestre no cliente», aprovado com emendas (Notion `412c2b32-4ede-817c-9c60-e3738c621ef6`). **Quem aprovou esse desenho foi o Muse (CM-000009), não o Mestre** (README do cliente, l. 154: «O desenho foi aprovado com emendas pelo Muse»); a ratificação segue para a bancada JV0.5 (c). O conteúdo pedido existe: modos H10, cartões, dados físicos, voltar e exportar, pesquisa. A sentença JV0.5 (c) que o autorizava **[FALTA]**. Os testes HUD-SM-01 a 12 **[FALTA]** |
 | JV3.3a | Regras do ambiente | **EM PARTE** | Raio, fogo e chuva em `ambiente.js`. **Desvio:** o dano 15 está no código (`ambiente.js:35`, `DANO_RAIO = 15`), e a ficha mandava que viesse do pacote do Mestre. O deslizador da hora no servidor **[FALTA]** (o ciclo existe no cliente: `mapa/floresta/ciclo_dia.gd`) |
-| JV3.4 | Rede local e reconexão | **EM PARTE** | Funcionam a ressincronização, a pausa quando o Mestre cai e a retomada (auditoria §2, Continuidade; `estado.gd`, ROOM_RESYNC). O servidor serve estáticos (`servidor-ws.js:432-455`), mas não há export para servir nem QR. O teste de 3 bots com 25 s sem rede **[FALTA]** |
+| JV3.4 | Rede local e reconexão | **EM PARTE** | Funcionam a ressincronização, a pausa quando o Mestre cai e a retomada (auditoria §2, Continuidade; `estado.gd`, ROOM_RESYNC). O servidor serve estáticos (`rascunhos/servidor/adaptadores/node/servidor-ws.js:432-455`), mas não há export para servir nem QR. O teste de 3 bots com 25 s sem rede **[FALTA]** |
 | JV3.4b | Prova em aparelhos reais | **NÃO COMEÇADO** | Precisa de export, e não há |
 | JV3.5a | IA de batalha no servidor | **EM PARTE** | Há a «IA simples (REF_7 §6)» (`sala.js:2232`), e a razão vai só para o Mestre, nos cartões (`sala.js:1049`). A doutrina «gerar → 6 críticos → Juiz» não está |
 | JV3.5b | Exame da IA (≥10 000 batalhas por arena) | **NÃO COMEÇADO** | O autojogo correu 3 partidas, com uma IA de bancada «a mais simples possível» (`provas/ordem-autojogo/ESTADO-FINAL.md`) |
@@ -146,7 +173,7 @@ As marcas são estas:
 | V2.0a | Bloco T1 | **[FALTA]** | Dono: o Muse |
 | V2.0b | Lapidação | **[FALTA]** | Dono: o Muse |
 | V2.0c | Vagalumes no Godot | **EM PARTE** | Só existem na Clareira de prova (`arte/cenas/clareira_prova.gd`), não no mapa do jogo |
-| V2.1 | A Clareira (o marco principal) | **DESVIADO** | A Clareira ficou em placeholder (README do cliente §Clareira, «tudo PLACEHOLDER»). No lugar dela cresceu o **mapa da floresta** (139 ficheiros, 140 commits em `mapa/` + `arte/`), que passou a ser o campo de batalha (`arena.gd:11`). A página de entrega «Aprovo / Quero ajustes» **[FALTA]** |
+| V2.1 | A Clareira (o marco principal) | **DESVIADO** | A Clareira ficou em placeholder (README do cliente §Clareira, «tudo PLACEHOLDER»). No lugar dela cresceu o **mapa da floresta** (139 ficheiros, 139 commits em `mapa/` + `arte/`, por união de SHA: 121 + 20 − 2 que tocam os dois), que passou a ser o campo de batalha (`arena.gd:11`). A página de entrega «Aprovo / Quero ajustes» **[FALTA]** |
 | V3.1 | Entrada dos personagens | **NÃO COMEÇADO** | As figuras são marcadores do site (`marcador_figura.gd:1-10`). Nenhum GLB de personagem entra na arena |
 | V4.1 | Kit modular T1–T8 | **[FALTA]** | Dono: o Muse |
 | V4.1b | Integração dos kits | **NÃO COMEÇADO** | Não há `cliente/arte/materiais/` |
@@ -179,16 +206,21 @@ está **feita e sólida**. O que **falta** é quase tudo o que o jogador vê e t
 
 ### 3.1 O esforço medido pelo histórico
 
-Classifiquei os 821 commits pelo assunto (`git log --format=%s`):
+Classifiquei os 822 commits pelo assunto (`git log --format=%s`):
 
 | Tema | Commits | 06–15/11 | 16–23/11 |
 |---|---|---|---|
 | Núcleo: servidor, ecrã do Mestre, lobby (I0004, JV3.1) | 159 | 158 | **1** |
 | Mapa, ambiente, água e escala (Ordens 36–66, Clima, Neve, Grama, Lago, Nado, Escala) | 230 | 173 | 57 |
-| **Caixa da ordem de turnos** (CAIXA-*) | **128** | 2 | **126** |
+| **Caixa da ordem de turnos** («Ordem CAIXA» no assunto) | **142** | 0 | **142** |
 | **Ferramentas de prova e conferências** (F25–F156, redigir-nomes, mutação, D1) | **66** | 6 | **60** |
 | Arrumação (listas da retoma, manifesto, notas do CI) | 189 | 85 | 104 |
 | HUD, iniciativa, bancada, CI, fusões e outros | 49 | 8 | 41 |
+
+**Regra de classificação temática desta tabela (declarada por esta errata):** cada linha conta os commits
+cujo **assunto** contém a marca do tema; na linha da caixa, o assunto contém «Ordem CAIXA» — **142** no total
+(assuntos que mencionam «CAIXA» de qualquer forma: **166**), **0** antes de 16/11. Na entrega original a regra
+nunca foi declarada e a linha da caixa dizia 128 (2 + 126), que não bate em nenhuma leitura.
 
 E o que tocou **código do jogo**, fora dos testes e das ferramentas (`git log -- rascunhos/cliente/*.gd …
 rascunhos/servidor/nucleo …`):
@@ -197,11 +229,16 @@ rascunhos/servidor/nucleo …`):
 |---|---|---|
 | 06–15/11 | 432 | 177 (41 %) |
 | 16–20/11 | 104 | 40 (38 %) |
-| **21–23/11** | **285** | **15 (5 %)**, e 13 desses 15 são a caixa da ordem |
+| **21–23/11** | **286** | **15 (5 %)**, e 13 desses 15 são a caixa da ordem |
+
+O pathspec exacto da contagem «15 de 286» não ficou registado na entrega (vem elidido acima); a aproximação
+ampla da conferência (ficheiros sob `rascunhos/cliente/` ou `rascunhos/servidor/nucleo/`, 21–23/11) dá 20,
+dos quais 17 da caixa — o 15 não é reproduzível tal como está escrito.
 
 Em linhas, pela soma das linhas acrescentadas por pasta (`git log --numstat`): `provas/` recebeu **+1 044 662**
-linhas (1482 ficheiros, 679 MB); 677 desses ficheiros são da caixa. O código do jogo inteiro (cliente + servidor +
-protocolo) soma ≈ **+85 000**. A raiz tem **108** ficheiros `ESTADO-FINAL-*`.
+linhas (1482 ficheiros, 679 MB); 677 desses ficheiros são da caixa. As «+1 044 662 linhas» e os «679 MB»
+**não são verificáveis por API** (só tamanhos de blob; a conferência mediu 674,8 MiB). O código do jogo inteiro (cliente + servidor +
+protocolo) soma ≈ **+85 000**. A raiz tem **107** ficheiros `ESTADO-FINAL-*`.
 
 ### 3.2 Primeira curva (≈ 13–20/11): o mapa no lugar da Clareira
 
@@ -222,7 +259,7 @@ protocolo) soma ≈ **+85 000**. A raiz tem **108** ficheiros `ESTADO-FINAL-*`.
 - **A caixa da ordem de turnos não está no plano original** (não aparece nem na P2 nem na P3). É palavra posterior
   do Mestre (`ORDEM-CONTINUACAO-HUD.md`; a regra «cartão grande + 4 próximos», commit `878b13e`; a paleta C de
   21/11 12:12, commit `a63c2c1`). Era legítimo fazê-la.
-- O problema é a **proporção**. A caixa levou **128 commits** e **677 ficheiros de prova**. Correu em cascatas de
+- O problema é a **proporção**. A caixa levou **142 commits** e **677 ficheiros de prova**. Correu em cascatas de
   correcção de correcção:
   - `CAIXA-RELATO-CORRECOES` até à **-12**;
   - `CAIXA-RELATO-B7-CORRECOES` até à **-9**;
@@ -277,3 +314,14 @@ protocolo) soma ≈ **+85 000**. A raiz tem **108** ficheiros `ESTADO-FINAL-*`.
 9. **Depois:** tiro (JV4.1), replay (JV4.2), ficha interativa e machucado (JV4.3) e publicação (JV4.4).
 
 O como, por fases e com os critérios de aceitação, está em `PLANO-2-FECHO-DO-JOGO.md`.
+
+---
+
+**Errata (conferência da ORDEM-ANALISE-PLANO-2, 2026-11-23; aplicada pelo coordenador via API em
+2026-12-06):** a [FALTA] #11 e o §2.1 A0 foram reescritos (aprovação REF_23; o que falta é a aprovação **da
+cena**); a [FALTA] #2 foi corrigida (o `GOAL.md` existe na VM do Muse) e a comparação por eixo v3 ×
+auditoria entrou no §0; os números foram corrigidos (821→822 commits; 285→286; 140→139; 32→33 schemas;
+108→107 ESTADO-FINAL na raiz; caixa 128→**142**, com a regra de classificação declarada no §3.1 e o pathspec
+do «15 de 286» registado como não reproduzível); o caminho do `servidor-ws.js` foi corrigido (§2.2, JV3.4);
+ficou declarado quem aprovou o desenho JV3.1 — o Muse, não o Mestre (§2.2, JV3.2); os desenhos governantes
+ficam citados no §2.
