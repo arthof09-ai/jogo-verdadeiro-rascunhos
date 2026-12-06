@@ -344,6 +344,11 @@ function autoTeste(verdadeiros, publicos, escreve = console.log) {
   // 3 palavras ou mais. F97: as do nome sem a preposição (rede e 5.ª forma no nome n.º 1) e as duas da F89 precisam de
   // o nome n.º 1 ter uma preposição da lista no meio; a da 5.ª forma no nome n.º 2, do mesmo no nome n.º 2. F109: a do
   // J9-antes («X, du Y») também precisa de o nome n.º 1 ter uma preposição da lista no meio.
+  // F107: a 6.ª precisa de o nome n.º 2 ser maior do que o mínimo do corte (a mesma condição da 14.ª); a 7.ª e
+  // a 9.ª precisam de o nome n.º 1 ser maior do que o público por mais de 2 caracteres (a 7.ª, também de o
+  // público ter pelo menos 2); a 3.ª precisa de o nome n.º 1 ter pelo menos uma maiúscula. F126: as listas
+  // medem-se com fichas fictícias de 3 palavras, com a preposição substituída por uma palavra fora da lista —
+  // tirar a preposição (2 palavras) é outra construção e muda os resultados.
   // Se as fichas mudarem e isto já não valer, o caso FALHA (falha alto, não se salta).
   const antesA = jA > 0 ? psA.slice(0, jA).join(' ') : null, depoisA = jA > 0 ? psA.slice(jA + 1).join(' ') : null;
   const s1 = (t) => { const s = sus(t); return [s.inteiros, s.variantes, s.cortes, s.linhasVariantes.join(), s.linhasCortes.join()].join('|'); };
