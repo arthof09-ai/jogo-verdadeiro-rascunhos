@@ -171,3 +171,7 @@ nenhum caminho do PC novo.» A entrada que falta é a do `MANIFESTO-SHA256.txt:2
 desta ordem:** encolher a base de 348 para 347 entradas (`--gerar`), como manda o §6.3 — trabalho do seguimento da
 D-AUD-01-CORRECCOES-3. A Sonda continua verde com a entrada órfã (informa, não falha). A contagem do §2 (348/348) é a
 da ponta `35e7123` em 24/11; na ponta actual é 347/348.
+
+**Nota do CI das erratas da re-verificação (26/11):** erratas E1–E5 aplicadas em `26e47748` (06/12/2026, pelo
+coordenador, por API). CI verde sobre esse commit nos três workflows: **Testes `47662752656` success** + **Sonda
+`47662752581` success** + **Aparelhos (F2) `47662752612` success**.
