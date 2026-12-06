@@ -19,8 +19,8 @@ O sensor de inactividade não se actualizou durante as corridas (último carimbo
 
 | Item | Resultado |
 |---|---|
-| A1 custo GPU | VERIFICADO: 4 grelhas × 3 corridas registadas. **ACHADO (severidade baixa):** a 75×75 fica **fora** da banda de ruído da referência (+0,081 ms/quadro com banda 0,012; −26,5 FPS com banda 3,0; +23 chamadas de desenho). A CPU do lago fica **dentro** da banda. |
-| A2 câmara | VERIFICADO: **16/16** nas 3 grelhas-mapa, nas 6 leituras de cada uma. **Sem correcção.** |
+| A1 custo GPU | VERIFICADO: 4 grelhas × 3 corridas registadas. **ACHADO (severidade baixa):** as grelhas-mapa em Panorama a ~61 m custam mais do que a referência a 26 m (FPS −22 a −26, ms +0,07 a +0,08, +23 chamadas); entre as grelhas-mapa não há diferença fora da banda. A CPU do lago fica **dentro** da banda. |
+| A2 câmara | VERIFICADO: **16/16** nas 3 grelhas-mapa, nas 8 leituras de cada uma (6 das corridas + 2 da corrida de controlo). **Sem correcção.** |
 | A3 resíduo | VERIFICADO: 18 grelhas, **TUDO PASSOU**, código 0, 0 divergências afirmadas. Resíduo cliente ≠ referência **0 em todas** (0 nas 3 grelhas-mapa). |
 | A4 ponta-a-ponta | VERIFICADO: verde na grelha-mapa **50×50 @ 1,5 m** (motor falso e VLAB real), com a cópia adaptada. |
 | A5 suites | VERIFICADO: tudo verde na ponta (números no §5). CI: ver §5. |
@@ -71,12 +71,22 @@ os extremos de cada corrida estão em `tabelas.md` e `medicao.json`.
 | primitivas | +131 828 (+11,7 %) | 3 | não | fora da banda |
 | CPU do lago | +0,72 µs (+3,7 %) | 1,49 | sim | **dentro da banda** |
 
-**ACHADO A1-1 — severidade: BAIXA.** A grelha 75×75 @ 1 m custa mais do que a referência 20×20, fora do ruído:
-+0,081 ms por quadro (1,674 → 1,755 ms) e +23 chamadas de desenho (80 → 103).
+**50×50 − 20×20 e 37×37 − 20×20, pela mesma regra (intervalos [mín, máx] sem sobreposição = fora da banda):**
+
+| medida | 50×50 − 20×20 | 37×37 − 20×20 | leitura |
+|---|---|---|---|
+| FPS médio | **−21,767** | **−22,733** | fora da banda |
+| ms/quadro (mediana) | **+0,071** | **+0,069** | fora da banda |
+| chamadas de desenho | **+23** | **+23** | fora da banda |
+| primitivas | +106 628 | +97 809 | fora da banda |
+
+p95 / máximo: dentro da banda (p95 20×20 [1,964; 2,388] vs 75×75 [2,082; 2,322]; máximo [3,364; 4,032] vs [3,721; 4,057]). A diferença de custo é um deslocamento do quadro típico, não da cauda. FPS e ms contam um só efeito (tempo por quadro); chamadas e primitivas contam o volume de geometria.
+
+**ACHADO A1-1 — severidade: BAIXA.** As grelhas-mapa em Panorama a ~61 m custam mais do que a referência a 26 m, fora do ruído: FPS −22 a −26 (584,4 → 557,9–562,6), ms +0,07 a +0,08 por quadro (1,674 → 1,743–1,755 ms) e +23 chamadas de desenho (80 → 103). Entre as grelhas-mapa não há diferença fora da banda: 75×75 vs 50×50 sobrepõem-se em FPS, ms, chamadas e lago; só as primitivas as distinguem (+25 200), sem custo em ms.
 
 Dei severidade baixa por três razões, todas tiradas dos números e não de um limiar de FPS:
 - a diferença é de 4,8 % do tempo de quadro, numa máquina que mede ~560 FPS;
-- as três grelhas-mapa têm **as mesmas 103 chamadas** e ficam a ≤ 0,012 ms umas das outras (em médias), por isso o
+- as três grelhas-mapa têm **as mesmas 103 chamadas** e são indistinguíveis dentro do ruído corrida-a-corrida (a banda de ms de uma só grelha chega a 0,032; a de FPS, a 9,7), por isso o
   custo extra acompanha o enquadramento e não o número de casas. A câmara está a ~61 m em vez de 26 m e vê mais
   mapa; da 50×50 para a 75×75 só se somam ~25 mil primitivas, as linhas a mais;
 - a CPU do lago não muda.
@@ -97,7 +107,7 @@ de mais» é do Mestre/coordenador**; esta ordem não fixa nenhum limiar.
   1,8 m acima do relevo nesse ponto.
 - Testei-os com `is_position_in_frustum` **na câmara real**, depois de `_saltar()` e de 60 quadros. A distância real
   câmara–centro é igual a `_dist_panorama`, por isso a leitura é na distância final aplicada, fora do ciclo.
-- Li antes e depois da medição do custo, nas 3 corridas: **6 leituras por grelha, todas iguais**.
+- Li antes e depois da medição do custo, nas 3 corridas: **6 leituras das corridas + 2 da corrida de controlo, 8 por grelha-mapa, todas 16/16 e iguais**.
 - As iterações deduzem-se de `_dist_panorama = d0 × 1,06ⁿ × 1,03`, com d0 = max/2 e resíduo da fórmula 0.
 
 | grelha | pontos no frustum | `_dist_panorama` (m) | distância real (m) | d0 (m) | crescimentos ×1,06 | iterações do ciclo | tecto 60 | folga mínima ao bordo |
@@ -119,6 +129,8 @@ ferramenta). Não são as 9 refeitas: essas só se refariam com correcção.
 Nas três fotos a grelha inteira e o lago estão no ecrã. **Observação para o Mestre (não é defeito do frustum):** junto
 às bordas, as copas da orla **tapam** partes da grelha. Os pontos estão dentro do frustum, mas por baixo das copas. É
 oclusão, fora dos limites da correcção desta ordem, e não se mexeu.
+
+O 16/16 prova o enquadramento dos 16 pontos no frustum, não a visibilidade das bordas: as copas da orla tapam partes da grelha junto às bordas nas 3 fotos de controlo, única evidência visual fresca. A A2 fica condicionada ao olho do Mestre sobre essas 3 fotos.
 
 ## 3. A3 — o resíduo de cobertura julgado — VERIFICADO
 
@@ -154,6 +166,8 @@ As contagens de bloqueadas e de resíduo mudaram desde a PROVAS-MAPA (por exempl
 Isto bate com a LAGO-MAIOR ter devolvido a floresta ao campo. É uma leitura; não fui confirmar o porquê casa a casa.
 Nenhum ACHADO nas grelhas-mapa.
 
+“Bloqueadas” tem duas definições neste commit. A floresta bloqueia 283 casas na sua grelha, incluindo a água funda (`campo_floresta.gd`: `grelha.bloquear(casa, "água funda")` quando `lago_fundura > FLUTUA_M`); o servidor conta 152 recusas na mesma 50×50 @ 1,5 m e não conta a água funda — as casas de água entram-se e ocupam-se (decisão (a) da ordem). As 152 recusas somam tronco 25 + rocha 50 + menir 6 + lanterna 6 + escarpa 32 + tronco tombado 21 + santuário 12, zero “água funda”. 283 − 152 = 131 ≈ as casas de água funda (288,8 m² de lago fundo ÷ 2,25 m²/casa ≈ 128). Não há contradição.
+
 ## 4. A4 — ponta-a-ponta na grelha-mapa — VERIFICADO
 
 - **O CI corre este ficheiro.** O job do CI corre `servidor/e2e/servidor-e2e.mjs` directamente (`testes.yml`
@@ -169,6 +183,8 @@ Nenhum ACHADO nas grelhas-mapa.
   - motor falso: Mestre = 0, jogadora = 0 (Mestre 17/17 verificações; a jogadora com 23 mensagens e 0 canários);
   - **VLAB real: Mestre = 0, jogadora = 0** (o servidor carregou o «motor REAL»);
   - os registos estão em `e2e/registos/`.
+
+Os códigos 0 do Mestre e da jogadora, nos dois motores, não têm recibo de stdout cometido; a evidência cometida é indirecta (“17 de 17”, “OK: 23 mensagens”, “motor REAL a91c021cda11”).
 - **A grelha, conferida.** A `sonda-grelha.mjs` entra como a jogadora e lê o `mapa` do primeiro snapshot. A cópia
   adaptada serve `{"largura":50,"altura":50,"casaM":1.5}` e o original do CI serve `{"largura":20,"altura":20,"casaM":1.5}`
   (`e2e/registos/sonda-grelha.log`).
@@ -177,7 +193,7 @@ Nenhum ACHADO nas grelhas-mapa.
 
 ## 5. A5 — suites e CI — VERIFICADO
 
-Na ponta `5ab2aea`, antes das medições (`suites/antes/resumo.txt`, 16:47–16:49), com 0 SCRIPT ERROR em todas:
+Corridas na base `5ab2aea` (ponta ao correr, 16:47–16:49), antes das medições (`suites/antes/resumo.txt`), com 0 SCRIPT ERROR em todas (critério do CI); há 2 ERROR de textura no fim de cada corrida-mapa e das 3 fotos de controlo («Texture … leaked 5460 bytes», 0 nas 3 corridas da referência), fuga no encerramento, depois da medição, sem efeito nos números; e avisos «Unicode parsing error … Unexpected NUL character» em 4 logs de suites e nos registos e2e do Mestre — ruído do Godot, sem efeito nos resultados:
 
 | suite | resultado |
 |---|---|
@@ -194,13 +210,13 @@ Na ponta `5ab2aea`, antes das medições (`suites/antes/resumo.txt`, 16:47–16:
 | `caixa_janela` | 123/123 |
 | `canario_privacidade` | 10/10 |
 
-**Não houve correcção da câmara**, por isso não há segunda passagem. Nenhum ficheiro de `rascunhos/` mudou, por isso
-as listas da retoma não mudam (conferido com `actualizar-listas.py` no commit deste ESTADO, ver a nota do CI).
-**CI — VERIFICADO, verde nos dois commits da ordem:**
+**Não houve correcção da câmara**, por isso não há segunda passagem. Nenhum ficheiro de `rascunhos/` mudou depois da base, por isso as listas da retoma não mudam.
+**CI — VERIFICADO, verde nos três commits da ordem:**
 - provas `de0d550`: Testes `45254569478` success, Sonda `45254569718` success;
-- **ESTADO `f4aa10a`: Testes `45254861564` success, Sonda `45254861796` success.**
+- **ESTADO `f4aa10a`: Testes `45254861564` success, Sonda `45254861796` success;**
+- **nota do CI `cdc08be2`: Testes `45255496101` success, Sonda `45255496116` success.**
 
-`actualizar-listas.py` no `f4aa10a`: 0 novos, 0 tirados, árvore limpa.
+A `prova-caixa` (código 0, corrida local) não tem job no CI; a sua verdura na ponta apoia-se em “nenhum ficheiro do jogo mudou”.
 
 ## 6. A7 — privacidade — VERIFICADO
 - Sonda: o `grep` dos e-mails pessoais da `privacidade.yml`, corrido no repo, dá **0** achados.
@@ -216,15 +232,14 @@ as listas da retoma não mudam (conferido com `actualizar-listas.py` no commit d
 2. **A regra da mudança de escala na grelha-mapa é PROPOSTA**: guarda o sítio no mapa, não o índice. Esta ordem
    assume-a, como as anteriores: a grelha 11 da A3 (50×50 @ 1 m pedida → 75×75 @ 1 m servida) e a escala de cada
    grelha-mapa dependem dela. **Não a certifica.** Se o Mestre a rejeitar, a A3 (grelha 11) volta a ser julgada.
-3. **O olho do Mestre** sobre as 9 fotos das CAPTURAS-MAPA, e agora também sobre as 3 fotos de controlo (§2).
-4. **O ACHADO A1-1** (o custo da 75×75 fora do ruído, severidade baixa): o juízo «é lento de mais» é dele ou do
+3. **O olho do Mestre** sobre as 9 fotos das CAPTURAS-MAPA, e agora também sobre as 3 fotos de controlo (§2). O 16/16 prova o enquadramento dos 16 pontos no frustum, não a visibilidade das bordas: as copas da orla tapam partes da grelha junto às bordas nas 3 fotos de controlo, única evidência visual fresca. A A2 fica condicionada ao olho do Mestre sobre essas 3 fotos.
+4. **O ACHADO A1-1** (o degrau referência→grelha-mapa, severidade baixa): o juízo «é lento de mais» é dele ou do
    coordenador.
 5. **As copas da orla que tapam as bordas da grelha no Panorama** (§2, observação): se ele as quiser fora do caminho, é
    outra ordem (o recorte da vista ou a orla), fora dos limites desta.
 6. **PENDENTE (b) observado — a figura na parte funda.** Nas três casas das provas a água fica hoje **1,80–1,97 m acima
    do pé**. Nas CAPTURAS (antes da LAGO-MAIOR) ficava ~0,5 m. O marcador de 1,7 m está submerso e não se vê nas fotos
-   de controlo. Não é defeito a corrigir aqui: o esqueleto é da A2 (MIS-025). As medições não dependem disto; o custo
-   do lago fica dentro do ruído.
+   de controlo. Não é defeito a corrigir aqui: o esqueleto é da A2 (MIS-025). O efeito da casa de água (figura em água a 1,80–1,97 m vs casa seca) não foi medido; efeito esperado nulo, por confirmar se alguma vez se isolar. O custo do lago fica dentro do ruído.
 7. A floresta dentro do campo (árvores e rochas como casas bloqueadas) e o esqueleto da A2: outra ordem.
 
 **Em aberto, à espera da auditoria:** a bancada de rede com o ecrã do Mestre em Godot na grelha-mapa. O
