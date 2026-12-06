@@ -70,6 +70,9 @@ fica em aberto, e a decisão é do Mestre.
 
 Todas deram exit 0, com 0 `SCRIPT ERROR / Parse Error / Compile Error`.
 
+Avisos nos logs, pré-existentes e idênticos na corrida ANTES (não introduzidos por esta correcção): MASTER_VIEW ×2,
+FLORESTA-E08, clima ×3, erro NUL de Unicode; 0 `SCRIPT ERROR / Parse Error / Compile Error`.
+
 ## 4. Commits
 
 - `062bbc4`: correcção (`mestre.gd`, `aba_agir.gd`) e as 2 verificações (`pecas_mestre.gd`).
@@ -87,7 +90,7 @@ Todas deram exit 0, com 0 `SCRIPT ERROR / Parse Error / Compile Error`.
 
 ## Nota do CI
 
-- `66d45c1` (correcção + listas + provas + ESTADO-FINAL): **Testes dos rascunhos 45262985642: success**, com os 10
+- `062bbc4` correcção + `4e897a8` listas + `66d45c1` provas e ESTADO-FINAL: **Testes dos rascunhos 45262985642: success**, com os 10
   jobs verdes (servidor, validador-glb, motor-real, protocolo, cliente, godot-cliente, foto-mestre, provas-mapa,
   ponta-a-ponta, retoma-pc), e **Sonda de privacidade 45262985720: success**. No log do CI: `pecas_mestre` 292 de 292,
   com as 2 D-AUD-01-CORRECCOES «ok», e `rodar_testes` 321 de 321. O `retoma-pc` passou à primeira, porque as listas
