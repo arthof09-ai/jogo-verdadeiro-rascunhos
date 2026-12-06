@@ -144,6 +144,13 @@ O deslocamento do arrastar, em metros:
   `caixa_janela` 123/123, `caixa_jogadora` 70/70 e mutação das células «114 de 123».
 - O commit desta nota só acrescenta este parágrafo a este ficheiro.
 
+**CI da ponta `65e5dd2` (a nota do CI): verde.**
+- Testes dos rascunhos, run `45126261897`: passaram os 10 jobs.
+- Sonda de privacidade, run `45126261899`: verde.
+- **Nota do coordenador (06/12/2026):** o CI desta ponta — o commit da própria nota do CI — ficou por
+  registar na altura; fica registado agora, com os dois runs verificados por API (11/11 check-runs
+  `success`).
+
 ## 6. Privacidade re-derivada
 Conferidor: `provas/ordem-caixa-relato/ferramentas/conferir-registo.mjs`, nos dois critérios (alargado e `--velho`).
 Na coluna dos nomes inteiros conta-se um achado cujo pedaço tem o comprimento do nome inteiro.
