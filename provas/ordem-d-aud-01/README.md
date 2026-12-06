@@ -56,5 +56,7 @@ tinha recusado na auditoria (1600×900 em x=8).
 ## Suites (`suites/`)
 
 São os logs das suites corridas sobre a correcção (o resumo está em `suites/resumo.txt`; os números estão no
-ESTADO-FINAL). `pecas_mestre` tem 4 verificações novas (D-AUD-01). Antes da correcção deram 14 FALHA: as 4 novas e
-10 em cascata, porque o toque do Mover ia para o Colocar. Depois da correcção passam **290 de 290**.
+ESTADO-FINAL). `pecas_mestre` tem 4 verificações novas (D-AUD-01). `pecas_mestre` sem a correcção deu **16 FALHA —
+3 das 4 novas D-AUD-01 + 13 outras; 274 de 290**. As 3 novas que falham são l. 63, 64 e 69; a pré-condição
+(l. 62) passou. As 13 outras passam todas depois da correcção (290/290); a ligação causal de cada uma não foi
+isolada, por isso não se afirma que sejam "em cascata".
