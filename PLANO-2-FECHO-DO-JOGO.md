@@ -20,11 +20,12 @@ Este plano **não inventa mecânicas**. Onde o plano original e as ordens fechad
 
 1. **Cada ordem nomeia a fase deste plano e a missão do plano original que fecha** (JV… ou V…), e diz **o que o
    jogador vê de novo** quando ela acaba. A causa do desvio foi as ordens terem deixado de citar as missões a
-   partir de 13/11 (análise §3.5).
+   partir de 13/11 (análise §3.5). *(Regra nova de processo, sem fonte na casa: fica como **proposta do
+   coordenador** até a bancada a adoptar.)*
 2. **Prova proporcional:** suites verdes, mais **uma** captura ou vídeo do que mudou no ecrã. As ferramentas de prova
    só mudam quando impedem a prova do jogo. Uma correcção de correcção para além da 2.ª sobe ao coordenador como
-   decisão, e não abre ordem nova sozinha. *(Proposta de regra da casa: **[DECISÃO DO MESTRE]**, porque mexe no
-   modo de trabalho que ele mandou.)*
+   decisão, e não abre ordem nova sozinha. *(Proposta de regra da casa: é matéria da **bancada**, não do
+   Mestre — P1 §2, regra 8: o decidível vai à bancada.)*
 3. **Uma fase só fecha com o seu critério de aceitação cumprido e uma entrega visível ao Mestre** (fotos, vídeo ou
    link), como manda a P1 §8 («Ao Mestre só chegam entregas»).
 
@@ -54,12 +55,14 @@ Mestre já não cria uma 2.ª cópia.
 **Trabalho, com a missão do plano original que fecha:**
 1. **Fichas fictícias jogáveis** para a bancada de rede, com CA e Vida em números que um `1d20+n` alcança, e os
    canários **só** onde a sonda os procura (D-AUD-04; JV2.4). As fichas reais continuam fora do repositório (P2 §A2).
-2. **D-AUD-01:** o «Colocar» desarma depois de cada `MASTER_PLACE`, ou o Mover da aba Agir tem prioridade
-   (`cenas/mestre/aba_mesa.gd:221-230`, `mestre.gd:690-693`). Qual das duas leituras vale é desenho do ecrã do
-   Mestre (JV3.1). A auditoria propõe o desarmar; não há palavra do Mestre sobre isso: **[DECISÃO DO MESTRE]**.
+2. **D-AUD-01:** o defeito está **corrigido** (ORDEM-D-AUD-01 FEITA: exclusão mútua — fica armado só o último
+   escolhido; `cenas/mestre/aba_mesa.gd:221-230`, `mestre.gd:690-693`; commits `9e4660b`/`1d3441b`/`5ab2aea`).
+   O que falta é só a escolha do ramo — «desarma depois de pôr», «Mover tem prioridade» ou «manter a exclusão
+   mútua»: **[DECISÃO DO MESTRE]** (estreitado).
 3. **D-AUD-03:** o rótulo «na vez» da caixa no modo dinâmico (`hud/ordem_turnos.gd:158-159`). Se o modo dinâmico
-   deve mostrar «quem agiu por último» ou «quem joga agora» é **[DECISÃO DO MESTRE]** (a auditoria, §7, deixou-o à
-   conferência). O que não pode ficar é o texto «na vez» a contradizer o banner.
+   deve mostrar «quem agiu por último» ou «quem joga agora» é decisão semântica do **coordenador via bancada**
+   (a auditoria, §7, deixou-o à conferência) — não é pergunta ao Mestre. O que não pode ficar é o texto «na
+   vez» a contradizer o banner.
 4. **D-AUD-05:** a câmara da jogadora abre centrada na figura dela e acompanha-a quando ela anda (JV2.2). O modo
    «dinâmica e retrato» da M-33 entra aqui, se o texto da M-33 o disser. Esse texto **[FALTA]** no repositório.
 5. **D-AUD-12:** as criaturas da mesma ficha ganham número («Orc 1», «Orc 2») na lista, no tabuleiro e na caixa.
@@ -72,7 +75,8 @@ Mestre já não cria uma 2.ª cópia.
 - 0 colocações duplicadas no journal da corrida.
 - Em 20 vezes seguidas, o «na vez» da caixa é igual ao banner (ou à regra decidida no ponto 3).
 - A figura da jogadora fica dentro do terço central da imagem no arranque e depois de cada movimento (captura).
-- A distribuição das faces na corrida do ponto 6 fica dentro de ±0,5 pp de 5 % por face; a sequência registada é
+- A distribuição das faces na corrida do ponto 6 fica dentro de ±0,06 pp de 5 % por face (a barra da medição
+  da auditoria: 4,94–5,05 % por face em 200 000 sementes, D-AUD-15); a sequência registada é
   igual à simulada.
 - Suites verdes e canários a 10/10.
 
@@ -87,13 +91,14 @@ perder nada.
 **Trabalho, com a missão que fecha:**
 1. **JV2.1b:** `export_presets.cfg` com Web (Thread Support desligado), Android (INTERNET, arm64-v8a + x86_64,
    tráfego em claro só na rede local) e Windows. Um job de export no CI a cada commit.
-2. **JV3.4:** o servidor serve o export web e o `ws://…/mesa` na **mesma origem** (`servidor-ws.js:432-455` já serve
+2. **JV3.4:** o servidor serve o export web e o `ws://…/mesa` na **mesma origem** (`rascunhos/servidor/adaptadores/node/servidor-ws.js:432-455` já serve
    estáticos) e mostra o **QR**. O teste do CI com 3 bots e 25 s sem rede: o hash lógico fica igual e o `seq` contínuo.
 3. **V1.0:** o link de medição de 1 minuto (FPS mediana e p5, chamadas, GPU, viewport e DPR), que devolve o JSON
    sozinho. Ao Mestre só vai «abra e espere 1 minuto».
 4. **JV3.4b:** a prova na rede da casa com 1 Android e 1 PC: 10 turnos e o Wi-Fi desligado 25 s.
 5. **JV0.5 (b):** a máquina do servidor. O Plano A pede «uma máquina que não seja o PCDANASA», e a sentença **[FALTA]**.
-   Enquanto ela não sair, a máquina da sessão é **[DECISÃO DO MESTRE]**.
+   A máquina decide-se na **bancada com medição** (P1 §7, item 2: «preferir uma máquina que não seja o
+   PCDANASA») — não é pergunta ao Mestre.
 6. **JV0.2:** o destino do repositório (o privado provisório ou o definitivo, mais o público só de builds) é a
    sentença JV0.5 (a), que **[FALTA]**. Sem ela a F2 entrega por artefacto do CI, não por Pages.
 
@@ -123,18 +128,21 @@ perder nada.
 
    **Nada disto se redesenha.** Só se fecha o D-AUD-06: a posição, para não tapar. Onde a pôr no ecrã da jogadora
    é **[DECISÃO DO MESTRE]**, se o «encostada à direita, acima da barra» do `878b13e` não chegar.
-2. **D-AUD-09 (JV2.3, JV4.3):** a vida e os PA da jogadora. Se aparecem, e onde, é **[DECISÃO DO MESTRE]** (auditoria
-   §6). A R0 do site seria a régua, mas a página da R0 **[FALTA]**.
+2. **D-AUD-09 (JV2.3, JV4.3):** a vida e os PA da jogadora. A vida e a alma já estão decididas (vão na plaquinha
+   da ficha: DESENHO-CONTADOR-VD-v2 §2); o que é **[DECISÃO DO MESTRE]** é só o **PA e a colocação exacta**
+   (auditoria §6). A R0 do site seria a régua, mas a página da R0 **[FALTA]**.
 3. **Dano por tipo (JV2.3, «palavra dele»):** o servidor manda as partes por tipo, e não um só `valor`
    (`estado/estado.gd:510`, «DIVERGÊNCIA»). A projecção mostra à jogadora só o dano dela (M-18; P2 JV2.3 ponto 5).
 4. **A fórmula do dado à vista.** Hoje a jogadora só lê «Errou. Total 14.» (`hud.gd:841-849`). Passa a ver a
    expressão da técnica, as faces que saíram, os modificadores e o total, **tal como o motor os devolve**, sem conta
    nenhuma no cliente (P2 §A1.2, «o Godot nunca calcula regra»).
    - **Privacidade:** nunca a CA nem a RD do alvo (P2 JV1.2, «o recibo público não traz bruto nem RD do alvo»).
-   - O desenho exacto (onde, por quanto tempo, se as rolagens dos outros também aparecem) é
-     **[DECISÃO DO MESTRE]**: nem o Plano A nem as ordens fechadas o dizem.
+   - Mostrar a fórmula já está decidido (DESENHO-CONTADOR-VD-v2 §7.3; R06). O desenho exacto (onde, por quanto
+     tempo, se as rolagens dos outros também aparecem) é o resíduo — **[DECISÃO DO MESTRE]**: nem o Plano A
+     nem as ordens fechadas o dizem.
 5. **O contador de Vantagem/Desvantagem** (errata v1.2 do Plano A, `DESENHO-CONTADOR-VD-v2.md`). O desenho está na VM
-   do Muse; no repositório **[FALTA]**. As perguntas P-VD-1 a 4 são **[DECISÃO DO MESTRE]**.
+   do Muse; no repositório **[FALTA]**. As perguntas P-VD-1 a 4 **já estão decididas** (questionário de 17/11,
+   Q1–Q4; DESENHO-CONTADOR-VD-v2 §9) — a F3 constrói-as, não as re-pergunta.
 6. **D-AUD-07** (o rótulo do Registo do Mestre) e **D-AUD-14** (o tabuleiro do Mestre só com metade da largura).
 
 **Critério de aceitação:**
@@ -155,15 +163,17 @@ físicos e um valor fora do intervalo é recusado.
 1. **Consumíveis (JV2.4):** hoje `consumiveis: []` (`sala.js:947`). O REF_7 §9.10 diz «ainda sem conteúdo». **Que
    consumíveis existem, e o que fazem, é [DECISÃO DO MESTRE].** O servidor e a barra ficam prontos a ligar quando o
    conteúdo chegar pelo pacote de fichas (JV0.6b).
-2. **Reacções (A-4, janela de reacção):** hoje `reacoes: []` (`sala.js:947, 2227`). A janela da A-4 e o **valor do
-   Defender** (`sala.js:1599`) são **[DECISÃO DO MESTRE]**.
+2. **Reacções (A-4, janela de reacção):** hoje `reacoes: []` (`sala.js:947, 2227`). O **valor do Defender** já
+   está decidido (C-39: a Defesa de reacção = 6+CON+Armadura+Fortitude só entra quando a reacção é declarada
+   antes); só a **janela da A-4** é **[DECISÃO DO MESTRE]**.
 3. **Dados físicos (JV1.3, M-28):** validar o intervalo de cada face contra a expressão (`sala.js:201`, TODO).
 4. **O dano do raio** passa do código (`ambiente.js:35`, `DANO_RAIO = 15`) para o pacote do Mestre, como manda a
-   JV3.3a. O valor final é **[DECISÃO DO MESTRE]** («depois eu resolvo», `ambiente.js:8`).
+   JV3.3a. O valor final é **[DECISÃO DO MESTRE]**, **adiado por ele** («depois eu resolvo», `ambiente.js:8`) —
+   não se pergunta agora.
 5. **As perguntas R0 abertas no servidor:** correr depois de andar (`sala.js:931`), apanhar a arma sem reserva
    (`:935`), levantar o monstro (`:1443`), a estabilização por ajudante (`:1462`), a defesa na AoO (`:1594`) e a
-   margem de crítico (`:1676`). Fecham-se com a R0 do site, se ela existir; senão, cada uma é
-   **[DECISÃO DO MESTRE]**.
+   margem de crítico (`:1676`). Fecham-se com a R0 do site, se ela existir — o primeiro passo é **ler o site**
+   (R0/JV0.1), não perguntar; só o que o site não fechar sobe a ele.
 6. **JV0.3, vetores-ouro:** pelo menos 500 casos em 9 grupos, para a batalha roteirizada da JV2.4 ter contra que se
    medir.
 
@@ -196,10 +206,13 @@ físicos e um valor fora do intervalo é recusado.
    só o recurso de quando não há GLB).
 4. **V1.2:** o feedback do golpe, com flash, recuo, VFX em flipbook e números de 28 a 36 px. Os «indícios de intenção»
    só aparecem depois de o servidor confirmar (P3 V1.2).
-5. **D-AUD-02:** a figura vê-se na água. A fundura e quanto a figura afunda (`mapa/floresta/lago_floresta.gd:42`,
-   `FLUTUA_M = 1.25`) são **[DECISÃO DO MESTRE]** (auditoria §6).
-6. **JV4.3 (machucado):** o machucado segue o estado do servidor. O aspecto é **[DECISÃO DO MESTRE]** (C-43, cujo
-   texto **[FALTA]** no repositório).
+5. **D-AUD-02:** a figura vê-se na água. Que as casas de água funda são casas de água já está decidido (DECISÃO
+   mapa-jogável §0: «entra-se, ocupa-se e atravessa-se»; LAGO-MAIOR: fundura > 1,25 m = sem pé). O resíduo —
+   quanto a figura afunda (`mapa/floresta/lago_floresta.gd:42`, `FLUTUA_M = 1.25`) e o custo da água — é
+   **[DECISÃO DO MESTRE]** (auditoria §6).
+6. **JV4.3 (machucado):** o machucado segue o estado do servidor. A direcção dele já existe (02/11: ~3 versões
+   cada vez mais machucadas ao cruzar limiares de vida, cada vez mais forte, por arte e nunca por número/barra);
+   o resíduo é o aspecto concreto — **[DECISÃO DO MESTRE]** (C-43, cujo texto **[FALTA]** no repositório).
 
 **Critério de aceitação:**
 - Teste de estátua: pelo menos 2 % dos píxeis de cada figura parada mudam em 1,2 s (P3 §B3).
@@ -223,7 +236,8 @@ físicos e um valor fora do intervalo é recusado.
 **Trabalho:**
 1. **Fechar o desvio da V2.1.** Entrega-se o **mapa da floresta** (o campo de batalha de hoje) como a cena de prova.
    Se o Mestre aceita o mapa no lugar da clareira pequena do plano é **[DECISÃO DO MESTRE]**: é ele quem disse que a
-   sessão só acontece com a Clareira aprovada (P1 §6).
+   sessão só acontece com a Clareira aprovada (P1 §6). A pergunta vai com as 9 fotos CAPTURAS-MAPA (20/11) e a
+   razão da bancada para a Q99.
 2. **D-AUD-13:** o contraste do tabuleiro de noite. A velocidade do ciclo de dia e noite e a tabela do clima são
    **[DECISÃO DO MESTRE]** (auditoria §6).
 3. As métricas do B3 (sombra L\*, silhueta, chamadas p95 ≤ 150) nas 4 horas, e o FPS no telemóvel dele pelo link da
@@ -260,14 +274,14 @@ Relatório de 5 blocos com o journal (a cadeia de hashes íntegra) e as falhas v
 
 | Missão do plano original | O que entrega | Aceite | Decisões |
 |---|---|---|---|
-| JV4.1 Tiro (C-42) | Arco 18 m (até 30 m), arremessável 6 m, cobertura em escada, linha de visão (fecha o B9) | Os vetores de tiro passam; o B9 fecha por teste (P2 JV4.1) | Q-01/Q-02 da prévia de tiro: **[DECISÃO DO MESTRE]** (errata v1.2) |
+| JV4.1 Tiro (C-42) | Arco 18 m (até 30 m), arremessável 6 m, cobertura em escada, linha de visão (fecha o B9) | Os vetores de tiro passam; o B9 fecha por teste (P2 JV4.1) | A Q-02 já está decidida («não», §7.1 do desenho da prévia); só a Q-01: **[DECISÃO DO MESTRE]** (errata v1.2) |
 | JV4.2 Replay | O replay colectivo; salvar e carregar entre sessões; os checkpoints do «voltar» em disco (`sala.js:1229`) | Replay com o mesmo hash (P2 JV4.2) | — |
-| JV4.3 Ficha interactiva | A jogadora vê e usa a ficha dela | Só os canários dela (P2 JV4.3) | O conteúdo da ficha (C-20): **[DECISÃO DO MESTRE]** |
+| JV4.3 Ficha interactiva | A jogadora vê e usa a ficha dela | Só os canários dela (P2 JV4.3) | O conteúdo da ficha (C-20): **já decidido em substância** (R05/IBX-190) |
 | JV4.4 Publicação | Web não listada, APK e pacote Windows | Sonda zero no Pages e no raw (P2 JV4.4) | O repositório de builds: sentença JV0.5 (a), **[FALTA]** |
-| JV3.5a/b IA com doutrina | A IA «gerar → 6 críticos → Juiz», com a razão só para o Mestre; o exame com ≥ 10 000 batalhas por arena | O alvo do exame cumprido (P2 JV3.5b) | O alvo do «0,50 %» e o âmbito: **[DECISÃO DO MESTRE]** |
-| JV1.5 Hospedagem | A medição workerd e Cloudflare (só se se quiser jogar fora de casa) | p99 ≤ 5 ms, nenhuma invocação > 10 ms (P2 JV1.5) | Jogar pela internet: **[DECISÃO DO MESTRE]** |
+| JV3.5a/b IA com doutrina | A IA «gerar → 6 críticos → Juiz», com a razão só para o Mestre; o exame com ≥ 10 000 batalhas por arena | O alvo do exame cumprido (P2 JV3.5b) | O alvo do «0,50 %» e o âmbito: **o Muse define as métricas e a bancada aprova** (JV3.5b) — não é do Mestre |
+| JV1.5 Hospedagem | A medição workerd e Cloudflare (só se se quiser jogar fora de casa) | p99 ≤ 5 ms, nenhuma invocação > 10 ms (P2 JV1.5) | Jogar pela internet: **não é pergunta — é medição** com critério escrito antes (p99 ≤ 5 ms; nenhuma invocação > 10 ms) |
 | V4.1/V4.1b, V4.2, V4.4 | Os kits T1–T8, a vida ambiente D-01 a D-13, os perfis confirmados nos 3 aparelhos | Os aceites da P3 | A ordem das tranches é dele (P3 V4.1) |
-| JV3.2 (o desvio) | Ratificar o ecrã do Mestre no app Godot no lugar da ligação à C-17 | A sentença escrita | **[DECISÃO DO MESTRE]** (ou bancada JV0.5 (c), se o Mestre a delegar) |
+| JV3.2 (o desvio) | Ratificar o ecrã do Mestre no app Godot no lugar da ligação à C-17 | A sentença escrita | **Bancada JV0.5 (c)** por defeito (P1 §7, item 6); só sobe a ele se a bancada a remeter. (Quem aprovou o desenho JV3.1 foi o Muse, CM-000009 — README do cliente, l. 154.) |
 
 ---
 
@@ -301,3 +315,22 @@ Relatório de 5 blocos com o journal (a cadeia de hashes íntegra) e as falhas v
 | D-AUD-08 (IA sem encurtar) | F8 (JV3.5a), baixa confiança |
 | D-AUD-10 (o clique que não chegou) | F2 (o teste de 3 bots apanha-o; não foi reproduzido) |
 | A proporção do esforço (análise §3) | Regra de rumo, no topo |
+| [FALTA] #1 (plano original dentro do repo) | Adiado — decisão do coordenador (nenhuma fase o produz) |
+| [FALTA] #6 (re-corrida dos canários, JV1.2) | F1 (critério dos canários a 10/10; re-corrida pelo Muse) |
+| [FALTA] #8 (deslizador da hora, JV3.3a) | Adiado — entra com o ambiente da F4 |
+| [FALTA] #9 (testes HUD-SM-01 a 12, JV3.2) | F8 (na linha da JV3.2) |
+| [FALTA] #10 (checklist HUD da R0, JV2.3) | F3 |
+| [FALTA] #15 (texto da M-33) | O Muse produz; consome-se na F1 e na F5 |
+| [FALTA] #16 (texto da C-43) | O Muse produz; consome-se na F5 |
+| JV0.5 (d) e (e) | Adiadas — bancada JV0.5, pelo coordenador |
+
+---
+
+**Errata (conferência da ORDEM-ANALISE-PLANO-2, 2026-11-23; aplicada pelo coordenador via API em
+2026-12-06):** o critério F1 «±0,5 pp» foi substituído pela barra da auditoria (±0,06 pp); a regra de rumo
+nº 1 fica marcada como proposta do coordenador, sem fonte, e a nº 2 reencaminhada para a bancada; os
+encaminhamentos dos pontos 2, 3, 4, 6, 7, 10, 12, 14, 15, 18, 20, 21 e 22 foram corrigidos nas fases, em
+linha com a lista corrigida no ESTADO-FINAL; as pontas [FALTA] #1, #6, #8, #9, #10, #15, #16 e JV0.5 (d)(e)
+ganharam fecho na tabela acima. A barra F7 «≥ 7,0» que a sentença mandava fundamentar ou retirar **não
+existe neste plano** (0 ocorrências de «7,0» nos três ficheiros da entrega; o critério da F7 é o §A0 do
+Plano A, à letra) — nada havia para retirar.
