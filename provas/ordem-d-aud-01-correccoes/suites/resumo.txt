@@ -10,4 +10,6 @@ hud_acoes exit=0 scriptErrors=0
 caixa_jogadora exit=0 scriptErrors=0
 caixa_janela exit=0 scriptErrors=0
 canario_privacidade exit=0 scriptErrors=0
+validar-mensagens-pecas_mestre exit=0
+validar-mensagens-abrir_mestre exit=0
 FIM
