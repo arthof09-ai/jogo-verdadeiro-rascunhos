@@ -218,6 +218,12 @@ Corridas na base `5ab2aea` (ponta ao correr, 16:47–16:49), antes das mediçõe
 
 A `prova-caixa` (código 0, corrida local) não tem job no CI; a sua verdura na ponta apoia-se em “nenhum ficheiro do jogo mudou”.
 
+**Errata da conferência (MAPA 780), 06/12/2026:** aplicadas as correcções E1–E13 da sentença neste ESTADO-FINAL, no
+`tabelas.md` (E4, E13) e no comentário da cópia adaptada (E12), sobre a ponta `90ab5e67`. CI sobre a ponta das
+erratas `76930fce`: Testes `47668788995` success, Sonda `47668788986` success; Aparelhos `47668788991` com 5/7 jobs
+success — `web-grelha` e `web-chromium` ainda a correr à hora desta nota (a mesma paragem dos runs de hoje, alheia
+às erratas, que só tocam papel).
+
 ## 6. A7 — privacidade — VERIFICADO
 - Sonda: o `grep` dos e-mails pessoais da `privacidade.yml`, corrido no repo, dá **0** achados.
 - Canário: **10/10**.
