@@ -5,7 +5,7 @@ do `ESTADO-FINAL-PAISAGEM.md`, pôr a nota da porta HTML no `ESTADO.md` e aperta
 
 ## Base e história da volta
 
-- A 1.ª sessão (30/11, ~09:55) partiu da ponta de então, `61cb90b`. Fez o trabalho, deu commit e push em
+- A 1.ª sessão (30/11, ~09:55) partiu da ponta de então, `a0741af`. Fez o trabalho, deu commit e push em
   **`145ed9b`** (09:57) e ficou sem quota antes de escrever este ESTADO
   (`corrida-paisagem-volta3-antes-retoma-1140.log` e `…-1400.log` têm só a mensagem do limite).
 - Esta sessão (03/12, ~14:08) partiu de `git rev-parse HEAD` = **`254ac38`**, a ponta do ramo, já com a volta 6 da FU-1
@@ -58,4 +58,4 @@ Não chegou nenhum commit novo depois deste (a FU-1 volta 6 não mexeu na ponta)
 
 O resultado é verde 3/3. O fecho da volta está em `ESTADO-FINAL.md` (esta pasta).
 
-- 04/12 ~08:57: commit `b045dad` (esta secção) e depois `36fa828` (`ESTADO-FINAL.md`). Os dois foram empurrados, e `git ls-remote` dá `36fa828`.
+- 04/12 ~08:57: commit `b045dad` (esta secção), depois `36fa828` (`ESTADO-FINAL.md`) e por fim `8349c88` (esta linha). Os três foram empurrados, e `git ls-remote` dá `8349c88`.
