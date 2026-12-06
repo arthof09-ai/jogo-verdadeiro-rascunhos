@@ -128,3 +128,8 @@ mexeu em nada do que elas correm.
   validador-glb, motor-real, protocolo, cliente, godot-cliente, foto-mestre, provas-mapa, ponta-a-ponta, retoma-pc), e
   **Sonda de privacidade 45249627881: success**. No log do CI: `pecas_mestre` 290 de 290 (com as 4 D-AUD-01 «ok»),
   `rodar_testes` 321 de 321, `caixa_janela` 123 de 123.
+- **Errata A1 do coordenador (06/12/2026)** — «14 FALHA» → 16 no §3 e no README das provas, com o texto exacto do
+  juiz da conferência. CI sobre a ponta `64256a47` (último commit de conteúdo das erratas de hoje): **Testes dos
+  rascunhos 47670242028: success** e **Sonda de privacidade 47670242212: success**. Aparelhos (F2) `47670242016`:
+  4/7 jobs `success` (qr, exportar, rede-3-bots, windows); `web-grelha`, `android` e `web-chromium` ficaram
+  `queued` — a mesma paragem de hoje em todos os runs desse workflow, alheia às erratas, que só tocam papel.
