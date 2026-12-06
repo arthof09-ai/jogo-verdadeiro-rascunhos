@@ -1,9 +1,10 @@
 # ESTADO-FINAL — ORDEM-SONDA-CAMINHOS-PC (a Sonda apanha os caminhos do PC)
 
-**Estado: FEITA NO RAMO, COM UM PASSO POR APLICAR.** A rede está feita e provada, mas o passo dela no
-`privacidade.yml` não está no workflow. O GitHub recusou o push: o token do PC não tem o âmbito `workflow` (§3). O
-passo vai como remendo, como na CAIXA-JANELA-CI e na PLANO-2-F2. **Até o coordenador o aplicar, o CI corre a Sonda
-antiga.**
+**Estado: FEITA NO RAMO.** A rede está feita e provada e o passo dela já está no `privacidade.yml` (conferência 745,
+remendo A.5, `9ab44e2`, 24/11): o CI corre a Sonda nova desde a primeira corrida nesse commit (Testes `45383839052` +
+Sonda `45383839777`, success; §3 e nota do fim). O GitHub tinha recusado o push inicial do executor — o token do PC
+não tinha o âmbito `workflow` — e o passo foi aplicado pelo coordenador como remendo, como na CAIXA-JANELA-CI e na
+PLANO-2-F2.
 
 - **Executor:** Claude (opus), PC, conta 2. **Data:** 24/11/2026, ~07:37–07:50 (-03).
 - **Linha:** `fable/integracao-50`, trabalho directo. A `main` não foi tocada.
@@ -106,13 +107,17 @@ zero: esse ficheiro é ignorado pelo git e nunca sobe.
 
 ## 3. O CI
 
-- **O remendo** `provas/ordem-sonda-caminhos-pc/remendo-privacidade.yml.patch` acrescenta dois passos ao job
-  `sonda`, ambos com `if: always()`: «A rede morde (auto-teste com as três formas, uma a uma)» e «Procurar caminhos
-  reais do PC». O `git apply --check` passa na ponta.
-- **O push dele foi recusado:** *«refusing to allow an OAuth App to create or update workflow
+- **O remendo** `provas/ordem-sonda-caminhos-pc/remendo-privacidade.yml.patch` acrescentou dois passos ao job `sonda`,
+  ambos com `if: always()`: «A rede morde (auto-teste com as três formas, uma a uma)» e «Procurar caminhos reais do
+  PC». **Foi aplicado em `9ab44e2`** (conferência 745, A.5); o ficheiro `.github/workflows/privacidade.yml` na ponta
+  já os traz.
+- **O push inicial dele foi recusado** (24/11): *«refusing to allow an OAuth App to create or update workflow
   `.github/workflows/privacidade.yml` without `workflow` scope»*. O guião e a base estão em `.github/sonda/`, que não
-  é pasta de workflows, e esses subiram.
-- **CI desta entrega** (Testes + Sonda antiga): ver a nota do fim. A rede nova ainda não correu no CI.
+  é pasta de workflows, e esses subiram logo em `ae20ea2`.
+- **CI desta entrega:** a rede nova correu no CI pela primeira vez no `9ab44e2` (Sonda `45383839777`, success; ver a
+  nota do fim) e volta a correr verde na ponta actual (ver a nota da re-verificação de 26/11). Houve um vermelho
+  intermédio em `bbbbda5` (26/11, Sonda `45819079265`, passo «Procurar caminhos reais do PC» com falha), já verde nos
+  pushes seguintes.
 
 ## 4. As suites
 
@@ -131,15 +136,18 @@ Os logs estão em `provas/ordem-sonda-caminhos-pc/suites/`. Cada um abre com `# 
 | commit | o quê |
 |---|---|
 | `ae20ea2` | a rede (`caminhos_pc.py`) e a linha de base (348 entradas) |
-| `aa31e3a` | este ESTADO-FINAL, as provas, o remendo |
-| (seguinte) | a nota do CI |
+| `aa31e3a` | este ESTADO-FINAL, as provas, o remendo (por aplicar, na altura) |
+| `0344114` | conferência 745: erratas de registo A.1/A.2/A.3/A.6 + primeira «Nota do CI» |
+| `ddb76db` | conferência 745: guarda A.4 do `--gerar` (+4 casos no auto-teste) |
+| `9ab44e2` | conferência 745: remendo A.5 — o remendo aplicado ao `privacidade.yml` |
+| `980b5ba` | conferência 745: «Nota do CI das erratas» (CI verde nos três commits) |
 
 ## 6. Pontos para o coordenador
 
-1. **Aplicar o remendo** com o token que tem o âmbito `workflow`:
-   `git apply provas/ordem-sonda-caminhos-pc/remendo-privacidade.yml.patch`, commit e push. A primeira run da Sonda
-   com o remendo deve dar os dois passos novos verdes («AUTO-TESTE: 0 falha(s)» e «0 novas»). **Só então fica
-   cumprido o «CI verde (Sonda)» com a rede nova.**
+1. **(Fechado em 24/11 pela conferência 745, A.5, `9ab44e2`.) O remendo foi aplicado** com o token que tem o âmbito
+   `workflow`. A primeira run da Sonda com o remendo deu os dois passos novos verdes («AUTO-TESTE: 0 falha(s)», 15
+   casos: 11 do auto-teste + 4 da guarda, e «348 ocorrências, 348 na base, 0 novas»). O «CI verde (Sonda)» com a rede
+   nova ficou cumprido nesse commit.
 2. **Confirmar ou recusar a linha de base** (§1.1).
 3. **Encolher a base** depois de cada errata de redacção (`--gerar`). Com o tempo, a base deve chegar a 0 entradas.
 
@@ -153,3 +161,13 @@ remendo A.5 (`9ab44e2`) — CI verde nos três commits (Testes + Sonda). No `9ab
 jobs) + **Sonda `45383839777` success** — a 1.ª corrida da Sonda nova: «A rede morde» com `AUTO-TESTE: 0 falha(s)` (15 casos:
 11 do auto-teste + 4 da guarda) e «Procurar caminhos reais do PC» com 348 ocorrências, 348 na base, **0 novas**. A aceitação
 «CI verde (Testes + Sonda)» com a rede nova fica cumprida.
+
+**Nota da re-verificação (26/11, ponta `db0fa6c`):** nada re-executado; verificação na ponta actual. **Testes
+`45820632007` success + Sonda `45820631999` success + Aparelhos (F2) `45820632100` success.** Na Sonda, passo 4 «A
+rede morde»: `AUTO-TESTE: 0 falha(s)` (15 casos, incluindo as três formas uma a uma e a árvore limpa); passo 5: «347
+ocorrências no total; 347 na linha de base (348 entradas), 0 novas; 1 entradas da base já não existem. Sonda limpa:
+nenhum caminho do PC novo.» A entrada que falta é a do `MANIFESTO-SHA256.txt:2`, redigida pela D-AUD-01-CORRECCOES-3
+(`90c16b46`, errata A8): o sha256 da linha antiga é exactamente a entrada da base (`dc768a8b…0a53`). **Pendente, fora
+desta ordem:** encolher a base de 348 para 347 entradas (`--gerar`), como manda o §6.3 — trabalho do seguimento da
+D-AUD-01-CORRECCOES-3. A Sonda continua verde com a entrada órfã (informa, não falha). A contagem do §2 (348/348) é a
+da ponta `35e7123` em 24/11; na ponta actual é 347/348.
