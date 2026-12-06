@@ -95,3 +95,8 @@ FLORESTA-E08, clima ×3, erro NUL de Unicode; 0 `SCRIPT ERROR / Parse Error / Co
   ponta-a-ponta, retoma-pc), e **Sonda de privacidade 45262985720: success**. No log do CI: `pecas_mestre` 292 de 292,
   com as 2 D-AUD-01-CORRECCOES «ok», e `rodar_testes` 321 de 321. O `retoma-pc` passou à primeira, porque as listas
   já iam sincronizadas no `4e897a8`.
+- **Errata de papel do coordenador (06/12/2026)** — F4 e F5 acima, F6 no `suites/resumo.txt` e F7 no README das
+  provas. CI sobre a ponta `64256a47` (último commit de conteúdo da errata): **Testes dos rascunhos
+  47670242028: success** e **Sonda de privacidade 47670242212: success**. Aparelhos (F2) `47670242016`: 4/7 jobs
+  `success` (qr, exportar, rede-3-bots, windows); `web-grelha`, `android` e `web-chromium` ficaram `queued` — a
+  mesma paragem de hoje em todos os runs desse workflow, alheia a esta errata, que só toca papel.
