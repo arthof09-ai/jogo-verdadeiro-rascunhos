@@ -16,7 +16,7 @@ O vídeo da retoma é da janela da jogadora, 1280×720 a 30 fps. Começou às 15
 | `v03-jog-dia-para-noite-acelerado-4x.mp4` | 0–200 s, 4× | de meio-dia a noite em ~3 min de tempo real; de noite fica pouco legível | 13 |
 | `v04-jog-rodada2-andar-na-agua.mp4` | 218–256 s | 2.º movimento na água: a figura continua invisível e a câmara não a segue | 02, 05 |
 | `v05-jog-ia-orcs-aproximam-e-atacam.mp4` | 280–340 s | a IA dos dois orcs aproxima-se e ataca; ataque da heroína com «Errou. Total 14.»; marcadores de alvo minúsculos | 04, 06 |
-| `v06-jog-fim-da-batalha.mp4` | 585–605 s | «Fim da batalha … Aperte Recomeçar», sem botão Recomeçar na jogadora | 08 |
+| `v06-jog-fim-da-batalha.mp4` | 585–605 s | «Fim da batalha … Aperte Recomeçar», sem botão Recomeçar na jogadora | — |
 | `c1-ambos-lobby-comecar-colocar-2x.mp4` | 1.ª pilha, 2× | Mesa → orc → Começar → colocar → Mover (as duas janelas) | — |
 | `c2-ambos-arranque-lobby-mestre.mp4` | 2.ª pilha | arranque e entrada do Mestre (engrenagem → lobby → PIN) | — |
 | `c2-jog-mesa-em-pausa-20s.mp4` | 2.ª pilha, 14:15 | a jogadora com «A mesa está em pausa. O Mestre já volta.» | — |
