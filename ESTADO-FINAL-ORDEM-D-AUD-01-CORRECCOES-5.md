@@ -38,10 +38,13 @@ código, agora num só sítio).
 
 - As opções novas trazem casas válidas para esta vez, por isso continua a haver o que mover. Desarmar obrigava o
   Mestre a voltar a carregar no «Mover» sem razão.
-- O Mestre vê a mudança: o destaque passa a ser o novo e o `Info` mostra a contagem nova
+- O Mestre vê a mudança: o destaque passa a ser o novo e o `Info` mostra a contagem nova; quando a troca tem o
+  mesmo tamanho (33 → 33 no teste), o texto do `Info` não muda e a única coisa visível são as posições do
+  destaque; o toque numa casa que saiu é engolido em silêncio
   (`MOVER_ESCOLHER % _casas.size()`, no fim do `atualizar()`).
 - O «Mover» fica armado, e com ele o «Cancelar» e a ficha guardada do «Colocar». O `armou_mover()` não corre outra
-  vez, por isso a guarda não é reescrita. O «Cancelar» continua a repor o «Colocar», como antes das opções novas.
+  vez, por isso a guarda não é reescrita. O «Cancelar» continua a repor o «Colocar», como antes das opções novas. (verificado por leitura de código — o
+  refresco só toca em `_casas` e no destaque; sem teste que o prenda)
 
 Se o Mestre preferir desarmar, basta trocar o corpo do `if` por `parar_mover()` com o aviso.
 
@@ -60,6 +63,8 @@ A vista não muda. As opções novas são as da fixture com o `mover` mudado:
 
 - sai a 1.ª casa, (1,3);
 - entra (7,3), com `custoM` 7,5. Está fora do orçamento de 6 m da fixture e por isso não estava no `mover` velho.
+  `(7,3)` com `custoM` 7.5 excede o `orcamentoM` 6 da fixture — a lista é sintética para provar o refresco; o
+  servidor real só mandaria uma casa nova com a figura mexida ou outro orçamento.
 
 É o mesmo ROOM_OPTIONS que o servidor manda, por exemplo, depois de aprovar um cartão de IA com proposta de
 movimento. O teste não passa pelo cartão: entra directamente pela Rede.
@@ -128,6 +133,10 @@ cada `atualizar()`:
 O aviso só nasce do desarme. Uma criatura que nunca teve o «Mover» armado não o vê. Isto segue a semântica da
 CORRECCOES-4: o aviso explica um destaque que saiu.
 
+O aviso só nasce do desarme do B1; uma criatura cujo «Mover» nunca foi armado não vê o aviso quando as opções
+não trazem `mover` — leitura nossa da ordem (§5), decidida pelo coordenador ao abrigo da delegação do B2, não
+a letra dela.
+
 Com «sem opções» o `atualizar()` sai cedo e mostra `AGIR_SEM_OPCOES`. A variável fica, e o aviso volta se
 chegarem outra vez opções sem `mover` na mesma vez. Para voltar ao aviso de tiro único basta uma palavra do Mestre:
 pôr `_aviso_sem_casas = false` logo a seguir a pôr o texto no `Info`.
@@ -169,11 +178,15 @@ Correram com Godot 4.7.2 `--headless` e Node, sobre `fa82f20`:
 Todas as suites deram exit 0, com 0 `SCRIPT ERROR / Parse Error / Compile Error`. O clone está em LF, por isso o
 servidor e o motor real passaram directamente.
 
-Há três pormenores, descritos no README das provas:
+Há quatro pormenores, descritos no README das provas:
 
 - a primeira corrida do `e1.sh` deu `Parse Error` antes do `--import` (era um clone novo);
 - o `PYTHON` é um venv com `jsonschema`, fora do repo;
 - o motor real vem da pasta privada da D-AUD-06 e não foi copiado.
+- o aviso `Unicode parsing error … Unexpected NUL character` aparece uma vez no arranque do Godot em 8 logs
+  (`pecas_mestre` ×4, `e1` ×2, `abrir_mestre`, `canário`, `medir_mestre`); é pré-existente (já está nos logs do
+  `e1`, sobre código anterior a esta ordem) e não afecta nenhuma suite. O «0 `SCRIPT ERROR / Parse Error /
+  Compile Error`» conta com o `grep` case-sensitive dos guiões.
 
 ## 7. Commits (todos empurrados; não há nenhum commit só local)
 
@@ -189,13 +202,16 @@ Há três pormenores, descritos no README das provas:
 | `0a53953` | README das provas, logs e este ESTADO-FINAL |
 | (este) | a nota do CI |
 
-O `actualizar-listas.py` correu com o `python` 3.12, porque neste PC o `python3` é o atalho da Microsoft Store. Nas
-duas passagens deu 0 novos e 0 tirados, e só mudaram os SHA no `depois.txt` e no `MANIFESTO-SHA256.txt`. Os commits
+O `actualizar-listas.py` correu com o `python` 3.12, porque neste PC o `python3` é o atalho da Microsoft Store
+(versão afirmada, sem output de versão cometida). Nas duas passagens deu 0 novos e 0 tirados (output da
+passagem não ficou cometido; o resultado sustenta-se nos ficheiros de listas: só mudaram os SHA no
+`depois.txt` e no `MANIFESTO-SHA256.txt`). Os commits
 de provas e do ESTADO-FINAL não mexem em `rascunhos/`.
 
 **CI pelo caminho.** O job `retoma-pc` dá `failure` em `97900c7` (run `45819107762`): o ensaio diz «o clone não
-bate com depois.txt». Isto vem da lei de guardar a cada passo. O `3b6bf7b`, o `bbbbda5` e o `97900c7` mudaram
-`rascunhos/` antes da sincronização das listas, que só entrou no `ab3c66c`. O `ab3c66c` dá Testes **success**
+bate com depois.txt». Isto vem da lei de guardar a cada passo. O `3b6bf7b` mudou `rascunhos/` (`pecas_mestre.gd`) antes da sincronização das listas, que só entrou no
+`ab3c66c`. O `bbbbda5` e o `97900c7` só tocaram `provas/` e não desincronizam as listas (o `depois.txt` cobre
+só `rascunhos/`). O `ab3c66c` dá Testes **success**
 (run `45819156967`).
 
 ## 8. Perímetro e privacidade
@@ -224,4 +240,5 @@ persistente do B2, que foi decidido pelo coordenador.
   sincronizadas. Está explicado no §7.
 
 O workflow «Aparelhos (F2)» de `0a53953` (run `45820067614`) ainda estava a correr quando escrevi esta nota. Fica
-fora do critério desta ordem, que é Testes + Sonda.
+fora do critério desta ordem, que é Testes + Sonda. (Actualização: o run `45820067614` terminou `success`
+depois desta nota, 6/6 jobs, incluindo `qr` e `android`.)
