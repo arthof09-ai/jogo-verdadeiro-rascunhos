@@ -54,6 +54,8 @@ só contagens e n.ºs de linha, nunca o texto:
 - **A guarda dos 2 nomes.** Com menos de 2 nomes verdadeiros nas fichas, o auto-teste falha com 1 e diz que os outros
   casos não correram. Antes rebentava com um `TypeError` ao montar o 2.º caso. Provei-o com umas fichas de 1 nome só,
   em `tmp/`: a antiga dava `TypeError` e a nova dá «0 de 1» e rc=1. O próprio auto-teste também o verifica (caso 16).
+  **Errata (F90, sentença da F66+F68, 23/11/2026):** a frase «com menos de 2» é falsa para 0. Com 1 nome verdadeiro,
+  falha com 1; com 0, sai com 2 antes do auto-teste.
 - **Os casos novos:**
 
   | n.º | caso | o que afirma |
@@ -77,6 +79,8 @@ só contagens e n.ºs de linha, nunca o texto:
 - **`LC_ALL=C sort -u` em vez de `uniq`** na contagem das FALHA distintas. O `uniq` só junta as repetidas seguidas.
   Pus `LC_ALL=C` para a ordem das linhas sair igual em qualquer máquina. Com ele, as 3 FALHA saem ordenadas no
   `resumo.txt`, e por isso mudam de ordem em relação ao resumo da F51.
+  **Errata (F92, sentença da F66+F68, 23/11/2026):** neste corpus a troca é preventiva. As duas cópias de uma FALHA
+  (o `print` e o `printerr`) saem seguidas no log, e o `uniq` também dava 3.
 - **Afirma que o `mutacao.diff` tem exactamente uma linha mudada.** Tem de ter uma «-» igual à linha 59 tal como estava
   e uma «+» igual à mutação. Se não, o `resumo.txt` diz «NÃO» e o guião sai com 1. Pus o troço à prova contra diffs
   falsos:
@@ -154,6 +158,13 @@ nova sem mudar o workflow. Um rc=3 da rede nova põe o passo vermelho. O token d
 - Os números são os mesmos: canário 26/26, `rodar_testes` 321/321 (também no `godot-cliente`), `caixa_janela`
   123/123, `caixa_jogadora` 70/70 e mutação das células «114 de 123», «MUTACAO APANHADA».
 - O commit desta nota só acrescenta este parágrafo a este ficheiro.
+
+**CI da ponta `10c5812` (a nota do CI): verde.**
+- Testes dos rascunhos, run `45134307368`: passaram os 10 jobs.
+- Sonda de privacidade, run `45134307482`: verde.
+- **Nota do coordenador (06/12/2026):** o CI desta ponta — o commit da própria nota do CI — ficou por
+  registar na altura; fica registado agora, com os dois runs verificados por API (11/11 check-runs
+  `success`).
 
 ## 6. Privacidade re-derivada
 **Âmbito desta secção (F86, errata do coordenador, 23/11/2026; CORRIGIDO pela bancada da rede, 23/11/2026): «0 nomes inteiros nos registos limpos e nas saídas do relato».** «Nos ficheiros cometidos» era falso à letra: o ficheiro de teste cometido traz 45 ocorrências por desenho (n.º 1: 19, n.º 2: 26) e as fichas cometidas trazem 2 — são os valores-canário. A tabela abaixo conta os ficheiros da obra e este ESTADO-FINAL — não os logs do CI, que ficam fora do repo.
