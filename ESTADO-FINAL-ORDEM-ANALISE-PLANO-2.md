@@ -163,3 +163,9 @@ corrigida (2 retirados, 5 reencaminhados, 7 estreitados, ponto 2 corrigido, pont
 ida ao Mestre. A sede acima deixou de trazer o caminho com o nome de utilizador do PC. O endereço do
 repositório no `git ls-remote` da «Ponta de partida» mantém-se: é o endereço público do repo (público por
 regra da casa) e é a prova do comando corrido — presença justificada, nos termos da sentença.
+
+**Nota do CI das erratas** (sobre a ponta de conteúdo `5fb06932`): Testes dos rascunhos `47673476246`,
+Sonda de privacidade `47673476152` e Aparelhos (F2) `47673476282` ficaram **queued** à hora desta nota — a
+fila do CI está parada hoje em todos os runs, incluindo os de commits anteriores a estas erratas. Não se
+declara verde que a API não confirma; as erratas só tocam papel (três documentos), sem código nem testes
+alterados.
