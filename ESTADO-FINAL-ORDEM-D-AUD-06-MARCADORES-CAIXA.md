@@ -129,3 +129,30 @@ Antes das alterações, as mesmas suites Godot deram tudo verde: `hud_acoes` 50/
   corrida, o servidor, o porteiro e os clientes foram parados pelo lançador.
 - O trabalho fora do repositório ficou na sede, em `trabalho/`, e não sobe: a árvore «antes» extraída, as capturas em
   PNG completas, o `privado/` da bancada e o journal.
+
+## Errata do coordenador (06/12/2026) — sentença da conferência D-AUD-06 (830)
+
+Aplicadas as erratas E-1 a E-5 da sentença no commit `2bc7ee270ea75be28e9712285dbd96a0d6330ad5` (só texto; este
+ESTADO-FINAL, o README das provas e o `logs/suites.txt`):
+
+- **E-1** — a «zona» da caixa passa a dizer casas com o **centro tapado** e o tamanho do rectângulo envolvente
+  (126 casas na compacta; 168 com os retratos): §A e §C deste documento e a frase paralela do README das provas.
+- **E-2** — o `validador-glb` declara os 2 saltados: «33 testes: 31 passam, 2 saltados (skipped), 0 falhas —
+  resumo do runner no job `validador-glb` do CI da ponta» (tabela de suites deste documento e linha do
+  `logs/suites.txt`).
+- **E-3** — nota de «Publicação» no cabeçalho, o terceiro commit nomeado (`1acf825` na tabela de commits) e o
+  estado corrigido para «FEITA e publicada (local no PC do Pierre; publicação pelo coordenador)».
+- **E-4** — a célula do servidor abre com «445/446 no checkout deste PC (CRLF); 446/446 com o ficheiro da fixture
+  em LF», mantida a ressalva que já lá estava.
+- **E-5** — «a cabeça do orc» passa a «a figura até ao ponto da cabeça (pé + 1,9 m)» (§A deste documento e a
+  frase paralela do README das provas).
+
+**Nota de CI (sobre o commit de errata `2bc7ee27`):** Sonda de privacidade `47675337631` — **success**. Testes
+dos rascunhos `47675337645` — ainda **em fila (queued)** à hora desta nota (a fila de hoje tem runs parados/em
+espera em todos os workflows, padrão alheio a estas erratas, que só tocam papel); não se declara verde que a API
+não confirma. Aparelhos (F2) `47675337668` — também ainda em fila.
+
+**E-6 (registo de CI).** Na ponta `1acf825`, o run «Aparelhos (F2)» `45741236709` acabou em **failure** com
+**só o job `android` a falhar** (5/6 success) — padrão pré-existente do F2 (emulador/shader), **idêntico na base
+`b884b75`** e em commits anteriores, **não imputável à D-AUD-06** (que não toca em shaders); o CI de aceitação
+da ordem (Testes + Sonda) está verde.
