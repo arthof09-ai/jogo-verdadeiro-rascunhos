@@ -37,12 +37,13 @@ Duas cenas, cada uma corrida «antes» e «depois»:
 
 | | janela | caixa (x, y, largura × altura, px) | casas do realce do Mover | debaixo da caixa | figura da vez |
 |---|---|---|---|---|---|
-| **Mestre, cena B** (antes = depois) | 1600×900 (tabuleiro 0,0, 864×900) | **18, 67, 468 × 67** (compacta, sem retratos) | 40, todas no tabuleiro | **19 de 40**: (20,11) (20,10) (19,11) (21,11) (20,9) (19,10) (21,10) (18,11) (22,11) (17,12) (20,8) (19,9) (21,9) (18,10) (22,10) (17,11) (23,11) (16,12) (17,13) | **tapada**: a cabeça do orc fica debaixo da caixa; o pé está em (296,144), 10 px abaixo do bordo de baixo dela (134) |
+| **Mestre, cena B** (antes = depois) | 1600×900 (tabuleiro 0,0, 864×900) | **18, 67, 468 × 67** (compacta, sem retratos) | 40, todas no tabuleiro | **19 de 40**: (20,11) (20,10) (19,11) (21,11) (20,9) (19,10) (21,10) (18,11) (22,11) (17,12) (20,8) (19,9) (21,9) (18,10) (22,10) (17,11) (23,11) (16,12) (17,13) | **tapada**: a figura fica debaixo da caixa até ao ponto da cabeça (pé + 1,9 m); o pé está em (296,144), 10 px abaixo do bordo de baixo dela (134) |
 | **Mestre, cena A** (antes = depois) | 1600×900 | **18, 67, 468 × 179** (com os 2 retratos) | 39, 26 no tabuleiro | 0 (o orc está no lago, a nordeste) | não (pé em 824,244) |
 | **Jogadora, cenas A e B** (antes = depois) | 1280×720 | **986, 16, 278 × 71** | 70, todas no ecrã | **0** | não: a figura está no centro (640,360), pela câmara que segue (D-AUD-05) |
 
-A zona do tabuleiro do Mestre que a caixa tapa, na câmara do jogo de arranque: **70 casas** (x 13–26, y 6–14) com a
-caixa compacta, e **138 casas** (x 13–26, y 6–17) com os 2 retratos. Do lado da jogadora, a caixa não tapa **nenhuma**
+A zona do tabuleiro do Mestre que a caixa tapa, na câmara do jogo de arranque: **70 casas** com o centro tapado
+(x 13–26, y 6–14; o rectângulo envolvente tem 126 casas) com a caixa compacta, e **138 casas** com o centro
+tapado (x 13–26, y 6–17; rectângulo de 168 casas) com os 2 retratos. Do lado da jogadora, a caixa não tapa **nenhuma**
 casa da grelha. Por cima da caixa só há céu e árvores, porque a câmara está centrada na figura dela.
 
 ### O marcador de alvo

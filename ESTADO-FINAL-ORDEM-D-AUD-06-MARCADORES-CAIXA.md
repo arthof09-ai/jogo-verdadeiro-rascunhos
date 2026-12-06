@@ -1,6 +1,6 @@
 # ESTADO-FINAL — ORDEM-D-AUD-06-MARCADORES-CAIXA (retoma no PC do Pierre): marcadores de alvo e medida da caixa
 
-**Estado: FEITA, COM COMMITS SÓ LOCAIS.** Fiz três coisas:
+**Estado: FEITA e publicada (local no PC do Pierre; publicação pelo coordenador).** Fiz três coisas:
 
 - reproduzi o lado do Mestre (C1-3) e medi a caixa nos dois ecrãs;
 - construí um marcador de alvo **candidato**, à altura da figura e visível dentro de água, nos dois lados;
@@ -8,6 +8,8 @@
 
 O aspecto do marcador e a posição da caixa ficam para o Mestre (secção C). **Não fiz push:** nesta máquina não há
 credencial do GitHub. O coordenador recolhe a sede e publica.
+
+**Publicação:** commits locais no PC do Pierre, publicados pelo coordenador a 25/11/2026 — `cac02a1` → `62e7585` → `1acf825` (este ESTADO-FINAL e as provas); ponta `1acf825fca41f73e9bafaa666cff5696e5f83218`; CI Testes (10/10) e Sonda verdes nessa ponta.
 
 - **Executor:** Claude (opus), conta 2, PC do Pierre. **Data:** 25/11/2026, ~21:20–23:00 (-03).
 - **Linha:** `fable/integracao-50`, trabalho directo, commits locais. A `main` não foi tocada.
@@ -22,7 +24,7 @@ credencial do GitHub. O coordenador recolhe a sede e publica.
 |---|---|
 | `cac02a1` | o marcador de alvo: `cenas/comum/marcador_alvo.gd` (novo), `arena.gd`, `arena_mestre.gd`, `mestre.gd`, `aba_agir.gd`, mais os testes em `hud_acoes.gd` e `pecas_mestre.gd` |
 | `62e7585` | as listas da retoma sincronizadas (`retoma-i0004/actualizar-listas.py`: `depois.txt` e `MANIFESTO-SHA256.txt`; o `antes.txt` não mudou) |
-| o commit deste ficheiro | este ESTADO-FINAL e `provas/ordem-d-aud-06-marcadores-caixa/` (README, ferramentas, medidas, capturas, registos). Não muda nada em `rascunhos/`, por isso não volta a correr o guião das listas |
+| `1acf825` | este ESTADO-FINAL e `provas/ordem-d-aud-06-marcadores-caixa/` (README, ferramentas, medidas, capturas, registos). Não muda nada em `rascunhos/`, por isso não volta a correr o guião das listas |
 
 ## A. A reprodução do lado do Mestre (C1-3) e a medida da caixa nos dois ecrãs
 
@@ -35,8 +37,8 @@ realce do Mover no ecrã do Mestre (`B-m03-mestre-mover-*.jpg`; medido em `B-m03
 
 | ecrã | caixa (x, y, largura × altura, px) | realce do Mover | tapado pela caixa |
 |---|---|---|---|
-| **Mestre** 1600×900 (tabuleiro 0,0, 864×900) | **18, 67, 468 × 67** (compacta) | 40 casas, todas no tabuleiro | **19 de 40 casas**: toda a metade norte do alcance, (16..23, 8..13). Também **a cabeça do orc**; o pé dele fica 10 px abaixo do bordo da caixa |
-| **Mestre**, com os 2 retratos na caixa (cena A) | **18, 67, 468 × 179** | — | a zona tapada cresce de 70 para **138 casas** da grelha (x 13–26, y 6–17) |
+| **Mestre** 1600×900 (tabuleiro 0,0, 864×900) | **18, 67, 468 × 67** (compacta) | 40 casas, todas no tabuleiro | **19 de 40 casas**: toda a metade norte do alcance, (16..23, 8..13). Também a figura até ao ponto da cabeça (pé + 1,9 m); o pé dele fica 10 px abaixo do bordo da caixa |
+| **Mestre**, com os 2 retratos na caixa (cena A) | **18, 67, 468 × 179** | — | **70 casas** com o centro tapado, espalhadas por x 13–26, y 6–14 (o rectângulo envolvente tem 126 casas), com a caixa compacta; **138** com o centro tapado, por x 13–26, y 6–17 (rectângulo de 168 casas), com os 2 retratos |
 | **Jogadora** 1280×720 (cenas A e B) | **986, 16, 278 × 71** | 70 casas, todas no ecrã | **0 casas, figura não tapada**: a câmara segue-a (D-AUD-05) e a figura fica no centro (640,360); a caixa não tapa nenhuma casa da grelha |
 
 Na câmara do jogo de arranque, a caixa do Mestre tapa as casas x 13–26 e y 6–14: 70 casas com a caixa compacta,
@@ -98,8 +100,7 @@ da INVESTIGA (`l32z`), em que a câmara estava a ~30 m.
 - **C-2 — o aspecto do marcador.** O candidato é anel e seta, vermelho-alvo opaco, sem teste de profundidade. Vê-o
   em `A-j04-jog-ataque-alvos-depois.jpg` e `A-m04-mestre-alvos-depois.jpg` (e nos recortes ×3). As variantes
   possíveis são só números em `marcador_alvo.gd`: só o anel, só a seta, outra cor, pulsar, tamanho mínimo no ecrã.
-- **A posição da caixa da ordem (Lote 1), sobretudo no Mestre.** Na câmara de arranque, a caixa tapa a zona x 13–26,
-  y 6–14 do tabuleiro (até y 17 com os retratos). Na cena B tapou 19 das 40 casas do Mover e a cabeça do orc. As
+- **A posição da caixa da ordem (Lote 1), sobretudo no Mestre.** Na câmara de arranque, a caixa tapa **70 casas** com o centro tapado, por x 13–26, y 6–14 do tabuleiro (o rectângulo envolvente tem 126 casas); com os retratos, **138 casas** com o centro tapado, por x 13–26, y 6–17 (rectângulo de 168 casas). Na cena B tapou 19 das 40 casas do Mover e a cabeça do orc. As
   opções que a INVESTIGA já deixou continuam abertas:
   - a caixa recolher ou ficar semitransparente enquanto o Mover/Ataque está armado;
   - a câmara do Mestre reservar essa área;
@@ -113,8 +114,8 @@ da INVESTIGA (`l32z`), em que a câmara estava a ~30 m.
 | suite | resultado |
 |---|---|
 | Godot 4.7.2, `--headless` | `abrir_scripts` 113 scripts / 0 falhas · `rodar_testes` 333/333 · `abrir_clareira` 22/22 · `medir_painel_config` 0 falhas · `abrir_mestre` 67/67 · `pecas_mestre` **332/332** · `medir_mestre` 0 falhas · `hud_acoes` **70/70** · `caixa_jogadora` 70/70 · `caixa_janela` 123/123 · `canario_privacidade` 10/10 · `camera_segue` 17/17 — 0 SCRIPT ERROR |
-| servidor, `node --test servidor/testes/*.test.mjs` | **446/446**. Ressalva: no checkout deste PC (`core.autocrlf=true`) o `fixture-mestre` falha (445/446), porque compara byte a byte o `mesa-mestre.json` em CRLF com o texto em LF que o servidor gera. Com o ficheiro em LF dá 446/446. Repus o ficheiro e ele não aparece no `git status`. É do ambiente, não desta ordem |
-| `validador-glb` | 33 testes, 31 passam, 0 falhas |
+| servidor, `node --test servidor/testes/*.test.mjs` | **445/446 no checkout deste PC (CRLF); 446/446 com o ficheiro da fixture em LF**. Ressalva: no checkout deste PC (`core.autocrlf=true`) o `fixture-mestre` falha (445/446), porque compara byte a byte o `mesa-mestre.json` em CRLF com o texto em LF que o servidor gera. Com o ficheiro em LF dá 446/446. Repus o ficheiro e ele não aparece no `git status`. É do ambiente, não desta ordem |
+| `validador-glb` | 33 testes: 31 passam, **2 saltados (skipped)**, 0 falhas — resumo do runner no job `validador-glb` do CI da ponta |
 | Sonda de caminhos do PC (`.github/sonda/caminhos_pc.py`) | Corrida aqui, no Windows, **não serve de veredicto**: dá 347 «NOVO», todos em ficheiros antigos que a base já lista, também numa cópia em LF. Será a forma como a Sonda lê os ficheiros no Windows; o CI corre-a em Linux. **Nenhum ficheiro desta ordem aparece**, e um `grep` directo das três formas nos ficheiros novos dá 0. O veredicto é o do CI, depois da publicação |
 
 Antes das alterações, as mesmas suites Godot deram tudo verde: `hud_acoes` 50/50 e `pecas_mestre` 329/329.
