@@ -17,5 +17,5 @@ Guião: `rascunhos/cliente/testes/figuras_no_lago.gd`. É uma rodada (rodada 4, 
 - O pacote do servidor (`servidor/dados/terreno-floresta.json`) foi regenerado com `exportar_terreno.gd`, porque o `peM` sai de `arena.pe_figura`. Mudam só as casas fundas (do leito para a tona − 1,25). No servidor o `peM` só aparece na depuração (`juizoTerreno`) e não entra em regra nenhuma.
 
 ## Resultados
-- Com janela: 26 de 26. A prova por píxeis esconde cada figura e mede quanto a imagem muda: heroína ~775, orc ~2340, lobo ~3270 píxeis (amostra 1 em 4; o limiar é 150). Nenhuma desapareceu. Sem janela: 23 de 23 (os píxeis só se medem com janela). Logs: `figuras_no_lago.*.log`.
+- Com janela: 26 de 26. A prova por píxeis esconde cada figura e mede quanto a imagem muda: heroína 916, orc 3249, lobo 3425 píxeis (os do log cometido, a mesma corrida da captura; amostra 1 em 4; o limiar é 150). Nenhuma desapareceu. Sem janela: 23 de 23 (os píxeis só se medem com janela). Logs: `figuras_no_lago.*.log`.
 - Limite (para o Mestre): com `FLUTUA_M = 1,25`, o lobo de 1,35 m fica só 0,10 m acima da água. Vê-se pelo cimo, pelo anel à tona e pelo nome, mas o corpo quase todo vai debaixo de água. Uma figura caída ou morta na funda deita-se na base, a 1,25 m de fundo. Fica à vista pelo anel à tona e pelo nome, não pelo corpo. Os dois casos são o resíduo «quanto afunda».
