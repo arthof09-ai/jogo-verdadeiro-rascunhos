@@ -16,6 +16,11 @@
 
 export const MAX_CONJUNTOS_ATAQUE = 5; // 1 + |liquido|, liquido em [−4, 4] (vlab-completo.js, «D3»)
 export const FACES_DESGRACA = 100; // o 1d100 da tabela das desgraças (vlab-completo.js, «FALHA CRÍTICA → DESGRAÇA»)
+// O tecto de SANIDADE da forma de cada face (sala.js, dadosFisicosBemFormados): |face| ≤ este número passa a forma e
+// vai ao intervalo (recusa COM registo); acima dele é `formato` (recusa SEM registo). O schema do protocolo
+// (v2/comum.schema.json, dadosFisicos.faces.items minimum/maximum) diz o mesmo número, mas NÃO é aplicado em runtime:
+// a ponte é o teste servidor/testes/tecto-faces-schema.test.mjs, que corre no job `protocolo` do CI.
+export const TECTO_SANIDADE_FACE = 1000000;
 
 /** Os dados de uma expressão, por ordem (um número de faces por dado), ou null se a expressão sai da gramática. */
 export function dadosDaExpressao(expr) {
@@ -56,6 +61,12 @@ function dadosDoDano(t) {
   return dados;
 }
 
+// SEMÂNTICA REGISTADA (follow-ups da conferência da F4 §3, 2026-12-08) — a decisão estrita é [DECISÃO DO MESTRE]:
+// esta validação recusa só quando a face está fora do intervalo em TODAS as leituras possíveis do motor (1 a 5
+// conjuntos de ataque; dano ou d100 da desgraça + dano derivado). É MAIS PERMISSIVA do que a letra «validada contra a
+// expressão»: uma face fora do dado na leitura verdadeira mas dentro noutra leitura passa ao cartão do Mestre. Exemplo
+// (testado em testes/dados-fisicos.test.mjs, «fronteiras»): num ataque 1d20, a posição 2 aceita até 100 mesmo depois
+// de um 17 (sem falha crítica), porque se pode ler como o d100 da desgraça. NÃO mudar sem a decisão do Mestre.
 /**
  * Confere as faces físicas de um ataque contra a técnica.
  * @param {number[]} faces  as faces que a jogadora declarou (já com a forma do ROOM_INTENT: inteiros, 1 a 10)

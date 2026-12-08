@@ -159,7 +159,7 @@ function mesaComDado(n) {
   return { m, orc: m.clientes.heroina.idPorNome('Orc') };
 }
 
-function provarRecusaRegistada(m, orc, faces, intentId, rotulo) {
+function provarRecusaRegistada(m, orc, faces, intentId, rotulo, detalhe = /^DADOS_FISICOS_FORA_DO_INTERVALO: face -?\d+ fora do intervalo/) {
   const acao = { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' };
   const cartoesAntes = m.clientes.mestre.msgs.filter((x) => x.type === 'MASTER_CARD').length;
   const mestreAntes = m.clientes.mestre.msgs.length;
@@ -169,7 +169,7 @@ function provarRecusaRegistada(m, orc, faces, intentId, rotulo) {
   assert.equal(rec.motivo, 'acao_invalida', rotulo + ': acao_invalida (não `formato`, que não grava)');
   assert.equal(m.clientes.mestre.msgs.filter((x) => x.type === 'MASTER_CARD').length, cartoesAntes, rotulo + ': sem cartão');
   const recusa = m.clientes.mestre.msgs.slice(mestreAntes).find((x) => x.type === 'ROOM_EVENT' && x.tipo === 'recusa');
-  assert.match(recusa?.dados?.soMestre?.detalhe ?? '', /^DADOS_FISICOS_FORA_DO_INTERVALO: face -?\d+ fora do intervalo/, rotulo + ': o porquê ao Mestre');
+  assert.match(recusa?.dados?.soMestre?.detalhe ?? '', detalhe, rotulo + ': o porquê ao Mestre');
   assert.ok(!JSON.stringify(m.clientes.heroina.msgs.slice(heroinaAntes)).includes('DADOS_FISICOS'), rotulo + ': a jogadora não vê o detalhe');
   const q = m.enviar('heroina', { type: 'RECEIPT_QUERY', intentIds: [intentId] });
   assert.ok(JSON.stringify(q).includes('RECUSADA'), rotulo + ': o registo fica gravado (RECUSADA na consulta)');
@@ -202,5 +202,132 @@ test('bateria F4 §3 (na sala): face 0, negativa e acima de 100 no d20 da heroí
     const { m, orc } = mesaEmCombate();
     const rec = recibo(m.intencao('heroina', { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' }, { intentId: `df-forma-${i}`, dadosFisicos: { faces } }));
     assert.equal(rec.motivo, 'formato', 'forma má: ' + JSON.stringify(faces));
+  }
+});
+
+// ============================================================================================================
+// ORDEM PLANO 2 F4 §3 — FOLLOW-UPS DA CONFERÊNCIA (item 3): as fronteiras EXACTAS que a bateria acima não exercitava.
+// O que estes testes fixam é o comportamento que ENCONTRARAM (nada foi «corrigido»; a semântica de
+// conferirFacesFisicas — fora em TODAS as leituras — é a actual, e a decisão estrita é [DECISÃO DO MESTRE]).
+//   * face ±1 000 000 (= TECTO_SANIDADE_FACE): a forma passa; o intervalo recusa COM registo (RECUSADA gravada).
+//   * face ±1 000 001: a forma recusa (`formato`, rejeicaoNaoGravada) — SEM registo: a consulta do recibo não diz
+//     RECUSADA (o servidor não conhece o intentId) e o Mestre não recebe evento `recusa`.
+//   * 10 faces: a forma passa (cabem numa técnica com dados que cheguem → cartão ao Mestre; não cabem na do chicote →
+//     o intervalo recusa COM registo). 11 faces: a forma recusa (`formato`, sem registo), mesmo quando as 11 caberiam
+//     nos dados (1 conjunto + d100 da desgraça + 9d6 do dano derivado).
+//   * 2d6 com a 2.ª face fora (7): a posição 2 é o 2.º d6 do ataque em TODAS as leituras → recusa registada.
+//   * a «posição 2» num ataque de 1 dado (d20): pode ler-se como o dado do dano, o d20 de um 2.º conjunto ou o d100
+//     da desgraça. Comportamento actual: aceita até 100 nessa posição MESMO quando a 1.ª face não é um 1 natural
+//     (não há falha crítica) — a validação não sabe qual é a leitura verdadeira; só 101+ é recusado.
+// ============================================================================================================
+import { TECTO_SANIDADE_FACE } from '../nucleo/dados-fisicos.js';
+
+/** Mesa em combate com a técnica da heroína alterada (o resto da ficha fictícia igual). */
+function mesaComTecnica(alterar) {
+  const lista = listaDeFichas();
+  const h = lista.find((f) => f.id === 'heroina-teste');
+  alterar(h.tecnicas.find((x) => x.id === 'chicote-teste'));
+  const r = carregarFichas(lista);
+  assert.ok(r.ok, 'ficha alterada: ' + JSON.stringify(r.erros));
+  const m = montarMesa({ fichas: r.fichas });
+  m.entrarTodos();
+  m.iniciarCombate([['orc-teste', { x: 2, y: 3 }]]);
+  return { m, orc: m.clientes.heroina.idPorNome('Orc') };
+}
+
+/** A forma recusa: `formato`, e o que fica (ou não) registado — devolve o que encontrou, para o teste afirmar. */
+function provarFormaRecusada(m, orc, faces, intentId, rotulo) {
+  const mestreAntes = m.clientes.mestre.msgs.length;
+  const rec = recibo(m.intencao('heroina', { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' }, { intentId, dadosFisicos: { faces } }));
+  assert.equal(rec.type, 'ROOM_REJECT', rotulo + ': recusado');
+  assert.equal(rec.motivo, 'formato', rotulo + ': é a FORMA que recusa (`formato`)');
+  const mestre = m.clientes.mestre.msgs.slice(mestreAntes);
+  assert.equal(mestre.filter((x) => x.type === 'MASTER_CARD').length, 0, rotulo + ': sem cartão');
+  assert.equal(mestre.filter((x) => x.type === 'ROOM_EVENT' && x.tipo === 'recusa').length, 0, rotulo + ': o Mestre NÃO recebe `recusa` (sem registo)');
+  const q = JSON.stringify(m.enviar('heroina', { type: 'RECEIPT_QUERY', intentIds: [intentId] }));
+  assert.ok(!q.includes('RECUSADA'), rotulo + ': a consulta NÃO diz RECUSADA (a recusa de forma não grava): ' + q);
+  // A recusa de forma também não gasta a vez: uma face válida passa a seguir.
+  const r2 = m.intencao('heroina', { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' }, { intentId: intentId + '-depois', dadosFisicos: { faces: [12] } });
+  assert.equal(recibo(r2).estado, 'AGUARDANDO_MESTRE', rotulo + ': depois, um valor dentro passa');
+}
+
+test('fronteiras (função pura): ±1 000 000, 2d6 com a 2.ª face fora, a posição 2 de um ataque de 1 dado', () => {
+  assert.equal(TECTO_SANIDADE_FACE, 1000000, 'o tecto de sanidade do código');
+  assert.match(conferirFacesFisicas([1000000], CHICOTE), /face 1000000 fora do intervalo 1\.\.20 \(posição 1\)/);
+  assert.match(conferirFacesFisicas([-1000000], CHICOTE), /face -1000000 fora do intervalo 1\.\.20 \(posição 1\)/);
+  // O detalhe nomeia a PRIMEIRA leitura com o desvio mais tardio (a do dano, d6), não o d100: é o que o código faz.
+  assert.match(conferirFacesFisicas([17, 1000000], CHICOTE), /face 1000000 fora do intervalo 1\.\.6 \(posição 2\)/);
+  const dois = { expressaoAtaque: '2d6+1', expressaoDano: '1d4', tipo: 'cortante' };
+  assert.equal(conferirFacesFisicas([3, 6], dois), null, '2d6: 3 e 6 cabem');
+  assert.match(conferirFacesFisicas([3, 7], dois), /face 7 fora do intervalo 1\.\.6 \(posição 2\)/, '2d6: a 2.ª face 7');
+  assert.match(conferirFacesFisicas([3, 0], dois), /face 0 fora do intervalo 1\.\.6 \(posição 2\)/, '2d6: a 2.ª face 0');
+  // Posição 2 num ataque de 1d20: dano (d6), 2.º conjunto (d20) ou d100 da desgraça — aceita até 100, venha o que vier antes.
+  for (const p2 of [6, 7, 20, 21, 50, 100]) {
+    assert.equal(conferirFacesFisicas([17, p2], CHICOTE), null, `posição 2 = ${p2} depois de um 17 (não é 1 natural): passa`);
+  }
+  assert.match(conferirFacesFisicas([17, 101], CHICOTE), /face 101 fora do intervalo 1\.\.6 \(posição 2\)/);
+  assert.match(conferirFacesFisicas([1, 101], CHICOTE), /face 101 fora do intervalo 1\.\.6 \(posição 2\)/, 'mesmo depois do 1 natural, o detalhe diz o d6');
+});
+
+test('fronteiras (na sala): face ±1 000 000 — a forma passa, o intervalo recusa COM registo', () => {
+  for (const [i, faces] of [[1000000], [-1000000], [17, 1000000]].entries()) {
+    const { m, orc } = mesaEmCombate();
+    provarRecusaRegistada(m, orc, faces, `df-tecto-${i}`, 'faces ' + JSON.stringify(faces));
+  }
+});
+
+test('fronteiras (na sala): face ±1 000 001 — a forma recusa (`formato`) e NÃO fica registo', () => {
+  for (const [i, faces] of [[1000001], [-1000001], [17, 1000001]].entries()) {
+    const { m, orc } = mesaEmCombate();
+    provarFormaRecusada(m, orc, faces, `df-tecto1-${i}`, 'faces ' + JSON.stringify(faces));
+  }
+});
+
+test('fronteiras (na sala): 10 faces passam a forma; 11 faces a forma recusa (`formato`, sem registo)', () => {
+  // Chicote com dano 9d6: 1 conjunto (d20) + 9d6 = 10 dados; na falha crítica, 1 + d100 + 9d6 = 11.
+  const nove = (t) => { t.expressaoDano = '9d6+2'; };
+  const dez = [17, 6, 6, 6, 6, 6, 6, 6, 6, 6];
+  assert.equal(dez.length, 10);
+  {
+    const { m, orc } = mesaComTecnica(nove);
+    const r = m.intencao('heroina', { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' }, { intentId: 'df-dez-ok', dadosFisicos: { faces: dez } });
+    assert.equal(recibo(r).estado, 'AGUARDANDO_MESTRE', '10 faces que cabem: cartão ao Mestre');
+  }
+  {
+    // As mesmas 10 faces no chicote original (1d20 / 1d6): a forma passa e é o INTERVALO que recusa, com registo.
+    const { m, orc } = mesaEmCombate();
+    provarRecusaRegistada(m, orc, dez, 'df-dez-fora', '10 faces no chicote 1d6', /^DADOS_FISICOS_FORA_DO_INTERVALO: faces a mais: 10 /);
+  }
+  const onze = [1, 50, 6, 6, 6, 6, 6, 6, 6, 6, 6];
+  assert.equal(onze.length, 11);
+  // Na função pura as 11 cabem (falha crítica: 1 + d100 + 9d6); é só a forma que as corta.
+  assert.equal(conferirFacesFisicas(onze, { expressaoAtaque: '1d20+4', expressaoDano: '9d6+2', tipo: 'cortante' }), null);
+  {
+    const { m, orc } = mesaComTecnica(nove);
+    provarFormaRecusada(m, orc, onze, 'df-onze', '11 faces');
+  }
+});
+
+test('fronteiras (na sala): 2d6 com a 2.ª face fora do intervalo — recusa registada', () => {
+  const dois = (t) => { t.expressaoAtaque = '2d6+1'; };
+  for (const [i, faces] of [[3, 7], [3, 0]].entries()) {
+    const { m, orc } = mesaComTecnica(dois);
+    provarRecusaRegistada(m, orc, faces, `df-2d6-${i}`, '2d6 faces ' + JSON.stringify(faces));
+  }
+  const { m, orc } = mesaComTecnica(dois);
+  const r = m.intencao('heroina', { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' }, { intentId: 'df-2d6-ok', dadosFisicos: { faces: [3, 6] } });
+  assert.equal(recibo(r).estado, 'AGUARDANDO_MESTRE', '2d6 [3, 6]: passa');
+});
+
+test('fronteiras (na sala): a posição 2 / d100 da desgraça — o comportamento actual, tal como é', () => {
+  // 17 não é um 1 natural, mas a posição 2 pode ler-se como o d100: até 100 passa ao cartão do Mestre.
+  for (const [i, faces] of [[17, 50], [17, 100], [1, 100]].entries()) {
+    const { m, orc } = mesaEmCombate();
+    const r = m.intencao('heroina', { tipo: 'atacar', alvoId: orc, arma: 'chicote-teste' }, { intentId: `df-p2-ok-${i}`, dadosFisicos: { faces } });
+    assert.equal(recibo(r).estado, 'AGUARDANDO_MESTRE', 'faces ' + JSON.stringify(faces) + ': passa (leitura d100 possível)');
+  }
+  for (const [i, faces] of [[17, 101], [1, 101]].entries()) {
+    const { m, orc } = mesaEmCombate();
+    provarRecusaRegistada(m, orc, faces, `df-p2-fora-${i}`, 'faces ' + JSON.stringify(faces));
   }
 });

@@ -19,7 +19,7 @@ import * as Amb from './ambiente.js';
 import { criarFilaAlertas } from './fila-alertas.js';
 import { prepararTerreno } from './terreno.js';
 import { contadorVD } from './contador-vd.js';
-import { conferirFacesFisicas } from './dados-fisicos.js';
+import { conferirFacesFisicas, TECTO_SANIDADE_FACE } from './dados-fisicos.js';
 import { ordemDinamicaVazia, registarEvento as registarNaOrdemDinamica, ordemParaVista, caixaMestrePadrao, caixaBemFormada, caixaParaVista } from './ordem-dinamica.js';
 
 export const PROTOCOLO = 2;
@@ -271,9 +271,10 @@ function dadosFisicosBemFormados(d) {
   // (JV1.3, M-28) confere-se em aplicarIntencao, no ramo `atacar`, com conferirFacesFisicas (ORDEM-F4-PARCIAL).
   // Plano 2 F4 §3: a forma NÃO olha o intervalo. Uma face 0, negativa ou acima de 100 é um inteiro bem formado que
   // não cabe no dado: tem de ser recusada COM registo (recibo RECUSADA gravado + o porquê ao Mestre), como qualquer
-  // outra face fora do intervalo — e não como `formato`, que não grava nada. O teto de ±1 000 000 é só de sanidade.
+  // outra face fora do intervalo — e não como `formato`, que não grava nada. O teto de ±1 000 000 é só de sanidade
+  // (TECTO_SANIDADE_FACE; o schema comum diz o mesmo, conferido no job `protocolo` por testes/tecto-faces-schema.test.mjs).
   return Array.isArray(d.faces) && d.faces.length >= 1 && d.faces.length <= 10
-    && d.faces.every((x) => Number.isInteger(x) && Math.abs(x) <= 1000000);
+    && d.faces.every((x) => Number.isInteger(x) && Math.abs(x) <= TECTO_SANIDADE_FACE);
 }
 
 function acaoNasOpcoes(ops, acao) {

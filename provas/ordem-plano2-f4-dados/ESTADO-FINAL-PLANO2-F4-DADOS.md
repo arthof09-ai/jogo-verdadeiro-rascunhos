@@ -47,3 +47,17 @@ Tipos de dado usados nas fichas do repositório (todas as expressões dos .json)
 
 Provas no repo: `provas/ordem-plano2-f4-dados/` (logs com os caminhos do PC ocultados) e este ficheiro.
 A conferência é do coordenador.
+
+## Errata (2026-12-08)
+
+Acrescentada pela ordem «Plano 2, F4 §3: follow-ups da conferência» (sentença do coordenador: APROVADA COM RESSALVAS,
+870/1000, sobre a ponta `d2e7091`). As linhas acima ficam como estavam; esta secção corrige-as.
+
+1. **«12/12 jobs» é falso: são 11/11.** O run `48090703956` (Testes dos rascunhos, ponta `abde032`) tem **11 jobs, os 11
+   success** — confirmado pelo juiz via API e recontado nesta ordem (`gh run view 48090703956 --json jobs`: 11 jobs,
+   conclusão `success` ×11). Onde acima se lê «12/12 jobs» (na linha do Estado e na tabela), leia-se **11/11 jobs**.
+2. **Adenda de fecho (2026-12-08).** A linha seguinte estava só na cópia da sede antiga
+   (`ESTADO-FINAL-PLANO2-F4-DADOS.md` da sede, 4.183 B) e não neste ficheiro do repo (4.082 B); entra aqui, palavra
+   a palavra, para a sede e o repo ficarem reconciliados:
+
+- 2026-12-08 12:22: push de fecho d2e7091 — Testes 48091954739 success, Sonda 48091954668 success.
