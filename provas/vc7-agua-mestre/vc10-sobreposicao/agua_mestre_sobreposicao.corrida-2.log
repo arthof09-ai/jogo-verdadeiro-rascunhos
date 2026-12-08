@@ -1,0 +1,33 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Failed to request display timeout override.
+OpenGL API 3.3.0 Core Profile Context 24.10.1.241007 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon RX 7900 XTX
+
+Unicode parsing error, some characters were replaced with � (U+FFFD): Unexpected NUL character
+  ok    a fixture do servidor lê-se
+[floresta] pronta em 1610 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":1610,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+[floresta] pronta em 1369 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":1369,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+  ok    há 3 casas fundas (sem pé) no lago [(39, 10), (37, 10), (39, 8)]
+  ok    Heroína Teste bóia a FLUTUA_M 1.25 (valor lido, não mexido)
+  ok    Orc Verdadeiro Teste 1 bóia a FLUTUA_M 1.25 (valor lido, não mexido)
+  ok    Lobo Teste 1 bóia a FLUTUA_M 1.25 (valor lido, não mexido)
+# VC10 item 4 — a água no ecrã do Mestre: a sobreposição corpo × anel+nome, por figura (a mesa da VC7 item 4). Godot 4.7.2-stable (official), AMD Radeon RX 7900 XTX, gl_compatibility; janela (1280, 720); tabuleiro [P: (0, 0), S: (691, 720)]
+# o método da VC7 (agua_mestre.gd): píxeis reais que mudam (soma RGB > 0.12) ao esconder a parte, só os ESTÁVEIS (≤ 0.03 antes/depois), na zona da figura; aqui guarda-se o CONJUNTO de cada contagem
+# C = corpo (Pivo); A = anel + nome (+ anel da vez); K = contacto (sombra) sozinho; W = figura inteira (corpo + anel + contacto + nome)
+# figura | C | A | K | W | C+A | C+A−W | C∩A (sobreposição) | W\(C∪A) | (C∪A)\W | K\(C∪A) | K∩W | W\(C∪A∪K) | (C∪A∪K)\W | identidade
+#   Heroína Teste: zona [P: (306, 197), S: (178, 243)] (a da vez: A tem o anel da vez); visível à partida: corpo true, anel true, contacto false
+Heroína Teste | 1690 | 3646 | 0 | 5309 | 5336 | 27 (0.51 % de W) | 24 (1.42 % de C, 0.66 % de A) | 4 | 7 | 0 | 0 | 4 | 7 | 27 = 24 − 4 + 7
+#     onde: C∩A na caixa [P: (382, 279), S: (30, 37)]; C (corpo) na caixa [P: (379, 279), S: (39, 62)]; A (anel + nome) na caixa [P: (312, 258), S: (172, 98)]
+  ok    Heroína Teste: C + A − W = |C∩A| − |W\(C∪A)| + |(C∪A)\W| (27 = 24 − 4 + 7), píxel a píxel
+  ok    Heroína Teste: as três contagens não são vazias (C 1690, A 3646, W 5309)
+#   Orc Verdadeiro Teste 1: zona [P: (128, 98), S: (210, 341)]; visível à partida: corpo true, anel true, contacto false
+Orc Verdadeiro Teste 1 | 3883 | 3934 | 0 | 7817 | 7817 | 0 (0.00 % de W) | 7 (0.18 % de C, 0.18 % de A) | 22 | 15 | 0 | 0 | 22 | 15 | 0 = 7 − 22 + 15
+#     onde: C∩A na caixa [P: (231, 310), S: (27, 9)]; C (corpo) na caixa [P: (202, 237), S: (61, 106)]; A (anel + nome) na caixa [P: (128, 163), S: (200, 189)]
+  ok    Orc Verdadeiro Teste 1: C + A − W = |C∩A| − |W\(C∪A)| + |(C∪A)\W| (0 = 7 − 22 + 15), píxel a píxel
+  ok    Orc Verdadeiro Teste 1: as três contagens não são vazias (C 3883, A 3934, W 7817)
+#   Lobo Teste 1: zona [P: (303, 148), S: (169, 203)]; visível à partida: corpo true, anel true, contacto false
+Lobo Teste 1 | 142 | 2035 | 0 | 2177 | 2177 | 0 (0.00 % de W) | 1 (0.70 % de C, 0.05 % de A) | 11 | 10 | 0 | 0 | 11 | 10 | 0 = 1 − 11 + 10
+#     onde: C∩A na caixa [P: (383, 227), S: (1, 1)]; C (corpo) na caixa [P: (381, 227), S: (13, 16)]; A (anel + nome) na caixa [P: (303, 210), S: (166, 39)]
+  ok    Lobo Teste 1: C + A − W = |C∩A| − |W\(C∪A)| + |(C∪A)\W| (0 = 1 − 11 + 10), píxel a píxel
+  ok    Lobo Teste 1: as três contagens não são vazias (C 142, A 2035, W 2177)
+
+11 de 11 verificações passaram.

@@ -1,0 +1,14 @@
+# VC10 item 4 — a água no ecrã do Mestre: a sobreposição corpo × anel+nome, por figura (a mesa da VC7 item 4). Godot 4.7.2-stable (official), AMD Radeon RX 7900 XTX, gl_compatibility; janela (1280, 720); tabuleiro [P: (0, 0), S: (691, 720)]
+# o método da VC7 (agua_mestre.gd): píxeis reais que mudam (soma RGB > 0.12) ao esconder a parte, só os ESTÁVEIS (≤ 0.03 antes/depois), na zona da figura; aqui guarda-se o CONJUNTO de cada contagem
+# C = corpo (Pivo); A = anel + nome (+ anel da vez); K = contacto (sombra) sozinho; W = figura inteira (corpo + anel + contacto + nome)
+# figura | C | A | K | W | C+A | C+A−W | C∩A (sobreposição) | W\(C∪A) | (C∪A)\W | K\(C∪A) | K∩W | W\(C∪A∪K) | (C∪A∪K)\W | identidade
+#   Heroína Teste: zona [P: (306, 197), S: (178, 243)] (a da vez: A tem o anel da vez); visível à partida: corpo true, anel true, contacto false
+Heroína Teste | 1690 | 3646 | 0 | 5307 | 5336 | 29 (0.55 % de W) | 24 (1.42 % de C, 0.66 % de A) | 4 | 9 | 0 | 0 | 4 | 9 | 29 = 24 − 4 + 9
+#     onde: C∩A na caixa [P: (382, 279), S: (30, 37)]; C (corpo) na caixa [P: (379, 279), S: (39, 62)]; A (anel + nome) na caixa [P: (312, 258), S: (172, 98)]
+#   Orc Verdadeiro Teste 1: zona [P: (128, 98), S: (210, 341)]; visível à partida: corpo true, anel true, contacto false
+Orc Verdadeiro Teste 1 | 3883 | 3919 | 0 | 7810 | 7802 | -8 (0.10 % de W) | 7 (0.18 % de C, 0.18 % de A) | 32 | 17 | 0 | 0 | 32 | 17 | -8 = 7 − 32 + 17
+#     onde: C∩A na caixa [P: (231, 310), S: (27, 9)]; C (corpo) na caixa [P: (202, 237), S: (61, 106)]; A (anel + nome) na caixa [P: (128, 163), S: (200, 189)]
+#   Lobo Teste 1: zona [P: (303, 148), S: (169, 203)]; visível à partida: corpo true, anel true, contacto false
+Lobo Teste 1 | 142 | 2028 | 0 | 2176 | 2170 | -6 (0.28 % de W) | 1 (0.70 % de C, 0.05 % de A) | 18 | 11 | 0 | 0 | 18 | 11 | -6 = 1 − 18 + 11
+#     onde: C∩A na caixa [P: (383, 227), S: (1, 1)]; C (corpo) na caixa [P: (381, 227), S: (13, 16)]; A (anel + nome) na caixa [P: (303, 210), S: (166, 39)]
+# 11 de 11 verificações passaram.
