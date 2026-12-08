@@ -269,8 +269,11 @@ function dadosFisicosBemFormados(d) {
   if (typeof d !== 'object' || Array.isArray(d) || Object.keys(d).some((k) => k !== 'faces')) return false;
   // Só a forma aqui (sem a técnica não se sabe o dado). O intervalo de cada face contra a expressão da técnica
   // (JV1.3, M-28) confere-se em aplicarIntencao, no ramo `atacar`, com conferirFacesFisicas (ORDEM-F4-PARCIAL).
+  // Plano 2 F4 §3: a forma NÃO olha o intervalo. Uma face 0, negativa ou acima de 100 é um inteiro bem formado que
+  // não cabe no dado: tem de ser recusada COM registo (recibo RECUSADA gravado + o porquê ao Mestre), como qualquer
+  // outra face fora do intervalo — e não como `formato`, que não grava nada. O teto de ±1 000 000 é só de sanidade.
   return Array.isArray(d.faces) && d.faces.length >= 1 && d.faces.length <= 10
-    && d.faces.every((x) => Number.isInteger(x) && x >= 1 && x <= 100);
+    && d.faces.every((x) => Number.isInteger(x) && Math.abs(x) <= 1000000);
 }
 
 function acaoNasOpcoes(ops, acao) {
