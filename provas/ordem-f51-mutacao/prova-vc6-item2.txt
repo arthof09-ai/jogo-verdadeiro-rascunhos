@@ -1,0 +1,29 @@
+# Volta de Código 6, item 2 (sentença da conferência da Volta de Código 3, 880) — prova de que a lista da vigia
+# deriva por padrão de caminho. Feita em 2026-12-08 numa worktree descartável (git worktree add --detach), com o guião
+# novo e commits LOCAIS que nunca foram empurrados; a worktree foi removida no fim e o registo fictício
+# provas/zz-vc6-ficticio/teste-nomes-relato.log não existe no ramo. Só caminhos e contagens, nunca o texto.
+# Positiva: um registo novo limpo, num caminho que nenhuma lista nomeia, entra sozinho (30 de 30, rc=0).
+# Negativa: o mesmo caminho com o registo cru de 081304e^ (o que tinha nomes antes da F25): o guião novo dá DIFERE e
+# rc=1; o guião antigo (lista congelada dos 11), na mesma ponta, não o vê (11 de 11, rc=0) — era o buraco.
+# Fora do padrão, de propósito: há 10 logs em provas/ (suites, sonda) que dão rc=1 com
+# 0 redigidas por razões alheias aos nomes; por isso o padrão não é «todos os .log».
+
+== PROVA POSITIVA (registo novo fictício, limpo, em provas/zz-vc6-ficticio/teste-nomes-relato.log)
+rc=0
+HEAD:provas/zz-vc6-ficticio/teste-nomes-relato.log: igual byte a byte ao redigido (2461 bytes)
+  redigido: provas/zz-vc6-ficticio/teste-nomes-relato.log: 29 linhas, 0 redigidas — 0 nome(s) inteiro(s), 0 em minúsculas, 0 com a preposição mudada, 0 sem a preposição, 0 cortado(s) na origem; sobram 0 nome(s) inteiro(s), 0 variante(s) de preposição fora da lista, 0 corte(s) a meio da linha, 0 nome(s) sem a preposição
+ponta: d1b68ac; lista: 30 registos = os 11 do commit 081304e (o limpo da F25, mínimo) + os da ponta no padrão ^provas/.*/[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$
+limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 30 de 30
+
+== PROVA NEGATIVA (o mesmo caminho com o registo cru de 081304e^:provas/ordem-caixa-janela/nomes/teste-nomes-relato.log)
+-- guião novo:
+rc=1
+HEAD:provas/zz-vc6-ficticio/teste-nomes-relato.log: DIFERE do redigido — 1.ª linha diferente: 6 (1517 contra 1553 bytes)
+  redigido: provas/zz-vc6-ficticio/teste-nomes-relato.log: 23 linhas, 4 redigidas — 8 nome(s) inteiro(s), 0 em minúsculas, 0 com a preposição mudada, 0 sem a preposição, 0 cortado(s) na origem; sobram 0 nome(s) inteiro(s), 0 variante(s) de preposição fora da lista, 0 corte(s) a meio da linha, 0 nome(s) sem a preposição
+  saída da ferramenta: 1
+ponta: 4ec9ebd; lista: 30 registos = os 11 do commit 081304e (o limpo da F25, mínimo) + os da ponta no padrão ^provas/.*/[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$
+limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 29 de 30
+-- guião antigo (lista congelada dos 11), mesma ponta:
+rc=0
+0
+limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 11 de 11

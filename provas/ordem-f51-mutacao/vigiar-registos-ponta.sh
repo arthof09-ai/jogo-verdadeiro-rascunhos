@@ -10,11 +10,22 @@
 # registo com um nome que precise de redacção, o redigido deixa de ser igual (saída 1) ou a rede apanha-o (saída 3), e
 # o guião sai com 1. Um registo que desapareça da ponta também falha. A saída só diz caminhos, contagens e
 # «igual»/«DIFERE»/«FALTA», nunca o texto. Precisa do commit 081304e (clone completo, não raso).
-# Sai com 0 se os 11 estiverem limpos na ponta.
+# Volta de Código 6, item 2 (sentença 880): a lista já não é congelada. É a união de (a) os 11 registos do 081304e,
+# mínimo que nunca encolhe (se um faltar na ponta, FALTA e falha), com (b) todos os ficheiros da árvore da PONTA
+# que batam no padrão PADRAO (sob provas/, nome com «teste-nomes-relato» ou «mutacoes», a acabar em .log). Um registo
+# novo que bata no padrão entra sozinho. O padrão não é «todos os .log»: há logs de suites e da sonda que não são
+# ponto fixo da redacção por razões alheias aos nomes (rc=1 com 0 redigidas); ficam fora.
+# Sai com 0 se todos os da lista estiverem limpos na ponta.
 cd "$(dirname "$0")/../.." || exit 9
 T=${1:?pasta-tmp}
 OBRA=081304e
 git cat-file -e "$OBRA^{commit}" 2>/dev/null || { echo "não há o commit $OBRA da F25 neste clone (clone raso?)"; exit 9; }
+PADRAO='^provas/.*/[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$'
+minimo=$(git show --name-only --format= "$OBRA")
+nmin=$(printf '%s
+' "$minimo" | grep -c .)
+lista=$( { printf '%s
+' "$minimo"; git ls-tree -r --name-only HEAD -- provas | grep -E "$PADRAO"; } | grep . | LC_ALL=C sort -u )
 limpos=0; n=0
 while read -r f; do
   n=$((n + 1))
@@ -26,7 +37,7 @@ while read -r f; do
   sed "s#^redigir-nomes: .*/ponta/#  redigido: #" "$T/redigir.txt"
   [ "$rc" = 0 ] || echo "  saída da ferramenta: $rc"
   [ "$rc" = 0 ] && grep -q ', 0 redigidas — ' "$T/redigir.txt" && limpos=$((limpos + 1))
-done < <(git show --name-only --format= "$OBRA")
-echo "ponta: $(git rev-parse --short HEAD); lista: os $n registos do commit $OBRA (o limpo da F25)"
+done <<< "$lista"
+echo "ponta: $(git rev-parse --short HEAD); lista: $n registos = os $nmin do commit $OBRA (o limpo da F25, mínimo) + os da ponta no padrão $PADRAO"
 echo "limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): $limpos de $n"
-[ "$limpos" = "$n" ] && [ "$n" = 11 ]
+[ "$nmin" = 11 ] && [ "$limpos" = "$n" ] && [ "$n" -ge "$nmin" ]

@@ -34,6 +34,10 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
   `ordem-caixa-janela/nomes/teste-nomes-relato.log`, o guião deu DIFERE (1.ª linha diferente: 6; 4 linhas redigidas) e
   saiu com 1. Desde a Volta de Código 6 (item 1) a vigia corre no CI em cada push: job `vigia-registos` do
   `testes.yml`, com `fetch-depth: 0` (precisa do 081304e). O `vigia-ponta.log` fica como registo histórico.
+  Desde o item 2 da mesma volta a lista não é congelada: é a união dos 11 do 081304e (mínimo; se um faltar, falha)
+  com todos os ficheiros da árvore da ponta sob `provas/` cujo nome contém `teste-nomes-relato` ou `mutacoes` e
+  acaba em `.log` (29 na ponta 3302168). Um registo novo no padrão entra sozinho. Prova positiva e negativa em
+  `prova-vc6-item2.txt`.
 
 - Volta de Código 3, item 2 (follow-up 2 da sentença 830): o `integro()` do `correr-mutacao-canario.sh` exige a última
   linha completa (acaba em `\n`) e ancora a linha pedida à última linha (ERE inteira; no resumo, a linha
