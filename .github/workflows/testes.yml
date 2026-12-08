@@ -34,6 +34,21 @@ jobs:
           node-version: '22'
       - name: Testes do validador
         run: node --test --test-reporter=spec "testes/*.test.mjs"
+  vigia-registos:
+    # Volta de Código 6, item 1 (follow-up da sentença da conferência da Volta de Código 3, 880; fecha o follow-up 1
+    # da sentença 830): a vigia dos registos limpos da PONTA corre em cada push. Clone completo (fetch-depth: 0)
+    # porque o guião lê a lista mínima do commit 081304e da F25. A saída só tem caminhos e contagens, nunca o texto.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Vigia dos registos limpos na ponta (cada registo é ponto fixo da redacção do §2 da F25)
+        run: bash provas/ordem-f51-mutacao/vigiar-registos-ponta.sh "$RUNNER_TEMP/vigia"
 
   motor-real:
     runs-on: ubuntu-latest
