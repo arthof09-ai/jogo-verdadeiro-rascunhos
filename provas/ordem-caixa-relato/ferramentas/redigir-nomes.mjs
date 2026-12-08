@@ -23,9 +23,14 @@
 // nome sem a preposição que a 5.ª forma não redigiu (dois espaços, tabulador, quebra de linha). A saída 3 só diz
 // contagens e n.ºs de linha, nunca o texto. Sem nenhum nome verdadeiro nas fichas sai com 2 antes de tudo (também
 // antes do --auto-teste); com 1 só, o --auto-teste falha com 1.
+// VC9 follow-up (conferência 765): além dos nomes das fichas, a lista NOMES_PESSOAS — nomes de pessoas reais que
+// aparecem nas notas de corrida («PC do …») e que as fichas não conhecem. Redigem-se sempre, palavra inteira (fronteira
+// de letra dos dois lados), sem distinguir maiúsculas → «pessoa n.º N»; contam no resumo («nome(s) de pessoa»).
+// Esta lista é a única excepção a «os nomes nunca estão neste ficheiro» (que vale para os nomes das fichas).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const PREPOSICOES = ['de', 'da', 'do', 'das', 'dos'];
+export const NOMES_PESSOAS = ['Pierre'];
 const esc = (k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const min = (s) => s.toLocaleLowerCase('pt');
 const eLetra = (c) => /\p{L}/u.test(c);
@@ -82,6 +87,10 @@ function redigirLinha(l, verdadeiros, conta) {
       l = l.replace(new RegExp(`(?<!\\p{L})(?:${fs.join('|')})(?!\\p{L})`, 'giu'), () => { conta.semPreposicao++; return `${rotulo} sem a preposição`; });
     }
   });
+  // VC9 follow-up: os nomes de pessoas da lista NOMES_PESSOAS, palavra inteira.
+  NOMES_PESSOAS.forEach((p, k) => {
+    l = l.replace(new RegExp(`(?<!\\p{L})${esc(p)}(?!\\p{L})`, 'giu'), () => { conta.pessoas++; return `pessoa n.º ${k + 1}`; });
+  });
   // O nome cortado na origem: o fim da linha é um pedaço inicial (próprio) do nome, maior do que o nome público e
   // sem acabar em espaço, e começa numa fronteira de palavra. Fica o maior pedaço que se encontra.
   for (const [k, { nome, publico }] of verdadeiros.entries()) {
@@ -106,7 +115,7 @@ function redigirLinha(l, verdadeiros, conta) {
 
 // Redige o texto inteiro, linha a linha, mantendo os fins de linha tal como estão.
 export function redigir(texto, verdadeiros) {
-  const conta = { inteiros: 0, minusculas: 0, preposicao: 0, semPreposicao: 0, cortados: 0, linhas: 0 };
+  const conta = { inteiros: 0, minusculas: 0, preposicao: 0, semPreposicao: 0, cortados: 0, pessoas: 0, linhas: 0 };
   const partes = texto.split(/(\r?\n)/);
   for (let i = 0; i < partes.length; i += 2) {
     const nova = redigirLinha(partes[i], verdadeiros, conta);
@@ -424,6 +433,11 @@ function autoTeste(verdadeiros, publicos, escreve = console.log) {
   const meio = antesA && [`x «${psA.slice(jA).join(' ')}» y`, `x «${depoisA}» y`];
   confere('F95 AINDA ABERTO: um pedaço que começa a meio do nome n.º 1 (a preposição e o apelido, ou só o apelido) não dá suspeito',
     !!meio && meio.every((t) => r(t) === t && s1(r(t)) === '0|0|0||'));
+  // VC9 follow-up (conferência 765): os nomes da lista NOMES_PESSOAS, palavra inteira, sem distinguir maiúsculas.
+  confere('VC9: os nomes de pessoas da lista (NOMES_PESSOAS) → «pessoa n.º N», palavra inteira, sem distinguir maiúsculas; colados a uma letra ficam',
+    NOMES_PESSOAS.every((p, k) => r(`PC do ${p} (conta 1)`) === `PC do pessoa n.º ${k + 1} (conta 1)` &&
+      r(`x ${p.toLocaleUpperCase('pt')}, ${min(p)}.`) === `x pessoa n.º ${k + 1}, pessoa n.º ${k + 1}.` &&
+      r(`x${p} ${p}x`) === `x${p} ${p}x`));
   escreve(`auto-teste do redigir-nomes: ${corridas - falhas} de ${corridas} verificações passaram.`);
   return falhas ? 1 : 0;
 }
@@ -440,7 +454,7 @@ if (principal) {
   if (!entrada) { console.error('uso: redigir-nomes.mjs <saida-crua.log> [--fichas=…] [--saida=…] [--comparar=<registo.log>] [--ignorar-cr] | --auto-teste'); process.exit(2); }
   const { texto, conta } = redigir(readFileSync(entrada, 'utf8'), verdadeiros);
   const s = suspeitos(texto, verdadeiros);
-  console.error(`redigir-nomes: ${entrada}: ${contarLinhas(texto)} linhas, ${conta.linhas} redigidas — ${conta.inteiros} nome(s) inteiro(s), ${conta.minusculas} em minúsculas, ${conta.preposicao} com a preposição mudada, ${conta.semPreposicao} sem a preposição, ${conta.cortados} cortado(s) na origem; ${descreverSuspeitos(s)}`);
+  console.error(`redigir-nomes: ${entrada}: ${contarLinhas(texto)} linhas, ${conta.linhas} redigidas — ${conta.inteiros} nome(s) inteiro(s), ${conta.minusculas} em minúsculas, ${conta.preposicao} com a preposição mudada, ${conta.semPreposicao} sem a preposição, ${conta.cortados} cortado(s) na origem, ${conta.pessoas} nome(s) de pessoa; ${descreverSuspeitos(s)}`);
   if (haSuspeitos(s)) process.exit(3);
   const saida = opc('saida');
   if (saida) writeFileSync(saida, texto);
