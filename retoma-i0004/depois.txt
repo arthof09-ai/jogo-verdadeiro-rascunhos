@@ -1,4 +1,4 @@
-# SHA-256 no ramo i0004/ci4-protocolo (depois) dos 487 ficheiros mudados ou novos em rascunhos/.
+# SHA-256 no ramo i0004/ci4-protocolo (depois) dos 488 ficheiros mudados ou novos em rascunhos/.
 93c8f082052020ffc4a3a95831f74a5a16a295f366e54842045791c071fc83e4  rascunhos/cliente/README.md
 2a9bda1fa4349cfa9ece76842797ac96adc27ef919c525b3843a6f1cd01e58d5  rascunhos/cliente/arte/README.md
 2bc9bbf8ab270183116aa4eca383ce5b521fe7a466e9db9a065d96cca0da28fa  rascunhos/cliente/arte/ambiente/color_script.gd
@@ -397,13 +397,13 @@ d4d9971c606ae3367f499c97abec76d1bb4edd53bd1ba4c7e2ab562d579cbb83  rascunhos/serv
 8bd30ebf260e87a77dd4fbea2a5630401eb2518c999347325a9d502877264941  rascunhos/servidor/nucleo/carregar-fichas.js
 08a68d77983f5953a5a22088a218c14f2839562c2ad3ac91917c24b871eb2fb4  rascunhos/servidor/nucleo/conferir-estado.js
 ce444eaefb9c4f4eb67ed76baea5528a69b36b2981e302d940f12d8eda29895e  rascunhos/servidor/nucleo/contador-vd.js
-1f2faf58af41ba02305c85c3fbe286dbd88edaf764fcfd4577746c2b98993e5a  rascunhos/servidor/nucleo/dados-fisicos.js
+1b34c292d2661d63806edabbf1559cb57f5ffb42c6030de11181b0ab0d44a81d  rascunhos/servidor/nucleo/dados-fisicos.js
 8b96c349bccf4822d23ae17897720c20786386d82c0ec47e45ba825b94e9b6aa  rascunhos/servidor/nucleo/fila-alertas.js
 4ebf5cfbfb89b8e2fab137738a97f6d549a0bc980dbfb944d3e12fde427c4834  rascunhos/servidor/nucleo/glb-opaco.js
 c6f53df26cbe10bf5377481e3c50c018125b2146e17ca654bc2890445970bebb  rascunhos/servidor/nucleo/journal.js
 aba110470284e787ed1836c965a15abe5b48829b6b99d67c737b28f6ba484ad7  rascunhos/servidor/nucleo/ordem-dinamica.js
 c541180d851c7259c50bd2a5dd72e5c08340105549f554edd8d0ba1e0c5156f7  rascunhos/servidor/nucleo/projecao.js
-b405597d5149614e1fa4e8199687e10c96bbd54639277101c836b4285dcc6161  rascunhos/servidor/nucleo/sala.js
+d3ef18ff4b5ddd6b172deb6d62894f0475e6852447d806cb60afd51031af170d  rascunhos/servidor/nucleo/sala.js
 810f8c90b0a0b0f2456e87455facc894f7614570b2714a0f043e9ef43e8f6675  rascunhos/servidor/nucleo/terreno.js
 7405ef6162aab717e2fbb6e0dc666c3f438d3c52f6fcd611a20caf8b1cd8af82  rascunhos/servidor/testes-motor-real/cura-real.test.mjs
 9c5ed685745303c2e152f5a1efed1853eeb366caae2a505e4ae447040827ba89  rascunhos/servidor/testes-motor-real/gerar-vetores.mjs
@@ -431,7 +431,7 @@ d8e8e5b5319d3df004810523c3ba47de3c5f46fd0dab1d1224c469fae7af38cc  rascunhos/serv
 896c7c3f8bd169bc6c70522e6bf7d1277799deb450cfc5fea3233feae5aef2bd  rascunhos/servidor/testes/d-aud-07-registo.test.mjs
 c65fa297cc2fb81ddfb12b38fe46559d47fd8f260c68c121a54ff7cc35fc2550  rascunhos/servidor/testes/d-aud-12-ordinal.test.mjs
 c7084e7ded54015d2a4a422b82575c2a964f8eff8e26aacc4052d50737ce9238  rascunhos/servidor/testes/d-aud-12-snapshot-novo.test.mjs
-f847578d23435958c78ad731b3815002854602f1f8771e6309ca56b6c8be12a9  rascunhos/servidor/testes/dados-fisicos.test.mjs
+8763f877250d98cc8bbbfa536c506f4d5a13833ed5ed807d530c87ef9a00361a  rascunhos/servidor/testes/dados-fisicos.test.mjs
 c2de43cf1039fc9743c9470a2416f082ba873529bbdbd37db73395716c770ddb  rascunhos/servidor/testes/e2e-canarios.test.mjs
 fa1a0c32fc929ce55db46b744caaebaa9468143f14007c3c3131a5a22fae65b1  rascunhos/servidor/testes/fixture-mestre.test.mjs
 77e8a5a6c7438c1783764d5edbc006aaa3619ec4764a23487d9d41d4044800fc  rascunhos/servidor/testes/glb-opaco.test.mjs
@@ -484,5 +484,6 @@ cc4c3a827353496198c012fbf2fcfc137149b6ab0c617fff9f42f2552e55a0e2  rascunhos/serv
 48d04502496c953989272413e9feca9a1fe540a135aaf9de099cfe9c5ad81f66  rascunhos/servidor/testes/plano2-f3-nucleo.test.mjs
 4b55e6bf193883bf3343acfe8adb6542f4e9cf54ebf7ec004828223504d08141  rascunhos/servidor/testes/privacidade.test.mjs
 93c1ea5c50586b5f7d88edea7c696a871d7fc9618cddf9b77bed8402bdd574f9  rascunhos/servidor/testes/quebrar25.test.mjs
+cbd8cbc2ef177d12497c7e416c040c7c4df330dcf882e2a1db6b88b0b905d1c9  rascunhos/servidor/testes/tecto-faces-schema.test.mjs
 b2fd8d4bd1576619f709f9b874e5c82804429afc9591c60f247556bcb3cde0a3  rascunhos/servidor/testes/terminar-recomecar.test.mjs
 7ec9d08d068eaddc22aac7040a277135d009f7a5f7ce5d2e3d239182412b56c1  rascunhos/servidor/testes/voltar-cartao.test.mjs
