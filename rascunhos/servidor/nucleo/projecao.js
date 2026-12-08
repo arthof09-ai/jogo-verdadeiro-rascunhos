@@ -10,6 +10,7 @@
 import { clonarJson } from './util.js';
 import { fogoPublico, fogoDoMestre } from './ambiente.js';
 import { caixaParaParty } from './ordem-dinamica.js';
+import { glbOpaco } from './glb-opaco.js';
 
 /**
  * Campos permitidos por tipo de ROOM_EVENT.
@@ -152,7 +153,8 @@ export function projetarEvento(evento, dest) {
 export function visualDaFigura(ficha) {
   const v = ficha?.visual ?? {};
   return {
-    glb: typeof v.glb === 'string' && v.glb !== '' ? v.glb : null,
+    // VC7 item 1: só a referência opaca (glb-opaco.js) passa; outro texto sai como null (falha fechada, fica o marcador).
+    glb: glbOpaco(v.glb) ? v.glb : null,
     alturaM: Number.isFinite(v.alturaM) ? v.alturaM : null,
     marcador: v.marcador === 'marcador' || v.marcador === 'marcador-lobo' ? v.marcador : null,
   };

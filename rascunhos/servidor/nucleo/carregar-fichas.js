@@ -5,6 +5,7 @@
 
 import { clonarJson, congelarProfundo } from './util.js';
 import { sha256Hex } from './sha256.js';
+import { PADRAO_GLB_OPACO } from './glb-opaco.js';
 
 export const FORMATO_FICHAS = 'fichas/1';
 
@@ -133,7 +134,7 @@ export const SCHEMA_FICHAS_1 = Object.freeze({
     visual: {
       type: 'object',
       properties: {
-        glb: { type: 'string' },
+        glb: { type: 'string', pattern: PADRAO_GLB_OPACO }, // VC7 item 1: referência opaca (glb-opaco.js), nunca um nome
         alturaM: { type: 'number', exclusiveMinimum: 0, maximum: 15 },
         marcador: { enum: ['marcador', 'marcador-lobo'] },
       },

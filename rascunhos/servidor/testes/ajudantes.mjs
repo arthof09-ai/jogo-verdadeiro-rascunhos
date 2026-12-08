@@ -300,3 +300,41 @@ export function procurarCanarios(mensagens, { numeros = [], textos = [], chaves 
   });
   return achados;
 }
+
+// Volta de Código 7, item 1: canário sobre o VALOR de `visual.glb` (não só sobre as chaves). Varre as mensagens e, em
+// cada chave `glb` com texto, acusa: (a) um valor fora da referência opaca (glb-opaco.js); (b) um valor que contém
+// um pedaço identificativo de QUALQUER ficha da mesa: o id (e as partes dele) e as palavras do nome verdadeiro, sem
+// acentos nem maiúsculas, com 3 letras ou mais. Devolve a lista de achados (vazia = limpo) e quantos valores viu.
+function semAcentos(t) {
+  return String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+export function pedacosIdentificativos(fichas) {
+  const pedacos = new Set();
+  for (const f of Object.values(fichas)) {
+    if (!f) continue;
+    if (typeof f.id === 'string') {
+      pedacos.add(semAcentos(f.id));
+      for (const p of semAcentos(f.id).split(/[^a-z0-9]+/)) if (p.length >= 3) pedacos.add(p);
+    }
+    if (typeof f.nome === 'string') for (const p of semAcentos(f.nome).split(/[^a-z0-9]+/)) if (p.length >= 3) pedacos.add(p);
+  }
+  return [...pedacos];
+}
+export function canarioGlb(mensagens, fichas, { glbOpaco }) {
+  const pedacos = pedacosIdentificativos(fichas);
+  const achados = [];
+  let vistos = 0;
+  let comTexto = 0;
+  mensagens.forEach((msg, i) => {
+    varrer(msg, ({ chave, valor, ehChave }) => {
+      if (ehChave || chave !== 'glb') return;
+      vistos += 1;
+      if (valor === null) return;
+      comTexto += 1;
+      if (!glbOpaco(valor)) achados.push({ i, type: msg.type, tipo: msg.tipo, valor, porque: 'fora da referência opaca' });
+      const v = semAcentos(valor);
+      for (const p of pedacos) if (v.includes(p)) achados.push({ i, type: msg.type, tipo: msg.tipo, valor, porque: `identifica: «${p}»` });
+    });
+  });
+  return { achados, vistos, comTexto };
+}

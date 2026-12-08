@@ -171,7 +171,7 @@
       "description": "D-AUD-11 (Plano 2, F5 §3): o desenho da figura, igual na Party e no Mestre (projecao.js visualDaFigura). Só aparência: nunca vida, alma, CA nem RD.",
       "required": ["glb", "alturaM", "marcador"],
       "properties": {
-        "glb": { "type": ["string", "null"], "minLength": 1 },
+        "glb": { "type": ["string", "null"], "pattern": "^res://modelos/figuras/[0-9a-f]{12}\\.glb$", "description": "VC7 item 1: referência opaca (servidor/nucleo/glb-opaco.js); o nome do ficheiro não identifica a figura." },
         "alturaM": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 15 },
         "marcador": { "enum": ["marcador", "marcador-lobo", null] }
       },
