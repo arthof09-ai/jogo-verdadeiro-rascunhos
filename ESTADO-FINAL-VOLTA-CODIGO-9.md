@@ -1,6 +1,6 @@
 # ESTADO-FINAL — Volta de Código 9 (follow-ups da conferência da Volta 6, sentença 875)
 
-Data: 2026-12-08. PC do Pierre (DESKTOP-335QQAS), conta 1. Sede `C:\Users\pierre\RPG_Local\volta-codigo-9\`.
+Data: 2026-12-08. PC do Pierre, conta 1. Sede na pasta de trabalho da volta.
 Repo: clone fresco, ramo `fable/integracao-50` (a `main` não foi tocada). Ponta de partida `b0e68ab`.
 Antes de cada push: `git fetch` + rebase. Commit + push a cada item.
 
