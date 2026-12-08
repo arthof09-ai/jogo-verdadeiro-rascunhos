@@ -96,8 +96,10 @@ func _aplicar_antes() -> void:
 		var c := Vector2i(int(est.figuras[id]["x"]), int(est.figuras[id]["y"]))
 		var p: Vector3 = _arena.centro_casa(c)
 		no.position = Vector3(p.x, ProvaPe._pe_ordem42(p.x, p.z, p.y, r), p.z)
-		(no.get_node("Base") as Node3D).visible = false
-		(no.get_node("Corpo") as Node3D).transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.85, 0.0))
+		# D-AUD-11: o modelo comum («Marcador») direito e sem a sombra de contacto (a Ordem 42 não a tinha).
+		(no.get_node("Marcador/Contacto") as Node3D).visible = false
+		(no.get_node("Marcador") as Node3D).transform = Transform3D.IDENTITY
+		(no.get_node("Marcador/Pivo") as Node3D).transform = Transform3D.IDENTITY
 
 
 ## Câmara posta à mão (sem a câmara da mesa): no ponto `de`, a olhar para `alvo`.

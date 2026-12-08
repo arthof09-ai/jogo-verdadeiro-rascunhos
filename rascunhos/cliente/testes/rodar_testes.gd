@@ -27,6 +27,8 @@ const CaixaOrdem := preload("res://hud/caixa_ordem.gd")
 ## Ordem CAIXA-PADRAO-CORRECOES: os casos do enquadramento dos retratos (passada, arma, braço, deitada, quadrúpede, esfola).
 const CasosRetrato := preload("res://testes/casos_retrato.gd")
 const MarcadorSite := preload("res://cenas/comum/marcador_figura.gd")
+## D-AUD-11 (Plano 2, F5 §3): um só modelo por figura nos dois ecrãs.
+const ModeloFiguraT := preload("res://cenas/comum/modelo_figura.gd")
 ## Ordem ÁGUA-REAÇÃO: o lago reage ao estado das figuras (salpico, agito que acalma).
 const LagoFloresta := preload("res://mapa/floresta/lago_floresta.gd")
 const RelevoFloresta := preload("res://mapa/floresta/relevo_floresta.gd")
@@ -79,6 +81,7 @@ func _initialize() -> void:
 	_teste_ordem_turnos_dinamica()
 	_teste_ordem_turnos_iniciativa()
 	_teste_retratos_do_modelo()
+	_teste_um_so_modelo()
 	_teste_retrato_busto_em_pose()
 	_teste_retrato_casos_passada()
 	_teste_retrato_casos_corpo()
@@ -1077,6 +1080,60 @@ func _teste_ordem_turnos_iniciativa() -> void:
 	_ok(o.na_vez("m") == "m", "ordem HUD: modo iniciativa — na vez está o vezId do servidor")
 	o.definir_modo(OrdemTurnos.DINAMICO)
 	_ok(o.ordem_visivel(["m", "j1", "j2"], figs) == ["j2", "j1"], "ordem HUD: desligar a iniciativa volta à ordem formada pelas acções")
+
+
+## D-AUD-11 (Plano 2, F5 §3): UM SÓ modelo por figura, o mesmo na jogadora e no Mestre. O marcador do site é só o
+## recurso de quando não há GLB; com GLB, o corpo é o GLB (escalado à altura da ficha, pés no chão).
+func _teste_um_so_modelo() -> void:
+	# (1) o caminho único: os dois ecrãs criam e assentam a figura pelo modelo comum; o marcador só lá dentro.
+	var chamadas_marcador: Array = []
+	var pilha: Array = ["res://cenas"]
+	while not pilha.is_empty():
+		var dir: String = pilha.pop_back()
+		for sub in DirAccess.get_directories_at(dir):
+			pilha.append(dir + "/" + sub)
+		for nome in DirAccess.get_files_at(dir):
+			if nome.ends_with(".gd") and FileAccess.get_file_as_string(dir + "/" + nome).contains("Marcador.criar("):
+				chamadas_marcador.append(dir + "/" + nome)
+	_ok(chamadas_marcador == ["res://cenas/comum/modelo_figura.gd"], "D-AUD-11: o marcador do site só se cria dentro do modelo comum (o recurso) %s" % [chamadas_marcador])
+	for ecra in ["res://cenas/arena/arena.gd", "res://cenas/mestre/arena_mestre.gd"]:
+		var src := FileAccess.get_file_as_string(ecra)
+		_ok(src.count("ModeloFigura.criar(") == 1 and src.count("ModeloFigura.assentar(") == 1 and not src.contains("CapsuleMesh"),
+			"D-AUD-11: %s cria a figura por um só caminho (ModeloFigura.criar ×1, assentar ×1, sem cápsula própria)" % ecra.get_file())
+	# (2) o mesmo visual dá o mesmo modelo: a figura da Party (`visual`) e a do Mestre (`visual` + os campos de antes).
+	var vis := {"glb": null, "alturaM": 3.6, "marcador": "marcador"}
+	var v_party := ModeloFiguraT.visual_de({"id": "f1", "visual": vis})
+	var v_mestre := ModeloFiguraT.visual_de({"id": "f1", "visual": vis, "alturaM": 3.6, "marcador": "marcador", "vidaTotal": 20})
+	_ok(v_party == v_mestre and v_party == {"glb": "", "alturaM": 3.6, "marcador": "marcador"}, "D-AUD-11: o visual da Party e o do Mestre são o mesmo %s" % [v_party])
+	_ok(ModeloFiguraT.visual_de({"alturaM": 1.35, "marcador": "marcador-lobo"})["marcador"] == "marcador-lobo", "D-AUD-11: uma vista de antes (campos soltos) ainda dá o desenho")
+	# (3) sem GLB: o recurso — o marcador do site, com o anel e a sombra.
+	var rec := ModeloFiguraT.criar(vis, 0)
+	_ok(str(rec.get_meta("modelo")) == "marcador" and (rec.get_node("Pivo/Corpo") as MeshInstance3D).mesh is CylinderMesh
+		and rec.has_node("Anel") and rec.has_node("Contacto") and is_equal_approx(float(rec.get_meta("altura_m")), 3.6),
+		"D-AUD-11: sem GLB, o recurso é o marcador do site (cilindro, anel, sombra, altura da ficha)")
+	_ok(rec.is_in_group(Clima.GRUPO_FIGURA) and (rec.get_node("Pivo/Corpo") as Node).is_in_group(&"figura"), "D-AUD-11: o modelo entra no clima e no contorno do perfil (os mesmos grupos nos dois ecrãs)")
+	rec.free()
+	# (4) com GLB: o corpo é o GLB, à altura da ficha, pés no chão; o anel e a sombra ficam.
+	var glb := ModeloFiguraT.criar({"glb": "res://testes/manequim/andar-v3.glb", "alturaM": 2.25, "marcador": "marcador"}, 1)
+	var corpo_glb := glb.get_node_or_null("Pivo/Corpo") as Node3D
+	var caixa := AABB()
+	if corpo_glb != null:
+		var t := corpo_glb.transform
+		for par in ModeloFiguraT._malhas_com_transformacao(corpo_glb, t):
+			var mi: MeshInstance3D = par[0]
+			var c: AABB = (par[1] as Transform3D) * mi.mesh.get_aabb()
+			caixa = c if caixa.size == Vector3.ZERO else caixa.merge(c)
+	_ok(str(glb.get_meta("modelo")) == "glb" and corpo_glb != null and not glb.has_node("Pivo/Cabeca") and glb.has_node("Anel"),
+		"D-AUD-11: com GLB o corpo é o GLB (sem a cabeça do marcador), com o anel e a sombra")
+	_ok(absf(caixa.size.y - 2.25) < 0.02 and absf(caixa.position.y) < 0.02, "D-AUD-11: o GLB fica à altura da ficha (%.3f m de 2,25) com os pés no chão (%.3f m)" % [caixa.size.y, caixa.position.y])
+	ModeloFiguraT.assentar(glb, Vector3.UP, true)
+	_ok(absf(MarcadorSite._y_minimo(glb.get_node("Pivo") as Node3D) - 0.03) < 0.005, "D-AUD-11: o GLB deitado assenta no chão com 0,03 m de folga (o marcador descia só um nível)")
+	glb.free()
+	# (5) GLB que não serve: fica o recurso (e nunca se abre nada fora do jogo).
+	for mau in ["/tmp/fora-do-jogo.glb", "res://nao/existe.glb", "res://testes/rodar_testes.gd"]:
+		var m := ModeloFiguraT.criar({"glb": mau, "alturaM": 2.25, "marcador": "marcador"}, 0)
+		_ok(str(m.get_meta("modelo")) == "marcador", "D-AUD-11: GLB «%s» não serve — fica o marcador (recurso)" % mau)
+		m.free()
 
 
 ## O retrato é uma cópia do PRÓPRIO modelo em cena: as mesmas malhas, sem o chão nem rótulos, sem grupos.

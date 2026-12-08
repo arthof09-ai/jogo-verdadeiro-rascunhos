@@ -29,7 +29,12 @@
      "x": 2,
      "y": 2,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 2.625,
+      "marcador": "marcador"
+     }
     },
     {
      "id": "f0c1870b843e1465f",
@@ -38,7 +43,12 @@
      "x": 2,
      "y": 4,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 2.625,
+      "marcador": "marcador"
+     }
     },
     {
      "id": "f1c8fc87e558f2d7e",
@@ -47,7 +57,12 @@
      "x": 2,
      "y": 3,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 3.6,
+      "marcador": "marcador"
+     }
     },
     {
      "id": "fb43618ae935f84df",
@@ -56,7 +71,12 @@
      "x": 9,
      "y": 9,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 1.35,
+      "marcador": "marcador-lobo"
+     }
     }
    ],
    "iniciativa": [
@@ -113,6 +133,11 @@
       "paTotal": 4040,
       "alturaM": 2.625,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 2.625,
+       "marcador": "marcador"
+      },
       "verbos": null
      },
      {
@@ -151,6 +176,11 @@
       "paTotal": 1357,
       "alturaM": 2.625,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 2.625,
+       "marcador": "marcador"
+      },
       "verbos": null
      },
      {
@@ -187,6 +217,11 @@
       "paTotal": 313,
       "alturaM": 3.6,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 3.6,
+       "marcador": "marcador"
+      },
       "verbos": {
        "acerto": "desferiu o machado",
        "falha": "tentou desferir o machado"
@@ -226,6 +261,11 @@
       "paTotal": 0,
       "alturaM": 1.35,
       "marcador": "marcador-lobo",
+      "visual": {
+       "glb": null,
+       "alturaM": 1.35,
+       "marcador": "marcador-lobo"
+      },
       "verbos": {
        "acerto": "deu uma patada",
        "falha": "tentou dar uma patada"
@@ -485,6 +525,11 @@
       "paTotal": 4040,
       "alturaM": 2.625,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 2.625,
+       "marcador": "marcador"
+      },
       "verbos": null
      },
      {
@@ -517,6 +562,11 @@
       "paTotal": 1357,
       "alturaM": 2.625,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 2.625,
+       "marcador": "marcador"
+      },
       "verbos": null
      }
     ],
@@ -658,6 +708,11 @@
       "paTotal": 4040,
       "alturaM": 2.625,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 2.625,
+       "marcador": "marcador"
+      },
       "verbos": null
      }
     ],
@@ -783,7 +838,12 @@
      "x": 2,
      "y": 2,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 2.625,
+      "marcador": "marcador"
+     }
     },
     {
      "id": "f0eca9c7df5e7493f",
@@ -792,7 +852,12 @@
      "x": 2,
      "y": 3,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 3.6,
+      "marcador": "marcador"
+     }
     }
    ],
    "iniciativa": [
@@ -847,6 +912,11 @@
       "paTotal": 4040,
       "alturaM": 2.625,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 2.625,
+       "marcador": "marcador"
+      },
       "verbos": null
      },
      {
@@ -883,6 +953,11 @@
       "paTotal": 313,
       "alturaM": 3.6,
       "marcador": "marcador",
+      "visual": {
+       "glb": null,
+       "alturaM": 3.6,
+       "marcador": "marcador"
+      },
       "verbos": {
        "acerto": "desferiu o machado",
        "falha": "tentou desferir o machado"
@@ -1333,7 +1408,12 @@
      "x": 2,
      "y": 2,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 2.625,
+      "marcador": "marcador"
+     }
     }
    },
    {
@@ -1351,7 +1431,12 @@
      "x": 2,
      "y": 4,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 2.625,
+      "marcador": "marcador"
+     }
     }
    },
    {
@@ -1652,7 +1737,12 @@
      "x": 2,
      "y": 3,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 3.6,
+      "marcador": "marcador"
+     }
     }
    },
    {
@@ -1940,7 +2030,12 @@
      "x": 9,
      "y": 9,
      "orientacao": "S",
-     "visivel": "de_pe"
+     "visivel": "de_pe",
+     "visual": {
+      "glb": null,
+      "alturaM": 1.35,
+      "marcador": "marcador-lobo"
+     }
     }
    },
    {

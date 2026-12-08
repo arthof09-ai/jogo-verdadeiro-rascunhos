@@ -20,7 +20,7 @@ import { caixaParaParty } from './ordem-dinamica.js';
  */
 export const CAMPOS_PERMITIDOS = Object.freeze({
   entrada: Object.freeze({ todos: ['figuraId', 'nomePublico', 'lado'], propria: [] }),
-  colocacao: Object.freeze({ todos: ['figuraId', 'nomePublico', 'lado', 'x', 'y', 'orientacao', 'visivel'], propria: [] }),
+  colocacao: Object.freeze({ todos: ['figuraId', 'nomePublico', 'lado', 'x', 'y', 'orientacao', 'visivel', 'visual'], propria: [] }),
   turno: Object.freeze({ todos: ['figuraId', 'rodada', 'narra'], propria: [] }), // E-P11: o modo nunca sai
   movimento: Object.freeze({ todos: ['figuraId', 'de', 'para', 'caminho'], propria: ['custoM', 'reservaM'] }),
   // v0.2.1: a jogadora vê a expressão, as faces e o total do ataque DELA.
@@ -144,7 +144,21 @@ export function projetarEvento(evento, dest) {
   return saida;
 }
 
-/** Figura vista pela Party: posição, orientação e estado visível. Mais nada. */
+/**
+ * D-AUD-11 (Plano 2, F5 §3): o desenho da figura — UM SÓ modelo, o mesmo para a Party e para o Mestre. Só aparência
+ * da ficha (`visual`): o GLB (quando o houver), a altura em metros e a forma do marcador do site (o recurso de quando
+ * não há GLB). Nunca vida, alma, CA nem RD. Sem ficha visual: tudo null e o cliente usa o padrão.
+ */
+export function visualDaFigura(ficha) {
+  const v = ficha?.visual ?? {};
+  return {
+    glb: typeof v.glb === 'string' && v.glb !== '' ? v.glb : null,
+    alturaM: Number.isFinite(v.alturaM) ? v.alturaM : null,
+    marcador: v.marcador === 'marcador' || v.marcador === 'marcador-lobo' ? v.marcador : null,
+  };
+}
+
+/** Figura vista pela Party: posição, orientação, estado visível e o desenho (visualDaFigura). Mais nada. */
 export function figuraPublica(fig, fichas) {
   return {
     id: fig.id,
@@ -154,6 +168,7 @@ export function figuraPublica(fig, fichas) {
     y: fig.y,
     orientacao: fig.orientacao,
     visivel: visivelDe(fig),
+    visual: visualDaFigura(fichas[fig.fichaId]),
   };
 }
 
@@ -172,6 +187,8 @@ export function figuraDoMestre(fig, fichas) {
     // Plano B: o desenho da figura na arena do Mestre (marcador do site; sem ficha visual, o cliente usa o padrão).
     alturaM: Number.isFinite(ficha?.visual?.alturaM) ? ficha.visual.alturaM : null,
     marcador: ficha?.visual?.marcador ?? null,
+    // D-AUD-11: o mesmo desenho que a Party recebe (um só modelo por figura nos dois ecrãs).
+    visual: visualDaFigura(ficha),
     // Ordem 13 (parte C; site FRASES_IA): os verbos do golpe de cada monstro, da ficha. null = o cliente diz «acerta».
     verbos: ficha?.verbos ? clonarJson(ficha.verbos) : null,
   };

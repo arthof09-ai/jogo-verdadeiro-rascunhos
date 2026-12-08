@@ -64,6 +64,8 @@ const BaciasRelevo := preload("res://cenas/arena/bacias_do_relevo.gd")
 const CampoDaMesa := preload("res://cenas/arena/campo_da_mesa.gd")
 ## ORDEM-D-AUD-06: o marcador de alvo (anel + seta à altura da figura, visível dentro de água), o mesmo do Mestre.
 const MarcadorAlvo := preload("res://cenas/comum/marcador_alvo.gd")
+## D-AUD-11 (Plano 2, F5 §3): um só modelo por figura — o mesmo do ecrã do Mestre (GLB, ou o marcador como recurso).
+const ModeloFigura := preload("res://cenas/comum/modelo_figura.gd")
 ## Quantos dos obstáculos reais do mapa (os mais perto da zona) dão abrigo à neve (o módulo aceita até 8).
 const ABRIGOS_DO_MAPA := CampoDaMesa.ABRIGOS_DO_MAPA
 ## Quantos metros acima do chão vai o que se cola ao relevo (o resto resolve-o o shader).
@@ -115,6 +117,7 @@ var _mat_destaque: ShaderMaterial
 var _relva_com_clima := false
 var _rotulo_custo: Label3D
 var _nos: Dictionary = {}  # figuraId -> Node3D
+var _entradas := 0  # D-AUD-11: a ordem de entrada das figuras — a cor do anel, a mesma regra do Mestre
 var _pes_recusados: Dictionary = {}  # Ordem 58: figuraId -> recusa do pé (casa bloqueada pelo mapa)
 var _marcas_recusa: Dictionary = {}  # Ordem 60: figuraId -> a marca da figura recusada (campo_da_mesa.gd)
 var _mat_recusa: ShaderMaterial  # Ordem 60: o material das marcas (o dos remendos, cor da instância)
@@ -658,7 +661,7 @@ func _sincronizar_figuras() -> void:
 		vistos[id] = true
 		var no: Node3D = _nos.get(id)
 		if no == null:
-			no = _criar_figura()
+			no = _criar_figura(f)
 			_nos[id] = no
 			no.position = pe_figura(c)
 		_atualizar_figura(no, id, f, c)
@@ -684,33 +687,18 @@ func pes_recusados() -> Dictionary:
 	return _pes_recusados.duplicate()
 
 
-func _criar_figura() -> Node3D:
+## D-AUD-11 (Plano 2, F5 §3): a figura é o MODELO COMUM (cenas/comum/modelo_figura.gd), o mesmo que o Mestre vê:
+## o GLB da ficha, ou — sem ele — o marcador do site como recurso declarado, com o anel de identificação pela
+## ordem de entrada (a regra do Mestre) e a sombra de contacto. Acabou a cápsula própria deste ecrã. O que só a
+## jogadora precisa (quem é ela, quem é aliada, quem é criatura) vai na cor do NOME, que não é o modelo.
+func _criar_figura(f: Dictionary) -> Node3D:
 	var no := Node3D.new()
-	var corpo := MeshInstance3D.new()
-	corpo.name = "Corpo"
-	corpo.add_to_group(&"figura")  # o AplicadorPerfil liga/desliga o contorno por este grupo
-	corpo.add_to_group(Clima.GRUPO_FIGURA)  # ordem 40: a figura responde ao clima (molhada, neve em cima)
-	var capsula := CapsuleMesh.new()
-	capsula.radius = casa_m * 0.28
-	capsula.height = 1.7
-	capsula.material = StandardMaterial3D.new()
-	corpo.mesh = capsula
-	corpo.position = Vector3(0.0, 0.85, 0.0)
-	no.add_child(corpo)
-	# Ordem 44: a BASE da figura — a mancha de contacto (como a do marcador do site, 080c12 a 35 %), que se
-	# inclina com a encosta e se cola ao chão por cima da relva (o shader dos remendos).
-	var base := MeshInstance3D.new()
-	base.name = "Base"
-	var disco := CylinderMesh.new()
-	disco.top_radius = casa_m * Assentamento.RAIO_PEGADA_FRAC
-	disco.bottom_radius = disco.top_radius
-	disco.height = 0.001
-	disco.radial_segments = 24
-	disco.rings = 1
-	disco.material = _material_sobre(COR_BASE, false)
-	base.mesh = disco
-	base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	no.add_child(base)
+	var modelo: Node3D = ModeloFigura.criar(ModeloFigura.visual_de(f), _entradas)
+	_entradas += 1
+	# Ordem 44: o anel e a sombra de contacto colam-se ao chão por cima da relva (o shader dos remendos), como no Mestre.
+	_por_cima_da_relva(modelo.get_node("Anel") as MeshInstance3D, 4)
+	_por_cima_da_relva(modelo.get_node("Contacto") as MeshInstance3D, 3)
+	no.add_child(modelo)
 	var nome := Label3D.new()
 	nome.name = "Nome"
 	nome.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -718,27 +706,34 @@ func _criar_figura() -> Node3D:
 	nome.font_size = 56
 	nome.outline_size = 14
 	nome.pixel_size = 0.005
-	nome.position = Vector3(0.0, 2.1, 0.0)
+	nome.position = Vector3(0.0, maxf(2.1, float(modelo.get_meta("altura_m")) + 0.35), 0.0)
 	no.add_child(nome)
 	_figuras.add_child(no)
 	return no
 
 
-## Ordem 44 (parte B): a base inclina-se com a encosta (no plano da pegada); o corpo de pé fica a prumo e
-## sobe o justo para a cápsula tocar o plano sem o atravessar; o corpo caído deita-se no plano da base.
+## O anel e a sombra de contacto do modelo desenham-se com o shader `sobre_relevo` (por cima da relva pisada), com a
+## cor deles — o mesmo que a arena do Mestre faz (`_por_cima_da_relva`). A malha e o material do modelo ficam.
+func _por_cima_da_relva(mi: MeshInstance3D, prioridade: int) -> void:
+	var original := mi.mesh.surface_get_material(0) as StandardMaterial3D
+	var cor := original.albedo_color if original != null else Color.WHITE
+	var vazio := StandardMaterial3D.new()
+	vazio.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	vazio.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	vazio.albedo_color = Color(cor, 0.0)
+	var sobre := _material_sobre(cor, false)
+	sobre.render_priority = prioridade
+	vazio.next_pass = sobre
+	mi.material_override = vazio
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+## Ordem 44 (parte B), agora a regra do modelo comum: a base inclina-se com a encosta (a normal no espaço da figura,
+## que só roda à volta do Y pela orientação); o corpo de pé fica a prumo; o caído deita-se no plano da base.
 func _assentar_corpo(no: Node3D, c: Vector2i, deitada: bool) -> void:
 	var pg := pegada_figura(c)
-	var r := casa_m * Assentamento.RAIO_PEGADA_FRAC
-	# a normal do plano, no espaço da figura (que só roda à volta do Y, pela orientação)
 	var n: Vector3 = no.basis.inverse() * (pg["normal"] as Vector3)
-	var inclina := Basis(Quaternion(Vector3.UP, n.normalized()))
-	var base: MeshInstance3D = no.get_node("Base")
-	base.transform = Transform3D(inclina, n.normalized() * 0.02)
-	var corpo: MeshInstance3D = no.get_node("Corpo")
-	if deitada:
-		corpo.transform = Transform3D(inclina * Basis(Vector3.BACK, PI * 0.5), n.normalized() * r)
-	else:
-		corpo.transform = Transform3D(Basis.IDENTITY, Vector3(0.0, 0.85 + Assentamento.subida_do_corpo(pg["gradiente"], r), 0.0))
+	ModeloFigura.assentar(no.get_node("Marcador") as Node3D, n, deitada)
 
 
 func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> void:
@@ -746,8 +741,6 @@ func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> vo
 	if no.position.distance_to(destino) > 0.01:
 		var tw := no.create_tween()
 		tw.tween_property(no, "position", destino, 0.25)
-	var corpo: MeshInstance3D = no.get_node("Corpo")
-	var mat: StandardMaterial3D = (corpo.mesh as CapsuleMesh).material
 	# `visivel` (projecao.js visivelDe): de_pe | caida | morta | transformada.
 	var visivel = f.get("visivel")
 	var cor := COR_CRIATURA
@@ -759,7 +752,8 @@ func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> vo
 		cor = COR_MORTA
 	elif visivel == "transformada":
 		cor = cor.lightened(0.35)  # PROVISÓRIO: o visual da transformação é do Plano B
-	mat.albedo_color = cor
+	# D-AUD-11: a cor de quem é quem vai no nome; o modelo é o mesmo do Mestre.
+	(no.get_node("Nome") as Label3D).modulate = cor
 	var deitada: bool = visivel == "caida" or visivel == "morta"
 	var ori = f.get("orientacao")
 	if ori is String and RUMO_ORIENTACAO.has(ori.to_upper()):

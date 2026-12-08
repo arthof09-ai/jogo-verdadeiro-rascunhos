@@ -29,6 +29,8 @@ signal recusas_novas(aviso: String)
 const CameraMesa := preload("res://camera/camera_mesa.gd")
 const Modelo := preload("res://cenas/mestre/modelo_mestre.gd")
 const Marcador := preload("res://cenas/comum/marcador_figura.gd")
+## D-AUD-11 (F5 §3): um só modelo por figura — o mesmo da arena da jogadora (GLB, ou o marcador como recurso).
+const ModeloFigura := preload("res://cenas/comum/modelo_figura.gd")
 ## Decisão 10 do Mestre (ordem 6; site REF_29): a câmara livre só existe aqui, na arena do Mestre.
 const CamaraLivre := preload("res://cenas/mestre/camara_livre.gd")
 ## Ordem 15 (parte F): os nomes das figuras juntas não se sobrepõem no ecrã.
@@ -326,10 +328,8 @@ func aplicar_vista(vista: Dictionary) -> void:
 		(no.get_node("Rotulo") as Label3D).text = Modelo.nome_mestre(f)
 		# Morta: deitada como no site. Caída (viva): também deitada, para o Mestre a ver no chão.
 		var deitada: bool = f.get("caido") == true or f.get("vivo") == false
-		var marcador := no.get_node("Marcador") as Node3D
-		_repor_prumo(marcador)
-		Marcador.deitar(marcador, deitada)
-		_assentar(marcador, c, deitada)
+		# D-AUD-11: a regra da base inclinada é a do modelo comum (a mesma da arena da jogadora).
+		ModeloFigura.assentar(no.get_node("Marcador") as Node3D, pegada_figura(c)["normal"], deitada)
 		# ORDEM MAPA-JOGÁVEL: a casa de água pisa-se; a figura mexe o lago (salpico, anéis — ORDEM ÁGUA-REAÇÃO).
 		CampoDaMesa.seguir_na_agua(mapa, no, casa_m * Assentamento.RAIO_PEGADA_FRAC)
 	for id in _nos.keys():
@@ -371,46 +371,12 @@ func pegada_figura(c: Vector2i) -> Dictionary:
 	return Assentamento.pegada(p.x, p.z, Assentamento.raio_pegada(casa_m))
 
 
-## A regra da base inclinada no marcador do site. A raiz do marcador deita-se no plano da base: o anel e a
-## sombra de contacto (filhos dela) ficam no plano da encosta, à folga do site (0,035 e 0,018 m). O corpo de
-## pé fica a prumo: o pivô desfaz a inclinação e segue o plano por baixo com um cisalhamento vertical (cada
-## ponto do corpo sobe o que o plano sobe debaixo dele) — o fundo plano do cilindro do site assenta inteiro
-## no plano, sem flutuar nem atravessar, e o eixo continua vertical. A cabeça desfaz o cisalhamento (fica
-## redonda, no mesmo sítio). A cápsula da arena do jogador tem o fundo redondo e por isso sobe
-## `subida_do_corpo`; um fundo plano rígido e a prumo não pode tocar um plano inclinado sem flutuar de um lado.
-## O corpo caído deita-se no plano da base (Marcador.deitar no espaço da raiz inclinada). Num chão plano é
-## tudo a identidade: o marcador fica como o site o desenha.
-func _assentar(marcador: Node3D, c: Vector2i, deitada: bool) -> void:
-	var pg := pegada_figura(c)
-	var inclina := _inclinacao(pg)
-	marcador.transform = Transform3D(inclina, Vector3.ZERO)
-	if deitada:
-		return
-	var s := _cisalha(pg["gradiente"])
-	var pivo := marcador.get_node("Pivo") as Node3D
-	pivo.transform = Transform3D(inclina.inverse() * s, Vector3.ZERO)
-	var cabeca := pivo.get_node_or_null("Cabeca") as Node3D
-	if cabeca != null:
-		cabeca.transform = Transform3D(s.inverse(), cabeca.position)
-
-
-## Antes de deitar ou de assentar outra vez: o pivô e a cabeça como o site os cria (sem inclinação).
-func _repor_prumo(marcador: Node3D) -> void:
-	var pivo := marcador.get_node("Pivo") as Node3D
-	pivo.transform = Transform3D.IDENTITY
-	var cabeca := pivo.get_node_or_null("Cabeca") as Node3D
-	if cabeca != null:
-		cabeca.transform = Transform3D(Basis.IDENTITY, cabeca.position)
-
+## D-AUD-11 (F5 §3): a regra da base inclinada no modelo da figura (Ordem 44, parte B) vive agora em
+## cenas/comum/modelo_figura.gd `assentar`, a mesma nos dois ecrãs.
 
 ## A rotação que leva o «para cima» à normal do plano da base (identidade num chão plano).
 func _inclinacao(pg: Dictionary) -> Basis:
 	return Basis(Quaternion(Vector3.UP, (pg["normal"] as Vector3).normalized()))
-
-
-## O cisalhamento vertical do plano y = gx·x + gz·z: (x, y, z) → (x, y + gx·x + gz·z, z).
-static func _cisalha(g: Vector2) -> Basis:
-	return Basis(Vector3(1.0, g.x, 0.0), Vector3(0.0, 1.0, 0.0), Vector3(0.0, g.y, 1.0))
 
 
 # ---------------------------------------------------------------- clima (Ordens 40–42; Ordem 45)
@@ -467,7 +433,7 @@ func camara_livre_ativa() -> bool:
 	return camara_livre != null and camara_livre.ativa
 
 
-## Ordem HUD: o nó do modelo 3D da figura em cena (o marcador do site), para o retrato dela (hud/retratos.gd).
+## Ordem HUD: o nó do modelo 3D da figura em cena (modelo_figura.gd), para o retrato dela (hud/retratos.gd).
 func modelo_da_figura(id: String) -> Node3D:
 	var no: Node3D = _nos.get(id)
 	return no.get_node_or_null("Marcador") as Node3D if no != null else null
@@ -613,10 +579,8 @@ const PRIORIDADE_NOME := 10
 func _nova_figura(f: Dictionary) -> Node3D:
 	var no := Node3D.new()
 	no.name = "Figura_" + str(f.get("id", ""))
-	var altura_m := float(f.get("alturaM")) if (f.get("alturaM") is float or f.get("alturaM") is int) else 0.0
-	var forma := str(f.get("marcador")) if f.get("marcador") is String else "marcador"
-	var marcador: Node3D = Marcador.criar(altura_m, forma, _entradas)
-	marcador.add_to_group(Clima.GRUPO_FIGURA)  # ordem 40: a figura responde ao clima (molhada, neve em cima)
+	# D-AUD-11 (F5 §3): o modelo comum (GLB da ficha; sem ele, o marcador do site), o mesmo da arena da jogadora.
+	var marcador: Node3D = ModeloFigura.criar(ModeloFigura.visual_de(f), _entradas)
 	_entradas += 1
 	_por_cima_da_relva(marcador.get_node("Anel") as MeshInstance3D, 4)
 	_por_cima_da_relva(marcador.get_node("Contacto") as MeshInstance3D, 3)

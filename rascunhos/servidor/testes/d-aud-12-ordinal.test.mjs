@@ -36,8 +36,8 @@ test('D-AUD-12: dois orcs da mesma ficha — «Orc 1» e «Orc 2» na colocaçã
   const h = m.clientes.heroina;
   const snap = h.ultimo('ROOM_SNAPSHOT');
   assert.deepEqual(snap.figuras.map((f) => f.nomePublico).sort(), ['Heroína Teste', 'Lobo 1', 'Orc 1', 'Orc 2']);
-  // A Party só vê o número dentro do nome: nenhuma chave nova nas figuras dela.
-  for (const f of snap.figuras) assert.deepEqual(Object.keys(f).sort(), ['id', 'lado', 'nomePublico', 'orientacao', 'visivel', 'x', 'y']);
+  // A Party só vê o número dentro do nome: nenhuma chave de ordinal nas figuras dela (o `visual` é o desenho, D-AUD-11).
+  for (const f of snap.figuras) assert.deepEqual(Object.keys(f).sort(), ['id', 'lado', 'nomePublico', 'orientacao', 'visivel', 'visual', 'x', 'y']);
   const orc2 = Object.values(estado(m).figuras).find((f) => f.fichaId === 'orc-teste' && f.ordinal === 2).id;
   assert.equal(h.idPorNome('Orc 2'), orc2, '«Orc 2» é a figura com o ordinal 2');
 });

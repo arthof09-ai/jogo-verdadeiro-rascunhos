@@ -409,12 +409,14 @@ func _aplicar_evento(msg: Dictionary) -> void:
 
 	match tipo:
 		"colocacao":
-			# {figuraId, nomePublico, lado, x, y, orientacao, visivel}: a figura passa a existir.
+			# {figuraId, nomePublico, lado, x, y, orientacao, visivel, visual}: a figura passa a existir.
+			# D-AUD-11: `visual` é o desenho (o mesmo modelo do Mestre); journals de antes não o têm (fica o padrão).
 			if fid != "":
 				figuras[fid] = {
 					"id": fid, "nomePublico": dados.get("nomePublico"), "lado": dados.get("lado"),
 					"x": dados.get("x"), "y": dados.get("y"),
 					"orientacao": dados.get("orientacao"), "visivel": dados.get("visivel"),
+					"visual": _dict(dados.get("visual")),
 				}
 		"turno":
 			# {figuraId, rodada, narra}. O servidor só emite `turno` em combate: o MASTER_START

@@ -301,7 +301,7 @@ test('canários: a Vida actual (variável) de uma jogadora ferida não chega à 
     }
   }
   // (2) A forma, snapshot a snapshot.
-  const CHAVES_FIGURA_PUBLICA = ['id', 'lado', 'nomePublico', 'orientacao', 'visivel', 'x', 'y'];
+  const CHAVES_FIGURA_PUBLICA = ['id', 'lado', 'nomePublico', 'orientacao', 'visivel', 'visual', 'x', 'y'];
   for (const k of ['heroina', 'aliada', 'espectador']) {
     const snaps = m.clientes[k].msgs.filter((x) => x.type === 'ROOM_SNAPSHOT');
     assert.ok(snaps.length >= 2, k + ': snapshots varridos');
@@ -315,7 +315,11 @@ test('canários: a Vida actual (variável) de uma jogadora ferida não chega à 
         assert.equal(s.propria?.figuraId, figuraDe[k], k + ': a `propria` é a dela');
         assert.deepEqual(vidas, [s.propria.vidaActual], k + ': só a Vida actual dela, em `propria`');
       }
-      for (const f of s.figuras) assert.deepEqual(Object.keys(f).sort(), CHAVES_FIGURA_PUBLICA, k + ': as chaves da figura pública');
+      for (const f of s.figuras) {
+        assert.deepEqual(Object.keys(f).sort(), CHAVES_FIGURA_PUBLICA, k + ': as chaves da figura pública');
+        // D-AUD-11: o desenho tem só as chaves da aparência (glb, altura, marcador) — nada de vida/alma/CA/RD.
+        assert.deepEqual(Object.keys(f.visual).sort(), ['alturaM', 'glb', 'marcador'], k + ': as chaves do visual da figura');
+      }
     }
     // Sanidade da exclusão (re-ancorada na CAIXA-TESTES-CORRECOES-6, B2): cada `propria` mostra uma Vida que a SALA
     // registou para essa jogadora (a de partida, um evento `estado` do journal ou a do fim — sem as próprias `propria`,

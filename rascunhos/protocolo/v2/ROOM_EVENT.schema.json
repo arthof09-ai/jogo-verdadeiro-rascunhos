@@ -22,7 +22,7 @@
     },
     "dados_colocacao": {
       "type": "object",
-      "description": "A criatura ou o NPC só existe para a Party a partir daqui. Nada de fichaId nem modo (E-P11, linhas novas do §6).",
+      "description": "A criatura ou o NPC só existe para a Party a partir daqui. Nada de fichaId nem modo (E-P11, linhas novas do §6). `visual`: o desenho (D-AUD-11), opcional para journals de antes.",
       "required": ["figuraId", "nomePublico", "lado", "x", "y", "orientacao", "visivel"],
       "properties": {
         "figuraId": { "$ref": "comum.schema.json#/$defs/idOpaco" },
@@ -31,7 +31,8 @@
         "x": { "type": "integer", "minimum": 0 },
         "y": { "type": "integer", "minimum": 0 },
         "orientacao": { "$ref": "comum.schema.json#/$defs/orientacao" },
-        "visivel": { "$ref": "comum.schema.json#/$defs/visivel" }
+        "visivel": { "$ref": "comum.schema.json#/$defs/visivel" },
+        "visual": { "$ref": "comum.schema.json#/$defs/visualFigura" }
       },
       "additionalProperties": false
     },

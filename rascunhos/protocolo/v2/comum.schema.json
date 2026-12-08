@@ -152,8 +152,8 @@
     },
     "figuraPublica": {
       "type": "object",
-      "description": "§6 linha 1: posição, orientação e estado visível. Mais nada (projecao.js figuraPublica).",
-      "required": ["id", "nomePublico", "lado", "x", "y", "orientacao", "visivel"],
+      "description": "§6 linha 1: posição, orientação, estado visível e o desenho (D-AUD-11: visualFigura). Mais nada (projecao.js figuraPublica).",
+      "required": ["id", "nomePublico", "lado", "x", "y", "orientacao", "visivel", "visual"],
       "properties": {
         "id": { "$ref": "#/$defs/idOpaco" },
         "nomePublico": { "$ref": "#/$defs/nomePublico" },
@@ -161,7 +161,19 @@
         "x": { "type": "integer", "minimum": 0 },
         "y": { "type": "integer", "minimum": 0 },
         "orientacao": { "$ref": "#/$defs/orientacao" },
-        "visivel": { "$ref": "#/$defs/visivel" }
+        "visivel": { "$ref": "#/$defs/visivel" },
+        "visual": { "$ref": "#/$defs/visualFigura" }
+      },
+      "additionalProperties": false
+    },
+    "visualFigura": {
+      "type": "object",
+      "description": "D-AUD-11 (Plano 2, F5 §3): o desenho da figura, igual na Party e no Mestre (projecao.js visualDaFigura). Só aparência: nunca vida, alma, CA nem RD.",
+      "required": ["glb", "alturaM", "marcador"],
+      "properties": {
+        "glb": { "type": ["string", "null"], "minLength": 1 },
+        "alturaM": { "type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 15 },
+        "marcador": { "enum": ["marcador", "marcador-lobo", null] }
       },
       "additionalProperties": false
     },

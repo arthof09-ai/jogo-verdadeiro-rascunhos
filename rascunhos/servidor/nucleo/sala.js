@@ -14,7 +14,7 @@ import { jsonCanonico, clonarJson, hex8, iguaisTempoConstante } from './util.js'
 import { sha256Hex } from './sha256.js';
 import { criarJournal, restaurarJournal, ErroJournal } from './journal.js';
 import { conferirEstadoProfundo, conferirRegistoProfundo } from './conferir-estado.js';
-import { projetarEvento, projetarSnapshot, efeitoAmbiente, nomePublicoDe, nomePublicoDaFigura, visivelDe } from './projecao.js';
+import { projetarEvento, projetarSnapshot, efeitoAmbiente, nomePublicoDe, nomePublicoDaFigura, visivelDe, visualDaFigura } from './projecao.js';
 import * as Amb from './ambiente.js';
 import { criarFilaAlertas } from './fila-alertas.js';
 import { prepararTerreno } from './terreno.js';
@@ -2622,6 +2622,7 @@ export function criarSala({
           f.casaColocacao = { x: casa.x, y: casa.y, orientacao: f.orientacao, ordem: proximaOrdemColocacao(m) }; // «Recomeçar» (N4, D-1)
           tx.emitir('colocacao', {
             figuraId: f.id, nomePublico: nomePublicoDaFigura(f, fichaDe(f)), lado: f.lado, x: f.x, y: f.y, orientacao: f.orientacao, visivel: visivelDe(f),
+            visual: visualDaFigura(fichaDe(f)), // D-AUD-11: o mesmo desenho nos dois ecrãs desde a colocação
           }, { fichaId: f.fichaId });
         }
         m.fase = 'combate';
@@ -2653,6 +2654,7 @@ export function criarSala({
         m.figuras[id] = f;
         tx.emitir('colocacao', {
           figuraId: id, nomePublico: nomePublicoDaFigura(f, ficha), lado: f.lado, x: f.x, y: f.y, orientacao: f.orientacao, visivel: visivelDe(f),
+          visual: visualDaFigura(ficha), // D-AUD-11: o mesmo desenho nos dois ecrãs desde a colocação
         }, { fichaId: ficha.id, modo: f.modo });
         if (m.fase === 'combate') inserirNaOrdem(m, id);
         return 'APLICADA';

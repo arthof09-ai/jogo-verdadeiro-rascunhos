@@ -1,4 +1,8 @@
 extends RefCounted
+## D-AUD-11 (Plano 2, F5 §3): este marcador é SÓ o RECURSO de quando a figura não tem GLB. Nenhum ecrã o chama
+## directamente para desenhar uma figura: os dois (jogadora e Mestre) passam por cenas/comum/modelo_figura.gd, que
+## põe o GLB da ficha quando o há e cai aqui quando não há (ou quando o GLB não abre).
+##
 ## O marcador de figura do SITE (jogo-t1/cena.js, «Campo3D r3», lido no site vivo a 08/11/2026 pelo I0004):
 ## enquanto uma figura não tem GLB, o site desenha-a assim, e é isto que a arena do Mestre desenha (Plano B;
 ## regra-mãe: o layout aprovado é o do site). Os números são os do cena.js, sem nada inventado:
@@ -116,15 +120,22 @@ static func anel_plano(raio: float, cor: Color) -> Mesh:
 	return im
 
 
+## D-AUD-11: desce a árvore toda (o corpo de um GLB tem as malhas fundo, não como filhas directas do pivô).
 static func _y_minimo(pivo: Node3D) -> float:
-	var minimo := INF
-	var base := pivo.transform
-	for f in pivo.get_children():
-		if f is MeshInstance3D and (f as MeshInstance3D).mesh != null:
-			var mi := f as MeshInstance3D
-			var caixa: AABB = (base * mi.transform) * mi.mesh.get_aabb()
-			minimo = minf(minimo, caixa.position.y)
+	var minimo := _y_minimo_em(pivo, pivo.transform)
 	return 0.0 if minimo == INF else minimo
+
+
+static func _y_minimo_em(no: Node, t: Transform3D) -> float:
+	var minimo := INF
+	for f in no.get_children():
+		if not (f is Node3D):
+			continue
+		var tf := t * (f as Node3D).transform
+		if f is MeshInstance3D and (f as MeshInstance3D).mesh != null:
+			minimo = minf(minimo, (tf * (f as MeshInstance3D).mesh.get_aabb()).position.y)
+		minimo = minf(minimo, _y_minimo_em(f, tf))
+	return minimo
 
 
 ## Icosaedro com uma subdivisão (IcosahedronGeometry(r, 1) do three.js), sombreado plano.

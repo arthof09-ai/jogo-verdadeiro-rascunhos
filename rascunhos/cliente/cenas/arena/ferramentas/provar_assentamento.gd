@@ -151,7 +151,8 @@ func _correr() -> void:
 		if not no.position.is_equal_approx(destino):
 			fora_do_sitio += 1
 		# a mancha da base no plano da pegada: a normal dela é a do plano
-		var base: Node3D = no.get_node("Base")
+		# D-AUD-11: a base é a raiz do modelo comum («Marcador»), que se deita no plano da pegada.
+		var base: Node3D = no.get_node("Marcador")
 		var n_base: Vector3 = (no.global_transform.basis * base.transform.basis * Vector3.UP).normalized()
 		if n_base.angle_to(pg["normal"]) > 0.001:
 			fora_do_sitio += 1
