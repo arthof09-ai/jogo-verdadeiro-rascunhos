@@ -33,3 +33,8 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
   worktree descartável, commit local nunca empurrado): com o registo cru de `081304e^` posto na ponta em
   `ordem-caixa-janela/nomes/teste-nomes-relato.log`, o guião deu DIFERE (1.ª linha diferente: 6; 4 linhas redigidas) e
   saiu com 1. Para voltar a vigiar: correr o guião na ponta nova e cometer o `vigia-ponta.log` regenerado.
+
+- Volta de Código 3, item 2 (follow-up 2 da sentença 830): o `integro()` do `correr-mutacao-canario.sh` exige a última
+  linha completa (acaba em `\n`) e ancora a linha pedida à última linha (ERE inteira; no resumo, a linha
+  «esperado (…): sim|nao»); o `mutacao.diff` passa também por `.tmp` + conferência + `mv`. `VC3_ESTRAGAR=diff|redigido|resumo`
+  só serve as provas negativas. Corrida real, 3 provas negativas e a prova da âncora em `prova-vc3-item2.txt`.
