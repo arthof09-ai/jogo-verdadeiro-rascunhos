@@ -1,0 +1,49 @@
+✔ GLB opaco: no job `protocolo` a ponte NUNCA salta (2.0252ms)
+✔ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (0.5998ms)
+✔ GLB opaco: o padrão do schema decide como o código numa bateria de valores (0.7789ms)
+✔ VC7 item 1: a regra da referência opaca (0.1872ms)
+✔ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes (8.0828ms)
+✔ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio (40.2314ms)
+✔ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste (0.952ms)
+✔ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (19.4816ms)
+✖ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (1.6612ms)
+✔ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador) (64.6108ms)
+✔ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (70.2462ms)
+✔ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar» (70.7623ms)
+✔ canários: "outra jogadora" e espectador não veem a ficha, a Vida nem o dano alheio (35.8122ms)
+✔ canários: a Vida actual (variável) de uma jogadora ferida não chega à outra jogadora nem ao espectador (35.9919ms)
+✔ canários: a Vida baixa de um intermédio (51, depois «voltar») não chega à outra jogadora nem ao espectador (53.6726ms)
+✔ lista de campos permitidos: todo o ROOM_EVENT da Party só tem campos da lista do seu tipo (37.0235ms)
+✔ E-P7: id oculto e id inexistente dão a MESMA recusa, byte a byte (tirando o intentId) (33.415ms)
+✔ seatToken: cada um só vê o seu; a exportação leva só o hash; PIN e senhas nunca entram (29.7822ms)
+✔ E-P9: 5 ROOM_JOIN errados bloqueiam e avisam o Mestre; papel mestre sem PIN é recusado (1.8488ms)
+✔ E-P9: a recusa do JOIN é a mesma para nome inexistente e para senha errada (1.6138ms)
+✔ Mestre ausente: ROOM_PAUSED, intenções recusadas, nenhum cartão se aprova sozinho; RESUMED só após o RESYNC (8.0929ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 575.3016
+
+✖ failing tests:
+
+test at testes\glb-opaco.test.mjs:123:1
+✖ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (1.6612ms)
+  AssertionError [ERR_ASSERTION]: «a1» não é pedaço
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:134:45)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

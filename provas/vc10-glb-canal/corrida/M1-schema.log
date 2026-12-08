@@ -1,0 +1,75 @@
+✔ GLB opaco: no job `protocolo` a ponte NUNCA salta (1.6043ms)
+✖ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (1.36ms)
+✖ GLB opaco: o padrão do schema decide como o código numa bateria de valores (0.5709ms)
+✔ VC7 item 1: a regra da referência opaca (0.4156ms)
+✔ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes (5.8367ms)
+✔ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio (28.8342ms)
+✔ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste (0.6863ms)
+✔ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (25.2606ms)
+✔ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (0.6927ms)
+✔ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador) (59.9122ms)
+✔ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (47.3343ms)
+✔ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar» (69.3503ms)
+✔ canários: "outra jogadora" e espectador não veem a ficha, a Vida nem o dano alheio (36.1288ms)
+✔ canários: a Vida actual (variável) de uma jogadora ferida não chega à outra jogadora nem ao espectador (44.16ms)
+✔ canários: a Vida baixa de um intermédio (51, depois «voltar») não chega à outra jogadora nem ao espectador (51.4401ms)
+✔ lista de campos permitidos: todo o ROOM_EVENT da Party só tem campos da lista do seu tipo (42.358ms)
+✔ E-P7: id oculto e id inexistente dão a MESMA recusa, byte a byte (tirando o intentId) (36.3973ms)
+✔ seatToken: cada um só vê o seu; a exportação leva só o hash; PIN e senhas nunca entram (29.1156ms)
+✔ E-P9: 5 ROOM_JOIN errados bloqueiam e avisam o Mestre; papel mestre sem PIN é recusado (1.6705ms)
+✔ E-P9: a recusa do JOIN é a mesma para nome inexistente e para senha errada (2.3122ms)
+✔ Mestre ausente: ROOM_PAUSED, intenções recusadas, nenhum cartão se aprova sozinho; RESUMED só após o RESYNC (6.5507ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 19
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 536.9755
+
+✖ failing tests:
+
+test at testes\glb-opaco-schema.test.mjs:35:1
+✖ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (1.36ms)
+  AssertionError [ERR_ASSERTION]: visualFigura.glb.pattern = PADRAO_GLB_OPACO
+  + actual - expected
+  
+  + '^res://modelos/figuras/[0-9a-f]{11}\\.glb$'
+  - '^res://modelos/figuras/[0-9a-f]{12}\\.glb$'
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco-schema.test.mjs:36:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '^res://modelos/figuras/[0-9a-f]{11}\\.glb$',
+    expected: '^res://modelos/figuras/[0-9a-f]{12}\\.glb$',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco-schema.test.mjs:39:1
+✖ GLB opaco: o padrão do schema decide como o código numa bateria de valores (0.5709ms)
+  AssertionError [ERR_ASSERTION]: schema e código decidem igual para "res://modelos/figuras/0a1b2c3d4e5f.glb"
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco-schema.test.mjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

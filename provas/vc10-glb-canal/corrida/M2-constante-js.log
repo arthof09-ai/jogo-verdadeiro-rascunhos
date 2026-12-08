@@ -1,0 +1,220 @@
+✔ GLB opaco: no job `protocolo` a ponte NUNCA salta (2.7538ms)
+✖ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (2.7373ms)
+✖ GLB opaco: o padrão do schema decide como o código numa bateria de valores (1.3464ms)
+✖ VC7 item 1: a regra da referência opaca (0.2559ms)
+✖ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes (16.8227ms)
+✔ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio (31.7091ms)
+✖ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste (1.2817ms)
+✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (0.4487ms)
+✖ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (8.2181ms)
+✔ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador) (72.6078ms)
+✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (46.3511ms)
+✔ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar» (79.5488ms)
+✔ canários: "outra jogadora" e espectador não veem a ficha, a Vida nem o dano alheio (38.7563ms)
+✔ canários: a Vida actual (variável) de uma jogadora ferida não chega à outra jogadora nem ao espectador (38.7484ms)
+✔ canários: a Vida baixa de um intermédio (51, depois «voltar») não chega à outra jogadora nem ao espectador (54.0881ms)
+✔ lista de campos permitidos: todo o ROOM_EVENT da Party só tem campos da lista do seu tipo (47.6672ms)
+✔ E-P7: id oculto e id inexistente dão a MESMA recusa, byte a byte (tirando o intentId) (31.5833ms)
+✔ seatToken: cada um só vê o seu; a exportação leva só o hash; PIN e senhas nunca entram (31.9626ms)
+✔ E-P9: 5 ROOM_JOIN errados bloqueiam e avisam o Mestre; papel mestre sem PIN é recusado (1.8628ms)
+✔ E-P9: a recusa do JOIN é a mesma para nome inexistente e para senha errada (1.0032ms)
+✔ Mestre ausente: ROOM_PAUSED, intenções recusadas, nenhum cartão se aprova sozinho; RESUMED só após o RESYNC (7.7079ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 13
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 566.7073
+
+✖ failing tests:
+
+test at testes\glb-opaco-schema.test.mjs:35:1
+✖ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (2.7373ms)
+  AssertionError [ERR_ASSERTION]: visualFigura.glb.pattern = PADRAO_GLB_OPACO
+  + actual - expected
+  
+  + '^res://modelos/figuras/[0-9a-f]{12}\\.glb$'
+  - '^res://modelos/figuras/[0-9a-f]{11}\\.glb$'
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco-schema.test.mjs:36:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '^res://modelos/figuras/[0-9a-f]{12}\\.glb$',
+    expected: '^res://modelos/figuras/[0-9a-f]{11}\\.glb$',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco-schema.test.mjs:39:1
+✖ GLB opaco: o padrão do schema decide como o código numa bateria de valores (1.3464ms)
+  AssertionError [ERR_ASSERTION]: schema e código decidem igual para "res://modelos/figuras/0a1b2c3d4e5f.glb"
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco-schema.test.mjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco.test.mjs:41:1
+✖ VC7 item 1: a regra da referência opaca (0.2559ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '^res://modelos/figuras/[0-9a-f]{11}\\.glb$'
+  - '^res://modelos/figuras/[0-9a-f]{12}\\.glb$'
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:42:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '^res://modelos/figuras/[0-9a-f]{11}\\.glb$',
+    expected: '^res://modelos/figuras/[0-9a-f]{12}\\.glb$',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco.test.mjs:52:1
+✖ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes (16.8227ms)
+  AssertionError [ERR_ASSERTION]: a referência opaca carrega
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:56:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco.test.mjs:84:1
+✖ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste (1.2817ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     i: 0,
+  +     porque: 'fora da referência opaca',
+  +     tipo: undefined,
+  +     type: 'X',
+  +     valor: 'res://modelos/figuras/0a1b2c3d4e5f.glb'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:103:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco.test.mjs:106:1
+✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (0.4487ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:108:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco.test.mjs:123:1
+✖ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (8.2181ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     i: 0,
+  +     porque: 'fora da referência opaca',
+  +     tipo: undefined,
+  +     type: 'X',
+  +     valor: 'res://modelos/figuras/0a1b2c3d4e5f.glb'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:138:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at testes\privacidade.test.mjs:254:1
+✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (46.3511ms)
+  AssertionError [ERR_ASSERTION]: heroina: o GLB opaco chegou (0)
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:262:73)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

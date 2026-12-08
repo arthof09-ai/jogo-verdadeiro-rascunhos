@@ -1,0 +1,18 @@
+# VC10 item 1 — mutações do canal GLB. 2026-12-08T20:15:20Z, ponta 414cceb, node v26.13.1
+# testes: testes/glb-opaco-schema.test.mjs testes/glb-opaco.test.mjs testes/privacidade.test.mjs (sem --permission)
+# rascunhos/ na cópia de trabalho: diff contra a ponta sha256 64c86df0f82cf083… (5 ficheiros mudados — 0 = a ponta tal e qual)
+base | rc=0 | linhas ✖: 0 | esperado: verde (-) → sim | reposto: - | 
+# M1-schema: >         "glb": { "type": ["string", "null"], "pattern": "^res://modelos/figuras/[0-9a-f]{11}\\.glb$", "description": "VC7 item 1: referência opaca (servidor/
+M1-schema | rc=1 | linhas ✖: 5 | esperado: vermelho (GLB opaco: o padrão do schema) → sim | reposto: sim | ✖ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js);✖ GLB opaco: o padrão do schema decide como o código numa bateria de valores;✖ failing tests:;
+# M2-constante-js: > export const PADRAO_GLB_OPACO = '^res://modelos/figuras/[0-9a-f]{11}\\.glb$';
+M2-constante-js | rc=1 | linhas ✖: 17 | esperado: vermelho (GLB opaco: o padrão do schema) → sim | reposto: sim | ✖ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js);✖ GLB opaco: o padrão do schema decide como o código numa bateria de valores;✖ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima;✖ VC7 item 1: a regra da referência opaca;✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo;✖ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste;✖ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes;✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo);✖ failing tests:;
+# M3-sem-minimo-id: >   return p.length >= 1;
+M3-sem-minimo-id | rc=1 | linhas ✖: 3 | esperado: vermelho (VC10 item 1: um id curto) → sim | reposto: sim | ✖ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima;✖ failing tests:;
+# M4a-fuga-id: >     glb: `res://modelos/figuras/${ficha?.id}.glb`,
+M4a-fuga-id | rc=1 | linhas ✖: 11 | esperado: vermelho (canários: nada do Mestre chega a nenhum papel) → sim | reposto: sim | ✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo;✖ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio;✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo);✖ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador);✖ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar»;✖ failing tests:;
+M4a: cai pelo canário de textos de sempre («vazamento para …»), antes do do GLB: sim
+# M4b-fuga-nome: >     glb: `res://modelos/figuras/${String(ficha?.nome ?? '').toLowerCase().replace(/[^a-z]+/g, '_')}.glb`,
+M4b-fuga-nome | rc=1 | linhas ✖: 11 | esperado: vermelho (canários: nada do Mestre chega a nenhum papel) → sim | reposto: sim | ✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo;✖ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio;✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo);✖ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador);✖ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar»;✖ failing tests:;
+M4b: a falha da suite de privacidade é a do canário do GLB («GLB identificativo para …») e a de sempre não dispara: sim
+rascunhos/ no fim igual ao do início (diff 64c86df0f82cf083…): sim
+rc do guião: 0

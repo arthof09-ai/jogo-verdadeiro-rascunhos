@@ -1,0 +1,647 @@
+✔ GLB opaco: no job `protocolo` a ponte NUNCA salta (1.8815ms)
+✔ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (0.6388ms)
+✔ GLB opaco: o padrão do schema decide como o código numa bateria de valores (0.8003ms)
+✔ VC7 item 1: a regra da referência opaca (0.1816ms)
+✔ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes (14.4639ms)
+✖ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio (2.5307ms)
+✔ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste (1.6502ms)
+✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (30.3578ms)
+✔ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (0.7244ms)
+✖ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador) (60.8593ms)
+✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (45.3878ms)
+✖ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar» (65.7711ms)
+✔ canários: "outra jogadora" e espectador não veem a ficha, a Vida nem o dano alheio (39.4572ms)
+✔ canários: a Vida actual (variável) de uma jogadora ferida não chega à outra jogadora nem ao espectador (45.3033ms)
+✔ canários: a Vida baixa de um intermédio (51, depois «voltar») não chega à outra jogadora nem ao espectador (55.6614ms)
+✔ lista de campos permitidos: todo o ROOM_EVENT da Party só tem campos da lista do seu tipo (45.8641ms)
+✔ E-P7: id oculto e id inexistente dão a MESMA recusa, byte a byte (tirando o intentId) (36.7687ms)
+✔ seatToken: cada um só vê o seu; a exportação leva só o hash; PIN e senhas nunca entram (41.2569ms)
+✔ E-P9: 5 ROOM_JOIN errados bloqueiam e avisam o Mestre; papel mestre sem PIN é recusado (2.3022ms)
+✔ E-P9: a recusa do JOIN é a mesma para nome inexistente e para senha errada (1.5375ms)
+✔ Mestre ausente: ROOM_PAUSED, intenções recusadas, nenhum cartão se aprova sozinho; RESUMED só após o RESYNC (6.7837ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 16
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 548.6202
+
+✖ failing tests:
+
+test at testes\glb-opaco.test.mjs:66:1
+✖ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio (2.5307ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      alturaM: 3.6,
+  +   glb: 'res://modelos/figuras/orc-teste.glb',
+  -   glb: null,
+      marcador: 'marcador'
+    }
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:73:10)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at testes\glb-opaco.test.mjs:106:1
+✖ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (30.3578ms)
+  AssertionError [ERR_ASSERTION]: heroina: canário do valor limpo
+  + actual - expected
+  
+  + [
+  +   {
+  +     i: 3,
+  +     porque: 'fora da referência opaca',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 3,
+  +     porque: 'identifica: «heroina-teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 3,
+  +     porque: 'identifica: «heroina»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 3,
+  +     porque: 'identifica: «teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 4,
+  +     porque: 'fora da referência opaca',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 4,
+  +     porque: 'identifica: «teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 4,
+  +     porque: 'identifica: «aliada-teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 4,
+  +     porque: 'identifica: «aliada»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 7,
+  +     porque: 'fora da referência opaca',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 7,
+  +     porque: 'identifica: «teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 7,
+  +     porque: 'identifica: «orc-teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 7,
+  +     porque: 'identifica: «orc»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 9,
+  +     porque: 'fora da referência opaca',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 9,
+  +     porque: 'identifica: «teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 9,
+  +     porque: 'identifica: «lobo-teste»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 9,
+  +     porque: 'identifica: «lobo»',
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'fora da referência opaca',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «heroina-teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «heroina»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/heroina-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'fora da referência opaca',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «aliada-teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «aliada»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/aliada-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'fora da referência opaca',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «orc-teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «orc»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/orc-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'fora da referência opaca',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «lobo-teste»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   },
+  +   {
+  +     i: 11,
+  +     porque: 'identifica: «lobo»',
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'res://modelos/figuras/lobo-teste.glb'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/glb-opaco.test.mjs:115:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at testes\privacidade.test.mjs:248:1
+✖ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador) (60.8593ms)
+  AssertionError [ERR_ASSERTION]: vazamento para heroina: [{"i":7,"type":"ROOM_EVENT","tipo":"colocacao","chave":"glb","valor":"orc-teste"},{"i":9,"type":"ROOM_EVENT","tipo":"colocacao","chave":"glb","valor":"lobo-teste"},{"i":34,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"orc-teste"},{"i":34,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"lobo-teste"},{"i":35,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"orc-teste"}]
+  + actual - expected
+  
+  + [
+  +   {
+  +     chave: 'glb',
+  +     i: 7,
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 9,
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 34,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 34,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 35,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 35,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 36,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 36,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 37,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 37,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 39,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 39,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   }
+  + ]
+  - []
+  
+      at conferirCanariosDoMestre (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:201:12)
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:249:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at testes\privacidade.test.mjs:254:1
+✖ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (45.3878ms)
+  AssertionError [ERR_ASSERTION]: vazamento para heroina: [{"i":7,"type":"ROOM_EVENT","tipo":"colocacao","chave":"glb","valor":"orc-teste"},{"i":9,"type":"ROOM_EVENT","tipo":"colocacao","chave":"glb","valor":"lobo-teste"},{"i":34,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"orc-teste"},{"i":34,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"lobo-teste"},{"i":35,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"orc-teste"}]
+  + actual - expected
+  
+  + [
+  +   {
+  +     chave: 'glb',
+  +     i: 7,
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 9,
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 34,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 34,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 35,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 35,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 36,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 36,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 37,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 37,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 39,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 39,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   }
+  + ]
+  - []
+  
+      at conferirCanariosDoMestre (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:201:12)
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:260:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at testes\privacidade.test.mjs:268:1
+✖ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar» (65.7711ms)
+  AssertionError [ERR_ASSERTION]: vazamento para heroina: [{"i":7,"type":"ROOM_EVENT","tipo":"colocacao","chave":"glb","valor":"orc-teste"},{"i":9,"type":"ROOM_EVENT","tipo":"colocacao","chave":"glb","valor":"lobo-teste"},{"i":34,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"orc-teste"},{"i":34,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"lobo-teste"},{"i":35,"type":"ROOM_SNAPSHOT","chave":"glb","valor":"orc-teste"}]
+  + actual - expected
+  
+  + [
+  +   {
+  +     chave: 'glb',
+  +     i: 7,
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 9,
+  +     tipo: 'colocacao',
+  +     type: 'ROOM_EVENT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 34,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 34,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 35,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 35,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 36,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 36,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 37,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 37,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 39,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 39,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 60,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'orc-teste'
+  +   },
+  +   {
+  +     chave: 'glb',
+  +     i: 60,
+  +     tipo: undefined,
+  +     type: 'ROOM_SNAPSHOT',
+  +     valor: 'lobo-teste'
+  +   }
+  + ]
+  - []
+  
+      at conferirCanariosDoMestre (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:201:12)
+      at TestContext.<anonymous> (file:///$REPO/rascunhos/servidor/testes/privacidade.test.mjs:275:3)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

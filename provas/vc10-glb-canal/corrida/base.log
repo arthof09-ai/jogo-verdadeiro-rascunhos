@@ -1,0 +1,29 @@
+✔ GLB opaco: no job `protocolo` a ponte NUNCA salta (1.6515ms)
+✔ GLB opaco: o padrão do schema (comum.schema.json) é o mesmo texto da constante do código (glb-opaco.js) (2.2334ms)
+✔ GLB opaco: o padrão do schema decide como o código numa bateria de valores (0.6628ms)
+✔ VC7 item 1: a regra da referência opaca (0.1953ms)
+✔ VC7 item 1: o carregador recusa a ficha com GLB identificativo; as fichas actuais carregam como antes (4.4922ms)
+✔ VC7 item 1: falha fechada — uma ficha que fuja ao carregador não põe o GLB identificativo no fio (31.929ms)
+✔ VC7 item 1: o canário do valor APANHA um GLB identificativo de teste (2.1125ms)
+✔ VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo (14.6991ms)
+✔ VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima (0.8686ms)
+✔ canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador) (69.5781ms)
+✔ canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo) (44.4934ms)
+✔ canários: nada do Mestre chega à Party com o guião duas voltas depois das escolhas da caixa, sem «voltar» (61.9209ms)
+✔ canários: "outra jogadora" e espectador não veem a ficha, a Vida nem o dano alheio (37.4957ms)
+✔ canários: a Vida actual (variável) de uma jogadora ferida não chega à outra jogadora nem ao espectador (47.1138ms)
+✔ canários: a Vida baixa de um intermédio (51, depois «voltar») não chega à outra jogadora nem ao espectador (51.252ms)
+✔ lista de campos permitidos: todo o ROOM_EVENT da Party só tem campos da lista do seu tipo (45.1789ms)
+✔ E-P7: id oculto e id inexistente dão a MESMA recusa, byte a byte (tirando o intentId) (33.6864ms)
+✔ seatToken: cada um só vê o seu; a exportação leva só o hash; PIN e senhas nunca entram (31.6175ms)
+✔ E-P9: 5 ROOM_JOIN errados bloqueiam e avisam o Mestre; papel mestre sem PIN é recusado (1.9752ms)
+✔ E-P9: a recusa do JOIN é a mesma para nome inexistente e para senha errada (1.1692ms)
+✔ Mestre ausente: ROOM_PAUSED, intenções recusadas, nenhum cartão se aprova sozinho; RESUMED só após o RESYNC (6.6063ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 536.8243

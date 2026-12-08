@@ -6,7 +6,10 @@ import assert from 'node:assert/strict';
 import {
   montarMesa, exigirAplicada, procurarCanarios, recibo, varrer, PIN, SENHAS,
   SEMENTE, NUMEROS_SO_MESTRE, TEXTOS_SO_MESTRE, CHAVES_SO_MESTRE, NUMEROS_HEROINA, NUMEROS_ALIADA, TEXTOS_HEROINA,
+  canarioGlb, fichasDeTeste,
 } from './ajudantes.mjs';
+import { glbOpaco } from '../nucleo/glb-opaco.js';
+import { congelarProfundo } from '../nucleo/util.js';
 import { CAMPOS_PERMITIDOS, projetarEvento } from '../nucleo/projecao.js';
 import { ordemDinamicaVazia, registarEvento } from '../nucleo/ordem-dinamica.js';
 
@@ -21,8 +24,8 @@ const TEXTOS_MESTRE = [
 const CHAVES_MESTRE = CHAVES_SO_MESTRE;
 // Da heroína: só ela os vê. Da aliada: só ela. (NUMEROS_HEROINA / NUMEROS_ALIADA, de ajudantes.mjs.)
 
-function guiao({ m51b = false, voltar = true } = {}) {
-  const m = montarMesa({ comAliada: true, comEspectador: true, rngSemente: () => SEMENTE });
+function guiao({ m51b = false, voltar = true, fichas = null } = {}) {
+  const m = montarMesa({ comAliada: true, comEspectador: true, rngSemente: () => SEMENTE, fichas });
   m.entrarTodos();
   // Lobby com o bandido disponível, mas NUNCA colocado (CANARIO-FANTASMA).
   m.iniciarCombate([['orc-teste', { x: 2, y: 6 }], ['lobo-teste', { x: 12, y: 12 }]]);
@@ -179,11 +182,25 @@ function historicoVida(m, k, { proprias = true } = {}) {
   return [...v].filter((x) => x !== 0).sort((a, b) => a - b);
 }
 
+// Volta de Código 10, item 1: o canário sobre o VALOR de `visual.glb` (ajudantes.mjs canarioGlb) corre aqui também,
+// sobre tudo o que chegou a cada papel no guião inteiro — não só no glb-opaco.test.mjs. Devolve, por papel, o que viu.
+function conferirCanarioGlb(m) {
+  const vistos = {};
+  for (const k of ['heroina', 'aliada', 'espectador', 'mestre']) {
+    const r = canarioGlb(m.clientes[k].msgs, m.fichas, { glbOpaco });
+    assert.ok(r.vistos > 0, `${k}: o canário do GLB viu chaves glb (${r.vistos}); não está a varrer o vazio`);
+    assert.deepEqual(r.achados, [], `GLB identificativo para ${k}: ${JSON.stringify(r.achados.slice(0, 5))}`);
+    vistos[k] = r;
+  }
+  return vistos;
+}
+
 function conferirCanariosDoMestre(m) {
   for (const k of ['heroina', 'aliada', 'espectador']) {
     const achados = procurarCanarios(m.clientes[k].msgs, { numeros: NUMEROS_MESTRE, textos: TEXTOS_MESTRE, chaves: CHAVES_MESTRE });
     assert.deepEqual(achados, [], `vazamento para ${k}: ${JSON.stringify(achados.slice(0, 5))}`);
   }
+  conferirCanarioGlb(m);
   // Sanidade (B5-b): o caminho do escolherCaixa correu e foi varrido — cada papel da Party recebeu os snapshots da caixa,
   // com a ordem dinâmica já formada (não vazia); o Mestre recebeu a escolha dele na MASTER_VIEW.
   for (const k of ['heroina', 'aliada', 'espectador']) {
@@ -230,6 +247,19 @@ function conferirCanariosDoMestre(m) {
 
 test('canários: nada do Mestre chega a nenhum papel da Party (jogadoras e espectador)', () => {
   conferirCanariosDoMestre(guiao());
+});
+
+// Volta de Código 10, item 1: o guião inteiro com o orc a ter um GLB (referência opaca). O canário do GLB, dentro da
+// suite, vê o texto chegar a todos os papéis e fica limpo; os canários de sempre continuam limpos.
+test('canários: com um GLB opaco no orc, o guião inteiro passa e o canário do GLB vê o valor (não é vácuo)', () => {
+  const GLB_OPACO = 'res://modelos/figuras/0a1b2c3d4e5f.glb';
+  const fichas = JSON.parse(JSON.stringify(fichasDeTeste({ comAliada: true })));
+  fichas['orc-teste'].visual.glb = GLB_OPACO;
+  congelarProfundo(fichas);
+  const m = guiao({ fichas });
+  conferirCanariosDoMestre(m);
+  const r = conferirCanarioGlb(m);
+  for (const k of ['heroina', 'aliada', 'espectador', 'mestre']) assert.ok(r[k].comTexto >= 1, `${k}: o GLB opaco chegou (${r[k].comTexto})`);
 });
 
 // Ordem CAIXA-TESTES-GUIAO-FRAGIL (B3): o controlo da fragilidade. O guião avança as duas voltas depois das escolhas da

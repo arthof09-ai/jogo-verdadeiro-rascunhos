@@ -308,15 +308,28 @@ export function procurarCanarios(mensagens, { numeros = [], textos = [], chaves 
 function semAcentos(t) {
   return String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
+// Volta de Código 10, item 1: o pedaço `id` tem um mínimo de comprimento. Antes o id inteiro entrava sempre, de
+// qualquer tamanho: um id curto só de hex (p. ex. «a1» ou «c3d4») cabe dentro dos 12 hex de uma referência opaca
+// legítima e dava falso positivo. Agora um pedaço do id (inteiro ou parte) só entra com MIN_PEDACO letras ou mais e,
+// se for só de hex, com MIN_PEDACO_ID_SO_HEX ou mais: mais comprido do que o código da referência, nunca cabe nele.
+// Não se perde nada: um valor fora da referência opaca continua acusado pela regra opaca, tenha o id que tiver.
+export const MIN_PEDACO = 3;
+export const HEX_DA_REFERENCIA = 12; // os 12 hex de `res://modelos/figuras/<12 hex>.glb` (glb-opaco.js)
+export const MIN_PEDACO_ID_SO_HEX = HEX_DA_REFERENCIA + 1;
+function pedacoDoIdServe(p) {
+  if (p.length < MIN_PEDACO) return false;
+  return !/^[0-9a-f]+$/.test(p) || p.length >= MIN_PEDACO_ID_SO_HEX;
+}
 export function pedacosIdentificativos(fichas) {
   const pedacos = new Set();
   for (const f of Object.values(fichas)) {
     if (!f) continue;
     if (typeof f.id === 'string') {
-      pedacos.add(semAcentos(f.id));
-      for (const p of semAcentos(f.id).split(/[^a-z0-9]+/)) if (p.length >= 3) pedacos.add(p);
+      const id = semAcentos(f.id);
+      if (pedacoDoIdServe(id)) pedacos.add(id);
+      for (const p of id.split(/[^a-z0-9]+/)) if (pedacoDoIdServe(p)) pedacos.add(p);
     }
-    if (typeof f.nome === 'string') for (const p of semAcentos(f.nome).split(/[^a-z0-9]+/)) if (p.length >= 3) pedacos.add(p);
+    if (typeof f.nome === 'string') for (const p of semAcentos(f.nome).split(/[^a-z0-9]+/)) if (p.length >= MIN_PEDACO) pedacos.add(p);
   }
   return [...pedacos];
 }

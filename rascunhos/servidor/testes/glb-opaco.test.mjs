@@ -9,7 +9,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { montarMesa, listaDeFichas, fichasDeTeste, canarioGlb, pedacosIdentificativos } from './ajudantes.mjs';
+import {
+  montarMesa, listaDeFichas, fichasDeTeste, canarioGlb, pedacosIdentificativos, MIN_PEDACO, MIN_PEDACO_ID_SO_HEX,
+} from './ajudantes.mjs';
 import { glbOpaco, PADRAO_GLB_OPACO } from '../nucleo/glb-opaco.js';
 import { carregarFichas } from '../nucleo/carregar-fichas.js';
 import { visualDaFigura } from '../nucleo/projecao.js';
@@ -114,4 +116,30 @@ test('VC7 item 1: com GLB opaco, o canal funciona e o canário não é vácuo', 
   }
   const col = m.clientes.heroina.eventos('colocacao').find((e) => e.dados.nomePublico?.startsWith('Orc'));
   assert.equal(col?.dados.visual.glb, GLB_OPACO, 'a colocação do orc leva a referência opaca, igual');
+});
+
+// Volta de Código 10, item 1: o mínimo de comprimento no pedaço `id` do canário. Um id curto só de hex cabe dentro
+// dos 12 hex de uma referência opaca legítima; sem o mínimo, o canário acusava-a em falso.
+test('VC10 item 1: um id curto só de hex não dá falso positivo dentro de uma referência opaca legítima', () => {
+  assert.equal(MIN_PEDACO, 3);
+  assert.equal(MIN_PEDACO_ID_SO_HEX, 13, 'mais comprido do que os 12 hex da referência: nunca cabe dentro dela');
+  const fichas = {
+    ...fichasDeTeste({ comAliada: true }),
+    a1: { id: 'a1', nome: 'Zé' }, // 2 letras: abaixo do mínimo geral
+    c3d4: { id: 'c3d4', nome: 'Xu' }, // só hex, 4 letras: cabia no código
+    'b2c3d4e5f0a1b': { id: 'b2c3d4e5f0a1b', nome: 'Yu' }, // só hex, 13 letras: não cabe no código, entra
+    'xyz-c3d4': { id: 'xyz-c3d4', nome: 'Wu' }, // inteiro tem hífen (não é só hex): entra; a parte «c3d4» não
+  };
+  const pedacos = pedacosIdentificativos(fichas);
+  for (const fora of ['a1', 'c3d4']) assert.ok(!pedacos.includes(fora), `«${fora}» não é pedaço`);
+  for (const dentro of ['b2c3d4e5f0a1b', 'xyz-c3d4', 'xyz', 'orc', 'verdadeiro']) assert.ok(pedacos.includes(dentro), `«${dentro}» é pedaço`);
+  // A referência opaca legítima tem «a1» e «c3d4» lá dentro: o canário fica limpo.
+  assert.ok(GLB_OPACO.includes('a1') && GLB_OPACO.includes('c3d4'), 'o código da referência contém os ids curtos');
+  assert.deepEqual(canarioGlb([{ type: 'X', glb: GLB_OPACO }], fichas, { glbOpaco }).achados, []);
+  // E o canário não ficou cego: o id comprido só de hex dentro de um valor é acusado (e também pela regra opaca).
+  const r = canarioGlb([{ type: 'X', glb: 'res://modelos/figuras/b2c3d4e5f0a1b.glb' }], fichas, { glbOpaco });
+  assert.deepEqual(r.achados.map((a) => a.porque).sort(), ['fora da referência opaca', 'identifica: «b2c3d4e5f0a1b»'].sort());
+  // Um GLB com o id curto fora da referência opaca continua acusado pela regra opaca.
+  const r2 = canarioGlb([{ type: 'X', glb: 'res://modelos/figuras/c3d4.glb' }], fichas, { glbOpaco });
+  assert.deepEqual(r2.achados.map((a) => a.porque), ['fora da referência opaca']);
 });
