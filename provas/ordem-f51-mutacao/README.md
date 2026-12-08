@@ -38,6 +38,15 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
   com todos os ficheiros da árvore da ponta sob `provas/` cujo nome contém `teste-nomes-relato` ou `mutacoes` e
   acaba em `.log` (29 na ponta 3302168). Um registo novo no padrão entra sozinho. Prova positiva e negativa em
   `prova-vc6-item2.txt`.
+- `vigia-ponta-negativa-vc3.log` (cometido na Volta de Código 6, item 3; sentença 880): o artefacto da prova negativa
+  do item 1 da Volta de Código 3, copiado byte a byte da saída guardada no PC nessa volta (sha256 `492aecb3…2040`,
+  5307 bytes, escrito em 2026-12-08 01:09 -03). O que prova: com o guião da VC3 (lista dos 11) numa ponta local
+  `3ad0569` — commit de uma worktree descartável, nunca empurrado, já não existe — onde
+  `provas/ordem-caixa-janela/nomes/teste-nomes-relato.log` foi trocado pelo registo cru de `081304e^`, a vigia deu
+  DIFERE nesse registo (1.ª linha diferente: 6; 4 linhas redigidas, 8 nomes inteiros; saída da ferramenta 1) e
+  «10 de 11» limpos, o que faz o guião sair com 1 (a saída rc=1 foi registada no ESTADO-FINAL da VC3, não no ficheiro).
+  Os outros 10 registos deram igual byte a byte. O ficheiro só tem caminhos e contagens: passa pelo `redigir-nomes.mjs`
+  com 0 redigidas e saída 0.
 
 - Volta de Código 3, item 2 (follow-up 2 da sentença 830): o `integro()` do `correr-mutacao-canario.sh` exige a última
   linha completa (acaba em `\n`) e ancora a linha pedida à última linha (ERE inteira; no resumo, a linha
