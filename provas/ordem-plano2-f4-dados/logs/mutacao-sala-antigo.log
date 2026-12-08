@@ -1,0 +1,68 @@
+✔ dados da expressão: a gramática do motor (NdM(+NdM)* com bónus; objecto decomposto) (1.8554ms)
+✔ intervalo face a face: d20 do ataque e d6 do dano (0.596ms)
+✔ o d100 da desgraça e o dano derivado (falha crítica) cabem; o resto dos dados segue o dano (0.2144ms)
+✔ componentes, repartição e testes.ataque da ficha (0.3219ms)
+✔ na sala: um valor físico DENTRO do intervalo passa — o cartão de dados vai ao Mestre (32.6921ms)
+✔ na sala: um valor físico FORA do intervalo é recusado — sem cartão, sem vez gasta, o porquê só ao Mestre (15.821ms)
+✔ na sala: a recusa fica gravada (o mesmo intentId devolve a mesma recusa, e a consulta dá RECUSADA) (4.4345ms)
+✔ bateria F4 §3 (função pura): face 0, máxima+1 e válidas em cada tipo de dado das fichas (0.908ms)
+✖ bateria F4 §3 (na sala): em cada tipo de dado das fichas, 0 e máxima+1 recusados COM registo; válidas passam (6.115ms)
+✖ bateria F4 §3 (na sala): face 0, negativa e acima de 100 no d20 da heroína — recusadas com registo, não `formato` (4.0761ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 8
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.0491
+
+✖ failing tests:
+
+test at testes\dados-fisicos.test.mjs:178:1
+✖ bateria F4 §3 (na sala): em cada tipo de dado das fichas, 0 e máxima+1 recusados COM registo; válidas passam (6.115ms)
+  AssertionError [ERR_ASSERTION]: d4 face 0: acao_invalida (não `formato`, que não grava)
+  + actual - expected
+  
+  + 'formato'
+  - 'acao_invalida'
+  
+      at provarRecusaRegistada (file:///<PC>
+      at TestContext.<anonymous> (file:///<PC>
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'formato',
+    expected: 'acao_invalida',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at testes\dados-fisicos.test.mjs:195:1
+✖ bateria F4 §3 (na sala): face 0, negativa e acima de 100 no d20 da heroína — recusadas com registo, não `formato` (4.0761ms)
+  AssertionError [ERR_ASSERTION]: faces [0]: acao_invalida (não `formato`, que não grava)
+  + actual - expected
+  
+  + 'formato'
+  - 'acao_invalida'
+  
+      at provarRecusaRegistada (file:///<PC>
+      at TestContext.<anonymous> (file:///<PC>
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'formato',
+    expected: 'acao_invalida',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,14 @@
+✔ bateria F4 §3 (função pura): face 0, máxima+1 e válidas em cada tipo de dado das fichas (0.69233ms)
+✔ bateria F4 §3 (na sala): em cada tipo de dado das fichas, 0 e máxima+1 recusados COM registo; válidas passam (142.355237ms)
+✔ bateria F4 §3 (na sala): face 0, negativa e acima de 100 no d20 da heroína — recusadas com registo, não `formato` (43.974469ms)
+ℹ tests 481
+ℹ pass 481
+ℹ fail 0
+ℹ skipped 0
+✔ bateria F4 §3 (função pura): face 0, máxima+1 e válidas em cada tipo de dado das fichas (0.39997ms)
+✔ bateria F4 §3 (na sala): em cada tipo de dado das fichas, 0 e máxima+1 recusados COM registo; válidas passam (74.345849ms)
+✔ bateria F4 §3 (na sala): face 0, negativa e acima de 100 no d20 da heroína — recusadas com registo, não `formato` (18.766893ms)
+ℹ tests 481
+ℹ pass 469
+ℹ fail 0
+ℹ skipped 12
