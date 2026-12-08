@@ -233,6 +233,28 @@ jobs:
           name: feedback-golpe
           path: ${{ runner.temp }}/feedback-golpe/
           if-no-files-found: warn
+      # VC4 item 4 (Plano 2 F5 §5, D-AUD-02): a figura vê-se na água — 3 figuras numa rodada no lago bóiam (FLUTUA_M de
+      # sempre), furam a tona, com o anel à tona e o nome à vista (os píxeis medem-se só com janela, no PC).
+      - name: Figuras no lago (D-AUD-02)
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/figuras-no-lago"
+          L="$RUNNER_TEMP/figuras-no-lago/figuras_no_lago.gd.log"
+          timeout 120 "$GODOT" --headless --path . -s res://testes/figuras_no_lago.gd 2>&1 | tee "$L"
+          ! grep -E "SCRIPT ERROR|Parse Error|Compile Error" "$L"
+          FINAL=$(tr -d '\r' < "$L" | grep -E "^[0-9]+ de [0-9]+ verificações passaram\.$" || true)
+          echo "linha final: ${FINAL:-(nenhuma)}"
+          N_LINHAS=$(printf '%s\n' "$FINAL" | grep -c . || true)
+          [ "$N_LINHAS" = 1 ] || { echo "::error::figuras_no_lago: esperava 1 linha final «N de N», há $N_LINHAS"; exit 1; }
+          read -r PASSOU _ TOTAL _ <<< "$FINAL"
+          if [ "$TOTAL" -gt 0 ] && [ "$PASSOU" = "$TOTAL" ]; then echo "figuras_no_lago: $PASSOU de $TOTAL (N de N)"; else echo "::error::figuras_no_lago: $PASSOU de $TOTAL (tem de ser N de N)"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: figuras-no-lago
+          path: ${{ runner.temp }}/figuras-no-lago/
+          if-no-files-found: warn
       # Ordem CAIXA-JANELA-CI (F5 da conferência da CAIXA-PADRAO-CORRECOES): a suite caixa_janela corre aqui, com o
       # mesmo arranque que a casa usa no PC (--headless, sem ecrã, sem servidor). O log e a prova de disparo ficam no
       # artefacto «caixa-janela». Aplicado pelo coordenador (F1 da sentença da CAIXA-JANELA-CI, 22/11/2026).

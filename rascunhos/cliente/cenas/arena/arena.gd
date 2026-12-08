@@ -119,6 +119,8 @@ var _mat_destaque: ShaderMaterial
 var _relva_com_clima := false
 var _rotulo_custo: Label3D
 var _nos: Dictionary = {}  # figuraId -> Node3D
+## A prioridade de desenho dos nomes das figuras (a do Mestre: arena_mestre.gd PRIORIDADE_NOME), acima da água.
+const PRIORIDADE_NOME := 10
 var feedback_golpe: Node3D  # V1.2: cenas/comum/feedback_golpe.gd
 var _entradas := 0  # D-AUD-11: a ordem de entrada das figuras — a cor do anel, a mesma regra do Mestre
 var _pes_recusados: Dictionary = {}  # Ordem 58: figuraId -> recusa do pé (casa bloqueada pelo mapa)
@@ -340,10 +342,11 @@ func pe_figura(c: Vector2i) -> Vector3:
 	return Vector3(p.x, float(pegada_figura(c)["y"]), p.z)
 
 
-## A base de uma figura na casa `c`: {y, gradiente, normal, enterra, flutua} (assentamento.gd `pegada`).
+## A base de uma figura na casa `c`: {y, gradiente, normal, enterra, flutua, boia, tona}. D-AUD-02: com a água
+## (assentamento.gd `pegada_na_agua`) — na funda a figura bóia, não fica no leito.
 func pegada_figura(c: Vector2i) -> Dictionary:
 	var p := centro_casa(c)
-	return Assentamento.pegada(p.x, p.z, Assentamento.raio_pegada(casa_m))
+	return Assentamento.pegada_na_agua(p.x, p.z, Assentamento.raio_pegada(casa_m))
 
 
 ## Casa sob um ponto da tela, ou (-1,-1). É só geometria de ecrã → chão (o relevo do mapa): o raio
@@ -716,6 +719,10 @@ func _criar_figura(f: Dictionary) -> Node3D:
 	nome.outline_size = 14
 	nome.pixel_size = 0.005
 	nome.position = Vector3(0.0, maxf(2.1, float(modelo.get_meta("altura_m")) + 0.35), 0.0)
+	# D-AUD-02: o nome desenha-se DEPOIS da água e das camadas do tabuleiro (a mesma prioridade do Mestre, FU-1 volta 3):
+	# sem isto a superfície do lago (transparente, ordenada por distância) podia ficar por cima do nome de quem nada.
+	nome.render_priority = PRIORIDADE_NOME
+	nome.outline_render_priority = PRIORIDADE_NOME - 1
 	no.add_child(nome)
 	_figuras.add_child(no)
 	return no
@@ -742,7 +749,7 @@ func _por_cima_da_relva(mi: MeshInstance3D, prioridade: int) -> void:
 func _assentar_corpo(no: Node3D, c: Vector2i, deitada: bool) -> void:
 	var pg := pegada_figura(c)
 	var n: Vector3 = no.basis.inverse() * (pg["normal"] as Vector3)
-	ModeloFigura.assentar(no.get_node("Marcador") as Node3D, n, deitada)
+	ModeloFigura.assentar(no.get_node("Marcador") as Node3D, n, deitada, float(pg["tona"]))
 
 
 func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> void:

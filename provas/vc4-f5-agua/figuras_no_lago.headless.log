@@ -1,0 +1,32 @@
+  ok    há 3 casas fundas (sem pé) no lago para a rodada [(39, 10), (37, 10), (39, 8)]
+== 0. o ANTES: com o pé no leito (a regra que as arenas usavam), quem ficava toda debaixo de água ==
+  antes Heroína Teste: leito a 2.44 m da tona, corpo de 2.25 m — TODA SUBMERSA (desaparecia)
+  antes Orc 1: leito a 2.44 m da tona, corpo de 3.60 m — só o cimo (1.16 m) furava
+  antes Lobo 1: leito a 2.37 m da tona, corpo de 1.35 m — TODA SUBMERSA (desaparecia)
+  ok    antes: 2 das 3 figuras ficavam toda debaixo de água no leito (o defeito D-AUD-02 reproduz-se)
+== 1. agora: bóia, o corpo fura a tona, o anel está à tona e na imagem ==
+  ok    Heroína Teste está na arena
+  ok    Heroína Teste bóia: a base a 1.250 m da tona (FLUTUA_M 1.25)
+  ok    Heroína Teste: o corpo fura a tona (1.00 m acima da água)
+  ok    Heroína Teste: o anel de identificação está à tona
+  ok    Heroína Teste: o anel está na imagem (1033, 495)
+  ok    Heroína Teste: o nome está acima da água e na imagem (1042, 428)
+  ok    Orc 1 está na arena
+  ok    Orc 1 bóia: a base a 1.250 m da tona (FLUTUA_M 1.25)
+  ok    Orc 1: o corpo fura a tona (2.35 m acima da água)
+  ok    Orc 1: o anel de identificação está à tona
+  ok    Orc 1: o anel está na imagem (814, 495)
+  ok    Orc 1: o nome está acima da água e na imagem (772, 338)
+  ok    Lobo 1 está na arena
+  ok    Lobo 1 bóia: a base a 1.250 m da tona (FLUTUA_M 1.25)
+  ok    Lobo 1: o corpo fura a tona (0.10 m acima da água)
+  ok    Lobo 1: o anel de identificação está à tona
+  ok    Lobo 1: o anel está na imagem (1022, 350)
+  ok    Lobo 1: o nome está acima da água e na imagem (1026, 307)
+== 2. os valores não mudaram ==
+  ok    FLUTUA_M continua 1,25 m (o resíduo é decisão do Mestre)
+  ok    arena.gd: o pé da figura usa a regra da água (pegada_na_agua), a mesma nos dois ecrãs
+  ok    arena_mestre.gd: o pé da figura usa a regra da água (pegada_na_agua), a mesma nos dois ecrãs
+== 3. os píxeis: escondida cada figura, a imagem muda onde ela está ==
+  (sem janela: os píxeis medem-se só com janela — ver provas/vc4-f5-agua/)
+23 de 23 verificações passaram.

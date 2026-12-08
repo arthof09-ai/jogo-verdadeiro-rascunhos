@@ -26,6 +26,8 @@ extends RefCounted
 
 const Relevo := preload("res://mapa/floresta/relevo_floresta.gd")
 const GrelhaMapa := preload("res://mapa/floresta/grelha_floresta.gd")
+## D-AUD-02 (Plano 2, F5 §5): a regra de boiar do lago (pe_na_agua / a_nadar, FLUTUA_M) — a que as arenas não usavam.
+const LagoFloresta := preload("res://mapa/floresta/lago_floresta.gd")
 
 ## Raio da pegada (e da cápsula do marcador) em fracção da casa: 0,28 × 1,5 = 0,42 m.
 const RAIO_PEGADA_FRAC := 0.28
@@ -104,6 +106,26 @@ static func pegada(x: float, z: float, raio: float) -> Dictionary:
 	var meio := (rmin + rmax) * 0.5
 	return {"y": a0 + meio, "gradiente": Vector2(gx, gz), "normal": Vector3(-gx, 1.0, -gz).normalized(),
 		"enterra": rmax - meio, "flutua": meio - rmin}
+
+
+## D-AUD-02 (Plano 2, F5 §5): a base de uma figura COM A ÁGUA. Antes, as duas arenas pousavam a figura no LEITO do
+## lago (`pegada` só lê o relevo): na funda (até LAGO_FUNDA_M = 2,45 m) uma figura de pé ficava toda debaixo de
+## água e desaparecia (auditoria `r-37z`). Agora usa a regra que o lago já tinha e ninguém chamava:
+## onde não se faz pé (LagoFloresta.a_nadar: fundura > FLUTUA_M) a figura BÓIA — a base em
+## LagoFloresta.pe_na_agua (o nível da água − FLUTUA_M) e o plano horizontal (a tona é plana); onde se faz pé
+## (rasa, talude) fica no leito, como antes. Os VALORES não mudam (FLUTUA_M = 1,25 é decisão do Mestre).
+## Junta à `pegada`: `boia` (true = sem pé) e `tona` (os metros de água acima da base; 0 em seco).
+static func pegada_na_agua(x: float, z: float, raio: float) -> Dictionary:
+	var pg := pegada(x, z, raio)
+	pg["boia"] = false
+	pg["tona"] = 0.0
+	if Relevo.lago_fundura(x, z) <= 0.0:
+		return pg
+	if LagoFloresta.a_nadar(x, z):
+		pg = {"y": LagoFloresta.pe_na_agua(x, z), "gradiente": Vector2.ZERO, "normal": Vector3.UP, "enterra": 0.0,
+			"flutua": 0.0, "boia": true}
+	pg["tona"] = maxf(Relevo.nivel_lago() - float(pg["y"]), 0.0)
+	return pg
 
 
 ## Quanto sobe o corpo de pé (cápsula a prumo, de raio `raio_corpo`) para tocar o plano da base sem o

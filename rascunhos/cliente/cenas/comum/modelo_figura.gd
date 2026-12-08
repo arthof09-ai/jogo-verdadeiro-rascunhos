@@ -19,6 +19,8 @@ const Clima := preload("res://arte/clima/clima.gd")
 const GRUPO_PERFIL := &"figura"
 ## Só se abrem GLB de dentro do jogo: o texto vem da ficha (do servidor) e não pode apontar para o disco de ninguém.
 const PREFIXO_GLB := "res://"
+## A folga do anel de identificação acima da base (marcador_figura.gd: 0,035 m, a do site).
+const ALTURA_ANEL := 0.035
 
 
 ## O visual de uma figura tal como chega (Party: `visual`; Mestre: `visual`, e as vistas de antes desta ordem com
@@ -91,7 +93,9 @@ static func abrir_glb(caminho: String) -> Node3D:
 ## contacto ficam na encosta. O corpo de pé fica a prumo: o pivô desfaz a inclinação e segue o plano com um
 ## cisalhamento vertical (o fundo plano assenta inteiro, sem flutuar nem atravessar); a cabeça desfaz o
 ## cisalhamento. Deitada: o corpo deita-se no plano (Marcador.deitar). Num chão plano é tudo a identidade.
-static func assentar(modelo: Node3D, normal: Vector3, deitada: bool) -> void:
+## D-AUD-02: `tona` = os metros de água acima da base (0 em seco). Na água o ANEL de identificação sobe à tona
+## (fica à vista onde a figura está, por mais funda que vá); a sombra de contacto (do chão) não se desenha.
+static func assentar(modelo: Node3D, normal: Vector3, deitada: bool, tona: float = 0.0) -> void:
 	var pivo := modelo.get_node("Pivo") as Node3D
 	var cabeca := pivo.get_node_or_null("Cabeca") as Node3D
 	# repor o prumo (como o site o cria) antes de deitar ou de assentar outra vez
@@ -102,6 +106,14 @@ static func assentar(modelo: Node3D, normal: Vector3, deitada: bool) -> void:
 	var n := normal.normalized() if normal.y > 0.0 else Vector3.UP
 	var inclina := Basis(Quaternion(Vector3.UP, n))
 	modelo.transform = Transform3D(inclina, Vector3.ZERO)
+	var anel := modelo.get_node_or_null("Anel") as Node3D
+	if anel != null:
+		anel.position.y = ALTURA_ANEL + maxf(tona, 0.0)
+	# na água o corpo não toca o chão: a sombra de contacto (no leito) não se desenha — por cima da tona via-se como
+	# uma mancha escura deslocada (o shader `sobre_relevo` puxa-a para a câmara)
+	var contacto := modelo.get_node_or_null("Contacto") as Node3D
+	if contacto != null:
+		contacto.visible = tona <= 0.0
 	if deitada:
 		return
 	var s := cisalha(Vector2(-n.x / n.y, -n.z / n.y))

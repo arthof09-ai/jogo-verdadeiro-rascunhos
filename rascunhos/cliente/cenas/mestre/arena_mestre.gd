@@ -329,7 +329,8 @@ func aplicar_vista(vista: Dictionary) -> void:
 		# Morta: deitada como no site. Caída (viva): também deitada, para o Mestre a ver no chão.
 		var deitada: bool = f.get("caido") == true or f.get("vivo") == false
 		# D-AUD-11: a regra da base inclinada é a do modelo comum (a mesma da arena da jogadora).
-		ModeloFigura.assentar(no.get_node("Marcador") as Node3D, pegada_figura(c)["normal"], deitada)
+		var pg_f := pegada_figura(c)
+		ModeloFigura.assentar(no.get_node("Marcador") as Node3D, pg_f["normal"], deitada, float(pg_f["tona"]))
 		# ORDEM MAPA-JOGÁVEL: a casa de água pisa-se; a figura mexe o lago (salpico, anéis — ORDEM ÁGUA-REAÇÃO).
 		CampoDaMesa.seguir_na_agua(mapa, no, casa_m * Assentamento.RAIO_PEGADA_FRAC)
 	for id in _nos.keys():
@@ -349,7 +350,8 @@ func aplicar_vista(vista: Dictionary) -> void:
 	if _anel.visible:
 		var cv := casa_de_ponto((_nos[vez] as Node3D).position)
 		var pg := pegada_figura(cv)
-		_anel.transform = Transform3D(_inclinacao(pg), (_nos[vez] as Node3D).position + (pg["normal"] as Vector3) * 0.045)
+		# D-AUD-02: na água o anel da vez fica à tona (não no leito, debaixo de água)
+		_anel.transform = Transform3D(_inclinacao(pg), (_nos[vez] as Node3D).position + (pg["normal"] as Vector3) * (0.045 + float(pg.get("tona", 0.0))))
 	# ORDEM-D-AUD-06: os marcadores de alvo acompanham as figuras refeitas (uma figura que saiu leva o seu).
 	if not _ids_alvo.is_empty():
 		marcar_alvos(_ids_alvo)
@@ -365,10 +367,11 @@ func pe_figura(c: Vector2i) -> Vector3:
 	return Vector3(p.x, float(pegada_figura(c)["y"]), p.z)
 
 
-## A base de uma figura na casa `c`: {y, gradiente, normal, enterra, flutua} (assentamento.gd `pegada`).
+## A base de uma figura na casa `c`: {y, gradiente, normal, enterra, flutua, boia, tona}. D-AUD-02: com a água
+## (assentamento.gd `pegada_na_agua`) — na funda a figura bóia, não fica no leito. A mesma da arena da jogadora.
 func pegada_figura(c: Vector2i) -> Dictionary:
 	var p := centro_da_casa(c)
-	return Assentamento.pegada(p.x, p.z, Assentamento.raio_pegada(casa_m))
+	return Assentamento.pegada_na_agua(p.x, p.z, Assentamento.raio_pegada(casa_m))
 
 
 ## D-AUD-11 (F5 §3): a regra da base inclinada no modelo da figura (Ordem 44, parte B) vive agora em
