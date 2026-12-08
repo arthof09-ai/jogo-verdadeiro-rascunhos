@@ -1,0 +1,17 @@
+# rc da prova negativa da VC3 (artefacto vigia-ponta-negativa-vc3.log, sha256 492aecb3…2040): rc=1 — registado na Volta de Código 9, item 3
+# corrida da receita reproduzir-negativa-vc3.sh feita a partir do repo, PC do Pierre (conta 1)
+Volta de Código 9, item 3 — re-corrida da prova negativa da VC3 (artefacto provas/ordem-f51-mutacao/vigia-ponta-negativa-vc3.log), 2026-12-08T17:43:15Z
+ponta de partida: ea2303e16086a7449469ddd850902548dfbd97b7 (fable/integracao-50)
+ponta local da prova: e2029e2 (commit descartável: provas/ordem-caixa-janela/nomes/teste-nomes-relato.log = 081304e^:provas/ordem-caixa-janela/nomes/teste-nomes-relato.log); na VC3 foi 3ad0569
+guião: ca93181:provas/ordem-f51-mutacao/vigiar-registos-ponta.sh (lista dos 11 do 081304e)
+saída do guião (só caminhos e contagens):
+   HEAD:provas/ordem-caixa-janela/nomes/teste-nomes-relato.log: DIFERE do redigido — 1.ª linha diferente: 6 (1517 contra 1553 bytes)
+     saída da ferramenta: 1
+   ponta: e2029e2; lista: os 11 registos do commit 081304e (o limpo da F25)
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 10 de 11
+rc do guião: 1 (esperado 1)
+linhas diferentes do artefacto, fora a da ponta (sem os CR): 0 (esperado 0); linha da ponta no formato da VC3: sim
+sha256 da saída com a ponta 3ad0569, sem CR: 492aecb36dc7aa9137d5f81dc185a4188964447ec074ccc2a4acdad75cfa2040
+sha256 do artefacto:                          492aecb36dc7aa9137d5f81dc185a4188964447ec074ccc2a4acdad75cfa2040
+reproduzido (rc=1, igual ao artefacto fora a ponta, sha256 igual com a ponta da VC3): sim
+rc da receita: 0 (0 = reproduzido)
