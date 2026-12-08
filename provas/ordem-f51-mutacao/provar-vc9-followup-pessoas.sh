@@ -11,13 +11,14 @@ echo "auto-teste: $(node "$F" --auto-teste | tail -1) (rc=${PIPESTATUS[0]})"
 ok=0
 for a in provas/ordem-f51-mutacao/vc9-canario/corrida.txt provas/ordem-f51-mutacao/vigia-ponta-negativa-vc3.rc.txt; do
   node "$F" "$a" --saida=/tmp/redigido-$$.txt 2> /tmp/redigir-$$.txt; rc=$?
-  n=$(grep -o '[0-9]* nome(s) de pessoa' /tmp/redigir-$$.txt | grep -o '^[0-9]*')
+  # as substituições «pessoa n.º N» que a ferramenta fez (o resumo da ferramenta não muda de formato)
+  n=$(( $(grep -o 'pessoa n\.º [0-9]*' /tmp/redigido-$$.txt | wc -l) - $(grep -o 'pessoa n\.º [0-9]*' "$a" | wc -l) ))
   echo
   echo "== $a (rc=$rc)"
   sed 's#^redigir-nomes: ##' /tmp/redigir-$$.txt
   echo "linhas redigidas (já com a redacção):"
   diff "$a" /tmp/redigido-$$.txt | grep '^>' | sed 's/^> /  /'
-  [ "$rc" = 0 ] && [ "${n:-0}" -ge 1 ] && { ok=$((ok + 1)); echo "aceitação: ≥1 redacção — SIM ($n)"; } || echo "aceitação: ≥1 redacção — NÃO"
+  [ "$rc" = 0 ] && [ "${n:-0}" -ge 1 ] && { ok=$((ok + 1)); echo "aceitação: ≥1 redacção — SIM ($n substituição(ões) «pessoa n.º N»)"; } || echo "aceitação: ≥1 redacção — NÃO"
 done
 rm -f /tmp/redigir-$$.txt /tmp/redigido-$$.txt
 echo

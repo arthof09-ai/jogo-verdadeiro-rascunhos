@@ -1,17 +1,17 @@
 VC9 follow-up (conferência 765) — «nome de pessoa» na lista NOMES_PESSOAS do redigir-nomes.mjs
-base: 229b960 (antes do commit desta prova); node: v26.13.1
+base: 40b246e (antes do commit desta prova); node: v26.13.1
 auto-teste: auto-teste do redigir-nomes: 32 de 32 verificações passaram. (rc=0)
 
 == provas/ordem-f51-mutacao/vc9-canario/corrida.txt (rc=0)
-provas/ordem-f51-mutacao/vc9-canario/corrida.txt: 11 linhas, 1 redigidas — 0 nome(s) inteiro(s), 0 em minúsculas, 0 com a preposição mudada, 0 sem a preposição, 0 cortado(s) na origem, 1 nome(s) de pessoa; sobram 0 nome(s) inteiro(s), 0 variante(s) de preposição fora da lista, 0 corte(s) a meio da linha, 0 nome(s) sem a preposição
+provas/ordem-f51-mutacao/vc9-canario/corrida.txt: 11 linhas, 1 redigidas — 0 nome(s) inteiro(s), 0 em minúsculas, 0 com a preposição mudada, 0 sem a preposição, 0 cortado(s) na origem; sobram 0 nome(s) inteiro(s), 0 variante(s) de preposição fora da lista, 0 corte(s) a meio da linha, 0 nome(s) sem a preposição
 linhas redigidas (já com a redacção):
   máquina: PC do pessoa n.º 1 (conta 1); Godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
-aceitação: ≥1 redacção — SIM (1)
+aceitação: ≥1 redacção — SIM (1 substituição(ões) «pessoa n.º N»)
 
 == provas/ordem-f51-mutacao/vigia-ponta-negativa-vc3.rc.txt (rc=0)
-provas/ordem-f51-mutacao/vigia-ponta-negativa-vc3.rc.txt: 17 linhas, 1 redigidas — 0 nome(s) inteiro(s), 0 em minúsculas, 0 com a preposição mudada, 0 sem a preposição, 0 cortado(s) na origem, 1 nome(s) de pessoa; sobram 0 nome(s) inteiro(s), 0 variante(s) de preposição fora da lista, 0 corte(s) a meio da linha, 0 nome(s) sem a preposição
+provas/ordem-f51-mutacao/vigia-ponta-negativa-vc3.rc.txt: 17 linhas, 1 redigidas — 0 nome(s) inteiro(s), 0 em minúsculas, 0 com a preposição mudada, 0 sem a preposição, 0 cortado(s) na origem; sobram 0 nome(s) inteiro(s), 0 variante(s) de preposição fora da lista, 0 corte(s) a meio da linha, 0 nome(s) sem a preposição
 linhas redigidas (já com a redacção):
   # corrida da receita reproduzir-negativa-vc3.sh feita a partir do repo, PC do pessoa n.º 1 (conta 1)
-aceitação: ≥1 redacção — SIM (1)
+aceitação: ≥1 redacção — SIM (1 substituição(ões) «pessoa n.º N»)
 
 ficheiros com ≥1 redacção: 2 de 2

@@ -25,7 +25,8 @@
 // antes do --auto-teste); com 1 só, o --auto-teste falha com 1.
 // VC9 follow-up (conferência 765): além dos nomes das fichas, a lista NOMES_PESSOAS — nomes de pessoas reais que
 // aparecem nas notas de corrida («PC do …») e que as fichas não conhecem. Redigem-se sempre, palavra inteira (fronteira
-// de letra dos dois lados), sem distinguir maiúsculas → «pessoa n.º N»; contam no resumo («nome(s) de pessoa»).
+// de letra dos dois lados), sem distinguir maiúsculas → «pessoa n.º N»; contam nas «linhas redigidas» do resumo (o formato do resumo não muda:
+// é comparado linha a linha pela receita da negativa da VC3).
 // Esta lista é a única excepção a «os nomes nunca estão neste ficheiro» (que vale para os nomes das fichas).
 import { readFileSync, writeFileSync } from 'node:fs';
 
@@ -454,7 +455,7 @@ if (principal) {
   if (!entrada) { console.error('uso: redigir-nomes.mjs <saida-crua.log> [--fichas=…] [--saida=…] [--comparar=<registo.log>] [--ignorar-cr] | --auto-teste'); process.exit(2); }
   const { texto, conta } = redigir(readFileSync(entrada, 'utf8'), verdadeiros);
   const s = suspeitos(texto, verdadeiros);
-  console.error(`redigir-nomes: ${entrada}: ${contarLinhas(texto)} linhas, ${conta.linhas} redigidas — ${conta.inteiros} nome(s) inteiro(s), ${conta.minusculas} em minúsculas, ${conta.preposicao} com a preposição mudada, ${conta.semPreposicao} sem a preposição, ${conta.cortados} cortado(s) na origem, ${conta.pessoas} nome(s) de pessoa; ${descreverSuspeitos(s)}`);
+  console.error(`redigir-nomes: ${entrada}: ${contarLinhas(texto)} linhas, ${conta.linhas} redigidas — ${conta.inteiros} nome(s) inteiro(s), ${conta.minusculas} em minúsculas, ${conta.preposicao} com a preposição mudada, ${conta.semPreposicao} sem a preposição, ${conta.cortados} cortado(s) na origem; ${descreverSuspeitos(s)}`);
   if (haSuspeitos(s)) process.exit(3);
   const saida = opc('saida');
   if (saida) writeFileSync(saida, texto);
