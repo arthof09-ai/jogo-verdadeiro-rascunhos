@@ -1,0 +1,12 @@
+# VC7 item 4 — a água no ecrã do Mestre, rodada aberta (rodada 4, a vez: heroína). Godot 4.7.2-stable (official), NVIDIA GeForce RTX 4060, gl_compatibility; janela (1280, 720); tabuleiro [P: (0, 0), S: (691, 720)]
+# píxeis reais (todos) que mudam (soma RGB > 0.12) ao esconder a parte, só os ESTÁVEIS (iguais, ≤ 0.03, na captura de antes e na de depois de a esconder), na zona da figura
+# escala final do ecrã (0.666667, 0.666667); SubViewport do tabuleiro (1037, 1080) px → [P: (0, 0), S: (691, 720)] px reais
+# ruído bruto no tabuleiro (duas capturas seguidas, sem filtro): 7617 px — é a água a andar (TIME)
+# figura | casa | zona no ecrã (px reais) | ruído na zona (o mesmo filtro, sem esconder nada) | corpo (Pivo) | anel + nome | figura inteira
+#   Heroína Teste: zona [P: (306, 197), S: (178, 243)]
+Heroína Teste | (39, 10) | [P: (306, 197), S: (178, 243)] | 0 | 1676 | 3618 (com o anel da vez) | 5277
+#   Orc Verdadeiro Teste 1: zona [P: (128, 98), S: (210, 341)]
+Orc Verdadeiro Teste 1 | (37, 10) | [P: (128, 98), S: (210, 341)] | 0 | 3872 | 3913 | 7786
+#   Lobo Teste 1: zona [P: (303, 148), S: (169, 203)]
+Lobo Teste 1 | (39, 8) | [P: (303, 148), S: (169, 203)] | 0 | 108 | 2033 | 2143
+# 22 de 22 verificações passaram.

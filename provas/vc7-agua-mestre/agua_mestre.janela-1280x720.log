@@ -1,0 +1,38 @@
+  ok    a fixture do servidor lê-se
+[floresta] pronta em 1755 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":1755,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+[floresta] pronta em 1578 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":1578,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+  ok    há 3 casas fundas (sem pé) no lago [(39, 10), (37, 10), (39, 8)]
+== 1. a rodada aberta no ecrã do Mestre: cada figura bóia, os anéis à tona ==
+  ok    o anel da vez está visível (rodada 4, a vez da heroína)
+  ok    o anel da vez está à tona (0.045 m da água)
+  ok    Heroína Teste está no tabuleiro
+  ok    Heroína Teste bóia: a base a 1.250 m da tona (FLUTUA_M 1.25)
+  ok    Heroína Teste: o anel de identificação está à tona
+  ok    Orc Verdadeiro Teste 1 está no tabuleiro
+  ok    Orc Verdadeiro Teste 1 bóia: a base a 1.250 m da tona (FLUTUA_M 1.25)
+  ok    Orc Verdadeiro Teste 1: o anel de identificação está à tona
+  ok    Lobo Teste 1 está no tabuleiro
+  ok    Lobo Teste 1 bóia: a base a 1.250 m da tona (FLUTUA_M 1.25)
+  ok    Lobo Teste 1: o anel de identificação está à tona
+== 2. os píxeis, separados: corpo vs. anel + nome ==
+# VC7 item 4 — a água no ecrã do Mestre, rodada aberta (rodada 4, a vez: heroína). Godot 4.7.2-stable (official), NVIDIA GeForce RTX 4060, gl_compatibility; janela (1280, 720); tabuleiro [P: (0, 0), S: (691, 720)]
+# píxeis reais (todos) que mudam (soma RGB > 0.12) ao esconder a parte, só os ESTÁVEIS (iguais, ≤ 0.03, na captura de antes e na de depois de a esconder), na zona da figura
+# escala final do ecrã (0.666667, 0.666667); SubViewport do tabuleiro (1037, 1080) px → [P: (0, 0), S: (691, 720)] px reais
+# ruído bruto no tabuleiro (duas capturas seguidas, sem filtro): 7617 px — é a água a andar (TIME)
+# figura | casa | zona no ecrã (px reais) | ruído na zona (o mesmo filtro, sem esconder nada) | corpo (Pivo) | anel + nome | figura inteira
+#   Heroína Teste: zona [P: (306, 197), S: (178, 243)]
+Heroína Teste | (39, 10) | [P: (306, 197), S: (178, 243)] | 0 | 1676 | 3618 (com o anel da vez) | 5277
+  ok    Heroína Teste: a figura vê-se — 5277 px mudam sem ela (ruído na zona 0)
+  ok    Heroína Teste: o anel + o nome veem-se — 3618 px (ruído na zona 0)
+  ok    Heroína Teste: o corpo fura a água e vê-se — 1676 px (ruído na zona 0)
+#   Orc Verdadeiro Teste 1: zona [P: (128, 98), S: (210, 341)]
+Orc Verdadeiro Teste 1 | (37, 10) | [P: (128, 98), S: (210, 341)] | 0 | 3872 | 3913 | 7786
+  ok    Orc Verdadeiro Teste 1: a figura vê-se — 7786 px mudam sem ela (ruído na zona 0)
+  ok    Orc Verdadeiro Teste 1: o anel + o nome veem-se — 3913 px (ruído na zona 0)
+  ok    Orc Verdadeiro Teste 1: o corpo fura a água e vê-se — 3872 px (ruído na zona 0)
+#   Lobo Teste 1: zona [P: (303, 148), S: (169, 203)]
+Lobo Teste 1 | (39, 8) | [P: (303, 148), S: (169, 203)] | 0 | 108 | 2033 | 2143
+  ok    Lobo Teste 1: a figura vê-se — 2143 px mudam sem ela (ruído na zona 0)
+  ok    Lobo Teste 1: o anel + o nome veem-se — 2033 px (ruído na zona 0)
+  ok    Lobo Teste 1: o corpo fura a água e vê-se — 108 px (ruído na zona 0)
+22 de 22 verificações passaram.
