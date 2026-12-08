@@ -49,6 +49,82 @@ jobs:
           node-version: '22'
       - name: Vigia dos registos limpos na ponta (cada registo é ponto fixo da redacção do §2 da F25)
         run: bash provas/ordem-f51-mutacao/vigiar-registos-ponta.sh "$RUNNER_TEMP/vigia"
+      - name: 'Prova do padrão da vigia na raiz de provas/ (VC9 item 1): positiva, negativa na raiz, negativa ao apagar um mínimo'
+        # Volta de Código 9, item 1 (sentença 875): a prova corre aqui, em commits locais numa worktree descartável.
+        # A identidade só serve para esses commits, que nunca são empurrados.
+        if: always()
+        env:
+          GIT_AUTHOR_NAME: prova-vc9
+          GIT_AUTHOR_EMAIL: prova-vc9@invalid
+          GIT_COMMITTER_NAME: prova-vc9
+          GIT_COMMITTER_EMAIL: prova-vc9@invalid
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/provas-vc9"
+          rc=0
+          bash provas/ordem-f51-mutacao/provar-vigia-raiz.sh "$RUNNER_TEMP/vc9-item1" 2>&1 | tee "$RUNNER_TEMP/provas-vc9/prova-vc9-item1.txt" || rc=$?
+          echo "rc=$rc" | tee -a "$RUNNER_TEMP/provas-vc9/prova-vc9-item1.txt"
+          exit $rc
+      - name: 'Receita da prova negativa da VC3 (VC9 item 3): rc=1 e saída igual ao artefacto 492aecb3… fora a ponta'
+        # Volta de Código 9, item 3 (sentença 875): re-corre a negativa do vigia-ponta-negativa-vc3.log numa worktree
+        # descartável (commit local nunca empurrado) e confere-a com o artefacto. Sai com 0 se reproduziu.
+        if: always()
+        env:
+          GIT_AUTHOR_NAME: prova-vc9
+          GIT_AUTHOR_EMAIL: prova-vc9@invalid
+          GIT_COMMITTER_NAME: prova-vc9
+          GIT_COMMITTER_EMAIL: prova-vc9@invalid
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/provas-vc9"
+          rc=0
+          bash provas/ordem-f51-mutacao/reproduzir-negativa-vc3.sh "$RUNNER_TEMP/vc9-item3" 2>&1 | tee "$RUNNER_TEMP/provas-vc9/negativa-vc3.txt" || rc=$?
+          echo "rc=$rc" | tee -a "$RUNNER_TEMP/provas-vc9/negativa-vc3.txt"
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: provas-vc9-vigia
+          path: ${{ runner.temp }}/provas-vc9/
+          if-no-files-found: error
+  canario-mutacao:
+    # Volta de Código 9, item 2 (sentença 875): a corrida do canário da mutação (correr-mutacao-canario.sh, Ordem F51)
+    # corre aqui em cada push, em vez de ficar só em testemunho. A saída vai para o RUNNER_TEMP (nada se escreve no
+    # repo); o log redigido tem de ser igual, sem os CR, ao cometido em provas/ordem-f51-mutacao/.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Baixar o Godot 4.7 (linux, sem janela)
+        run: |
+          for v in 4.7.2-stable 4.7.1-stable 4.7-stable; do
+            url="https://github.com/godotengine/godot/releases/download/$v/Godot_v${v}_linux.x86_64.zip"
+            if curl -fsSL --max-time 180 -o "$RUNNER_TEMP/godot.zip" "$url"; then echo "Godot $v"; break; fi
+          done
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "GODOT=$(ls "$RUNNER_TEMP"/godot/Godot_v*)" >> "$GITHUB_ENV"
+      - name: Importar o projecto do cliente
+        run: timeout 300 "$GODOT" --headless --path rascunhos/cliente --import 2>&1 | tail -20 || true
+      - name: Mutação do canário (rc=1, 23 de 26, as 3 FALHA, ficheiro reposto, diff de uma linha) e log igual ao cometido
+        run: |
+          S="$RUNNER_TEMP/canario-saida"; mkdir -p "$S"
+          rc=0
+          bash provas/ordem-f51-mutacao/correr-mutacao-canario.sh "$GODOT" "$RUNNER_TEMP/canario-tmp" "$S" || rc=$?
+          echo "rc do guião: $rc" | tee "$S/rc.txt"
+          echo "ponta: $(git rev-parse HEAD)" | tee -a "$S/rc.txt"
+          cmp <(tr -d '\r' < provas/ordem-f51-mutacao/teste-nomes-relato.mutacao.log) <(tr -d '\r' < "$S/teste-nomes-relato.mutacao.log") \
+            && echo "log redigido igual ao cometido (sem os CR)" | tee -a "$S/rc.txt" || rc=1
+          git diff --exit-code || rc=1
+          exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canario-mutacao
+          path: ${{ runner.temp }}/canario-saida/
+
 
   motor-real:
     runs-on: ubuntu-latest
