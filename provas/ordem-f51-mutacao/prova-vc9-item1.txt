@@ -1,0 +1,35 @@
+Volta de Código 9, item 1 — prova do padrão da vigia na raiz de provas/, 2026-12-08T17:37:42Z
+ponta sob prova: 8e3a8652d446b2ca7d2c43f5140550652d77fcf9 (fable/integracao-50)
+padrão novo:   '^provas/(.*/)?[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$'
+padrão antigo: '^provas/.*/[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$'
+
+== 0. a ponta tal como está
+-- 0-nova: rc=0; lista: 29 registos
+   HEAD:provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log: igual byte a byte ao redigido (3428 bytes)
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 29 de 29
+
+== A. positiva: provas/teste-nomes-relato-vc9-raiz.log = cópia limpa de provas/ordem-caixa-janela/cobertura/teste-nomes-relato.log
+-- A-nova: rc=0; lista: 30 registos
+   HEAD:provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log: igual byte a byte ao redigido (3428 bytes)
+   HEAD:provas/teste-nomes-relato-vc9-raiz.log: igual byte a byte ao redigido (2432 bytes)
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 30 de 30
+-- A-antiga: rc=0; lista: 29 registos
+   HEAD:provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log: igual byte a byte ao redigido (3428 bytes)
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 29 de 29
+
+== B. negativa (raiz): provas/teste-nomes-relato-vc9-raiz.log = registo cru de 081304e^:provas/ordem-caixa-janela/nomes/teste-nomes-relato.log
+-- B-nova: rc=1; lista: 30 registos
+   HEAD:provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log: igual byte a byte ao redigido (3428 bytes)
+   HEAD:provas/teste-nomes-relato-vc9-raiz.log: DIFERE do redigido — 1.ª linha diferente: 6 (1494 contra 1530 bytes)
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 29 de 30
+-- B-antiga: rc=0; lista: 29 registos
+   HEAD:provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log: igual byte a byte ao redigido (3428 bytes)
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 29 de 29
+
+== C. negativa (mínimo): git rm provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log (um dos 11 do 081304e), sem o ficheiro da raiz
+-- C-nova: rc=1; lista: 29 registos
+   HEAD:provas/ordem-caixa-janela/cobertura-correcoes-2/teste-nomes-relato.log: FALTA na ponta
+   limpos na ponta (0 redigidas, igual byte a byte, sem suspeitos): 28 de 29
+
+esperado (0: rc=0; A: nova apanha a raiz rc=0, antiga não; B: nova DIFERE rc=1, antiga cega rc=0; C: FALTA rc=1): sim
+rc=0
