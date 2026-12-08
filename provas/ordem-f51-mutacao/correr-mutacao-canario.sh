@@ -8,12 +8,23 @@
 # teste-nomes-relato.mutacao.log (o log redigido), mutacao.diff (a mutação posta) e resumo.txt.
 # Sai com 0 se a mutação deu o esperado (rc=1, 23 de 26, as 3 FALHA do §3 da F25, e — desde a F68 — o mutacao.diff com
 # exactamente uma linha mudada, contada desde a F91 também pelo `git diff --numstat`), 1 se não, 9 se a cópia não está limpa.
+# F138 (escrita do log segura): a corrida da F125 deixou um log rasgado (NUL a meio). Desde a F138 o log cru do Godot
+# escreve-se em modo append (O_APPEND: stdout e stderr nunca se sobrepõem) num ficheiro novo; o log redigido e o
+# resumo.txt escrevem-se primeiro num .tmp ao lado, que só substitui o ficheiro final (mv, atómico no mesmo volume)
+# depois de conferido: não vazio, sem NUL, UTF-8 válido, e com a linha final do canário («verificações passaram»).
+# Se a conferência falhar, o ficheiro cometido não é tocado e o guião sai com 1. [saída] pode ser absoluta.
 cd "$(dirname "$0")/../.." || exit 9
 G=${1:?godot}; T=${2:?pasta-tmp}
-S=$PWD/${3:-provas/ordem-f51-mutacao}
+case ${3:-} in /*|[A-Za-z]:*) S=$3 ;; *) S=$PWD/${3:-provas/ordem-f51-mutacao} ;; esac
 F=provas/ordem-caixa-janela/ferramentas/nomes_relato.gd
 CANARIO=provas/ordem-caixa-janela/ferramentas/teste_nomes_relato.gd
 mkdir -p "$S" "$T"
+# F138: conferir um ficheiro escrito (não vazio, sem NUL, UTF-8 válido; com $2, tem de conter essa linha).
+integro() {
+  [ -s "$1" ] || { echo "F138: $1 vazio"; return 1; }
+  node -e "const b=require('fs').readFileSync(process.argv[1]); if(b.includes(0)){console.log('F138: '+process.argv[1]+': NUL no byte '+b.indexOf(0));process.exit(1)} try{new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){console.log('F138: '+process.argv[1]+': UTF-8 inválido');process.exit(1)}" "$1" || return 1
+  [ -z "${2:-}" ] || grep -qF -- "$2" "$1" || { echo "F138: $1 sem a linha «$2» (incompleto)"; return 1; }
+}
 git diff --quiet -- "$F" || { echo "$F não está igual ao commit — não corro"; exit 9; }
 [ "$(sed -n 59p "$F")" = $'\t\t\tif relato[i].contains(str(k)):' ] || { echo "$F:59 não é a condição de no_relato()"; exit 9; }
 
@@ -29,14 +40,20 @@ umalinha=NÃO
 [ "$menos" = 1 ] && [ "$mais" = 1 ] && [ "$numstat" = "1 1" ] \
   && grep -qFx -- $'-\t\t\tif relato[i].contains(str(k)):' "$S/mutacao.diff" \
   && grep -qFx -- $'+\t\t\tif false and relato[i].contains(str(k)):' "$S/mutacao.diff" && umalinha=sim
-timeout 180 "$G" --headless --path rascunhos/cliente -s "$PWD/$CANARIO" > "$T/mutacao.cru.log" 2>&1
+rm -f "$T/mutacao.cru.log"; : > "$T/mutacao.cru.log"
+timeout 180 "$G" --headless --path rascunhos/cliente -s "$PWD/$CANARIO" >> "$T/mutacao.cru.log" 2>&1
 rc=$?
 git checkout -- "$F"
 git diff --quiet -- "$F" && reposto="sim (git diff vazio)" || reposto="NÃO"
 
-node provas/ordem-caixa-relato/ferramentas/redigir-nomes.mjs "$T/mutacao.cru.log" --saida="$S/teste-nomes-relato.mutacao.log" 2> "$T/redigir.txt"
-rr=$?
+git diff --quiet -- "$F" || { echo "$F não ficou reposto — paro antes de escrever o log"; exit 1; }
+integro "$T/mutacao.cru.log" "verificações passaram" || { echo "F138: o log cru não está íntegro — não escrevo o log redigido"; exit 1; }
 L="$S/teste-nomes-relato.mutacao.log"
+rm -f "$L.tmp"
+node provas/ordem-caixa-relato/ferramentas/redigir-nomes.mjs "$T/mutacao.cru.log" --saida="$L.tmp" 2> "$T/redigir.txt"
+rr=$?
+if [ $rr = 0 ] && integro "$L.tmp" "verificações passaram"; then mv -f "$L.tmp" "$L"
+else rm -f "$L.tmp"; echo "F138: o log redigido não está íntegro (rr=$rr) — $L não foi tocado"; exit 1; fi
 total=$(grep "verificações passaram" "$L" | tr -d '\r')
 falhas=$(grep "^  FALHA" "$L" | tr -d '\r' | LC_ALL=C sort -u)  # F68: sort -u (o uniq só junta as repetidas seguidas; F92: neste log a troca é preventiva — o uniq também dá 3)
 nf=$(printf '%s\n' "$falhas" | grep -c "FALHA")
@@ -62,6 +79,8 @@ esperado=nao
   echo "redacção: $(sed 's#^redigir-nomes: .*mutacao\.cru\.log: ##' "$T/redigir.txt")"
   echo "sha256 do log: $(sha256sum "$L" | cut -c1-64)"
   echo "esperado (rc=1, 23 de 26, as 3 FALHA, ficheiro reposto, diff de uma linha): $esperado"
-} > "$S/resumo.txt"
+} > "$S/resumo.txt.tmp"
+integro "$S/resumo.txt.tmp" "esperado (" || { rm -f "$S/resumo.txt.tmp"; exit 1; }
+mv -f "$S/resumo.txt.tmp" "$S/resumo.txt"
 cat "$S/resumo.txt"
 [ $esperado = sim ]
