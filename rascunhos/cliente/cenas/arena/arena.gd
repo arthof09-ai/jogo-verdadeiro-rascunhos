@@ -66,6 +66,8 @@ const CampoDaMesa := preload("res://cenas/arena/campo_da_mesa.gd")
 const MarcadorAlvo := preload("res://cenas/comum/marcador_alvo.gd")
 ## D-AUD-11 (Plano 2, F5 §3): um só modelo por figura — o mesmo do ecrã do Mestre (GLB, ou o marcador como recurso).
 const ModeloFigura := preload("res://cenas/comum/modelo_figura.gd")
+## V1.2 (Plano 2, F5 §4): o feedback do golpe (flash, recuo, VFX em flipbook, investida) — só com eventos do servidor.
+const FeedbackGolpe := preload("res://cenas/comum/feedback_golpe.gd")
 ## Quantos dos obstáculos reais do mapa (os mais perto da zona) dão abrigo à neve (o módulo aceita até 8).
 const ABRIGOS_DO_MAPA := CampoDaMesa.ABRIGOS_DO_MAPA
 ## Quantos metros acima do chão vai o que se cola ao relevo (o resto resolve-o o shader).
@@ -117,6 +119,7 @@ var _mat_destaque: ShaderMaterial
 var _relva_com_clima := false
 var _rotulo_custo: Label3D
 var _nos: Dictionary = {}  # figuraId -> Node3D
+var feedback_golpe: Node3D  # V1.2: cenas/comum/feedback_golpe.gd
 var _entradas := 0  # D-AUD-11: a ordem de entrada das figuras — a cor do anel, a mesma regra do Mestre
 var _pes_recusados: Dictionary = {}  # Ordem 58: figuraId -> recusa do pé (casa bloqueada pelo mapa)
 var _marcas_recusa: Dictionary = {}  # Ordem 60: figuraId -> a marca da figura recusada (campo_da_mesa.gd)
@@ -166,6 +169,12 @@ func _ready() -> void:
 	camera.toque.connect(_ao_toque)
 	Estado.snapshot_aplicado.connect(_ao_snapshot)
 	Estado.evento_aplicado.connect(_ao_evento)
+	# V1.2: o feedback do golpe ouve SÓ os eventos do servidor (nunca a intenção que sai): feedback_golpe.gd.
+	feedback_golpe = FeedbackGolpe.new()
+	feedback_golpe.name = "FeedbackGolpe"
+	feedback_golpe.nos_das_figuras = func(id: String): return _nos.get(id)
+	add_child(feedback_golpe)
+	feedback_golpe.ligar(Estado)
 	Estado.opcoes_mudaram.connect(_ao_opcoes)
 	hud.arena = self
 	hud.modo_pedido.connect(definir_modo)

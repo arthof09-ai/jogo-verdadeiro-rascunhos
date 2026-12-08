@@ -1,0 +1,28 @@
+  ok    as duas figuras estão na arena
+  ok    a arena tem o feedback do golpe
+  captura: golpe-0-antes.jpg
+== 1. a jogadora ENVIA o ataque: nenhum indício antes de o servidor confirmar ==
+  ok    antes de tudo, nada { "contador": 0, "vfx": 0, "flash": 0, "fora_do_sitio": 0, "numeros": 0 }
+  ok    a intenção de ataque saiu e está em voo (ccd6604b-2178-470f-9723-9905292bf1bf)
+  ok    12 quadros depois de enviar, sem confirmação: nenhum indício { "contador": 0, "vfx": 0, "flash": 0, "fora_do_sitio": 0, "numeros": 0 }
+  captura: golpe-1-enviado-sem-confirmacao.jpg
+== 2. o servidor confirma: o evento `ataque` — a investida (o indício de intenção) ==
+  captura: golpe-2-investida.jpg
+  ok    depois do `ataque`: a atacante investe PARA o alvo (até 0.40 m)
+== 3. o evento `dano`: flash, recuo, VFX em flipbook e o número ==
+  ok    flash: o corpo do alvo acende (2 malha(s))
+  ok    VFX: o flipbook está por cima do alvo
+  captura: golpe-3-flash-vfx.jpg
+  ok    VFX em flipbook: folha de 4 × 2 quadros (256 × 128 px)
+  ok    recuo: o alvo afasta-se de quem bateu (até 0.28 m)
+  ok    o flipbook avança (quadro 3)
+  captura: golpe-4-recuo-numero.jpg
+  ok    o número «7» mede 28.0 px reais (28–36)
+  ok    acabado o golpe: sem flash, sem VFX, as figuras no sítio { "contador": 4, "vfx": 0, "flash": 0, "fora_do_sitio": 0, "numeros": 1 }
+  captura: golpe-5-depois.jpg
+== 4. os números de dano: 28–36 px reais em qualquer janela ==
+  ok    em 9 janelas (640×360 a 3840×2160, retrato incluído) o número mede 28–36 px reais []
+== 5. o módulo do feedback só ouve os eventos do servidor ==
+  ok    feedback_golpe.gd liga-se a UM sinal: Estado.evento_aplicado
+  ok    feedback_golpe.gd não toca na intenção, na fila, no recibo, na Rede nem no toque []
+16 de 16 verificações passaram.

@@ -175,6 +175,9 @@ const LARGURA_BASE := 1920.0
 const ALTURA_BASE := 1080.0
 const FONTE_BASE := 22
 const FONTE_MIN_PX_REAIS := 13.0  # acima dos 12 px pedidos
+## V1.2 (Plano 2, F5 §4): os números de dano medem de 28 a 36 px REAIS no ecrã, em qualquer janela.
+const NUMERO_DANO_MIN_PX := 28.0
+const NUMERO_DANO_MAX_PX := 36.0
 const MARGEM_BASE := 24.0
 
 # ================================================================ câmara da mesa

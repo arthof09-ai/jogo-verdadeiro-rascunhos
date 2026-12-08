@@ -820,7 +820,7 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 	rotulo.text = _texto_numero(valor)
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ls := LabelSettings.new()
-	ls.font_size = int(_fonte * 1.9)
+	ls.font_size = tamanho_numero_dano(_fonte, _escala)  # V1.2: 28–36 px reais
 	ls.font_color = _cor_dano(tipo_dano)
 	ls.outline_size = maxi(4, int(_fonte * 0.35))
 	ls.outline_color = Apresentacao.COR_CONTORNO_DANO_EM_MIM if em_mim else Apresentacao.COR_CONTORNO_DANO
@@ -835,6 +835,16 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(rotulo, "modulate:a", 0.0, 0.6).set_delay(0.8)
 	tw.chain().tween_callback(rotulo.queue_free)
+
+
+## V1.2 (Plano 2, F5 §4): o tamanho da letra do número de dano (em unidades do HUD; 1 unidade = `escala` px reais)
+## para ele medir de 28 a 36 px REAIS: o desejado (1,9 × a letra) preso à gama, arredondado para dentro dela.
+static func tamanho_numero_dano(fonte: int, escala: float) -> int:
+	var e := escala if escala > 0.0 else 1.0
+	var real := clampf(float(fonte) * 1.9 * e, Apresentacao.NUMERO_DANO_MIN_PX, Apresentacao.NUMERO_DANO_MAX_PX)
+	var minimo := ceili(Apresentacao.NUMERO_DANO_MIN_PX / e)
+	var maximo := maxi(minimo, floori(Apresentacao.NUMERO_DANO_MAX_PX / e))
+	return clampi(roundi(real / e), minimo, maximo)
 
 
 ## O ataque DELA: o servidor manda o resultado e (v0.2.1) o total; ela vê como no jogo do site.

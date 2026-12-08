@@ -211,6 +211,28 @@ jobs:
           name: camera-segue
           path: ${{ runner.temp }}/camera-segue/
           if-no-files-found: warn
+      # VC4 item 3 (Plano 2 F5 §4, V1.2): o feedback do golpe na arena a sério — nenhum indício antes de o servidor
+      # confirmar; flash, recuo, VFX em flipbook e números de 28–36 px depois do `ataque`/`dano`.
+      - name: Feedback do golpe (V1.2)
+        if: always()
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/feedback-golpe"
+          L="$RUNNER_TEMP/feedback-golpe/feedback_golpe.gd.log"
+          timeout 120 "$GODOT" --headless --path . -s res://testes/feedback_golpe.gd 2>&1 | tee "$L"
+          ! grep -E "SCRIPT ERROR|Parse Error|Compile Error" "$L"
+          FINAL=$(tr -d '\r' < "$L" | grep -E "^[0-9]+ de [0-9]+ verificações passaram\.$" || true)
+          echo "linha final: ${FINAL:-(nenhuma)}"
+          N_LINHAS=$(printf '%s\n' "$FINAL" | grep -c . || true)
+          [ "$N_LINHAS" = 1 ] || { echo "::error::feedback_golpe: esperava 1 linha final «N de N», há $N_LINHAS"; exit 1; }
+          read -r PASSOU _ TOTAL _ <<< "$FINAL"
+          if [ "$TOTAL" -gt 0 ] && [ "$PASSOU" = "$TOTAL" ]; then echo "feedback_golpe: $PASSOU de $TOTAL (N de N)"; else echo "::error::feedback_golpe: $PASSOU de $TOTAL (tem de ser N de N)"; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feedback-golpe
+          path: ${{ runner.temp }}/feedback-golpe/
+          if-no-files-found: warn
       # Ordem CAIXA-JANELA-CI (F5 da conferência da CAIXA-PADRAO-CORRECOES): a suite caixa_janela corre aqui, com o
       # mesmo arranque que a casa usa no PC (--headless, sem ecrã, sem servidor). O log e a prova de disparo ficam no
       # artefacto «caixa-janela». Aplicado pelo coordenador (F1 da sentença da CAIXA-JANELA-CI, 22/11/2026).
