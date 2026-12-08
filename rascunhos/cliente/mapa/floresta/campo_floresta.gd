@@ -153,6 +153,18 @@ const VISTAS: Array = [
 ## os seguintes com a mesma chave nascem de uma cópia dele em vez de se construírem outra vez: o mesmo mapa, sem o
 ## custo (molde_floresta.gd). Desligado (o mapa sozinho, campo_floresta.tscn), constrói-se sempre.
 @export var reutilizar_molde: bool = false
+## VOLTA DE CÓDIGO 5 (Plano 2 F6 §2, D-AUD-13, a parte executável): o contraste do tabuleiro de noite. As luzes da cena
+## (o Sol, a Lua e a luz ambiente do WorldEnvironment) só tocam nas FIGURAS: todos os shaders do mapa são `unshaded` e
+## pintam a sua própria luz a partir do ciclo. De noite, com as intensidades de sempre, a figura de pedra ficava quase
+## da luminância do chão ao luar (silhueta 1,09–1,6; ver provas/vc5-f6-b3/). Estes reforços multiplicam SÓ as
+## INTENSIDADES dessas duas luzes que já existiam, pesados pelo `noite` do ciclo (0 de dia → nada muda de dia; 1 na
+## noite cerrada). Não mexem na tabela do ciclo (ciclo_dia.gd), na velocidade do dia nem no clima.
+const AMBIENTE_ENERGIA := 0.9
+## Calibrados às 22 h (lua cheia) com cenas/arena/ferramentas/medir_b3_horas.gd --reforco=a,l, a 1920×1080:
+## (0,0) 15,6 % · (10,3) 50 % · (16,10) 87,5 % · (40,6) 100 % (mín 2,51) dos quadros-figura com silhueta ≥ 2,0.
+## A ambiente sozinha não chega (a cor do céu à noite é escura, 21305b); a lua sozinha só acende um lado.
+@export var reforco_noite_ambiente: float = 40.0
+@export var reforco_noite_lua: float = 6.0
 
 @onready var _ambiente: WorldEnvironment = get_node(no_ambiente)
 @onready var _sol: DirectionalLight3D = get_node(no_sol)
@@ -460,7 +472,7 @@ func _montar_ambiente() -> void:
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Paleta.COR_CEU_AMBIENTE
-	env.ambient_light_energy = 0.9
+	env.ambient_light_energy = AMBIENTE_ENERGIA
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	env.fog_enabled = true
 	env.fog_mode = Environment.FOG_MODE_DEPTH
@@ -648,6 +660,8 @@ func aplicar_ciclo() -> void:
 	env.fog_depth_end = e["nevoa_fim"]
 	env.fog_density = e["nevoa_tecto"]
 	env.ambient_light_color = e["cor_ceu"]
+	var noite := float(e["noite"])
+	env.ambient_light_energy = AMBIENTE_ENERGIA * (1.0 + reforco_noite_ambiente * noite)
 	# ---- as luzes direccionais do mundo (para as figuras): o sol É o sol, a lua é a lua
 	var ds: Vector3 = e["dir_sol"]
 	var dl: Vector3 = e["dir_lua"]
@@ -659,7 +673,7 @@ func aplicar_ciclo() -> void:
 	lua.visible = float(e["lua_energia"]) > 0.001
 	if lua.visible:
 		lua.look_at_from_position(Vector3.ZERO, -dl, Vector3.UP)
-		lua.light_energy = float(e["lua_energia"])
+		lua.light_energy = float(e["lua_energia"]) * (1.0 + reforco_noite_lua * noite)
 
 
 func _gerar_ruido() -> Texture2D:

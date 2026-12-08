@@ -308,7 +308,9 @@ func _medir_hora(h: float, res: Vector2i, cam, malhas: Array, env: Environment) 
 		var k := str(c[1])
 		if not por_figura.has(k):
 			por_figura[k] = PackedFloat32Array()
-		(por_figura[k] as PackedFloat32Array).append(c[2])
+		var lista: PackedFloat32Array = por_figura[k]
+		lista.append(c[2])
+		por_figura[k] = lista  # PackedFloat32Array vai por valor: sem isto o resumo por figura ficava vazio
 	var fig_resumo := {}
 	for k in por_figura:
 		var v: PackedFloat32Array = por_figura[k]
