@@ -1,0 +1,5 @@
+# Sonda de privacidade, run 48126042981, BASE 1f0f878 (antes do papel) — extracto de gh run view --log-failed
+sonda	Procurar caminhos reais do PC	2026-12-08T18:07:19.1124458Z caminhos do PC: 347 ocorrências no total; 346 na linha de base (348 entradas), 1 novas; 2 entradas da base já não existem.
+sonda	Procurar caminhos reais do PC	2026-12-08T18:07:19.1127165Z ##[error]Caminho real do PC (forma 2) — este repositório não admite caminhos do PC.
+sonda	Procurar caminhos reais do PC	2026-12-08T18:07:19.1128528Z   NOVO ESTADO-FINAL-VOLTA-CODIGO-9.md:3 forma 2
+sonda	Procurar caminhos reais do PC	2026-12-08T18:07:19.1223807Z ##[error]Process completed with exit code 1.
