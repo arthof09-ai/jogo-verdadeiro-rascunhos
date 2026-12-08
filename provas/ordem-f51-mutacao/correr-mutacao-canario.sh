@@ -17,11 +17,10 @@
 #   (a) a conferência exige a ÚLTIMA LINHA COMPLETA: o ficheiro acaba em \n (uma linha final cortada a meio falha);
 #   (b) a linha pedida fica ANCORADA à última linha: é uma ERE que a última linha (sem o \r) tem de casar por inteiro,
 #       e não um texto que basta aparecer em qualquer sítio (no resumo: «esperado (…): sim|nao» até ao fim);
-#   (c) provas negativas também nos caminhos do log redigido e do resumo (VC3_ESTRAGAR, abaixo; prova-vc3-item2.txt);
+#   (c) provas negativas também nos caminhos do log redigido e do resumo (prova-vc3-item2.txt; o gancho de teste
+#       que as fez saiu do guião na Volta de Código 6, item 4 — está no commit 5822334);
 #   (d) o mutacao.diff também se escreve num .tmp, conferido (completo, sem NUL, UTF-8, 1.ª linha «diff --git a/<F>
 #       b/<F>») e só então mv; se falhar, o ficheiro mutado é reposto antes de sair com 1.
-# VC3_ESTRAGAR=diff|redigido|resumo (só para as provas negativas): corta os 3 últimos bytes desse .tmp antes da
-# conferência, como faria uma escrita interrompida. Sem a variável, nada muda.
 cd "$(dirname "$0")/../.." || exit 9
 G=${1:?godot}; T=${2:?pasta-tmp}
 case ${3:-} in /*|[A-Za-z]:*) S=$3 ;; *) S=$PWD/${3:-provas/ordem-f51-mutacao} ;; esac
@@ -36,7 +35,6 @@ integro() {
   node -e "const b=require('fs').readFileSync(process.argv[1]); if(b.includes(0)){console.log('F138: '+process.argv[1]+': NUL no byte '+b.indexOf(0));process.exit(1)} try{new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){console.log('F138: '+process.argv[1]+': UTF-8 inválido');process.exit(1)}" "$1" || return 1
   [ -z "${2:-}" ] || tail -n 1 "$1" | tr -d '\r' | grep -qxE -- "$2" || { echo "F138: $1: a última linha não é «$2» (incompleto)"; return 1; }
 }
-estragar() { [ "${VC3_ESTRAGAR:-}" = "$1" ] && truncate -s -3 "$2"; return 0; }
 FIM_LOG='.*: [0-9]+ de [0-9]+ verificações passaram\.'
 git diff --quiet -- "$F" || { echo "$F não está igual ao commit — não corro"; exit 9; }
 [ "$(sed -n 59p "$F")" = $'\t\t\tif relato[i].contains(str(k)):' ] || { echo "$F:59 não é a condição de no_relato()"; exit 9; }
@@ -45,7 +43,6 @@ sed -i '59s/\tif relato\[i\]\.contains(str(k)):/\tif false and relato[i].contain
 # VC3 (d): o diff vai para um .tmp, é conferido e só então substitui o mutacao.diff (as contagens leem o conferido).
 rm -f "$S/mutacao.diff.tmp"
 git diff -- "$F" > "$S/mutacao.diff.tmp"
-estragar diff "$S/mutacao.diff.tmp"
 if integro "$S/mutacao.diff.tmp" && [ "$(head -1 "$S/mutacao.diff.tmp")" = "diff --git a/$F b/$F" ]; then mv -f "$S/mutacao.diff.tmp" "$S/mutacao.diff"
 else rm -f "$S/mutacao.diff.tmp"; git checkout -- "$F"; echo "VC3: o mutacao.diff não está íntegro — $S/mutacao.diff não foi tocado; $F reposto"; exit 1; fi
 # F68 (sentença da F51): o diff tem exactamente uma linha mudada — uma «-», uma «+», e a «-» é a linha 59 como estava.
@@ -70,7 +67,6 @@ L="$S/teste-nomes-relato.mutacao.log"
 rm -f "$L.tmp"
 node provas/ordem-caixa-relato/ferramentas/redigir-nomes.mjs "$T/mutacao.cru.log" --saida="$L.tmp" 2> "$T/redigir.txt"
 rr=$?
-estragar redigido "$L.tmp"
 if [ $rr = 0 ] && integro "$L.tmp" "$FIM_LOG"; then mv -f "$L.tmp" "$L"
 else rm -f "$L.tmp"; echo "F138: o log redigido não está íntegro (rr=$rr) — $L não foi tocado"; exit 1; fi
 total=$(grep "verificações passaram" "$L" | tr -d '\r')
@@ -99,7 +95,6 @@ esperado=nao
   echo "sha256 do log: $(sha256sum "$L" | cut -c1-64)"
   echo "esperado (rc=1, 23 de 26, as 3 FALHA, ficheiro reposto, diff de uma linha): $esperado"
 } > "$S/resumo.txt.tmp"
-estragar resumo "$S/resumo.txt.tmp"
 integro "$S/resumo.txt.tmp" 'esperado \(rc=1, 23 de 26, as 3 FALHA, ficheiro reposto, diff de uma linha\): (sim|nao)' \
   || { rm -f "$S/resumo.txt.tmp"; echo "VC3: o resumo não está íntegro — $S/resumo.txt não foi tocado"; exit 1; }
 mv -f "$S/resumo.txt.tmp" "$S/resumo.txt"

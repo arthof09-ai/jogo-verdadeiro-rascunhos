@@ -50,5 +50,6 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
 
 - Volta de Código 3, item 2 (follow-up 2 da sentença 830): o `integro()` do `correr-mutacao-canario.sh` exige a última
   linha completa (acaba em `\n`) e ancora a linha pedida à última linha (ERE inteira; no resumo, a linha
-  «esperado (…): sim|nao»); o `mutacao.diff` passa também por `.tmp` + conferência + `mv`. `VC3_ESTRAGAR=diff|redigido|resumo`
-  só serve as provas negativas. Corrida real, 3 provas negativas e a prova da âncora em `prova-vc3-item2.txt`.
+  «esperado (…): sim|nao»); o `mutacao.diff` passa também por `.tmp` + conferência + `mv`. As provas negativas
+  foram feitas com um gancho de teste no guião (commit 5822334); a Volta de Código 6 (item 4, sentença 880) tirou-o
+  da produção. Corrida real, 3 provas negativas e a prova da âncora em `prova-vc3-item2.txt`.
