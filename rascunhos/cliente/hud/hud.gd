@@ -838,12 +838,14 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 
 
 ## V1.2 (Plano 2, F5 §4): o tamanho da letra do número de dano (em unidades do HUD; 1 unidade = `escala` px reais)
-## para ele medir de 28 a 36 px REAIS: o desejado (1,9 × a letra) preso à gama, arredondado para dentro dela.
+## para ele medir de 28 a 36 px REAIS: o desejado (1,9 × a letra) preso ao ALVO (31–34 px, o meio da gama), arredondado
+## para dentro dele. VC7 item 2: medido na janela, o desenho perde 1–2 px face à conta (ver apresentacao.gd); com as
+## bordas (28/36) como alvo, a 1280×720 o «7» lia-se como 26 px.
 static func tamanho_numero_dano(fonte: int, escala: float) -> int:
 	var e := escala if escala > 0.0 else 1.0
-	var real := clampf(float(fonte) * 1.9 * e, Apresentacao.NUMERO_DANO_MIN_PX, Apresentacao.NUMERO_DANO_MAX_PX)
-	var minimo := ceili(Apresentacao.NUMERO_DANO_MIN_PX / e)
-	var maximo := maxi(minimo, floori(Apresentacao.NUMERO_DANO_MAX_PX / e))
+	var real := clampf(float(fonte) * 1.9 * e, Apresentacao.NUMERO_DANO_ALVO_MIN_PX, Apresentacao.NUMERO_DANO_ALVO_MAX_PX)
+	var minimo := ceili(Apresentacao.NUMERO_DANO_ALVO_MIN_PX / e)
+	var maximo := maxi(minimo, floori(Apresentacao.NUMERO_DANO_ALVO_MAX_PX / e))
 	return clampi(roundi(real / e), minimo, maximo)
 
 

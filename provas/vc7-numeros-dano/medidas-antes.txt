@@ -1,0 +1,15 @@
+# VC7 item 2 — números de dano medidos na janela (Godot 4.7.2-stable (official), NVIDIA GeForce RTX 4060, gl_compatibility)
+# ecrã do SO: (1024, 768)
+# pedida | janela | textura | hud._escala | escala final | font_size (un.) | font_size×_escala | tinta «7» (L×A px) | referência casada (px) | dif. ref. | dentro de 28–36
+#   (1280, 720): rótulo (24.0, 58.0) un. → [P: (676, 249), S: (20, 43)] px reais; fonte Open Sans SemiBold; oversampling do ecrã 0.6667; cor do jogo ffe6bf
+#   controlo sem contorno (mesma fonte, 42 un., na escala do ecrã): tinta 13×19 → referência 27 px (dif. 0); contorno do jogo 7 un. = 4.67 px
+(1280, 720) | (1280, 720) | (1280, 720) | 0.6667 | 0.6667 | 42 | 28.00 | 13×18 | 26 | 0 | NÃO
+#   (1920, 1080): rótulo (21.0, 50.0) un. → [P: (1021, 379), S: (25, 54)] px reais; fonte Open Sans SemiBold; oversampling do ecrã 1.0000; cor do jogo ffe6bf
+#   controlo sem contorno (mesma fonte, 36 un., na escala do ecrã): tinta 17×26 → referência 36 px (dif. 0); contorno do jogo 7 un. = 7.00 px
+(1920, 1080) | (1920, 1080) | (1920, 1080) | 1.0000 | 1.0000 | 36 | 36.00 | 17×26 | 36 | 0 | sim
+#   (2560, 1440): rótulo (15.0, 37.0) un. → [P: (1367, 514), S: (24, 54)] px reais; fonte Open Sans SemiBold; oversampling do ecrã 1.3333; cor do jogo ffe6bf
+#   controlo sem contorno (mesma fonte, 27 un., na escala do ecrã): tinta 17×25 → referência 34 px (dif. 0); contorno do jogo 7 un. = 9.33 px
+(2560, 1440) | (2560, 1440) | (2560, 1440) | 1.3333 | 1.3333 | 27 | 36.00 | 17×26 | 36 | 0 | sim
+# referência (SubViewport 1:1, a mesma fonte e cor; tinta do «7» L×A px):
+# 20:9×14 21:10×16 22:10×16 23:11×17 24:11×17 25:12×18 26:13×18 27:13×19 28:14×21 29:14×21 30:15×22 31:15×22 32:16×23 33:16×23 34:17×25 35:16×25 36:17×26 37:17×27 38:18×27 39:18×29 40:19×29 41:19×30 42:20×30 43:21×31 44:21×31
+# 19 de 21 verificações passaram.

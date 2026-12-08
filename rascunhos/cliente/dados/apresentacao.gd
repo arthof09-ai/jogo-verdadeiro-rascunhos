@@ -178,6 +178,11 @@ const FONTE_MIN_PX_REAIS := 13.0  # acima dos 12 px pedidos
 ## V1.2 (Plano 2, F5 §4): os números de dano medem de 28 a 36 px REAIS no ecrã, em qualquer janela.
 const NUMERO_DANO_MIN_PX := 28.0
 const NUMERO_DANO_MAX_PX := 36.0
+## VC7 item 2 (medição na janela, testes/medir_numero_dano.gd): o desenho perde 1–2 px face a font_size × escala. Por
+## exemplo, a 1280×720, 42 un. × 0,6667 = 27,9999 e a fonte rasteriza a 27; com o contorno, o «7» lê-se como 26 px.
+## Por isso o tamanho visa o MEIO da gama (31–34 px) e não as bordas, e a medida fica dentro dos 28–36.
+const NUMERO_DANO_ALVO_MIN_PX := 31.0
+const NUMERO_DANO_ALVO_MAX_PX := 34.0
 const MARGEM_BASE := 24.0
 
 # ================================================================ câmara da mesa

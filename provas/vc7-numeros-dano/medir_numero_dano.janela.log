@@ -1,0 +1,40 @@
+# VC7 item 2 — números de dano medidos na janela (Godot 4.7.2-stable (official), NVIDIA GeForce RTX 4060, gl_compatibility)
+# ecrã do SO: (1024, 768)
+# pedida | janela | textura | hud._escala | escala final | font_size (un.) | font_size×_escala | tinta «7» (L×A px) | referência casada (px) | dif. ref. | dentro de 28–36
+== 1. janela (1280, 720) ==
+  ok    a janela e a textura do ecrã são (1280, 720) (janela (1280, 720), textura (1280, 720))
+  ok    hud._escala (0.6667) é a escala que o ecrã aplica (0.6667 × 0.6667)
+  ok    o HUD desenhou o número «7» pelo evento `dano`
+#   (1280, 720): rótulo (27.0, 65.0) un. → [P: (669, 247), S: (22, 48)] px reais; fonte Open Sans SemiBold; oversampling do ecrã 0.6667; cor do jogo ffe6bf
+#   controlo sem contorno (mesma fonte, 47 un., na escala do ecrã): tinta 14×21 → referência 28–29 px (dif. 0); contorno do jogo 7 un. = 4.67 px
+  ok    a tinta do «7» isolada no ecrã: 15 × 22 px em (673, 261)
+  ok    a tinta casa com a referência de 30–31 px (diferença 0 px em L+A)
+  ok    o número MEDIDO tem 30–31 px reais (o intervalo todo em 28–36)
+  ok    font_size × hud._escala = 31.33 px bate com a medida (30–31 px, ±1)
+(1280, 720) | (1280, 720) | (1280, 720) | 0.6667 | 0.6667 | 47 | 31.33 | 15×22 | 30–31 | 0 | sim
+== 2. janela (1920, 1080) ==
+  ok    a janela e a textura do ecrã são (1920, 1080) (janela (1920, 1080), textura (1920, 1080))
+  ok    hud._escala (1.0000) é a escala que o ecrã aplica (1.0000 × 1.0000)
+  ok    o HUD desenhou o número «7» pelo evento `dano`
+#   (1920, 1080): rótulo (19.0, 47.0) un. → [P: (1011, 380), S: (23, 51)] px reais; fonte Open Sans SemiBold; oversampling do ecrã 1.0000; cor do jogo ffe6bf
+#   controlo sem contorno (mesma fonte, 34 un., na escala do ecrã): tinta 17×25 → referência 34 px (dif. 0); contorno do jogo 7 un. = 7.00 px
+  ok    a tinta do «7» isolada no ecrã: 17 × 25 px em (1014, 395)
+  ok    a tinta casa com a referência de 34 px (diferença 0 px em L+A)
+  ok    o número MEDIDO tem 34 px reais (o intervalo todo em 28–36)
+  ok    font_size × hud._escala = 34.00 px bate com a medida (34 px, ±1)
+(1920, 1080) | (1920, 1080) | (1920, 1080) | 1.0000 | 1.0000 | 34 | 34.00 | 17×25 | 34 | 0 | sim
+== 3. janela (2560, 1440) ==
+  ok    a janela e a textura do ecrã são (2560, 1440) (janela (2560, 1440), textura (2560, 1440))
+  ok    hud._escala (1.3333) é a escala que o ecrã aplica (1.3333 × 1.3333)
+  ok    o HUD desenhou o número «7» pelo evento `dano`
+#   (2560, 1440): rótulo (14.0, 35.0) un. → [P: (1343, 516), S: (23, 51)] px reais; fonte Open Sans SemiBold; oversampling do ecrã 1.3333; cor do jogo ffe6bf
+#   controlo sem contorno (mesma fonte, 25 un., na escala do ecrã): tinta 16×23 → referência 32–33 px (dif. 0); contorno do jogo 7 un. = 9.33 px
+  ok    a tinta do «7» isolada no ecrã: 16 × 22 px em (1347, 532)
+  ok    a tinta casa com a referência de 30–33 px (diferença 1 px em L+A)
+  ok    o número MEDIDO tem 30–33 px reais (o intervalo todo em 28–36)
+  ok    font_size × hud._escala = 33.33 px bate com a medida (30–33 px, ±1)
+(2560, 1440) | (2560, 1440) | (2560, 1440) | 1.3333 | 1.3333 | 25 | 33.33 | 16×22 | 30–33 | 1 | sim
+# referência (SubViewport 1:1, a mesma fonte e cor; tinta do «7» L×A px):
+# 20:9×14 21:10×16 22:10×16 23:11×17 24:11×17 25:12×18 26:13×18 27:13×19 28:14×21 29:14×21 30:15×22 31:15×22 32:16×23 33:16×23 34:17×25 35:16×25 36:17×26 37:17×27 38:18×27 39:18×29 40:19×29 41:19×30 42:20×30 43:21×31 44:21×31
+21 de 21 verificações passaram.
+# 21 de 21 verificações passaram.
