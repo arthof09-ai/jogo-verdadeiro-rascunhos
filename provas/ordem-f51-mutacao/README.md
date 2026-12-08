@@ -75,3 +75,14 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
   (igual sem os CR). O job de CI `canario-mutacao` (corre o guião em cada push, compara o log sem os CR e sobe o
   artefacto `canario-mutacao`) está em `remendo-ci-vc9-item2.yml.patch`. Aplica-se depois do remendo do item 1
   (`git apply remendo-ci-vc9-item1.yml.patch remendo-ci-vc9-item2.yml.patch`) e precisa do âmbito `workflow`.
+
+- Volta de Código 9, item 3 (sentença 875): receita para re-correr, a partir do repo, a prova negativa do artefacto
+  `vigia-ponta-negativa-vc3.log` (sha256 `492aecb3…2040`): `bash provas/ordem-f51-mutacao/reproduzir-negativa-vc3.sh
+  <pasta-tmp>`. Numa worktree descartável (commit local nunca empurrado) troca o
+  `ordem-caixa-janela/nomes/teste-nomes-relato.log` pelo registo cru de `081304e^`, corre o guião da vigia como era
+  na VC3 (`ca93181:provas/ordem-f51-mutacao/vigiar-registos-ponta.sh`, a lista dos 11) e compara a saída com o
+  artefacto. Só a linha «ponta: …» muda (o sha do commit local); com ela posta em `3ad0569`, o sha256 da saída
+  dá `492aecb3…2040`, o mesmo do artefacto. O rc do guião é **1**. O registo desse rc e da corrida desta volta está
+  em `vigia-ponta-negativa-vc3.rc.txt`, ao lado do artefacto (que não muda: o sha256 é a sua identidade). O passo
+  de CI que corre a receita no job `vigia-registos` está em `remendo-ci-vc9-item3.yml.patch` (aplica-se depois dos
+  remendos dos itens 1 e 2).

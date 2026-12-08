@@ -1,0 +1,27 @@
+diff --git a/.github/workflows/testes.yml b/.github/workflows/testes.yml
+index f4e3799..1dfa123 100644
+--- a/.github/workflows/testes.yml
++++ b/.github/workflows/testes.yml
+@@ -65,6 +65,22 @@ jobs:
+           bash provas/ordem-f51-mutacao/provar-vigia-raiz.sh "$RUNNER_TEMP/vc9-item1" 2>&1 | tee "$RUNNER_TEMP/provas-vc9/prova-vc9-item1.txt" || rc=$?
+           echo "rc=$rc" | tee -a "$RUNNER_TEMP/provas-vc9/prova-vc9-item1.txt"
+           exit $rc
++      - name: 'Receita da prova negativa da VC3 (VC9 item 3): rc=1 e saída igual ao artefacto 492aecb3… fora a ponta'
++        # Volta de Código 9, item 3 (sentença 875): re-corre a negativa do vigia-ponta-negativa-vc3.log numa worktree
++        # descartável (commit local nunca empurrado) e confere-a com o artefacto. Sai com 0 se reproduziu.
++        if: always()
++        env:
++          GIT_AUTHOR_NAME: prova-vc9
++          GIT_AUTHOR_EMAIL: prova-vc9@invalid
++          GIT_COMMITTER_NAME: prova-vc9
++          GIT_COMMITTER_EMAIL: prova-vc9@invalid
++        run: |
++          set -o pipefail
++          mkdir -p "$RUNNER_TEMP/provas-vc9"
++          rc=0
++          bash provas/ordem-f51-mutacao/reproduzir-negativa-vc3.sh "$RUNNER_TEMP/vc9-item3" 2>&1 | tee "$RUNNER_TEMP/provas-vc9/negativa-vc3.txt" || rc=$?
++          echo "rc=$rc" | tee -a "$RUNNER_TEMP/provas-vc9/negativa-vc3.txt"
++          exit $rc
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
