@@ -15,12 +15,15 @@
 # que batam no padrão PADRAO (sob provas/, nome com «teste-nomes-relato» ou «mutacoes», a acabar em .log). Um registo
 # novo que bata no padrão entra sozinho. O padrão não é «todos os .log»: há logs de suites e da sonda que não são
 # ponto fixo da redacção por razões alheias aos nomes (rc=1 com 0 redigidas); ficam fora.
+# Volta de Código 9, item 1 (sentença da conferência da Volta 6, 875): o padrão antigo `^provas/.*/[^/]*…` exigia
+# pelo menos uma subpasta e não casava um ficheiro directo na raiz de provas/ (ex.: provas/teste-nomes-relato-x.log).
+# O padrão novo, `^provas/(.*/)?[^/]*…`, casa a raiz e qualquer subpasta. Provas em provar-vigia-raiz.sh e prova-vc9-item1.txt.
 # Sai com 0 se todos os da lista estiverem limpos na ponta.
 cd "$(dirname "$0")/../.." || exit 9
 T=${1:?pasta-tmp}
 OBRA=081304e
 git cat-file -e "$OBRA^{commit}" 2>/dev/null || { echo "não há o commit $OBRA da F25 neste clone (clone raso?)"; exit 9; }
-PADRAO='^provas/.*/[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$'
+PADRAO='^provas/(.*/)?[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$'
 minimo=$(git show --name-only --format= "$OBRA")
 nmin=$(printf '%s
 ' "$minimo" | grep -c .)

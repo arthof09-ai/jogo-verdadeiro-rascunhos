@@ -38,6 +38,18 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
   com todos os ficheiros da árvore da ponta sob `provas/` cujo nome contém `teste-nomes-relato` ou `mutacoes` e
   acaba em `.log` (29 na ponta 3302168). Um registo novo no padrão entra sozinho. Prova positiva e negativa em
   `prova-vc6-item2.txt`.
+  Volta de Código 9, item 1 (sentença 875): até aqui o padrão (`^provas/.*/[^/]*…`) exigia pelo menos uma subpasta
+  e um ficheiro directo na raiz de `provas/` ficava de fora, ao contrário do que a frase acima prometia. O padrão
+  passou a `^provas/(.*/)?[^/]*(teste-nomes-relato|mutacoes)[^/]*\.log$`: «sob `provas/`» quer dizer agora, de
+  facto, na raiz de `provas/` OU em qualquer subpasta. O mínimo dos 11 continua imposto. As provas estão no guião
+  cometido `provar-vigia-raiz.sh` (worktree descartável, commits locais nunca empurrados), que qualquer um re-corre:
+  positiva (um registo limpo em `provas/teste-nomes-relato-vc9-raiz.log` entra na lista e dá «igual», rc=0; o
+  padrão antigo não o via), negativa na raiz (o registo cru de `081304e^` no mesmo caminho dá DIFERE, rc=1; o
+  padrão antigo deixava rc=0) e negativa do mínimo (`git rm` de um dos 11 dá FALTA, rc=1). A saída de cada corrida
+  fica em `prova-vc9-item1.txt` (data, ponta empurrada, rc). O passo de CI que corre esta prova no job
+  `vigia-registos` está em `remendo-ci-vc9-item1.yml.patch`: o token do PC não tem o âmbito `workflow` e o push com
+  o `testes.yml` foi recusado; aplica-o quem tiver esse âmbito (`git apply`). Até lá, o job `vigia-registos` já corre
+  em cada push o guião com o padrão novo.
 - `vigia-ponta-negativa-vc3.log` (cometido na Volta de Código 6, item 3; sentença 880): o artefacto da prova negativa
   do item 1 da Volta de Código 3, copiado byte a byte da saída guardada no PC nessa volta (sha256 `492aecb3…2040`,
   5307 bytes, escrito em 2026-12-08 01:09 -03). O que prova: com o guião da VC3 (lista dos 11) numa ponta local

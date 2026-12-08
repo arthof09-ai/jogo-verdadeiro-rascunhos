@@ -1,0 +1,33 @@
+diff --git a/.github/workflows/testes.yml b/.github/workflows/testes.yml
+index 3b3c419..99aad4c 100644
+--- a/.github/workflows/testes.yml
++++ b/.github/workflows/testes.yml
+@@ -49,6 +49,28 @@ jobs:
+           node-version: '22'
+       - name: Vigia dos registos limpos na ponta (cada registo é ponto fixo da redacção do §2 da F25)
+         run: bash provas/ordem-f51-mutacao/vigiar-registos-ponta.sh "$RUNNER_TEMP/vigia"
++      - name: 'Prova do padrão da vigia na raiz de provas/ (VC9 item 1): positiva, negativa na raiz, negativa ao apagar um mínimo'
++        # Volta de Código 9, item 1 (sentença 875): a prova corre aqui, em commits locais numa worktree descartável.
++        # A identidade só serve para esses commits, que nunca são empurrados.
++        if: always()
++        env:
++          GIT_AUTHOR_NAME: prova-vc9
++          GIT_AUTHOR_EMAIL: prova-vc9@invalid
++          GIT_COMMITTER_NAME: prova-vc9
++          GIT_COMMITTER_EMAIL: prova-vc9@invalid
++        run: |
++          set -o pipefail
++          mkdir -p "$RUNNER_TEMP/provas-vc9"
++          rc=0
++          bash provas/ordem-f51-mutacao/provar-vigia-raiz.sh "$RUNNER_TEMP/vc9-item1" 2>&1 | tee "$RUNNER_TEMP/provas-vc9/prova-vc9-item1.txt" || rc=$?
++          echo "rc=$rc" | tee -a "$RUNNER_TEMP/provas-vc9/prova-vc9-item1.txt"
++          exit $rc
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: provas-vc9-vigia
++          path: ${{ runner.temp }}/provas-vc9/
++          if-no-files-found: error
+ 
+   motor-real:
+     runs-on: ubuntu-latest
