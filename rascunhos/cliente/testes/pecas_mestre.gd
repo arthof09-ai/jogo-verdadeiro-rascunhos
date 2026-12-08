@@ -423,6 +423,8 @@ func _correr() -> void:
 	# ficava com as `_casas` velhas: a casa que saiu mandava um MASTER_ACT que o servidor recusa e a que entrou era
 	# engolida em silêncio.
 	var casa_saiu := Vector2i(int(opcoes["mover"][0]["x"]), int(opcoes["mover"][0]["y"]))
+	# D-AUD-01-CORRECCOES-5 (J5, sentença 820): `(7,3)` com `custoM` 7.5 excede o `orcamentoM` 6 da fixture — a lista
+	# é sintética para provar o refresco; o servidor real só mandaria uma casa nova com a figura mexida ou outro orçamento.
 	var casa_entrou := Vector2i(7, 3)  # fora do orçamento da fixture (6 m): não está no `mover` velho
 	var op_dif: Dictionary = op_orig.duplicate(true)
 	op_dif["mover"] = (op_orig["mover"] as Array).slice(1)
