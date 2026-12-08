@@ -1,0 +1,24 @@
+✔ dados da expressão: a gramática do motor (NdM(+NdM)* com bónus; objecto decomposto) (1.8407ms)
+✔ intervalo face a face: d20 do ataque e d6 do dano (0.5709ms)
+✔ o d100 da desgraça e o dano derivado (falha crítica) cabem; o resto dos dados segue o dano (0.1473ms)
+✔ componentes, repartição e testes.ataque da ficha (0.3125ms)
+✔ na sala: um valor físico DENTRO do intervalo passa — o cartão de dados vai ao Mestre (33.5964ms)
+✔ na sala: um valor físico FORA do intervalo é recusado — sem cartão, sem vez gasta, o porquê só ao Mestre (17.0924ms)
+✔ na sala: a recusa fica gravada (o mesmo intentId devolve a mesma recusa, e a consulta dá RECUSADA) (4.4019ms)
+✔ bateria F4 §3 (função pura): face 0, máxima+1 e válidas em cada tipo de dado das fichas (0.8142ms)
+✔ bateria F4 §3 (na sala): em cada tipo de dado das fichas, 0 e máxima+1 recusados COM registo; válidas passam (119.5384ms)
+✔ bateria F4 §3 (na sala): face 0, negativa e acima de 100 no d20 da heroína — recusadas com registo, não `formato` (30.8199ms)
+✔ fronteiras (função pura): ±1 000 000, 2d6 com a 2.ª face fora, a posição 2 de um ataque de 1 dado (0.4062ms)
+✔ fronteiras (na sala): face ±1 000 000 — a forma passa, o intervalo recusa COM registo (11.5894ms)
+✔ fronteiras (na sala): face ±1 000 001 — a forma recusa (`formato`) e NÃO fica registo (12.8256ms)
+✔ fronteiras (na sala): 10 faces passam a forma; 11 faces a forma recusa (`formato`, sem registo) (8.9101ms)
+✔ fronteiras (na sala): 2d6 com a 2.ª face fora do intervalo — recusa registada (9.8236ms)
+✔ fronteiras (na sala): a posição 2 / d100 da desgraça — o comportamento actual, tal como é (15.1175ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 314.7528

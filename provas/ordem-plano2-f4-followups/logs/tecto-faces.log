@@ -1,0 +1,23 @@
+== modo job protocolo (sem --permission, GITHUB_JOB=protocolo)
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.6943ms)
+✔ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.6125ms)
+✔ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (53.28ms)
+ℹ pass 3
+ℹ fail 0
+ℹ skipped 0
+== modo job servidor (--permission, leitura só em rascunhos/servidor/*)
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (1.3842ms)
+﹣ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.1111ms) # o schema está fora da leitura permitida (job `servidor`); a ponte corre no job `protocolo`
+﹣ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (0.2567ms) # o schema está fora da leitura permitida (job `servidor`); a ponte corre no job `protocolo`
+ℹ pass 1
+ℹ fail 0
+ℹ skipped 2
+== controlo: --permission E GITHUB_JOB=protocolo (a ponte não pode saltar em silêncio)
+✖ tecto das faces: no job `protocolo` a ponte NUNCA salta (1.3166ms)
+﹣ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.1614ms) # o schema está fora da leitura permitida (job `servidor`); a ponte corre no job `protocolo`
+﹣ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (0.3787ms) # o schema está fora da leitura permitida (job `servidor`); a ponte corre no job `protocolo`
+ℹ pass 0
+ℹ fail 1
+ℹ skipped 2
+✖ failing tests:
+✖ tecto das faces: no job `protocolo` a ponte NUNCA salta (1.3166ms)

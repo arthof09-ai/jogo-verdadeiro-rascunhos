@@ -1,0 +1,34 @@
+# Extracto do CI, run 48097734557 (Testes dos rascunhos, ponta c0c75e6) — linhas das fronteiras, da ponte e dos totais
+== job protocolo (147588340907)
+✔ fronteiras (função pura): ±1 000 000, 2d6 com a 2.ª face fora, a posição 2 de um ataque de 1 dado (0.34584ms)
+✔ fronteiras (na sala): face ±1 000 000 — a forma passa, o intervalo recusa COM registo (8.51648ms)
+✔ fronteiras (na sala): face ±1 000 001 — a forma recusa (`formato`) e NÃO fica registo (7.77245ms)
+✔ fronteiras (na sala): 10 faces passam a forma; 11 faces a forma recusa (`formato`, sem registo) (7.404882ms)
+✔ fronteiras (na sala): 2d6 com a 2.ª face fora do intervalo — recusa registada (7.706854ms)
+✔ fronteiras (na sala): a posição 2 / d100 da desgraça — o comportamento actual, tal como é (13.27661ms)
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.064756ms)
+✔ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.33687ms)
+✔ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (11.30703ms)
+ℹ tests 490
+ℹ pass 490
+ℹ fail 0
+ℹ skipped 0
+  ROOM_INTENT: dadosFisicos/faces/0: 1000001 is greater than the maximum of 1000000  (x2)
+  ROOM_INTENT: dadosFisicos/faces/0: -1000001 is less than the minimum of -1000000  (x2)
+  ROOM_INTENT: dadosFisicos/faces: [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] is too long  (x1)
+  ROOM_INTENT: dadosFisicos/faces/1: 1000001 is greater than the maximum of 1000000  (x1)
+  ROOM_INTENT: dadosFisicos/faces: [1, 50, 6, 6, 6, 6, 6, 6, 6, 6, 6] is too long  (x1)
+== job servidor (147588340196)
+✔ fronteiras (função pura): ±1 000 000, 2d6 com a 2.ª face fora, a posição 2 de um ataque de 1 dado (0.321939ms)
+✔ fronteiras (na sala): face ±1 000 000 — a forma passa, o intervalo recusa COM registo (9.572781ms)
+✔ fronteiras (na sala): face ±1 000 001 — a forma recusa (`formato`) e NÃO fica registo (9.402924ms)
+✔ fronteiras (na sala): 10 faces passam a forma; 11 faces a forma recusa (`formato`, sem registo) (9.389629ms)
+✔ fronteiras (na sala): 2d6 com a 2.ª face fora do intervalo — recusa registada (9.113846ms)
+✔ fronteiras (na sala): a posição 2 / d100 da desgraça — o comportamento actual, tal como é (16.539442ms)
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.106738ms)
+﹣ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.087643ms) # o schema está fora da leitura permitida (job `servidor`); a ponte corre no job `protocolo`
+﹣ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (0.066995ms) # o schema está fora da leitura permitida (job `servidor`); a ponte corre no job `protocolo`
+ℹ tests 490
+ℹ pass 476
+ℹ fail 0
+ℹ skipped 14

@@ -1,0 +1,24 @@
+== MUTAÇÃO: schema maximum 1000000 -> 999999
+ℹ fail 2
+ℹ pass 1
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.7757ms)
+✖ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (32.381ms)
+✖ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (1.5887ms)
+== MUTAÇÃO: código TECTO_SANIDADE_FACE 1000000 -> 2000000
+ℹ fail 2
+ℹ pass 1
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.7162ms)
+✖ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (35.1893ms)
+✖ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (1.5447ms)
+== MUTAÇÃO: sala.js deixa de usar a constante (volta a <= 100)
+ℹ fail 1
+ℹ pass 2
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.7228ms)
+✔ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.5933ms)
+✖ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (20.9965ms)
+== SEM MUTAÇÃO (repostos)
+ℹ fail 0
+ℹ pass 3
+✔ tecto das faces: a sala aceita a forma no tecto do SCHEMA e recusa-a (`formato`) um passo acima (38.546ms)
+✔ tecto das faces: no job `protocolo` a ponte NUNCA salta (0.7146ms)
+✔ tecto das faces: o schema (comum.schema.json) e o código (TECTO_SANIDADE_FACE) dizem o mesmo número (0.6619ms)
