@@ -18,6 +18,7 @@ import { projetarEvento, projetarSnapshot, efeitoAmbiente, nomePublicoDe, nomePu
 import * as Amb from './ambiente.js';
 import { criarFilaAlertas } from './fila-alertas.js';
 import { prepararTerreno } from './terreno.js';
+import { contadorVD } from './contador-vd.js';
 import { conferirFacesFisicas } from './dados-fisicos.js';
 import { ordemDinamicaVazia, registarEvento as registarNaOrdemDinamica, ordemParaVista, caixaMestrePadrao, caixaBemFormada, caixaParaVista } from './ordem-dinamica.js';
 
@@ -96,6 +97,35 @@ function danoTotalDe(saida) {
 }
 
 /**
+ * Plano 2, F3 item 3 (JV2.3, «palavra dele»: números de dano por tipo): as partes do dano EFECTIVO, por tipo,
+ * [{tipo, valor}], com a soma IGUAL ao `dano` que o alvo sofreu. Nunca o bruto nem a RD do alvo (P2 JV1.2):
+ *  - VLAB real, uma parcela: a RD (se a houver) já está no `dano` (totalEfectivo) → uma parte com o efectivo;
+ *  - VLAB real, várias parcelas: o motor só aceita RD com UMA parcela (RD_SEM_DISTRIBUICAO_POR_TIPO), por isso aqui
+ *    não houve RD e cada parcela é efectiva; partes do mesmo tipo juntam-se (um número por tipo);
+ *  - motor falso (dano em número) ou sem parcelas: só quando a técnica tem UM tipo.
+ * Falha fechada: tipo em falta, valor que não é inteiro ≥ 0 ou soma diferente do `dano` → null (fica o `valor`).
+ */
+export function partesDoDano(saida, tiposTecnica, dano) {
+  if (!Number.isFinite(dano) || dano <= 0) return null;
+  const d = saida?.danoAplicado;
+  const tipoValido = (x) => typeof x === 'string' && x.length >= 1 && x.length <= 32;
+  if (d && typeof d === 'object' && Array.isArray(d.parcelas) && d.parcelas.length) {
+    if (!d.parcelas.every((p) => p && tipoValido(p.tipo))) return null;
+    if (d.parcelas.length === 1) return [{ tipo: d.parcelas[0].tipo, valor: dano }];
+    if (Number.isFinite(saida.rdAplicada) && saida.rdAplicada !== 0) return null; // o motor não reparte RD: não se inventa
+    const porTipo = new Map();
+    for (const p of d.parcelas) {
+      if (!Number.isInteger(p.subtotal) || p.subtotal < 0) return null;
+      porTipo.set(p.tipo, (porTipo.get(p.tipo) ?? 0) + p.subtotal);
+    }
+    const partes = [...porTipo].map(([tipo, valor]) => ({ tipo, valor }));
+    return partes.reduce((s, p) => s + p.valor, 0) === dano ? partes : null;
+  }
+  const unicos = [...new Set(Array.isArray(tiposTecnica) ? tiposTecnica : [])];
+  return unicos.length === 1 && tipoValido(unicos[0]) ? [{ tipo: unicos[0], valor: dano }] : null;
+}
+
+/**
  * Total e faces do ataque, para a jogadora que atacou (v0.2.1).
  * VLAB real: `rolagem = {expressao, conjuntosDeFaces, bonus, ajusteVantagemDesvantagem, niveisLiquidos, resultados,
  * escolhido: total, total}`. `conjuntosDeFaces` é um array de arrays (1 + |nível líquido| conjuntos) e
@@ -113,6 +143,44 @@ function rolagemVisivel(saida) {
     faces = Array.isArray(r.conjuntosDeFaces[i]) ? r.conjuntosDeFaces[i] : null;
   }
   return { total, faces: faces ? faces.filter((x) => Number.isInteger(x)) : null };
+}
+
+/**
+ * Plano 2, F3 item 2 (DESENHO-CONTADOR-VD-v2 §7.3; R06; P2 §A1.2 «o Godot nunca calcula regra»): a fórmula do ataque
+ * DELA, TAL COMO O MOTOR A DEVOLVE — a expressão da técnica, as faces de cada conjunto, o bónus da expressão, o ajuste
+ * da Vantagem/Desvantagem por rolagem, os níveis líquidos, o resultado de cada conjunto e o total escolhido. O cliente
+ * só escreve estes números; não soma nada. Nunca a defesa/CA nem a RD do alvo (P2 JV1.2): saem do motor em
+ * `defesaUsada`/`rdAplicada`, que aqui não se lêem.
+ * VLAB real: `rolagem = {expressao, conjuntosDeFaces, bonus, ajusteVantagemDesvantagem, niveisLiquidos, resultados,
+ * escolhido, total}`. Motor falso: `{faces, expressao, total}` → um conjunto, sem bónus nem ajuste (null).
+ * Falha fechada: forma inesperada → null (fica o total, como antes).
+ */
+export function formulaDoAtaque(saida, expressaoTecnica) {
+  const r = saida?.rolagem && typeof saida.rolagem === 'object' ? saida.rolagem : null;
+  if (!r) return null;
+  const inteiro = (x) => Number.isSafeInteger(x);
+  const ehFaces = (c) => Array.isArray(c) && c.length >= 1 && c.length <= 100 && c.every((x) => inteiro(x) && x >= 1 && x <= 1000);
+  const conjuntos = Array.isArray(r.conjuntosDeFaces) ? r.conjuntosDeFaces : Array.isArray(r.faces) ? [r.faces] : null;
+  if (!conjuntos || conjuntos.length < 1 || conjuntos.length > 64 || !conjuntos.every(ehFaces)) return null;
+  const total = r.total ?? r.escolhido;
+  if (!inteiro(total)) return null;
+  const expressao = typeof expressaoTecnica === 'string' && expressaoTecnica ? expressaoTecnica : typeof r.expressao === 'string' ? r.expressao : null;
+  if (!expressao || expressao.length > 64) return null;
+  const opcional = (x) => (inteiro(x) ? x : null);
+  let resultados = null;
+  if (Array.isArray(r.resultados)) {
+    if (r.resultados.length !== conjuntos.length || !r.resultados.every(inteiro)) return null;
+    resultados = r.resultados.slice();
+  }
+  return {
+    expressao,
+    conjuntos: conjuntos.map((c) => c.slice()),
+    bonus: opcional(r.bonus),
+    ajusteVD: opcional(r.ajusteVantagemDesvantagem),
+    niveisVD: opcional(r.niveisLiquidos),
+    resultados,
+    total,
+  };
 }
 
 /** Id de uma desgraça. VLAB real: objeto {id, nome, gravidade}; o falso usa {tipo} ou uma string. */
@@ -907,7 +975,8 @@ export function criarSala({
           if (alvo.id === f.id || !alvo.vivo || !saoInimigos(f, alvo)) continue;
           // Ordem 15: o caminho das casas, com as figuras a bloquear (site distanciaEntre; cai o B9); ordem 11: piso de 1 casa.
           if (!aoAlcance(m, f, alvo, t.alcanceM)) continue;
-          ataques.push({ alvoId: alvo.id, arma: t.id });
+          // F3 (contador V/D, modo declaração): a caixa dela contra ESTE alvo, da mesma conta (camposVD). Só a jogadora.
+          ataques.push(f.lado === 'jogadora' ? { alvoId: alvo.id, arma: t.id, vd: caixaVD(m, f, alvo) } : { alvoId: alvo.id, arma: t.id });
         }
       }
     }
@@ -992,7 +1061,7 @@ export function criarSala({
   function atualizarRevisoes(m) {
     const mudaram = new Set();
     for (const s of Object.values(m.lugares)) {
-      const vista = { snap: snapshotParaRevisao(projetarSnapshot(m, fichas, destinatario(s))), opcoes: opcoesDoLugar(m, s) };
+      const vista = { snap: snapshotParaRevisao(snapshotDoLugar(m, s)), opcoes: opcoesDoLugar(m, s) };
       const h = hash(jsonCanonico(vista));
       if (h !== s.revisaoHash) {
         s.revision += 1;
@@ -1006,7 +1075,14 @@ export function criarSala({
   // =================================================================== mensagens
   function mensagemSnapshot(m, s, ts) {
     const mundo = naEspera(s) ? mundoDeEspera(m, s) : m;
-    return { v: PROTOCOLO, type: 'ROOM_SNAPSHOT', roomId, seq: s.seq, revision: s.revision, ts, ...projetarSnapshot(mundo, fichas, destinatario(s)) };
+    return { v: PROTOCOLO, type: 'ROOM_SNAPSHOT', roomId, seq: s.seq, revision: s.revision, ts, ...snapshotDoLugar(mundo, s) };
+  }
+  /** O snapshot projectado do lugar + (F3, contador V/D) a caixa dela em repouso dentro da `propria`. */
+  function snapshotDoLugar(mundo, s) {
+    const snap = projetarSnapshot(mundo, fichas, destinatario(s));
+    const f = snap.propria ? mundo.figuras[snap.propria.figuraId] : null;
+    if (f) snap.propria.vd = caixaVD(mundo, f);
+    return snap;
   }
   /**
    * Ordem 22 (17-2): o lobby da sala de espera — o mapa da sala e a ficha DELA (`propria`, como no lobby de sempre; é
@@ -1328,6 +1404,8 @@ export function criarSala({
       dados.armaCaida = f.armaCaida;
       dados.armaQuebrada = f.armaQuebrada;
       dados.corpoPartido = f.corpoPartido;
+      // F3 (contador V/D, modo repouso): a caixa dela muda por evento (§4.3) — cair, levantar, Fraca, corpo partido.
+      dados.vd = caixaVD(tx.estado, f);
     }
     tx.emitir('estado', dados, ehJog ? null : { vidaActual: f.vidaActual, estadoMorte: f.estadoMorte });
   }
@@ -1365,7 +1443,7 @@ export function criarSala({
         if (r.alvoId) {
           const f = m.figuras[r.alvoId];
           tx.emitir('dano_ambiente', {
-            alvoId: r.alvoId, origem: 'raio', desfecho: desfechoPublico(r.desfecho), valor: r.aplicado, tipos: [Amb.TIPO_RAIO],
+            alvoId: r.alvoId, origem: 'raio', desfecho: desfechoPublico(r.desfecho), valor: r.aplicado, tipos: [Amb.TIPO_RAIO], ...(r.aplicado > 0 ? { partes: [{ tipo: Amb.TIPO_RAIO, valor: r.aplicado }] } : {}),
           }, { tipo: Amb.TIPO_RAIO, bruto: Amb.DANO_RAIO, rd: 0, dano: r.aplicado, vidaDepois: f.vidaActual });
           emitirEstado(tx, f, false, r.visAntes, r.vidaAntes);
           mudouVida = mudouVida || !!r.desfecho;
@@ -1373,7 +1451,7 @@ export function criarSala({
       } else if (r.tipo === 'tick') {
         const f = m.figuras[r.alvoId];
         tx.emitir('dano_ambiente', {
-          alvoId: r.alvoId, origem: 'fogo', desfecho: desfechoPublico(r.desfecho), valor: r.aplicado, tipos: [Amb.TIPO_FOGO],
+          alvoId: r.alvoId, origem: 'fogo', desfecho: desfechoPublico(r.desfecho), valor: r.aplicado, tipos: [Amb.TIPO_FOGO], ...(r.aplicado > 0 ? { partes: [{ tipo: Amb.TIPO_FOGO, valor: r.aplicado }] } : {}),
         }, { tipo: Amb.TIPO_FOGO, expressao: '1d' + Amb.FACES_FOGO, faces: r.faces, bruto: r.faces[0], rd: 0, dano: r.aplicado, pegouFogo: r.pegouFogo, vidaDepois: f.vidaActual });
         emitirEstado(tx, f, false, r.visAntes, r.vidaAntes);
         mudouVida = mudouVida || !!r.desfecho;
@@ -1612,6 +1690,55 @@ export function criarSala({
     return e;
   }
 
+  /**
+   * Plano 2, F3 (DESENHO-CONTADOR-VD-v2 §4, §7.1): os níveis de Vantagem/Desvantagem de um ataque de `atacante` — o
+   * que vai ao motor (`ctx`, os campos que o VLAB lê na D3) e as mesmas fontes com nome (`fontes`, para a caixa).
+   * Sem `alvo` (modo repouso, §4.2): só as fontes de estado. Com `alvo` (modo declaração): + as posicionais.
+   * O VLAB soma: v = niveisVantagem + flanqueando; d = niveisDesvantagem + fraco + caído (vlab D3).
+   *  - caída, fraca (<10% da Vida) e corpo partido: +1 Desv. cada (Regra 7; Q8: o corpo partido);
+   *  - o golpe de oportunidade: +1 Vant. (Regra 3; `extra.niveisVantagem`, só na rolagem da reacção — §4.2);
+   *  - o flanco: +1 Vant., hoje só para o monstro contra ela (a função de sempre; §4.4, período intermédio);
+   *  - o terreno elevado: +1 Vant. a quem está pelo menos UMA CASA acima do alvo (P-VD-2/3/4 respondidas a 17/11:
+   *    «uma casa a cima já é vantagem»; o de baixo ataca normal; vale para tudo). A casa é a da escala viva (casaM).
+   */
+  function camposVD(m, atacante, alvo, extra = {}) {
+    const fontes = [];
+    const caido = !!atacante.caido;
+    const fraco = ehFraca(atacante);
+    if (caido) fontes.push({ fonte: 'caida', niveis: 1 });
+    if (fraco) fontes.push({ fonte: 'fraca', niveis: 1 });
+    if (atacante.corpoPartido) fontes.push({ fonte: 'corpoPartido', niveis: 1 });
+    const extraV = Number.isSafeInteger(extra.niveisVantagem) && extra.niveisVantagem > 0 ? extra.niveisVantagem : 0;
+    if (extraV) fontes.push({ fonte: 'oportunidade', niveis: extraV });
+    const flanqueando = alvo && atacante.lado !== 'jogadora' && alvo.lado === 'jogadora' ? flanqueia(m, atacante, alvo) : false;
+    if (flanqueando) fontes.push({ fonte: 'flanco', niveis: 1 });
+    const elevado = alvo ? terrenoElevado(m, atacante, alvo) : false;
+    if (elevado) fontes.push({ fonte: 'elevado', niveis: 1 });
+    return {
+      ctx: {
+        niveisVantagem: extraV + (elevado ? 1 : 0),
+        niveisDesvantagem: atacante.corpoPartido ? 1 : 0,
+        flanqueando,
+        atacanteCaido: caido,
+        atacanteFraco: fraco,
+      },
+      fontes,
+    };
+  }
+  /** P-VD-2/3/4: `atacante` está pelo menos uma casa (casaM da escala viva) acima de `alvo`? Sem relevo: não. */
+  function terrenoElevado(m, atacante, alvo) {
+    const t = terrenoDe(m);
+    if (!t) return false;
+    const a = t.peM(atacante.x, atacante.y);
+    const b = t.peM(alvo.x, alvo.y);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return false;
+    return a - b >= casaDe(m) - EPS;
+  }
+  /** A caixa V/D de `f` em repouso (só estado) ou em declaração contra `alvo` (contador-vd.js). */
+  function caixaVD(m, f, alvo = null) {
+    return contadorVD(camposVD(m, f, alvo, {}).fontes);
+  }
+
   function flanqueia(m, atacante, alvo) {
     // REF_7: qualquer figura no lado oposto do alvo. Servidor: cadáveres não dão flanqueamento.
     if (!adjacentes(atacante, alvo)) return false;
@@ -1670,12 +1797,11 @@ export function criarSala({
       // decide), como as heroínas. Ordem 9 (decisão do Mestre 09/11 11:29, «Opção C — Sim, cartão também na
       // oportunidade»; extensão M2 no site): o ataque de oportunidade também — já não há 'sorte' em lado nenhum.
       modoDesgraca: 'proposta',
-      niveisVantagem: extra.niveisVantagem ?? 0,
-      niveisDesvantagem: atacante.corpoPartido ? 1 : 0,
+      // Plano 2, F3 (contador V/D): os níveis de Vantagem/Desvantagem saem de camposVD — a MESMA função que dá as fontes
+      // à caixa da jogadora (desenho §7.1: uma só matemática). niveisVantagem, niveisDesvantagem, flanqueando,
+      // atacanteCaido e atacanteFraco.
+      ...camposVD(m, atacante, alvo, extra).ctx,
       ataqueDeOportunidade: !!extra.ataqueDeOportunidade,
-      flanqueando: atacante.lado !== 'jogadora' && alvo.lado === 'jogadora' ? flanqueia(m, atacante, alvo) : false,
-      atacanteCaido: !!atacante.caido,
-      atacanteFraco: ehFraca(atacante),
       aliadosAoAlcance: aliadosAoAlcance(m, atacante, alvo), // Q12; sem eles o VLAB exclui o «acerta-amigo»
     };
     // VLAB real: um monstro com a arma caída recupera-a de graça ao atacar (sem isto: ARMA_CAIDA).
@@ -1887,7 +2013,11 @@ export function criarSala({
     };
     // v0.2.1: total e faces só vão nos dados quando a atacante é jogadora (a própria vê-os).
     // O bruto do monstro fica só no soMestre (§6).
-    if (ehJog) Object.assign(dados, { total, faces, expressao: t.expressaoAtaque });
+    if (ehJog) {
+      Object.assign(dados, { total, faces, expressao: t.expressaoAtaque });
+      const formula = formulaDoAtaque(saida, t.expressaoAtaque); // F3 item 2: a fórmula inteira, do motor
+      if (formula) dados.formula = formula;
+    }
     tx.emitir('ataque', dados, {
       semente: ctx.semente, verificacaoCritico: ctx.verificacaoCritico, contexto: ctx,
       total, faces, recibo: saida.publico?.recibo ?? null, soDoMestre: sm,
@@ -1925,14 +2055,20 @@ export function criarSala({
       tx.emitir('desgraca', dadosDesgraca, { bruto: saida.falhaCritica, perdaVida, ...(pendente ? { pendente: pendente.reg } : {}) });
       if (pendente?.quem) {
         if (pendente.efectivo > 0) {
-          tx.emitir('dano', { alvoId: pendente.quem.id, autorId: atacante.id, valor: pendente.efectivo, tipos: saida.desgracaPendente.tipos ?? [] }, null);
+          const tiposPend = saida.desgracaPendente.tipos ?? [];
+          const partesPend = partesDoDano(null, tiposPend, pendente.efectivo); // F3 item 3: a metade já com a RD dela
+          tx.emitir('dano', { alvoId: pendente.quem.id, autorId: atacante.id, valor: pendente.efectivo, tipos: tiposPend, ...(partesPend ? { partes: partesPend } : {}) }, null);
         }
         // O alvo e o atacante saem já no fim de aplicarSaida; o amigo atingido sai aqui.
         if (pendente.quem.id !== alvo.id && pendente.quem.id !== atacante.id) emitirEstado(tx, pendente.quem, false, pendente.visP, pendente.vidaP);
       }
     }
     const dano = danoTotalDe(saida);
-    if (dano > 0) tx.emitir('dano', { alvoId: alvo.id, autorId: atacante.id, valor: dano, tipos: tiposDe(t) }, null);
+    if (dano > 0) {
+      // F3 item 3: o dano por tipo (partesDoDano); o `valor` (o total efectivo) fica, para quem ainda o lê.
+      const partes = partesDoDano(saida, tiposDe(t), dano);
+      tx.emitir('dano', { alvoId: alvo.id, autorId: atacante.id, valor: dano, tipos: tiposDe(t), ...(partes ? { partes } : {}) }, null);
+    }
     // Ordem 32 (V32): o PA que o Confirmar debitou (finalizarAtaque) também se diz à própria, como na cura.
     const paMudou = ehJog && Number.isFinite(extra?.paAntes) && paLivre(atacante) !== extra.paAntes;
     emitirEstado(tx, alvo, atacante.id === alvo.id && paMudou, visAlvo, vidaAlvo);

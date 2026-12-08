@@ -27,7 +27,8 @@
         "armaCaida": { "type": "boolean" },
         "armaQuebrada": { "type": "boolean" },
         "corpoPartido": { "type": "boolean" },
-        "ficha": { "type": "object", "description": "A ficha dela, inteira (§6 ✔ para a própria)." }
+        "ficha": { "type": "object", "description": "A ficha dela, inteira (§6 ✔ para a própria)." },
+        "vd": { "$ref": "comum.schema.json#/$defs/caixaVD" }
       },
       "additionalProperties": false
     },

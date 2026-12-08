@@ -27,15 +27,17 @@ export const CAMPOS_PERMITIDOS = Object.freeze({
   // v0.2.1: a jogadora vê a expressão, as faces e o total do ataque DELA.
   ataque: Object.freeze({
     todos: ['atacanteId', 'alvoId', 'arma', 'resultado', 'ataqueDeOportunidade'],
-    propria: ['total', 'faces', 'expressao'],
+    // Plano 2, F3 item 2: + `formula` (sala.js formulaDoAtaque): a fórmula como o motor a devolve; nunca CA nem RD.
+    propria: ['total', 'faces', 'expressao', 'formula'],
   }),
   // v0.2.1: o número do dano só a quem causou ou a quem recebeu (A-2: outra jogadora ✘).
-  dano: Object.freeze({ todos: ['alvoId', 'autorId'], propria: ['valor', 'tipos'] }),
+  // Plano 2, F3 item 3: + `partes` [{tipo, valor}], o dano EFECTIVO por tipo (soma = `valor`; nunca bruto nem RD).
+  dano: Object.freeze({ todos: ['alvoId', 'autorId'], propria: ['valor', 'tipos', 'partes'] }),
   // Ordem 7 (site REF_31, vlabFiltrarReciboCura): a Party vê quem curou quem e com que técnica; a expressão e as faces só
   // quem cura (se é jogadora). O total da cura e a Vida do alvo não saem daqui (o `estado` da própria traz a Vida dela).
   cura: Object.freeze({ todos: ['curadorId', 'alvoId', 'tecnica'], propria: ['faces', 'expressao'] }),
   // Q8: a arma e o corpo DELA (os mesmos campos do ROOM_SNAPSHOT.propria) também seguem no `estado` da própria.
-  estado: Object.freeze({ todos: ['figuraId', 'visivel'], propria: ['vidaActual', 'paLivre', 'estadoMorte', 'armaCaida', 'armaQuebrada', 'corpoPartido'] }),
+  estado: Object.freeze({ todos: ['figuraId', 'visivel'], propria: ['vidaActual', 'paLivre', 'estadoMorte', 'armaCaida', 'armaQuebrada', 'corpoPartido', 'vd'] }),
   desgraca: Object.freeze({ todos: ['figuraId', 'efeito'], propria: ['perdeQuarto'] }), // só a desgraça APLICADA; REF_19
   teste_morte: Object.freeze({ todos: ['figuraId'], propria: [] }), // só que houve teste; a CD e a saída ficam no soMestre
   reacao: Object.freeze({ todos: ['figuraId', 'reacao'], propria: [] }),
@@ -51,7 +53,7 @@ export const CAMPOS_PERMITIDOS = Object.freeze({
   // (o site desenha-os a todos). O número do dano só a quem o sofreu; o combustível, os dados, o raio pendente e o
   // painel ficam no soMestre.
   raio: Object.freeze({ todos: ['x', 'y', 'alvoId', 'desfecho'], propria: [] }),
-  dano_ambiente: Object.freeze({ todos: ['alvoId', 'origem', 'desfecho'], propria: ['valor', 'tipos'] }),
+  dano_ambiente: Object.freeze({ todos: ['alvoId', 'origem', 'desfecho'], propria: ['valor', 'tipos', 'partes'] }),
   fogo: Object.freeze({ todos: ['casas', 'aArder', 'apagados'], propria: [] }),
 });
 

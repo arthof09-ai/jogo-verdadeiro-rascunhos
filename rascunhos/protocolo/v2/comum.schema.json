@@ -4,6 +4,33 @@
   "title": "Protocolo v2 — definições comuns",
   "description": "Peças partilhadas pelos schemas das mensagens. Fonte: JV0.4 Protocolo v2 (Notion 410c2b32…) + ERRATA v0.2, v0.2.1, v0.2.2. Onde uma regra vem só do servidor (sala.js/projecao.js) e é proposta como errata, a descrição diz 'errata proposta D-xx' (ver ../DIVERGENCIAS.md).",
   "$defs": {
+    "caixaVD": {
+      "type": "object",
+      "description": "Plano 2, F3 (DESENHO-CONTADOR-VD-v2): o contador de Vantagem/Desvantagem DELA — só a própria o recebe (§3). `estado` e `numero` são o que a caixa mostra (a palavra e o número sem sinal); `liquido` = vantagem − desvantagem, sem tecto (§6 MOSTRA; P-VD-1 «usam-se todas»); `anula` = min(vantagem, desvantagem) para a linha da anulação (§5.2); `fontes` = as fontes com níveis e lado, da MESMA função que dá os níveis ao motor (sala.js camposVD; §7.1). Nunca CA, RD, Vida nem níveis de outra figura.",
+      "required": ["estado", "numero", "liquido", "vantagem", "desvantagem", "anula", "fontes"],
+      "properties": {
+        "estado": { "enum": ["neutro", "vantagem", "desvantagem"] },
+        "numero": { "type": "integer", "minimum": 0 },
+        "liquido": { "type": "integer" },
+        "vantagem": { "type": "integer", "minimum": 0 },
+        "desvantagem": { "type": "integer", "minimum": 0 },
+        "anula": { "type": "integer", "minimum": 0 },
+        "fontes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["fonte", "lado", "niveis"],
+            "properties": {
+              "fonte": { "enum": ["caida", "fraca", "corpoPartido", "elevado", "flanco", "oportunidade"] },
+              "lado": { "enum": ["vantagem", "desvantagem"] },
+              "niveis": { "type": "integer", "minimum": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
     "v": { "const": 2, "description": "§2: versão do protocolo. Versão maior desconhecida → ERRO {codigo:'versao'}." },
     "idOpaco": {
       "type": "string",

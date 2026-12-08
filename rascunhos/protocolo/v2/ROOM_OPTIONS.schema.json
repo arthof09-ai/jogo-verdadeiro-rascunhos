@@ -32,7 +32,8 @@
         "required": ["alvoId", "arma"],
         "properties": {
           "alvoId": { "$ref": "comum.schema.json#/$defs/idOpaco" },
-          "arma": { "type": "string", "minLength": 1, "maxLength": 64 }
+          "arma": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "vd": { "$ref": "comum.schema.json#/$defs/caixaVD" }
         },
         "additionalProperties": false
       }

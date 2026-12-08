@@ -326,10 +326,10 @@
        "modoDesgraca": "proposta",
        "niveisVantagem": 0,
        "niveisDesvantagem": 0,
-       "ataqueDeOportunidade": false,
        "flanqueando": false,
        "atacanteCaido": false,
        "atacanteFraco": false,
+       "ataqueDeOportunidade": false,
        "aliadosAoAlcance": []
       },
       "proposta": {
@@ -1376,6 +1376,15 @@
        "origem": "fixture fictícia JV1.1 (inventada para testes)",
        "data": "2026-11-06"
       }
+     },
+     "vd": {
+      "estado": "neutro",
+      "numero": 0,
+      "liquido": 0,
+      "vantagem": 0,
+      "desvantagem": 0,
+      "anula": 0,
+      "fontes": []
      }
     }
    },
@@ -2002,7 +2011,16 @@
     "ataques": [
      {
       "alvoId": "f1c8fc87e558f2d7e",
-      "arma": "chicote-teste"
+      "arma": "chicote-teste",
+      "vd": {
+       "estado": "neutro",
+       "numero": 0,
+       "liquido": 0,
+       "vantagem": 0,
+       "desvantagem": 0,
+       "anula": 0,
+       "fontes": []
+      }
      }
     ],
     "curas": [],
@@ -2295,7 +2313,16 @@
     "ataques": [
      {
       "alvoId": "f1c8fc87e558f2d7e",
-      "arma": "chicote-teste"
+      "arma": "chicote-teste",
+      "vd": {
+       "estado": "neutro",
+       "numero": 0,
+       "liquido": 0,
+       "vantagem": 0,
+       "desvantagem": 0,
+       "anula": 0,
+       "fontes": []
+      }
      }
     ],
     "curas": [],
@@ -2580,7 +2607,16 @@
     "ataques": [
      {
       "alvoId": "f1c8fc87e558f2d7e",
-      "arma": "chicote-teste"
+      "arma": "chicote-teste",
+      "vd": {
+       "estado": "neutro",
+       "numero": 0,
+       "liquido": 0,
+       "vantagem": 0,
+       "desvantagem": 0,
+       "anula": 0,
+       "fontes": []
+      }
      }
     ],
     "curas": [],

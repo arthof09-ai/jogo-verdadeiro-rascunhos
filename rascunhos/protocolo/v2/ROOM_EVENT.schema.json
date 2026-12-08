@@ -96,7 +96,23 @@
         "ataqueDeOportunidade": { "type": "boolean" },
         "total": { "type": ["number", "null"] },
         "faces": { "type": ["array", "null"], "items": { "type": "integer", "minimum": 1, "maximum": 100 } },
-        "expressao": { "type": "string", "maxLength": 64 }
+        "expressao": { "type": "string", "maxLength": 64 },
+        "formula": { "$ref": "#/$defs/formulaAtaque" }
+      },
+      "additionalProperties": false
+    },
+    "formulaAtaque": {
+      "type": "object",
+      "description": "Plano 2, F3 item 2 (DESENHO-CONTADOR-VD-v2 §7.3; R06): a fórmula do ataque DELA tal como o motor a devolve (VLAB `rolagem`): a expressão da técnica, as faces de cada conjunto (1 + |níveis| conjuntos), o bónus da expressão, o ajuste de Vantagem/Desvantagem por rolagem, os níveis líquidos, o resultado de cada conjunto e o total escolhido. O cliente só os escreve. Nunca a defesa/CA nem a RD do alvo (P2 JV1.2). `bonus`, `ajusteVD`, `niveisVD` e `resultados` são null com um motor que não os dá.",
+      "required": ["expressao", "conjuntos", "bonus", "ajusteVD", "niveisVD", "resultados", "total"],
+      "properties": {
+        "expressao": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "conjuntos": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "integer", "minimum": 1, "maximum": 1000 } } },
+        "bonus": { "type": ["integer", "null"] },
+        "ajusteVD": { "type": ["integer", "null"] },
+        "niveisVD": { "type": ["integer", "null"] },
+        "resultados": { "type": ["array", "null"], "items": { "type": "integer" } },
+        "total": { "type": "integer" }
       },
       "additionalProperties": false
     },
@@ -117,9 +133,24 @@
         "alvoId": { "$ref": "comum.schema.json#/$defs/idOpaco" },
         "autorId": { "$ref": "comum.schema.json#/$defs/idOpaco" },
         "valor": { "type": "number", "minimum": 0 },
-        "tipos": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 32 } }
+        "tipos": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 32 } },
+        "partes": { "$ref": "#/$defs/partesDano" }
       },
       "additionalProperties": false
+    },
+    "partesDano": {
+      "type": "array",
+      "description": "Plano 2, F3 item 3 (JV2.3, números de dano por tipo): o dano EFECTIVO partido por tipo; a soma dos `valor` é o `valor` do evento. Nunca o bruto nem a RD do alvo (P2 JV1.2). Só a quem causou ou a quem recebeu (como o `valor`).",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["tipo", "valor"],
+        "properties": {
+          "tipo": { "type": "string", "minLength": 1, "maxLength": 32 },
+          "valor": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
     },
     "dados_cura": {
       "type": "object",
@@ -166,7 +197,8 @@
         "estadoMorte": { "$ref": "comum.schema.json#/$defs/estadoMorte" },
         "armaCaida": { "type": "boolean" },
         "armaQuebrada": { "type": "boolean" },
-        "corpoPartido": { "type": "boolean" }
+        "corpoPartido": { "type": "boolean" },
+        "vd": { "$ref": "comum.schema.json#/$defs/caixaVD" }
       },
       "additionalProperties": false
     },
@@ -257,7 +289,8 @@
         "origem": { "enum": ["raio", "fogo"] },
         "desfecho": { "enum": ["arde", "caiu", "aMorrer"] },
         "valor": { "type": "number", "minimum": 0 },
-        "tipos": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 32 } }
+        "tipos": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 32 } },
+        "partes": { "$ref": "#/$defs/partesDano" }
       },
       "additionalProperties": false
     },
