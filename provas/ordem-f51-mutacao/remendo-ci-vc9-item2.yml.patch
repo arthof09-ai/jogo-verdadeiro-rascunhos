@@ -1,0 +1,49 @@
+diff --git a/.github/workflows/testes.yml b/.github/workflows/testes.yml
+index 99aad4c..f4e3799 100644
+--- a/.github/workflows/testes.yml
++++ b/.github/workflows/testes.yml
+@@ -71,6 +71,44 @@ jobs:
+           name: provas-vc9-vigia
+           path: ${{ runner.temp }}/provas-vc9/
+           if-no-files-found: error
++  canario-mutacao:
++    # Volta de Código 9, item 2 (sentença 875): a corrida do canário da mutação (correr-mutacao-canario.sh, Ordem F51)
++    # corre aqui em cada push, em vez de ficar só em testemunho. A saída vai para o RUNNER_TEMP (nada se escreve no
++    # repo); o log redigido tem de ser igual, sem os CR, ao cometido em provas/ordem-f51-mutacao/.
++    runs-on: ubuntu-latest
++    timeout-minutes: 15
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with:
++          node-version: '22'
++      - name: Baixar o Godot 4.7 (linux, sem janela)
++        run: |
++          for v in 4.7.2-stable 4.7.1-stable 4.7-stable; do
++            url="https://github.com/godotengine/godot/releases/download/$v/Godot_v${v}_linux.x86_64.zip"
++            if curl -fsSL --max-time 180 -o "$RUNNER_TEMP/godot.zip" "$url"; then echo "Godot $v"; break; fi
++          done
++          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
++          echo "GODOT=$(ls "$RUNNER_TEMP"/godot/Godot_v*)" >> "$GITHUB_ENV"
++      - name: Importar o projecto do cliente
++        run: timeout 300 "$GODOT" --headless --path rascunhos/cliente --import 2>&1 | tail -20 || true
++      - name: Mutação do canário (rc=1, 23 de 26, as 3 FALHA, ficheiro reposto, diff de uma linha) e log igual ao cometido
++        run: |
++          S="$RUNNER_TEMP/canario-saida"; mkdir -p "$S"
++          rc=0
++          bash provas/ordem-f51-mutacao/correr-mutacao-canario.sh "$GODOT" "$RUNNER_TEMP/canario-tmp" "$S" || rc=$?
++          echo "rc do guião: $rc" | tee "$S/rc.txt"
++          echo "ponta: $(git rev-parse HEAD)" | tee -a "$S/rc.txt"
++          cmp <(tr -d '\r' < provas/ordem-f51-mutacao/teste-nomes-relato.mutacao.log) <(tr -d '\r' < "$S/teste-nomes-relato.mutacao.log") \
++            && echo "log redigido igual ao cometido (sem os CR)" | tee -a "$S/rc.txt" || rc=1
++          git diff --exit-code || rc=1
++          exit $rc
++      - uses: actions/upload-artifact@v4
++        if: always()
++        with:
++          name: canario-mutacao
++          path: ${{ runner.temp }}/canario-saida/
++
+ 
+   motor-real:
+     runs-on: ubuntu-latest

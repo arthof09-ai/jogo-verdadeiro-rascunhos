@@ -1,0 +1,11 @@
+Volta de Código 9, item 2 (sentença 875) — corrida verificável do canário da mutação (correr-mutacao-canario.sh)
+data: 2026-12-08T17:39:32Z (resumo.txt: 2026-12-08T17:39Z)
+ponta: a76a97b157701079b4b8a2ac087304d3cb955ca8 (fable/integracao-50) — empurrada antes da corrida (origin/fable/integracao-50 = a76a97b)
+máquina: PC do Pierre (conta 1); Godot: Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+comando: bash provas/ordem-f51-mutacao/correr-mutacao-canario.sh <Godot 4.7.2 win64 console> <tmp fora do repo> provas/ordem-f51-mutacao/vc9-canario
+rc do guião: 0 (esperado: sim); rc da corrida mutada do canário: 1
+sha256 vc9-canario/teste-nomes-relato.mutacao.log: 975f87d7eb4f9742e3a1d0485089500385763b015fdb48a5ffe9341e970c9068
+sha256 teste-nomes-relato.mutacao.log (o cometido antes, HEAD): 975f87d7eb4f9742e3a1d0485089500385763b015fdb48a5ffe9341e970c9068 (blob; na cópia de trabalho: 975f87d7eb4f9742e3a1d0485089500385763b015fdb48a5ffe9341e970c9068)
+log novo vs cometido (cópia de trabalho): igual byte a byte
+mutacao.diff novo vs cometido: igual sem os CR (sha256 sem CR a8a11c2c695a1be69c0da9eb5b15e45d42d8d9650ea2299e1b0914a586c005fc nos dois; o cometido sai com CRLF na cópia de trabalho por causa do core.autocrlf, o novo é LF)
+rc=0

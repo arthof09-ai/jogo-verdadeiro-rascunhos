@@ -65,3 +65,13 @@ A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/READM
   «esperado (…): sim|nao»); o `mutacao.diff` passa também por `.tmp` + conferência + `mv`. As provas negativas
   foram feitas com um gancho de teste no guião (commit 5822334); a Volta de Código 6 (item 4, sentença 880) tirou-o
   da produção. Corrida real, 3 provas negativas e a prova da âncora em `prova-vc3-item2.txt`.
+
+- Volta de Código 9, item 2 (sentença 875): a «corrida limpa verde» do canário da Volta de Código 6 era só
+  testemunho (log byte-igual ao já cometido). Nesta volta o `correr-mutacao-canario.sh` correu de novo, com saída
+  numa pasta nova, `vc9-canario/` (Godot 4.7.2 win64, PC do Pierre, conta 1): `resumo.txt` com a data
+  (2026-12-08T17:39Z), a ponta empurrada (`a76a97b`) e o rc da corrida mutada (rc=1, 23 de 26, as 3 FALHA,
+  «esperado: sim»), o `mutacao.diff` e o log redigido. `corrida.txt` regista o rc do guião (0), o sha256 do log novo
+  (`975f87d7…`, igual byte a byte ao `teste-nomes-relato.mutacao.log` cometido) e a comparação do `mutacao.diff`
+  (igual sem os CR). O job de CI `canario-mutacao` (corre o guião em cada push, compara o log sem os CR e sobe o
+  artefacto `canario-mutacao`) está em `remendo-ci-vc9-item2.yml.patch`. Aplica-se depois do remendo do item 1
+  (`git apply remendo-ci-vc9-item1.yml.patch remendo-ci-vc9-item2.yml.patch`) e precisa do âmbito `workflow`.
