@@ -1,4 +1,4 @@
-# SHA-256 no ramo i0004/ci4-protocolo (depois) dos 483 ficheiros mudados ou novos em rascunhos/.
+# SHA-256 no ramo i0004/ci4-protocolo (depois) dos 484 ficheiros mudados ou novos em rascunhos/.
 93c8f082052020ffc4a3a95831f74a5a16a295f366e54842045791c071fc83e4  rascunhos/cliente/README.md
 2a9bda1fa4349cfa9ece76842797ac96adc27ef919c525b3843a6f1cd01e58d5  rascunhos/cliente/arte/README.md
 2bc9bbf8ab270183116aa4eca383ce5b521fe7a466e9db9a065d96cca0da28fa  rascunhos/cliente/arte/ambiente/color_script.gd
@@ -263,6 +263,7 @@ b6c73568ff072c4bac3b16caa6b1ca6c317a5287c90256bc75626d1d3558dc9d  rascunhos/clie
 4d9d3a0156ef9bec382d80e81df48b3926a3f1527b6cbbfcc816eff00e16bb13  rascunhos/cliente/testes/abrir_clareira.gd
 fa2020c1ab7312ee03637e60290cc3dfd5103b679e2fdf320519af916657c0b3  rascunhos/cliente/testes/abrir_mestre.gd
 816b10f875b0561792f96d6465a1d02f54656a15f269ad3e26294bb8525ba51d  rascunhos/cliente/testes/abrir_scripts.gd
+1a7816009d77a1edc1ec8a3b88c7e86dce00fe02b542bb5bee4af178f89893bf  rascunhos/cliente/testes/agua_mestre.gd
 4122086d9c24f92c2b3184ec80f991d07cae3cfb2f21e47c5aff099f4c2b4f1c  rascunhos/cliente/testes/aparelhos_f2.gd
 d39bafdfbee57fbb98a9ca5deabfcf144165d777652b3abea61dc15295265a4b  rascunhos/cliente/testes/caixa_janela.gd
 f7c1d520a9e39ef7d4822f5c83abcb2e1caf2ed688d239e1f3b52f093bf95015  rascunhos/cliente/testes/caixa_jogadora.gd
