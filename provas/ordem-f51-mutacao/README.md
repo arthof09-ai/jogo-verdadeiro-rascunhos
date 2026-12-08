@@ -24,3 +24,12 @@ Duas provas da F25 que só existiam em testemunho passam a ter artefacto cometid
   saída do canário com o registo limpo. Foi aplicado em `74f5fa9` (F65) e fica aqui como registo.
 
 A ferramenta e o seu uso estão documentados em `provas/ordem-caixa-relato/README.md`, na secção da F51.
+
+- `vigiar-registos-ponta.sh <pasta-tmp>` (Volta de Código 3, item 1; follow-up 1 da sentença da conferência da Volta
+  de Código 1, 830, 2026-12-08): desde a F122 o `reproduzir-redaccao-f25.sh` compara com `081304e:<registo>` e fica
+  congelado na história. Este guião vigia os 11 registos como estão na PONTA (`HEAD:<registo>`): cada um tem de ser
+  ponto fixo da redacção (0 linhas redigidas, igual byte a byte ao seu redigido, saída 0 do `redigir-nomes.mjs`, sem
+  suspeitos). O resultado está em `vigia-ponta.log` (ponta 132416b: 11 de 11 limpos). Prova negativa (feita numa
+  worktree descartável, commit local nunca empurrado): com o registo cru de `081304e^` posto na ponta em
+  `ordem-caixa-janela/nomes/teste-nomes-relato.log`, o guião deu DIFERE (1.ª linha diferente: 6; 4 linhas redigidas) e
+  saiu com 1. Para voltar a vigiar: correr o guião na ponta nova e cometer o `vigia-ponta.log` regenerado.
