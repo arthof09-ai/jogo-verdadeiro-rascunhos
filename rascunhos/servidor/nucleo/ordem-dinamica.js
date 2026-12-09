@@ -102,7 +102,7 @@ export function registarEvento(od, ev) {
 
 /**
  * O que vai na MASTER_VIEW: a ordem só com as figuras que estão na batalha (colocadas), sem repetidos, e quem agiu por
- * último (a figura «na vez» no modo dinâmico). Só ids e um booleano.
+ * último (forma a ordem emergente; NÃO é a figura «na vez», que é a `vezId` — D-AUD-03). Só ids e um booleano.
  */
 export function ordemParaVista(od, figuras) {
   const o = od && typeof od === 'object' ? od : ordemDinamicaVazia();

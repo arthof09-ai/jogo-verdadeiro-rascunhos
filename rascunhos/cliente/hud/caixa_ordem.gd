@@ -47,6 +47,8 @@ const LADO_RETRATO_EM_LETRAS := 3.4
 const LETRA_NOME := 0.75
 const LADO_ACTIVA_EM_LETRAS := 4.6
 const MAX_LETRAS_NOME := 10
+## VC15: a largura mínima do texto da caixa vazia (letras) quando o cartão da vez está deitado ao lado dele.
+const VAZIA_MIN_DEITADO_EM_LETRAS := 6.0
 ## Ordem CAIXA-EXPANDE: quantas caixinhas pequenas (os próximos a jogar) a vista compacta mostra. Escolha do
 ## coordenador, delegada pelo Mestre («3, 4 ou 5»): 4.
 const MAX_FILA := 4
@@ -68,6 +70,17 @@ const COR_FUNDO_RETRATO := Apresentacao.COR_RETRATO_FUNDO
 
 var modo := "dinamico"
 var com_botao := false
+## VC15 (layout em retrato, fecha a VC14): o cartão da vez DEITADO — o retrato à esquerda, com a altura das duas linhas
+## do nome («nome» / «na vez»), e o nome ao lado, em vez do retrato de LADO_ACTIVA_EM_LETRAS com o nome por baixo. É o
+## que o Mestre usa na web, onde a caixa vive numa faixa no topo da folha: com o cartão em pé (D-AUD-03: a vez à vista
+## desde o início da batalha) a faixa crescia 84 px CSS e o tabuleiro encolhia na mesma conta. Só muda o desenho do
+## cartão: quem está na vez, o nome a ouro, a moldura grossa, os próximos e a expandida são os mesmos. Fora disso
+## (HUD da jogadora, Mestre fora da web), o cartão em pé de sempre.
+var cartao_deitado := false
+## VC15: com o cartão deitado, o texto da caixa vazia estica até à largura que `limitar_largura` dá (a faixa do retrato,
+## que já tem a largura do ecrã). Desligado (paisagem, onde a folha se mede PELA caixa), o texto fica com o mínimo
+## VAZIA_MIN_DEITADO_EM_LETRAS — senão a caixa prendia a folha na largura de antes e ela já não encolhia.
+var encher_largura := false
 var _fonte := 22
 var _titulo: Label
 var _modo_rotulo: Label
@@ -76,7 +89,8 @@ var _corpo: HBoxContainer
 var _activa_retrato: TextureRect
 var _activa_moldura: PanelContainer
 var _activa_nome: Label
-var _activa: VBoxContainer
+## Um BoxContainer (não VBox): em pé (vertical) por omissão, deitado com `cartao_deitado` (o VBox não deixa mudar).
+var _activa: BoxContainer
 ## Ordem CAIXA-JANELA (B3): a fila é uma grelha. Sem limite tem uma coluna por caixinha — uma linha só. Com
 ## `limitar_largura` parte em linhas para caber na largura dada.
 var _fila: GridContainer
@@ -146,7 +160,8 @@ func _init() -> void:
 	_corpo.name = "Corpo"
 	_corpo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(_corpo)
-	_activa = VBoxContainer.new()
+	_activa = BoxContainer.new()
+	_activa.vertical = true
 	_activa.name = "Activa"
 	_activa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_corpo.add_child(_activa)
@@ -248,10 +263,14 @@ func mostrar(ordem: Array[String], vez: String, nomes: Dictionary, retratos: Dic
 		_fila.add_child(slot)
 	_activa.visible = vez_mostrada != ""
 	if _activa.visible:
-		var la := float(_fonte) * LADO_ACTIVA_EM_LETRAS
-		_activa_moldura.custom_minimum_size = Vector2(la, la)
 		_activa_retrato.texture = retratos.get(vez_mostrada)
 		_activa_nome.text = "%s\n%s" % [_curto(str(nomes.get(vez_mostrada, vez_mostrada))), NA_VEZ]
+		# VC15: deitado, o retrato é um quadrado da altura das duas linhas do nome, e o nome fica ao lado (à esquerda).
+		_activa.vertical = not cartao_deitado
+		_activa_nome.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if cartao_deitado else HORIZONTAL_ALIGNMENT_CENTER
+		_activa_nome.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var la := ceilf(_activa_nome.get_minimum_size().y) if cartao_deitado else float(_fonte) * LADO_ACTIVA_EM_LETRAS
+		_activa_moldura.custom_minimum_size = Vector2(la, la)
 	_vazia.visible = ordem.is_empty()
 	_vazia.text = VAZIA_INICIATIVA if modo == "iniciativa" else VAZIA
 	_fila.visible = not ids_fila.is_empty()
@@ -305,6 +324,7 @@ func tamanho_compacto() -> Vector2:
 
 ## Põe a vista certa (compacta ou expandida), mede-a e acerta o tamanho (e a âncora).
 func _aplicar_vista() -> void:
+	_largura_vazia()
 	_ajustar_colunas_fila()
 	_corpo.visible = true
 	_rolagem.visible = false
@@ -330,6 +350,21 @@ func _aplicar_vista() -> void:
 			altura = minf(altura, maxf(float(_fonte) * LADO_LINHA_EM_LETRAS, _max_altura - fora))
 		_rolagem.custom_minimum_size = Vector2(largura, altura)
 	size = get_combined_minimum_size()  # quem a pôs no ecrã volta a ancorá-la (sinal vista_mudou)
+
+
+## VC15: com o cartão deitado ao lado, o mínimo de sempre do texto da caixa vazia (12 letras), somado ao cartão, passava
+## da largura da faixa. Com `encher_largura`, o texto fica com a largura que a caixa ainda deixa (`limitar_largura`):
+## com menos, partia em mais linhas e a faixa crescia. Nunca abaixo de VAZIA_MIN_DEITADO_EM_LETRAS nem acima das 12.
+func _largura_vazia() -> void:
+	var minimo := float(_fonte) * 12.0
+	if cartao_deitado and _activa.visible:
+		minimo = float(_fonte) * VAZIA_MIN_DEITADO_EM_LETRAS
+	if cartao_deitado and _activa.visible and encher_largura and _max_largura > 0.0:
+		var fundo := get_theme_stylebox("panel")
+		var lados := fundo.get_minimum_size().x if fundo != null else 0.0
+		var livre := _max_largura - lados - _activa.get_combined_minimum_size().x - float(_corpo.get_theme_constant("separation"))
+		minimo = clampf(floorf(livre), minimo, float(_fonte) * 12.0)
+	_vazia.custom_minimum_size.x = minimo
 
 
 ## Ordem CAIXA-EXPANDE: as linhas da expandida que não cabem e mostram o nome cortado (id -> texto à vista).

@@ -1702,6 +1702,12 @@ func _ao_redimensionar() -> void:
 	_tabuleiro.size = tab.size
 	# Os controlos da câmara livre estão em «px do site»: em retrato na web, px CSS.
 	_livre.ajustar(Rect2(_tabuleiro.position, _tabuleiro.size), _px_css if web_css else _escala)
+	# VC15 (layout em retrato, fecha a VC14): na web a caixa vive numa faixa no topo da folha, e o cartão da vez em pé
+	# (à vista desde o início da batalha, D-AUD-03) fazia a faixa crescer 84 px CSS e o tabuleiro encolher outro tanto
+	# («ia» 114 → 30, cartões 159 → 75 px CSS): na faixa o cartão fica deitado, da altura das duas linhas do nome.
+	# Em retrato a faixa tem a largura do ecrã e o texto da caixa vazia estica nela (fica em 2 linhas, como antes).
+	_caixa.cartao_deitado = web_css
+	_caixa.encher_largura = retrato_web
 	_caixa.ajustar(_fonte_caixa())
 	_arrumar_cabeca_caixa()
 	# F1: os nomes das figuras no tabuleiro com a letra mínima (o SubViewport conta em unidades do ecrã).
