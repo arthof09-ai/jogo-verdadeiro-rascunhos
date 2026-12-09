@@ -1005,7 +1005,20 @@ func _teste_vagalumes() -> void:
 		for b in range(a + 1, marca.size()):
 			if (marca[a] as Vector3).distance_to(marca[b]) < 0.01:
 				repetiu += 1
-	_ok(vel_max < 0.6 and salto_max < 0.03, "deriva lenta e contínua: no máximo %.2f m/s, e o maior passo vertical %.3f m por quadro" % [vel_max, salto_max])
+	# FU-1 (conferência da V2.0c): os limiares ficam ABAIXO do máximo teórico das constantes (Σ DERIVA_M_S = 0,37 m/s;
+	# Σ SOBE_M_S × dt ≈ 0,0053 m por quadro), para o teste morder: são números fixos (se fossem só derivados das
+	# constantes, subir uma constante subia o limiar com ela), e a verificação seguinte garante que nunca voltam a
+	# ficar acima do máximo das constantes. O sorteio e o dt são fixos: os valores medidos são sempre os mesmos.
+	var vel_lim := 0.34
+	var salto_lim := 0.0050
+	var vel_teorica := 0.0
+	var sobe_teorica := 0.0
+	for k in 3:
+		vel_teorica += Vag.DERIVA_M_S[k]
+		sobe_teorica += Vag.SOBE_M_S[k]
+	_ok(vel_lim < vel_teorica and salto_lim < sobe_teorica * dt,
+		"os limiares da deriva mordem: %.2f m/s < %.2f m/s e %.4f m < %.4f m por quadro (máximos das constantes)" % [vel_lim, vel_teorica, salto_lim, sobe_teorica * dt])
+	_ok(vel_max < vel_lim and salto_max < salto_lim, "deriva lenta e contínua: no máximo %.3f m/s (< %.2f), e o maior passo vertical %.4f m por quadro (< %.4f)" % [vel_max, vel_lim, salto_max, salto_lim])
 	_ok(longe_max > 1.0 and longe_max < 12.0, "vagueiam à volta do sítio sem fugir (o mais longe em 20 min: %.1f m)" % longe_max)
 	_ok(y_fora == 0, "ficam sempre na faixa de voo (%.2f–%.2f m acima do chão)" % [Vag.ALTURA_MIN, Vag.ALTURA_MAX])
 	_ok(repetiu == 0, "sem ciclo mecânico: a posição de minuto a minuto nunca se repete (%d marcas)" % marca.size())
