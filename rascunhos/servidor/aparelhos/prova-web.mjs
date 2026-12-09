@@ -33,6 +33,7 @@ const t0 = Date.now();
 const log = (t) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1).padStart(6)} s] ${t}`);
 const PIN = '13572468';
 const LIMITE_PRONTO_S = 30;
+const ESPERA_1A_MEDIDA_MS = 60000; // APARELHOS-F2: a espera pela 1.ª medida de um estado depois do gesto (era 15 s; ver medirDepois)
 
 // FU-1 VOLTA 3 (F5): o motor falso da mesa de prova (acerta sempre, 2 de dano), com uma diferença só desta prova: a
 // face 1 nos dados físicos é falha crítica — é assim que o cartão de desgraça (e o «Escolher outra») chega ao Mestre da
@@ -406,9 +407,14 @@ try {
       };
       const f = { G, reGeo, assente, rasto, criterio, ultimosCentros, estados: [], linhaCentros: null };
       // Mede um estado: espera pela medida dele com o ecrã assente, guarda-a (com o rasto da transitória) e confere-a.
+      // APARELHOS-F2 (08/12/2026, provas/aparelhos-f2): a 1.ª medida depois do gesto espera até ESPERA_1A_MEDIDA_MS (era
+      // 15 s). No runner (SwiftShader, quadros de 2 a 6 s) o fecho do «Escolher outra» em retrato leva 4 a 18 s do fim do
+      // toque à medida impressa (o botão recebe o toque; o relayout em dois passes + o temporizador de 0,5 s da medida são
+      // vários quadros): 7 falhas «… em 15 s» de 06/12 a 08/12, e o 18,4 s medido no job 147938255356. 60 s, como as
+      // esperas da grelha. O critério não muda (o estado tem de chegar e medir-se assente); a espera fica no relatório.
       f.medirDepois = async (d, reMedida, onde, todos, foto) => {
         const t0 = Date.now();
-        await p.esperarConsola(reMedida, 15000, d);
+        const primeira = await p.esperarConsola(reMedida, ESPERA_1A_MEDIDA_MS, d);
         const esperou = await assente(d, reMedida);
         const linhas = p.consola.slice(d).filter((x) => reGeo('').test(x.texto));
         const doEstado = linhas.filter((x) => reMedida.test(x.texto));
@@ -417,6 +423,7 @@ try {
         const ate = linhas.indexOf(medida);
         if (ate > 0) m.transitoria = rasto(linhas.slice(0, ate), t0);
         m.esperouMs = esperou;
+        m.primeiraMedidaMs = primeira.t - t0; // do fim do gesto à 1.ª medida do estado (APARELHOS-F2)
         f.estados.push({ onde, ...m });
         criterio(onde, m, todos);
         await new Promise((r) => setTimeout(r, 1200));
