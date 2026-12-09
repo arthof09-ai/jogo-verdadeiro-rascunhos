@@ -161,6 +161,7 @@ mexe ou sai da cena é seguido. Um obstáculo sem malha não dá abrigo; o grupo
 | `clima_terreno.gdshaderinc` | Ordem 41: as bacias, os abrigos e o campo (`clima_fundura`, `clima_abrigo`), espelhados em `fundura_em` / `abrigo_em`. |
 | `clima_chao.gdshader` | A camada do chão: molhado (reflexo, poças, anéis dos pingos) e neve (pó → manchas → manto); na Ordem 41, bolsas de água, lama, montes de neve, gelo, neve rasteira (anda com o vento) e véu. |
 | `clima_figura.gdshader` | A camada das figuras (e dos obstáculos): brilho de molhado e neve em cima (topo primeiro); na Ordem 41, neve a sotavento, gelo no contorno e do lado do vento, pés na água. |
+| `vagalumes.gd` · `vagalumes.gdshader` | V2.0c: os vagalumes — mais uma nuvem do clima (ver «Os vagalumes» abaixo). |
 
 ## O vento, frame a frame (nunca «vento × tempo total»)
 
@@ -211,6 +212,29 @@ draw calls. O que cresce são as primitivas: no Alto, de 12 010 (neve fraca) a 2
 completa (também a câmara Panorama e os climas fracos) está no `medicao41.md`. Não medido no telemóvel nem
 no export web; lá, o que conta é o enchimento de píxeis das camadas transparentes (véu, coroas, rastos).
 As medições da Ordem 40 estão em `provas/ordem-40-clima/`.
+
+## Os vagalumes (V2.0c)
+
+Feitos de raiz (antes só existia a promessa num comentário da Clareira de prova). São **mais uma nuvem deste
+módulo**, não um sistema à parte: o nó `Vagalumes` é filho do `Clima` (nasce, segue o perfil gráfico — lê
+`clima.perfil` — e morre com ele); as instâncias e os pesos saem de `Integrador.sortear` / `Integrador.empacotar`
+e lêem-se no vértice com `clima_pesos` (`clima_comum.gdshaderinc`); quantos se vêem sobe e desce por
+`visible_instance_count`; o movimento vem de acumuladores somados **quadro a quadro** na CPU. Na arena (as duas)
+liga-os o `CampoDaMesa.ligar_clima`: `Vagalumes.de(clima).ligar(mapa.ciclo, zona, altura_chao)`.
+
+- **A hora** vem do relógio do mundo (`ciclo_dia.gd`): `escuro = max(estado().noite, crepúsculo do sol abaixo
+  de ~14°)`. De noite todos (`CONTAGEM`: 110 · 200 · 300 por perfil) e com brilho cheio; de dia 12 % e ténues
+  (aditivos sobre a relva clara: quase não se vêem). O relógio já é contínuo, por isso a contagem e o brilho
+  seguem-no directamente; um salto da hora assenta logo; só a troca de perfil sobe devagar.
+- **O movimento** (deriva lenta e contínua, sem ciclo que se repita à vista): 3 canais, cada um com um rumo que
+  roda a uma velocidade que ela própria varia; cada vagalume mistura os canais com os seus pesos e o seu ângulo.
+  Ritmos incomensuráveis e modulados: sem período. Os acumuladores são limitados e têm uma fuga lenta, por isso o
+  vagalume vagueia à volta do seu sítio (≈ 5 m em 20 min) e a precisão não se gasta. Voam a 0,30–2,10 m acima
+  do chão: a altura do relevo vai ao vértice numa grelha de 64 × 64 em 8 bits. O pulsar do brilho segue a mesma
+  regra (fases somadas quadro a quadro, multiplicadores inteiros).
+- **Custo:** 1 nó, 1 malha, 1 material, sem sombra = **+1 draw call** (medido no mapa: `provas/v2-0c-vagalumes/`).
+  Aditivo, sem luz e sem névoa (a névoa somava a cor dela a cada cartão); ao longe esbatem-se no shader. Não
+  acrescentam luzes: o contraste da noite do mapa não muda.
 
 ## Provar
 

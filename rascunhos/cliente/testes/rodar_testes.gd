@@ -76,6 +76,7 @@ func _initialize() -> void:
 	_teste_clima_modulo()
 	_teste_chuva_vento_do_mundo()
 	_teste_neve_arena_vento_e_estados()
+	_teste_vagalumes()
 	_teste_terreno_do_servidor_em_dia()
 	_teste_pe_na_encosta()
 	_teste_ordem_turnos_dinamica()
@@ -902,6 +903,114 @@ func _teste_chuva_vento_do_mundo() -> void:
 	_ok(c.fonte_do_vento() == null and c.tipos_com_fonte.is_empty(), "uma fonte sem vetor() é recusada (fica o vento manual)")
 	sem_vetor.free()
 	c.free()
+
+
+## V2.0c: os vagalumes, feitos de raiz como mais uma nuvem do clima. Ligados ao relógio do mundo (mais e mais
+## fortes de noite, discretos de dia), 1 nó / 1 malha / 1 material (uma chamada de desenho), nunca duplicados, e o
+## movimento pela lei do movimento único: deriva lenta e contínua, limitada à volta do sítio, sem se repetir.
+func _teste_vagalumes() -> void:
+	print("V2.0c: os vagalumes (nuvem do clima, hora do relógio do mundo, deriva contínua)")
+	var Vag = load("res://arte/clima/vagalumes.gd")
+	var Ciclo = load("res://mapa/floresta/ciclo_dia.gd")
+	var CampoDaMesa = load("res://cenas/arena/campo_da_mesa.gd")
+	var cod_campo := FileAccess.get_file_as_string("res://cenas/arena/campo_da_mesa.gd")
+	_ok(cod_campo.contains("Vagalumes.de(clima).ligar(mapa.get(\"ciclo\")"),
+		"as duas arenas ligam os vagalumes pelo mesmo código (campo_da_mesa.gd ligar_clima)")
+	var c = CampoDaMesa.criar_clima()
+	var ciclo = Ciclo.new()
+	ciclo.parado = true
+	var v = Vag.de(c)
+	_ok(Vag.de(c) == v and c.get_child_count() == 1, "Vagalumes.de(clima) cria um só filho do clima e devolve sempre o mesmo")
+	var zona := Rect2(-15.0, -15.0, 30.0, 30.0)
+	v.ligar(ciclo, zona, func(x: float, z: float) -> float: return 0.3 * sin(x * 0.2) + 0.2 * cos(z * 0.15))
+	var geo: Array = v.find_children("*", "GeometryInstance3D", true, false)
+	var mmi = v.nuvem()
+	_ok(geo.size() == 1 and mmi is MultiMeshInstance3D and mmi.multimesh.mesh.get_surface_count() == 1
+		and mmi.material_override == null and mmi.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_OFF,
+		"1 nó, 1 malha, 1 material, sem sombra: uma chamada de desenho")
+	_ok(mmi.multimesh.instance_count == int(Vag.CONTAGEM["alto"]), "as instâncias são sorteadas uma vez, para o perfil mais alto")
+	var alvos := {}
+	for h in [15.0, 18.5, 22.0]:
+		ciclo.definir_hora(h)
+		v.avancar(1.0 / 30.0)
+		alvos[h] = v.contagem_alvo()
+	_ok(alvos[22.0] == int(Vag.CONTAGEM["medio"]) and alvos[18.5] > alvos[15.0] and alvos[15.0] > 0
+		and alvos[15.0] <= int(ceil(Vag.CONTAGEM["medio"] * Vag.FRACAO_DIA)),
+		"a hora manda: noite %d · entardecer %d · dia %d (discretos, não desaparecem)" % [alvos[22.0], alvos[18.5], alvos[15.0]])
+	c.definir_perfil("alto")
+	v.avancar(1.0 / 30.0)
+	_ok(v.perfil == "alto" and v.contagem_alvo() == int(Vag.CONTAGEM["alto"]), "seguem o perfil gráfico do clima (o pai)")
+	c.definir_perfil("medio")
+	# o relógio a andar (modo de prova: o dia inteiro em 96 s): a contagem e o brilho seguem a hora sem estalo
+	ciclo.definir_hora(17.0)
+	v.avancar(1.0 / 30.0)
+	var de_tarde: int = v.contagem_atual()
+	ciclo.modo_prova = true
+	var passo_max := 0
+	var brilho_passo := 0.0
+	var n_antes: int = v.contagem_atual()
+	var b_antes: float = v.brilho()
+	for i in 30 * 30:  # 30 s reais = 7,5 h do mundo: das 17 h às 00:30
+		ciclo.avancar(1.0 / 30.0)
+		v.avancar(1.0 / 30.0)
+		passo_max = maxi(passo_max, absi(v.contagem_atual() - n_antes))
+		brilho_passo = maxf(brilho_passo, absf(v.brilho() - b_antes))
+		n_antes = v.contagem_atual()
+		b_antes = v.brilho()
+	ciclo.modo_prova = false
+	_ok(passo_max <= 2 and brilho_passo < 0.02 and v.contagem_atual() == v.contagem_alvo() and v.brilho() > 0.99,
+		"com o relógio a andar a noite chega sem estalo (%d → %d; maior passo %d por quadro, brilho %.3f)" % [de_tarde, v.contagem_atual(), passo_max, brilho_passo])
+	# um salto da hora assenta logo; a troca de perfil sobe devagar
+	ciclo.definir_hora(15.0)
+	v.avancar(1.0 / 30.0)
+	var dia_ja: bool = v.contagem_atual() == v.contagem_alvo()
+	ciclo.definir_hora(22.0)
+	v.avancar(1.0 / 30.0)
+	var noite_ja: bool = v.contagem_atual() == int(Vag.CONTAGEM["medio"])
+	c.definir_perfil("alto")
+	v.avancar(1.0 / 30.0)
+	var subiu: int = v.contagem_atual() - int(Vag.CONTAGEM["medio"])
+	_ok(dia_ja and noite_ja and subiu > 0 and subiu <= 3, "um salto da hora assenta logo; a troca de perfil sobe devagar (+%d no 1.º quadro)" % subiu)
+	c.definir_perfil("medio")
+	for i in 200:
+		v.avancar(1.0 / 30.0)
+	# o movimento: 2 h de jogo a 30 fps, sem relógio do mundo a correr (o movimento anda em tempo real)
+	var n := 24
+	var ini: Array = []
+	var antes: Array = []
+	for i in n:
+		ini.append(v.posicao(i))
+		antes.append(v.posicao(i))
+	var salto_max := 0.0
+	var vel_max := 0.0
+	var longe_max := 0.0
+	var y_fora := 0
+	var marca: Array = []
+	var dt := 1.0 / 30.0
+	for q in 30 * 60 * 20:  # 20 min reais
+		v.avancar(dt)
+		for i in n:
+			var p: Vector3 = v.posicao(i)
+			var d: float = Vector2(p.x - antes[i].x, p.z - antes[i].z).length()
+			vel_max = maxf(vel_max, d / dt)
+			salto_max = maxf(salto_max, absf(p.y - antes[i].y))
+			longe_max = maxf(longe_max, Vector2(p.x - ini[i].x, p.z - ini[i].z).length())
+			if p.y < Vag.ALTURA_MIN - 0.001 or p.y > Vag.ALTURA_MAX + 0.001:
+				y_fora += 1
+			antes[i] = p
+		if q % 1800 == 0:
+			marca.append(v.posicao(0))
+	var repetiu := 0
+	for a in marca.size():
+		for b in range(a + 1, marca.size()):
+			if (marca[a] as Vector3).distance_to(marca[b]) < 0.01:
+				repetiu += 1
+	_ok(vel_max < 0.6 and salto_max < 0.03, "deriva lenta e contínua: no máximo %.2f m/s, e o maior passo vertical %.3f m por quadro" % [vel_max, salto_max])
+	_ok(longe_max > 1.0 and longe_max < 12.0, "vagueiam à volta do sítio sem fugir (o mais longe em 20 min: %.1f m)" % longe_max)
+	_ok(y_fora == 0, "ficam sempre na faixa de voo (%.2f–%.2f m acima do chão)" % [Vag.ALTURA_MIN, Vag.ALTURA_MAX])
+	_ok(repetiu == 0, "sem ciclo mecânico: a posição de minuto a minuto nunca se repete (%d marcas)" % marca.size())
+	c.free()
+	ciclo.free()
 
 
 ## Ordem Neve (Fatia 1): neve_fraca e nevasca seguem o vento do mundo na arena integrada e trocam entre os 4 estados

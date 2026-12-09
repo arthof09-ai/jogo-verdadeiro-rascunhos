@@ -6,7 +6,7 @@ extends RefCounted
 ##
 ##   - `montar_mapa`        o mapa da floresta como chão da arena, com o céu e o sol dela (um só céu); da Ordem 54,
 ##                          a mesma zona constrói-se uma vez e os mapas seguintes nascem do molde dela;
-##   - `ligar_clima`        o clima sobre o mapa: bacias do relevo real, abrigos dos obstáculos reais;
+##   - `ligar_clima`        o clima sobre o mapa: bacias do relevo real, abrigos dos obstáculos reais; (V2.0c) os vagalumes;
 ##   - `malha_casas`        os remendos por casa que seguem o relevo (destaques, fogo, cursor);
 ##   - `linhas_grelha`      as linhas da grelha amostradas no relevo;
 ##   - `ponto_no_chao`      o raio do toque contra o relevo;
@@ -26,6 +26,8 @@ const Erros := preload("res://mapa/floresta/erros_floresta.gd")
 const BaciasRelevo := preload("res://cenas/arena/bacias_do_relevo.gd")
 const Clima := preload("res://arte/clima/clima.gd")
 const ClimaArena := preload("res://cenas/arena/clima_arena.gd")
+## V2.0c: os vagalumes (uma nuvem do clima, ligada ao relógio do mundo).
+const Vagalumes := preload("res://arte/clima/vagalumes.gd")
 
 ## Quantos dos obstáculos reais do mapa (os mais perto da zona) dão abrigo à neve (o módulo aceita até 8).
 const ABRIGOS_DO_MAPA := 8
@@ -238,6 +240,8 @@ static func ligar_clima(clima: Clima, mapa: Node3D, zona: Rect2, pai: Node3D, al
 	clima.seguir_vento(mapa.get("vento"), TIPOS_COM_VENTO_DO_MUNDO)
 	if clima.has_method(&"ligar_mapa_arena"):
 		clima.call(&"ligar_mapa_arena", mapa, zona)
+	# V2.0c: os vagalumes são mais uma nuvem do clima (filhos dele), com a hora do relógio do mundo do mapa.
+	Vagalumes.de(clima).ligar(mapa.get("ciclo"), zona, altura_chao)
 	# Ordem Neve (Fatia 2): as bordas e cantos do relevo da arena juntam neve de forma orgânica ao lado dos 8 obstáculos reais.
 	clima.bordas_abrigo = 0.65
 	clima.definir_bacias(BaciasRelevo.achar(zona))
