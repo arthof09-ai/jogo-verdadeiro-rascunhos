@@ -1,4 +1,4 @@
-# SHA-256 no ramo i0004/ci4-protocolo (depois) dos 496 ficheiros mudados ou novos em rascunhos/.
+# SHA-256 no ramo i0004/ci4-protocolo (depois) dos 497 ficheiros mudados ou novos em rascunhos/.
 f7e67d92e5364eb3c50135c5794da935595dc173922989b561b86d82362b0752  rascunhos/cliente/README.md
 2a9bda1fa4349cfa9ece76842797ac96adc27ef919c525b3843a6f1cd01e58d5  rascunhos/cliente/arte/README.md
 2bc9bbf8ab270183116aa4eca383ce5b521fe7a466e9db9a065d96cca0da28fa  rascunhos/cliente/arte/ambiente/color_script.gd
@@ -379,12 +379,13 @@ f681ce5924b402f32683f6341fa87fa17cb03ea356dadf592b0276f97c0291b2  rascunhos/serv
 b659b0b9ee44154c46755da55bd579b013cf8029ecb4fea9aa28109ab20d9edf  rascunhos/servidor/aparelhos/controlo-gles/project.godot
 6a49d5cc582686d588909fb2a42dee0cf72b9f597d780597a85455dbe58f73e8  rascunhos/servidor/aparelhos/foto-qr.mjs
 3a913975d2acfbf76c73199f0de58f7a9ce09df579badd38f3a3ec21bd41bdd9  rascunhos/servidor/aparelhos/gerar-qr-prova.mjs
+c9964aa09451dd7b5e2904f75b7cc5bbe8512bbde8890047f0e9b7e89f2a2ce8  rascunhos/servidor/aparelhos/grelha-juntar.mjs
 a50f979cbf0d7a89b37486e775ffeeb40689465df4c03bce0f2971ce599355d6  rascunhos/servidor/aparelhos/ler-foto-qr.py
 97afd74e4e738b0c5d7062551b75de88e83308fdb0c20b829a73e97ad81b35e1  rascunhos/servidor/aparelhos/mesa-prova.mjs
 a7cbd2efc345531f603e3e9dfec610f8bcfcbdcf2bae9a6e2fc31f05751bcd9c  rascunhos/servidor/aparelhos/navegador.mjs
 b01e5dd433de7194070b7c59731b1ecbe2603e69157726c6affe1ef08e011ddb  rascunhos/servidor/aparelhos/prova-3-bots.mjs
 7753ba3ba83d37e7cf35e470289ab8f3b437a1496f71386614043d34d929533f  rascunhos/servidor/aparelhos/prova-android.sh
-cf4fb9c8e282e28345bb1bdfceb8f3093bd398cd1ed4ac318a3e67dd268ea46d  rascunhos/servidor/aparelhos/prova-web.mjs
+d10e70ac0adb2ab5945a796fee5d4a4e6fb7ba445f6072ebe70405744116d536  rascunhos/servidor/aparelhos/prova-web.mjs
 0f893d1265843d3a2f4a161b1a242834a80bb315e26053a9c3d79eedba235db1  rascunhos/servidor/aparelhos/prova-windows.ps1
 7037229e559e49bf27f7cb1cdf219758c0a9ab10bd2c84af93d36c75d9718995  rascunhos/servidor/autojogo/cenario-bancada.json
 3c498137411950a2d765d81ecdc3bf663ba1f1c568075b180a4b52dd57e0b501  rascunhos/servidor/autojogo/fichas-bancada.json

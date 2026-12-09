@@ -332,16 +332,40 @@ jobs:
           path: ${{ runner.temp }}/prova-web
           retention-days: 14
 
-  # FU-1 VOLTA 6 (03/12/2026, FU-4): a GRELHA DE ENQUADRAMENTOS da câmara livre (`prova-web.mjs --grelha`), num job à
-  # parte (em paralelo com o web-chromium, que guarda; este só explora e não o atrasa). Nas duas geometrias e a partir
+  # FU-1 VOLTA 6 (03/12/2026, FU-4): a GRELHA DE ENQUADRAMENTOS da câmara livre (`prova-web.mjs --grelha`), em jobs à
+  # parte (em paralelo com o web-chromium, que guarda; estes só exploram e não o atrasam). Nas duas geometrias e a partir
   # das duas entradas (abas visíveis e escondidas), as mesmas variações do PC: arrastos de 5/15/30 px nos 4 sentidos,
   # a diagonal fina (5/10/20 px), a pinça (a câmara livre não tem zoom) e o manípulo, e arrasto + «+»/«−». Chumba se a
   # grelha não ficar medida toda (cada variação com a sua medida, sem erro); os números (o máximo de nomes à vista, e com
   # todos colados) vão para o log e para o artefacto `prova-web-grelha`. O critério do ecrã do Mestre é o do web-chromium.
-  web-grelha:
+  # WEBGRELHA-6H (09/12/2026, provas/webgrelha-6h): num só job a grelha (132 medidas) levava de 2 h 47 a mais de 6 h —
+  # 68 s por variação num runner rápido, ~140 s num lento (o tempo de quadro do SwiftShader varia ~2×) — e quando
+  # passava das 6 h o job era CANCELADO e levava o run inteiro a `cancelled`. Agora corre em 8 PARTES paralelas
+  # (`web-grelha-parte`: 2 geometrias × 2 entradas × 2 metades das 33 variações, `--grelha-parte`) e o `web-grelha`
+  # junta-as (`grelha-juntar.mjs`: as partes cobrem cada variação uma vez, sem buracos nem sobreposições) e confere as
+  # 132 com o MESMO passo de sempre. Medido nos logs (4 runs): a parte mais longa leva 35 min num runner rápido e 75 min
+  # no mais lento visto (o do run 48203566341, cancelado às 6 h). Tecto da parte: 100 min no `timeout` do passo (falha
+  # com `failure`, com o código 124, antes do tecto do job) e 110 no job.
+  # Não bloqueante (adenda C): `continue-on-error` nos dois jobs — o desfecho da grelha não decide a conclusão do run
+  # «Aparelhos (F2)»; fica no desfecho dos próprios jobs, no log e no artefacto `prova-web-grelha`.
+  web-grelha-parte:
     needs: exportar
     runs-on: ubuntu-latest
-    timeout-minutes: 360  # no SwiftShader do PC a grelha (132 variações) levava ~67 s por variação com as esperas pelo ecrã assente antes do gesto e depois do «Voltar» (tiradas); o tecto é o máximo de um runner
+    continue-on-error: true
+    timeout-minutes: 110  # backstop; o passo da grelha tem `timeout 100m` (a parte mais longa medida: 75 min)
+    strategy:
+      fail-fast: false
+      matrix:
+        parte:
+          - retrato:visiveis:0-16
+          - retrato:visiveis:17-32
+          - retrato:escondidas:0-16
+          - retrato:escondidas:17-32
+          - paisagem:visiveis:0-16
+          - paisagem:visiveis:17-32
+          - paisagem:escondidas:0-16
+          - paisagem:escondidas:17-32
+    name: web-grelha-parte (${{ matrix.parte }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -351,10 +375,45 @@ jobs:
         with:
           name: export-web
           path: build/web
-      - name: A grelha de enquadramentos da câmara livre no Chromium sem janela
+      - name: Uma parte da grelha de enquadramentos da câmara livre no Chromium sem janela
         working-directory: rascunhos/servidor
         run: |
-          node aparelhos/prova-web.mjs --estatica=../../build/web --saida="$RUNNER_TEMP/prova-web-grelha" --grelha 2>&1             | grep -vE "^\[ *[0-9.]+ s\] \[consola\] (WARNING|   at)" || true
+          set +e
+          timeout -k 30s 100m node aparelhos/prova-web.mjs --estatica=../../build/web --saida="$RUNNER_TEMP/prova-web-grelha-parte" \
+            --grelha-parte="${{ matrix.parte }}" 2>&1 | grep -vE "^\[ *[0-9.]+ s\] \[consola\] (WARNING|   at)"
+          st=${PIPESTATUS[0]}
+          # Como antes (`|| true`): o veredicto desta parte é o das medidas da grelha (o passo do `web-grelha`), não o da
+          # bateria que leva até ela. Só o tecto de tempo chumba aqui, depressa e com `failure`.
+          if [ "$st" = 124 ] || [ "$st" = 137 ]; then echo "::error::a parte ${{ matrix.parte }} passou dos 100 min (timeout, código $st)"; exit 1; fi
+          exit 0
+      - name: Nome do artefacto desta parte
+        if: always()
+        run: echo "NOME_PARTE=$(echo '${{ matrix.parte }}' | tr ':' '-')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prova-web-grelha-parte-${{ env.NOME_PARTE }}
+          path: ${{ runner.temp }}/prova-web-grelha-parte
+          retention-days: 14
+
+  web-grelha:
+    needs: web-grelha-parte
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: prova-web-grelha-parte-*
+          path: ${{ runner.temp }}/partes
+      - name: Juntar as 8 partes da grelha (cada variação uma vez, sem buracos nem sobreposições)
+        working-directory: rascunhos/servidor
+        run: node aparelhos/grelha-juntar.mjs --partes="$RUNNER_TEMP/partes" --saida="$RUNNER_TEMP/prova-web-grelha"
       - name: A grelha ficou medida toda (cada variação nas duas geometrias e nas duas entradas)
         if: always()
         run: |

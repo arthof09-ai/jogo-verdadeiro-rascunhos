@@ -1,6 +1,7 @@
 // Ordem PLANO-2-F2 — a prova do export web num Chromium sem janela (JV0.2, JV2.1b, JV3.4 e V1.0).
 //
 //   node aparelhos/prova-web.mjs --estatica=<build/web> --saida=<pasta> [--medir] [--repetir-medicao] [--gpu]
+//                                [--grelha | --grelha-parte=<retrato|paisagem>:<visiveis|escondidas>:<de>-<ate>]
 //
 //  1. A mesa de prova (servidor de verdade) serve o export web e o ws://…/ws na MESMA origem; o Mestre-bot abre o combate.
 //  2. O Chromium abre http://127.0.0.1:<porta>/ : o export tem de dizer «pronto» na consola em ≤ 30 s.
@@ -34,6 +35,24 @@ const log = (t) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1).padStar
 const PIN = '13572468';
 const LIMITE_PRONTO_S = 30;
 const ESPERA_1A_MEDIDA_MS = 60000; // APARELHOS-F2: a espera pela 1.ª medida de um estado depois do gesto (era 15 s; ver medirDepois)
+// WEBGRELHA-6H (09/12/2026): UMA PARTE da grelha (`--grelha-parte=<geo>:<entrada>:<de>-<ate>`, índices de VARIACOES, os
+// dois incluídos). A grelha inteira (132 medidas) levava 2 h 50 a 6 h num só runner do CI (o tempo de quadro do
+// SwiftShader varia ~2× de runner para runner) e passava das 6 h, o tecto de um job. No CI corre-se em 8 partes
+// paralelas (2 geometrias × 2 entradas × 2 metades das 33 variações) e o job `web-grelha` junta-as
+// (`grelha-juntar.mjs`) e confere as 132 com o mesmo critério. Cada parte faz o mesmo caminho até à sua grelha (a
+// entrada, o Mestre pelo PIN, a bateria de retrato e, se for de paisagem, a de paisagem) e cada variação parte da
+// mesma câmara de entrada, como na grelha inteira. O que a parte NÃO faz é o que o `web-chromium` já guarda e a grelha
+// nunca contou: a bateria de paisagem nas partes de retrato e a fase dos cartões.
+const PARTE = (() => {
+  if (a['grelha-parte'] === undefined) return null;
+  const m = /^(retrato|paisagem):(visiveis|escondidas):(\d+)-(\d+)$/.exec(String(a['grelha-parte']));
+  if (!m || Number(m[3]) > Number(m[4])) {
+    console.error(`--grelha-parte inválida: ${a['grelha-parte']} (ex.: retrato:visiveis:0-16)`);
+    process.exit(2);
+  }
+  return { geo: m[1], entrada: m[2] === 'visiveis' ? 'abas visíveis' : 'abas escondidas', de: Number(m[3]), ate: Number(m[4]) };
+})();
+const GRELHA = Boolean(a.grelha) || PARTE !== null;
 
 // FU-1 VOLTA 3 (F5): o motor falso da mesa de prova (acerta sempre, 2 de dano), com uma diferença só desta prova: a
 // face 1 nos dados físicos é falha crítica — é assim que o cartão de desgraça (e o «Escolher outra») chega ao Mestre da
@@ -569,8 +588,10 @@ try {
       const centro = (linha, nome) => { const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(linha || ''); return c ? [Number(c[1]), Number(c[2])] : null; };
       const toque = (tipo, pts) => p.enviar('Input.dispatchTouchEvent', { type: tipo, touchPoints: pts });
       const out = [];
+      if (PARTE && PARTE.ate >= VARIACOES.length) throw new Error(`--grelha-parte ${PARTE.de}-${PARTE.ate}: só há ${VARIACOES.length} variações`);
+      const daParte = PARTE ? VARIACOES.slice(PARTE.de, PARTE.ate + 1) : VARIACOES;
       const correr = async (entrada, reVolta) => {
-        for (const v of VARIACOES) {
+        for (const v of daParte) {
           const r = { entrada, variacao: v.nome };
           try {
             const linha0 = f.ultimosCentros();
@@ -645,7 +666,10 @@ try {
         }
       };
       // as abas visíveis (o estado em que a bateria acaba: «de volta à câmara do jogo»)
-      await correr('abas visíveis', reGeo('.* estado=abas_visiveis'));
+      if (!PARTE || PARTE.entrada === 'abas visíveis') await correr('abas visíveis', reGeo('.* estado=abas_visiveis'));
+      // WEBGRELHA-6H: uma parte só das abas visíveis acaba aqui (o estado de partida das escondidas é o mesmo: cada
+      // variação das visíveis volta à câmara do jogo com as abas visíveis, onde a bateria acabou).
+      if (PARTE && PARTE.entrada !== 'abas escondidas') return { variacoes: VARIACOES.length, medidas: out, parte: PARTE };
       // as abas escondidas, e de volta às visíveis (a fase dos cartões começa daí)
       let c = centro(f.ultimosCentros(), 'Encolher');
       let d = p.consola.length;
@@ -658,7 +682,7 @@ try {
       await tocarEm(c[0], c[1]);
       await p.esperarConsola(reGeo('.* estado=abas_visiveis'), 20000, d);
       await assente(d, reGeo('.* estado=abas_visiveis'));
-      return { variacoes: VARIACOES.length, medidas: out };
+      return { variacoes: VARIACOES.length, medidas: out, ...(PARTE ? { parte: PARTE } : {}) };
     };
     const bateria = async (geo, desde, fotos) => {
       const f = ferramentas(geo, desde);
@@ -701,13 +725,18 @@ try {
       await tocarNome('Voltar', reGeo('.* estado=abas_visiveis'), 'de volta à câmara do jogo', false, null);
       const vistos = res.estados.map((e) => e.onde);
       conferir(vistos.length === ABAS.length + 6 + (geo === 'retrato' ? 1 : 0), `${G}: a guarda web mediu ${vistos.length} estados (${vistos.join(', ')})`);
-      if (a.grelha) res.grelha = await grelhaLivre(f);
+      if (GRELHA && (!PARTE || PARTE.geo === geo)) res.grelha = await grelhaLivre(f);
       return res;
     };
     const mRetrato = await bateria('retrato', desdeMestre, { entrar: 'web-05-ecra-do-mestre.png', mesa: 'web-06-mestre-aba-mesa.png',
       escondidas: 'web-07-mestre-abas-escondidas.png', livre: 'web-08-mestre-camara-livre.png', livreNomes: 'web-08b-mestre-camara-livre-com-nomes.png',
       livreOlhar: 'web-08c-mestre-camara-livre-olhar-arrastado.png' });
     relatorio.resultados.mestre = { vista: vistaM.texto, ...mRetrato };
+    if (PARTE) relatorio.resultados.mestre.grelhaParte = PARTE;
+    // WEBGRELHA-6H: uma parte da grelha salta o que o `web-chromium` já guarda (ver PARTE): a bateria de paisagem nas
+    // partes de retrato e, em todas, a fase dos cartões. O resto (os ids das figuras, a porta, os erros) corre igual.
+    soAteAGrelha: {
+    if (PARTE && PARTE.geo === 'retrato') break soAteAGrelha;
     // ORDEM PAISAGEM: o mesmo celular deitado (640×360 px CSS, DPR 3) — o ecrã volta a arranjar-se e mede-se outra vez,
     // com a mesma bateria. Fail-closed: sem a paisagem no relatório, o passo do CI chumba.
     const desdePaisagem = marca();
@@ -716,6 +745,7 @@ try {
     relatorio.resultados.mestre.paisagem = await bateria('paisagem', desdePaisagem, { entrar: 'web-09-mestre-paisagem.png',
       mesa: 'web-10-mestre-paisagem-aba-mesa.png', escondidas: 'web-11-mestre-paisagem-abas-escondidas.png',
       livre: 'web-12-mestre-paisagem-camara-livre.png', livreNomes: 'web-12b-mestre-paisagem-camara-livre-com-nomes.png' });
+    if (PARTE) break soAteAGrelha;
     // FU-1 VOLTA 3 (F5/R5): os CARTÕES e o «Escolher outra» dentro da guarda web, pelo caminho de verdade da mesa (sem
     // atalho nenhum no jogo): o Mestre-bot põe o Lobo de bancada no tabuleiro; a Arqueira (a vez é dela; a página saiu
     // do lugar dela para entrar como Mestre) volta como bot e ataca-o com DADOS FÍSICOS (face 1) → o cartão de dados
@@ -792,6 +822,7 @@ try {
     } catch (e) {
       conferir(false, 'Mestre, cartões: a fase dos cartões parou: ' + e.message);
     }
+    } // soAteAGrelha
     // FU-1 VOLTA 5 (FU-2): quem é cada id (nome, ficha, casa, lugar), para o relatório dizer qual figura descolou.
     relatorio.resultados.mestre.figuras = figurasDaMesa();
     conferir(relatorio.resultados.mestre.figuras && Object.keys(relatorio.resultados.mestre.figuras).length >= 3,

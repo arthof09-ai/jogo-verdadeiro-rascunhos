@@ -138,7 +138,7 @@ os runs (lidos pela API):
 **(a) O `retoma-pc` vermelho no commit da correcção, 3a6f75a.** No run 48202819038 («Testes dos rascunhos», 3a6f75a) o
 job `retoma-pc` (147959199120) chumbou com `CLONE DIFERENTE: rascunhos/servidor/aparelhos/prova-web.mjs`. Os outros 11
 jobs ficaram verdes. 3a6f75a mudou `prova-web.mjs` sem refazer as listas da retoma (`MANIFESTO-SHA256.txt`,
-`retoma-i0004/depois.txt`), e elas só se sincronizaram no commit seguinte, 8ecf951. Isto foi contra a regra da casa:
+`retoma-i0004/depois.txt`), e elas só se sincronizaram dois commits depois, em `8ecf951`. Isto foi contra a regra da casa:
 as listas sincronizam-se no MESMO commit que muda `rascunhos/`. O ESTADO-FINAL dava isto como «esperado». Não era: foi
 um commit vermelho que se podia ter evitado. Nos follow-ups, o commit do F1 leva as listas consigo.
 
