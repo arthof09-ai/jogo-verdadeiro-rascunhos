@@ -1,0 +1,326 @@
+{
+  "motorSha": "a91c021cda11df675c78c63277e6f2679faa79c716c7ba104373198689993261",
+  "motorMjsSha": "751c332c35bb3ae9fc7618d05e2c7effe2b761bf7986a557fb06c64ef5df18e2",
+  "salaSha": "84d0b52c1f703108497a1ebdb2f13bf6960f671f6eeadad7460f64657db14a19",
+  "node": "v26.13.0",
+  "n": 200000,
+  "barraPP": 0.06,
+  "auditoria": {
+    "iguais": 6,
+    "total": 6
+  },
+  "series": [
+    {
+      "chave": "P",
+      "nome": "sementes do CSPRNG do servidor (rngNode)",
+      "n": 200000,
+      "ms": 944313,
+      "faces": [
+        {
+          "face": 1,
+          "n": 9874,
+          "pct": 4.937,
+          "desvio": -0.06299999999999972,
+          "dentro": false
+        },
+        {
+          "face": 2,
+          "n": 9874,
+          "pct": 4.937,
+          "desvio": -0.06299999999999972,
+          "dentro": false
+        },
+        {
+          "face": 3,
+          "n": 10015,
+          "pct": 5.0075,
+          "desvio": 0.007500000000000284,
+          "dentro": true
+        },
+        {
+          "face": 4,
+          "n": 10067,
+          "pct": 5.0335,
+          "desvio": 0.033500000000000085,
+          "dentro": true
+        },
+        {
+          "face": 5,
+          "n": 9971,
+          "pct": 4.9855,
+          "desvio": -0.014499999999999957,
+          "dentro": true
+        },
+        {
+          "face": 6,
+          "n": 10133,
+          "pct": 5.0665,
+          "desvio": 0.06649999999999956,
+          "dentro": false
+        },
+        {
+          "face": 7,
+          "n": 10049,
+          "pct": 5.0245,
+          "desvio": 0.024499999999999744,
+          "dentro": true
+        },
+        {
+          "face": 8,
+          "n": 9964,
+          "pct": 4.982,
+          "desvio": -0.017999999999999794,
+          "dentro": true
+        },
+        {
+          "face": 9,
+          "n": 10024,
+          "pct": 5.012,
+          "desvio": 0.011999999999999567,
+          "dentro": true
+        },
+        {
+          "face": 10,
+          "n": 10029,
+          "pct": 5.0145,
+          "desvio": 0.014499999999999957,
+          "dentro": true
+        },
+        {
+          "face": 11,
+          "n": 10082,
+          "pct": 5.041,
+          "desvio": 0.04100000000000037,
+          "dentro": true
+        },
+        {
+          "face": 12,
+          "n": 10059,
+          "pct": 5.0295,
+          "desvio": 0.029499999999999638,
+          "dentro": true
+        },
+        {
+          "face": 13,
+          "n": 9990,
+          "pct": 4.995,
+          "desvio": -0.004999999999999893,
+          "dentro": true
+        },
+        {
+          "face": 14,
+          "n": 9754,
+          "pct": 4.877,
+          "desvio": -0.12300000000000022,
+          "dentro": false
+        },
+        {
+          "face": 15,
+          "n": 10019,
+          "pct": 5.0095,
+          "desvio": 0.009500000000000064,
+          "dentro": true
+        },
+        {
+          "face": 16,
+          "n": 10002,
+          "pct": 5.001,
+          "desvio": 0.001000000000000334,
+          "dentro": true
+        },
+        {
+          "face": 17,
+          "n": 10022,
+          "pct": 5.011,
+          "desvio": 0.01100000000000012,
+          "dentro": true
+        },
+        {
+          "face": 18,
+          "n": 10081,
+          "pct": 5.0405,
+          "desvio": 0.04049999999999976,
+          "dentro": true
+        },
+        {
+          "face": 19,
+          "n": 10080,
+          "pct": 5.04,
+          "desvio": 0.040000000000000036,
+          "dentro": true
+        },
+        {
+          "face": 20,
+          "n": 9911,
+          "pct": 4.9555,
+          "desvio": -0.044500000000000206,
+          "dentro": true
+        }
+      ],
+      "pior": 0.12300000000000022,
+      "qui": 15.266199999999998,
+      "pQui": 0.705534789146834,
+      "quiPares": 444.0962154810767,
+      "pPares": 0.05898963231358047,
+      "divergencias": [],
+      "shaSeq": "c33caf2693b96bcab0bb942277cbb0f716c824a8951b009ddc9fed3547f86a94"
+    },
+    {
+      "chave": "R",
+      "nome": "sementes 1..N (repetível)",
+      "n": 200000,
+      "ms": 845965,
+      "faces": [
+        {
+          "face": 1,
+          "n": 10003,
+          "pct": 5.0015,
+          "desvio": 0.0015000000000000568,
+          "dentro": true
+        },
+        {
+          "face": 2,
+          "n": 9947,
+          "pct": 4.9735,
+          "desvio": -0.026500000000000412,
+          "dentro": true
+        },
+        {
+          "face": 3,
+          "n": 10075,
+          "pct": 5.0375,
+          "desvio": 0.037499999999999645,
+          "dentro": true
+        },
+        {
+          "face": 4,
+          "n": 9957,
+          "pct": 4.9785,
+          "desvio": -0.02149999999999963,
+          "dentro": true
+        },
+        {
+          "face": 5,
+          "n": 10006,
+          "pct": 5.003,
+          "desvio": 0.0030000000000001137,
+          "dentro": true
+        },
+        {
+          "face": 6,
+          "n": 9830,
+          "pct": 4.915,
+          "desvio": -0.08499999999999996,
+          "dentro": false
+        },
+        {
+          "face": 7,
+          "n": 10033,
+          "pct": 5.0165,
+          "desvio": 0.016499999999999737,
+          "dentro": true
+        },
+        {
+          "face": 8,
+          "n": 10051,
+          "pct": 5.0255,
+          "desvio": 0.025500000000000078,
+          "dentro": true
+        },
+        {
+          "face": 9,
+          "n": 10037,
+          "pct": 5.0185,
+          "desvio": 0.018500000000000405,
+          "dentro": true
+        },
+        {
+          "face": 10,
+          "n": 10004,
+          "pct": 5.002,
+          "desvio": 0.0019999999999997797,
+          "dentro": true
+        },
+        {
+          "face": 11,
+          "n": 10001,
+          "pct": 5.0005,
+          "desvio": 0.0004999999999997229,
+          "dentro": true
+        },
+        {
+          "face": 12,
+          "n": 9940,
+          "pct": 4.97,
+          "desvio": -0.03000000000000025,
+          "dentro": true
+        },
+        {
+          "face": 13,
+          "n": 10090,
+          "pct": 5.045,
+          "desvio": 0.04499999999999993,
+          "dentro": true
+        },
+        {
+          "face": 14,
+          "n": 9894,
+          "pct": 4.947,
+          "desvio": -0.052999999999999936,
+          "dentro": true
+        },
+        {
+          "face": 15,
+          "n": 9937,
+          "pct": 4.9685,
+          "desvio": -0.031500000000000306,
+          "dentro": true
+        },
+        {
+          "face": 16,
+          "n": 10278,
+          "pct": 5.139,
+          "desvio": 0.13900000000000023,
+          "dentro": false
+        },
+        {
+          "face": 17,
+          "n": 9971,
+          "pct": 4.9855,
+          "desvio": -0.014499999999999957,
+          "dentro": true
+        },
+        {
+          "face": 18,
+          "n": 9968,
+          "pct": 4.984,
+          "desvio": -0.016000000000000014,
+          "dentro": true
+        },
+        {
+          "face": 19,
+          "n": 9983,
+          "pct": 4.9915,
+          "desvio": -0.00849999999999973,
+          "dentro": true
+        },
+        {
+          "face": 20,
+          "n": 9995,
+          "pct": 4.9975,
+          "desvio": -0.002500000000000391,
+          "dentro": true
+        }
+      ],
+      "pior": 0.13900000000000023,
+      "qui": 15.067199999999998,
+      "pQui": 0.7183167803538781,
+      "quiPares": 423.94011470057353,
+      "pPares": 0.187108946739321,
+      "divergencias": [],
+      "shaSeq": "51a8663d3a7b459bda1c98aac988b7608a88c631deb374709f2f76e4208818be"
+    }
+  ],
+  "dentro": false,
+  "registoIgual": true
+}
