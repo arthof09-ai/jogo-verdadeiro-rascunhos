@@ -1,7 +1,7 @@
 # ESTADO-FINAL — ORDEM-D-AUD-01 (o clique de Mover com «Colocar» armado já não duplica a criatura)
 
 **Estado: FEITA.** Reproduzi o defeito na bancada de rede, na ponta, e saiu igual ao da auditoria (evento 10 =
-`colocacao` de um orc a mais). Corrigi a causa no cliente do Mestre e corri o mesmo guião, com os mesmos cliques: o
+`colocacao` de um orc a mais). Corrigi a causa no cliente do Mestre e corri o mesmo guião: o
 evento 10 passou a ser um `movimento`, ficam 2 orcs e não 3, e o «Colocar» sozinho continua a pôr exactamente 1.
 As suites estão verdes. O CI está na nota do fim.
 
