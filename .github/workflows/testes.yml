@@ -296,6 +296,19 @@ jobs:
           [ "$N_LINHAS" = 1 ] || { echo "::error::camera_segue: esperava 1 linha final «N de N», há $N_LINHAS"; exit 1; }
           read -r PASSOU _ TOTAL _ <<< "$FINAL"
           if [ "$TOTAL" -gt 0 ] && [ "$PASSOU" = "$TOTAL" ]; then echo "camera_segue: $PASSOU de $TOTAL (N de N)"; else echo "::error::camera_segue: $PASSOU de $TOTAL (tem de ser N de N)"; exit 1; fi
+      # Plano 2, F3 (núcleo decidido): dano por tipo, a fórmula do dado e o contador V/D no HUD da jogadora.
+      - name: Plano 2 F3 no HUD da jogadora (dano por tipo, fórmula do dado, contador V/D)
+        if: always()
+        run: |
+          set -o pipefail
+          L="$RUNNER_TEMP/plano2_f3.gd.log"
+          timeout 120 "$GODOT" --headless --path . -s res://testes/plano2_f3.gd 2>&1 | tee "$L"
+          ! grep -E "SCRIPT ERROR|Parse Error|Compile Error" "$L"
+          FINAL=$(tr -d '\r' < "$L" | grep -E "^[0-9]+ de [0-9]+ verificações passaram\.$" || true)
+          N_LINHAS=$(printf '%s\n' "$FINAL" | grep -c . || true)
+          [ "$N_LINHAS" = 1 ] || { echo "::error::plano2_f3: esperava 1 linha final «N de N», há $N_LINHAS"; exit 1; }
+          read -r PASSOU _ TOTAL _ <<< "$FINAL"
+          if [ "$TOTAL" -gt 0 ] && [ "$PASSOU" = "$TOTAL" ]; then echo "plano2_f3: $PASSOU de $TOTAL (N de N)"; else echo "::error::plano2_f3: $PASSOU de $TOTAL (tem de ser N de N)"; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -31,6 +31,12 @@ const EscolhaPerfil := preload("res://arte/perfis/escolha_perfil.gd")
 ## Ordem CAIXA-JANELA (B3): a frase mais comprida da faixa em combate (`_texto_faixa`): a largura que se lhe guarda.
 const FAIXA_MAIS_LONGA := "A mesa está em pausa. O Mestre já volta."
 const OrdemTurnos := preload("res://hud/ordem_turnos.gd")
+## Plano 2, F3: o contador de Vantagem/Desvantagem (DESENHO-CONTADOR-VD-v2) e a fórmula do dado (§7.3).
+const ContadorVD := preload("res://hud/contador_vd.gd")
+const FormulaDado := preload("res://hud/formula_dado.gd")
+## Plano 2, F3 item 2: quanto tempo a frase do ataque DELA (com a fórmula) fica no ecrã. A forma mais simples que
+## cumpre o critério (OCR a 500 ms): o Aviso de cima, como as frases da batalha. O desenho exacto é do Mestre.
+const SEGUNDOS_FORMULA := 6.0
 const CaixaOrdem := preload("res://hud/caixa_ordem.gd")
 const Retratos := preload("res://hud/retratos.gd")
 
@@ -72,7 +78,7 @@ void fragment() {
 """
 
 var arena = null  # a cena da arena (definida por ela)
-var pref := {"perfil": "medio", "camera": "fixa", "tela_vermelha": true, "pulso": true}
+var pref := {"perfil": "medio", "camera": "fixa", "tela_vermelha": true, "pulso": true, "contador_vd": true}
 
 @onready var _raiz: Control = $Raiz
 @onready var _tela_vermelha: ColorRect = $Raiz/TelaVermelha
@@ -103,6 +109,16 @@ var _op_perfil: OptionButton
 var _op_camera: OptionButton
 var _chk_vermelha: CheckButton
 var _chk_pulso: CheckButton
+var _chk_contador: CheckButton
+var _placa_aviso: Panel
+var _contador: ContadorVD
+## Plano 2, F3 (§4.2): a caixa em DECLARAÇÃO contra o alvo marcado (a `vd` da opção de ataque); vazio = repouso.
+var _vd_declarado: Dictionary = {}
+var _vd_alvo := ""
+## Plano 2, F3 item 1: os números do MESMO golpe saem lado a lado (um por tipo), não por cima uns dos outros.
+var _dano_quadro := -1
+var _dano_alvo := ""
+var _dano_x := 0.0
 var _caixa_escolha: VBoxContainer
 var _titulo_escolha: Label
 
@@ -146,6 +162,7 @@ func _ready() -> void:
 	_montar_gaveta()
 	_montar_ficha()
 	_montar_caixa()
+	_montar_contador()
 	_montar_tela_vermelha()
 	get_viewport().size_changed.connect(_ao_redimensionar)
 	_ao_redimensionar()
@@ -187,6 +204,7 @@ func _process(delta: float) -> void:
 		_aviso_restante -= delta
 		if _aviso_restante <= 0.0:
 			_aviso.visible = false
+	_ajustar_placa_aviso()
 
 
 # ---------------------------------------------------------------- API usada pela arena
@@ -286,6 +304,18 @@ func _montar_layout() -> void:
 	_faixa.add_theme_color_override("font_outline_color", Apresentacao.COR_CONTORNO_TEXTO)
 	_aviso.add_theme_constant_override("outline_size", 8)
 	_aviso.add_theme_color_override("font_outline_color", Apresentacao.COR_CONTORNO_TEXTO)
+	# Plano 2, F3 item 2: a frase do Aviso (agora com a fórmula do dado) assenta numa placa densa — lê-se sobre qualquer
+	# fundo (relva, água, sombra; OCR a 500 ms sobre 4 fundos, P3 §B3). A forma mais simples; o desenho exacto é do Mestre.
+	var placa := StyleBoxFlat.new()
+	placa.bg_color = Apresentacao.COR_VD_FUNDO
+	placa.set_corner_radius_all(10)
+	_placa_aviso = Panel.new()
+	_placa_aviso.name = "PlacaAviso"
+	_placa_aviso.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_placa_aviso.add_theme_stylebox_override("panel", placa)
+	_placa_aviso.visible = false
+	$Raiz/Seguro/Camadas.add_child(_placa_aviso)
+	$Raiz/Seguro/Camadas.move_child(_placa_aviso, _aviso.get_index())  # por baixo da frase
 	_botao_config.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_coluna.add_theme_constant_override("separation", 10)
 	_barra.add_theme_constant_override("separation", 14)
@@ -327,6 +357,15 @@ func _montar_config() -> void:
 	_chk_pulso.set_pressed_no_signal(bool(pref["pulso"]))
 	_chk_pulso.toggled.connect(_ao_chk_pulso)
 	caixa.add_child(_chk_pulso)
+
+	# Plano 2, F3 (desenho §8): um interruptor só, junto aos de apresentação. Nasce Ligado; Desligado esconde a caixa e
+	# o painel (a fórmula continua no recibo de cada rolagem).
+	_chk_contador = CheckButton.new()
+	_chk_contador.name = "ContadorVantagem"
+	_chk_contador.text = "Contador de Vantagem"
+	_chk_contador.set_pressed_no_signal(bool(pref["contador_vd"]))
+	_chk_contador.toggled.connect(_ao_chk_contador)
+	caixa.add_child(_chk_contador)
 
 	var sair := Button.new()
 	sair.text = "Sair da mesa"
@@ -390,6 +429,7 @@ func _ao_redimensionar() -> void:
 	_b_ficha.custom_minimum_size = Vector2(_fonte * 6.0, _fonte * 2.4)
 	_painel_ficha.custom_minimum_size = Vector2(_fonte * 17.0, 0.0)
 	_caixa.ajustar(_fonte)
+	_contador.ajustar(_fonte)
 	_pedir_desenho_caixa()  # Ordem CAIXA-JANELA: a fila refaz-se com a letra nova (os retratos e os nomes medem-se por ela)
 	_aplicar_safe_area()
 	_reposicionar.call_deferred()
@@ -433,6 +473,7 @@ func _reposicionar() -> void:
 	_gaveta.offset_bottom -= subir
 	_ancorar(_painel_escolha, Control.PRESET_CENTER)
 	_posicionar_caixa()
+	_posicionar_contador()
 
 
 func _ancorar(c: Control, preset: int) -> void:
@@ -472,6 +513,7 @@ func _atualizar() -> void:
 	_pedir_desenho_caixa()
 	_atualizar_gaveta(livre)
 	_atualizar_ficha(livre)
+	_atualizar_contador()
 	_faixa.text = _texto_faixa()
 	_ver_reacao(livre)
 
@@ -548,6 +590,8 @@ func _ao_ligacao(_e: int) -> void:
 
 func _ao_evento(e: Dictionary) -> void:
 	ordem_turnos.registar_evento(e)  # Ordem CAIXA-HUD-JOGADORA: as mesmas regras do servidor, só com o que ela recebe
+	if e.get("tipo") == "turno" and _contador != null:
+		_contador.fechar()  # §5.1: a vez mudou — o painel fecha
 	_atualizar()
 
 
@@ -677,6 +721,8 @@ func _montar_ficha() -> void:
 ## A arena chama isto quando manda uma intenção: a gaveta fecha, como no site.
 func fechar_gaveta() -> void:
 	_gaveta_de = Arena.Modo.NENHUM
+	if _contador != null:
+		_contador.fechar()  # §5.1: ela agiu — o painel fecha
 	if _gaveta != null:
 		_atualizar_gaveta(false)
 
@@ -804,6 +850,11 @@ func _ao_chk_pulso(v: bool) -> void:
 	_mudar_pref("pulso", v)
 
 
+func _ao_chk_contador(v: bool) -> void:
+	_mudar_pref("contador_vd", v)
+	_atualizar_contador()
+
+
 func _mudar_pref(chave: String, valor) -> void:
 	pref[chave] = valor
 	_guardar_preferencias()
@@ -816,6 +867,8 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 		p = arena.posicao_tela(alvo_id)
 	if p == null:
 		p = _numeros.size * Vector2(0.5, 0.4)
+	# Plano 2, F3 item 1: o número nasce acima do nome da figura (antes nascia em cima dele e o nome lia-se através).
+	p = Vector2(p) - Vector2(0.0, float(_fonte) * 2.4)
 	var rotulo := Label.new()
 	rotulo.text = _texto_numero(valor)
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -828,6 +881,16 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 	_numeros.add_child(rotulo)
 	rotulo.reset_size()
 	var desvio := Vector2(randf_range(-0.8, 0.8) * _fonte, float(_numeros.get_child_count() % 3) * -_fonte)
+	# F3 item 1: as partes do MESMO golpe (o Estado emite-as no mesmo quadro) alinham-se lado a lado.
+	var quadro := Engine.get_process_frames()
+	if quadro == _dano_quadro and alvo_id == _dano_alvo:
+		desvio = Vector2(_dano_x, 0.0)
+	else:
+		_dano_quadro = quadro
+		_dano_alvo = alvo_id
+		_dano_x = 0.0
+		desvio = Vector2.ZERO
+	_dano_x += rotulo.size.x + float(_fonte) * 0.6
 	rotulo.position = Vector2(p) - rotulo.size * 0.5 + desvio
 	var tw := rotulo.create_tween()
 	tw.set_parallel(true)
@@ -850,11 +913,17 @@ static func tamanho_numero_dano(fonte: int, escala: float) -> int:
 
 
 ## O ataque DELA: o servidor manda o resultado e (v0.2.1) o total; ela vê como no jogo do site.
+## Plano 2, F3 item 2: com a `formula` do motor, a frase traz a expressão, as faces, os modificadores e o total
+## (hud/formula_dado.gd; nenhuma conta aqui). Sem ela (servidor antigo), fica «Total N.» como antes.
 func _ao_ataque(dados: Dictionary) -> void:
 	if Estado.minha_figura_id == "" or dados.get("atacanteId") != Estado.minha_figura_id:
 		return
 	var frase: String = FRASES_ATAQUE.get(str(dados.get("resultado")), "")
 	if frase == "":
+		return
+	var formula := FormulaDado.texto(dados.get("formula"))
+	if formula != "":
+		_mostrar_aviso("%s %s" % [frase, formula], SEGUNDOS_FORMULA)
 		return
 	var total = dados.get("total")
 	if total is int or total is float:
@@ -1089,3 +1158,104 @@ func caixa_mostrada() -> Dictionary:
 		"expandida": _caixa != null and _caixa.expandida(),
 		"ordem_expandida": _caixa.ids_expandida.duplicate() if _caixa != null else [],
 	}
+
+
+# ---------------------------------------------------------------- Plano 2, F3: o contador de Vantagem/Desvantagem
+
+## DESENHO-CONTADOR-VD-v2 §2: a caixa mora no canto de baixo à esquerda, o canto DELA (a plaquinha da Vida e da Alma vai
+## para ali quando a D-AUD-09 fechar; a colocação exacta é do Mestre). É irmã da ficha, nunca dentro dela.
+func _montar_contador() -> void:
+	_contador = ContadorVD.new()
+	_contador.visible = false
+	var camadas := $Raiz/Seguro/Camadas
+	camadas.add_child(_contador)
+	# Camadas (§2, EM-VD-13): a caixa por baixo da coluna da ⚙/ficha e da barra; o painel dela vai por cima (z_index).
+	camadas.move_child(_contador, _coluna.get_index())
+	_contador.minimum_size_changed.connect(func(): _posicionar_contador.call_deferred())
+
+
+## A caixa nasce e morre com a batalha dela (§2); o interruptor da ⚙ esconde-a e ao painel (§8). O que mostra: a caixa
+## em declaração (alvo marcado) se a houver, senão a de repouso da `propria` — sempre a que o servidor mandou.
+func _atualizar_contador() -> void:
+	if _contador == null:
+		return
+	var mostrar := bool(pref["contador_vd"]) and Rede.na_mesa() and Estado.fase == "combate" \
+		and Estado.minha_figura_id != "" and not Estado.propria.is_empty()
+	if not Estado.e_minha_vez():
+		_vd_declarado = {}
+		_vd_alvo = ""
+	if mostrar != _contador.visible:
+		_contador.visible = mostrar
+		_posicionar_contador.call_deferred()
+	if not mostrar:
+		return
+	if not _vd_declarado.is_empty():
+		_contador.mostrar(_vd_declarado, "declaracao")
+	else:
+		var vd = Estado.propria.get("vd")
+		_contador.mostrar(vd if vd is Dictionary else {}, "repouso")
+	_posicionar_contador.call_deferred()  # a barra pode ter aparecido/desaparecido
+
+
+## A arena marca um alvo (o rato/cursor por cima de um alvo do Ataque, ou a escolha «Com o quê?» aberta): a caixa passa a
+## DECLARAÇÃO com a `vd` dessa opção (do servidor). `{}` volta ao repouso. Nunca há caixa de outra figura (§3).
+func declarar_vd(alvo_id: String, vd: Dictionary) -> void:
+	if alvo_id == _vd_alvo and vd == _vd_declarado:
+		return
+	_vd_alvo = alvo_id
+	_vd_declarado = vd.duplicate(true) if alvo_id != "" else {}
+	_atualizar_contador()
+
+
+func _posicionar_contador() -> void:
+	if _contador == null or not _contador.visible:
+		return
+	var area: Vector2 = ($Raiz/Seguro/Camadas as Control).size
+	_contador.reset_size()
+	var tam := _contador.get_combined_minimum_size()
+	_contador.size = tam
+	var pos := Vector2(0.0, area.y - tam.y)
+	# Se a barra (ou a gaveta) chega ao canto em ecrãs estreitos, a caixa sobe para cima dela (nunca por baixo).
+	var r := Rect2(pos, tam)
+	for c in [_barra, _gaveta]:
+		var ctl := c as Control
+		if ctl != null and ctl.visible and r.intersects(Rect2(ctl.position, ctl.size)):
+			pos.y = minf(pos.y, ctl.position.y - tam.y - float(_fonte) * 0.5)
+	_contador.position = pos
+
+
+## Para os testes e as provas: o que a caixa mostra agora.
+func contador_mostrado() -> Dictionary:
+	if _contador == null:
+		return {}
+	return {
+		"visivel": _contador.visible,
+		"estado": _contador.estado_mostrado(),
+		"numero": _contador.numero_mostrado(),
+		"modo": _contador.modo,
+		"cor": _contador.cor_do_estado(),
+		"painel": _contador.painel_aberto(),
+		"linhas_painel": _contador.linhas_painel(),
+		"rect": _contador.get_global_rect(),
+		"rect_painel": _contador.rect_painel(),
+	}
+
+
+## Para os testes e as provas: a caixa em si (abrir o painel como o rato faria).
+func contador() -> ContadorVD:
+	return _contador
+
+
+## Plano 2, F3 item 2: a placa da frase do Aviso só do tamanho do texto (não uma faixa de lado a lado).
+func _ajustar_placa_aviso() -> void:
+	if _placa_aviso == null:
+		return
+	_placa_aviso.visible = _aviso.visible and _aviso.text != ""
+	if not _placa_aviso.visible:
+		return
+	var fonte: Font = _aviso.get_theme_font("font")
+	var tam := _aviso.get_theme_font_size("font_size")
+	var w := minf(fonte.get_string_size(_aviso.text, HORIZONTAL_ALIGNMENT_LEFT, -1, tam).x, _aviso.size.x) + float(_fonte) * 1.2
+	var h := _aviso.get_combined_minimum_size().y + float(_fonte) * 0.3
+	_placa_aviso.size = Vector2(w, h)
+	_placa_aviso.position = Vector2(_aviso.position.x + (_aviso.size.x - w) * 0.5, _aviso.position.y - float(_fonte) * 0.15)

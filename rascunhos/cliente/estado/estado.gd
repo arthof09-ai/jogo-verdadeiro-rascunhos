@@ -445,7 +445,8 @@ func _aplicar_evento(msg: Dictionary) -> void:
 				# Q8 / site: a arma estava no chão e deixou de estar → ela apanhou-a (frase do site).
 				if propria.get("armaCaida") == true and dados.get("armaCaida") == false:
 					frase_batalha.emit(Frases.apanhou_arma(nome_de(fid), arma_legivel(_texto(_arma_de.get(fid, "")))))
-				for k in ["vidaActual", "paLivre", "estadoMorte", "armaCaida", "armaQuebrada", "corpoPartido"]:
+				# Plano 2, F3: + `vd`, a caixa de Vantagem/Desvantagem dela em repouso (muda por evento, desenho §4.3).
+				for k in ["vidaActual", "paLivre", "estadoMorte", "armaCaida", "armaQuebrada", "corpoPartido", "vd"]:
 					if dados.has(k):
 						propria[k] = dados[k]
 		"ataque":
@@ -508,10 +509,10 @@ func _aplicar_evento(msg: Dictionary) -> void:
 		opcoes_mudaram.emit()
 
 
-## Servidor real: {alvoId, autorId} (+ valor, tipos só a quem causou ou recebeu, v0.2.1).
-## DIVERGÊNCIA: o Mestre aprovou "números de dano por tipo", mas o servidor manda UM `valor`
-## (o total) e a lista `tipos` da técnica. O cliente mostra um número, com a cor do 1.º tipo.
-## Se o servidor passar a mandar `partes` [{tipo, valor}], sai um número por tipo.
+## Servidor real: {alvoId, autorId} (+ valor, tipos, partes só a quem causou ou recebeu, v0.2.1).
+## Plano 2, F3 item 1 («números de dano por tipo», palavra do Mestre): o servidor manda `partes` [{tipo, valor}] — o dano
+## EFECTIVO por tipo, soma = `valor` (sala.js partesDoDano) — e sai um número por tipo. Sem `partes` (servidor antigo,
+## ou uma técnica de vários tipos que o motor não partiu), fica o `valor` com a cor do 1.º tipo, como antes.
 func _emitir_dano(dados: Dictionary) -> void:
 	var alvo := _texto(dados.get("alvoId"))
 	var em_mim := alvo != "" and alvo == minha_figura_id

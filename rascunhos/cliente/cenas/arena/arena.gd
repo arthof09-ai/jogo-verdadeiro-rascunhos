@@ -406,6 +406,28 @@ func definir_modo(m: int, extra: Dictionary = {}) -> void:
 	_mostrar_destaques()
 	_atualizar_cursor()
 	hud.ao_modo_mudou(modo)
+	_marcar_alvo_unico()
+
+
+## Plano 2, F3 (DESENHO-CONTADOR-VD-v2 §4.2): o alvo MARCADO põe a caixa V/D em declaração, com a `vd` que o servidor
+## mandou nessa opção de ataque (a mesma conta que vai ao motor). Fora do Ataque, ou sem alvo, a caixa volta ao repouso.
+func _marcar_alvo(fid: String) -> void:
+	if hud == null or not hud.has_method("declarar_vd"):
+		return
+	if modo != Modo.ATAQUE or fid == "" or not _alvos.has(fid):
+		hud.declarar_vd("", {})
+		return
+	var ops: Array = _alvos[fid]
+	var vd = ops[0].get("vd") if not ops.is_empty() and ops[0] is Dictionary else null
+	hud.declarar_vd(fid, vd if vd is Dictionary else {})
+
+
+## Num aparelho de toque não há «rato por cima»: com UM só alvo ao alcance, o Ataque aberto já é a declaração contra ele.
+func _marcar_alvo_unico() -> void:
+	if modo == Modo.ATAQUE and _alvos.size() == 1:
+		_marcar_alvo(str(_alvos.keys()[0]))
+	elif modo != Modo.ATAQUE:
+		_marcar_alvo("")
 
 
 ## Lê ROOM_OPTIONS (só se vale para a revisão corrente). Sem opções → sai do modo.
@@ -444,6 +466,7 @@ func enviar_acao(acao: Dictionary) -> bool:
 	_atualizar_cursor()
 	hud.fechar_gaveta()
 	hud.ao_modo_mudou(modo)
+	_marcar_alvo("")
 	return true
 
 
@@ -475,6 +498,7 @@ func _escolher_casa(c: Vector2i) -> void:
 			var fid: String = Estado.figura_na_casa(c)
 			if fid == "" or not _alvos.has(fid):
 				return
+			_marcar_alvo(fid)  # Plano 2, F3: «Com o quê?» aberto contra este alvo = declaração (§4.2)
 			var ops: Array = _alvos[fid]
 			if ops.size() == 1:
 				_enviar_ataque(ops[0])
@@ -530,6 +554,8 @@ func _id_de(v) -> String:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
+		if modo == Modo.ATAQUE:
+			_marcar_alvo(Estado.figura_na_casa(casa_em_tela(event.position)))  # Plano 2, F3: a caixa V/D em declaração
 		if modo == Modo.MOVER:
 			var c := casa_em_tela(event.position)
 			if dentro(c) and c != _cursor:
@@ -872,6 +898,7 @@ func _ao_opcoes() -> void:
 	_mostrar_destaques()
 	_atualizar_cursor()
 	hud.ao_modo_mudou(modo)
+	_marcar_alvo_unico()
 
 
 func _ao_preferencia(chave: String, valor) -> void:

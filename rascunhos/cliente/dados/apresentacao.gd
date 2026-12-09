@@ -90,6 +90,30 @@ const CORES_DANO := {
 ## Tipo de dano sem cor na tabela.
 const COR_DANO_SEM_TIPO := Color.WHITE
 
+# ================================================================ contador de Vantagem/Desvantagem (Plano 2, F3)
+# DESENHO-CONTADOR-VD-v2.md (na raiz do repo): os tons dele (§1.3), o fundo DENSO (EM-VD-10: alfa ≥ .95), a moldura e o
+# pergaminho da caixa da ordem (a gramática da casa). Valores do desenho, tal e qual.
+
+## Verde da Vantagem (§1.3): #46C96A.
+const COR_VD_VANTAGEM := Color("46C96A")
+## Vermelho da Desvantagem (§1.3): #FF5347.
+const COR_VD_DESVANTAGEM := Color("FF5347")
+## O neutro é pergaminho sem cor (§1.2): a mesma letra da caixa da ordem.
+const COR_VD_NEUTRO := COR_CAIXA_TEXTO
+## O fundo da caixa e do painel: `--painel-denso` (EM-VD-10), o castanho da caixa da ordem a .96.
+const COR_VD_FUNDO := Color(Color8(16, 12, 8), 0.96)
+## A borda de 1 px de ouro (`--linha`): a moldura da caixa da ordem.
+const COR_VD_MOLDURA := COR_CAIXA_MOLDURA
+## As palavras do mundo de cada fonte (§5.2), na voz da HUD («você»). As chaves são as do servidor (contador-vd.js).
+const TEXTO_FONTES_VD := {
+	"caida": "caída",
+	"fraca": "fraca",
+	"corpoPartido": "corpo partido",
+	"elevado": "você está por cima dele",
+	"flanco": "flanco",
+	"oportunidade": "golpe de oportunidade",
+}
+
 ## Controlos da câmara livre do Mestre: fundo 1e2830 a 30% (a dica usa-o a 45%), borda e o «nub» do manípulo.
 const COR_CAMARA_LIVRE_FUNDO := Color(30.0 / 255.0, 40.0 / 255.0, 48.0 / 255.0, 0.30)
 const COR_CAMARA_LIVRE_BORDA := Color(1.0, 1.0, 1.0, 0.55)
