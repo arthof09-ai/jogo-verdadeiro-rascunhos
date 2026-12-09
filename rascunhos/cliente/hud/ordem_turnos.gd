@@ -32,7 +32,8 @@ var modo := DINAMICO
 var ordem_dinamica: Array[String] = []
 ## A volta fechou: a ordem já se repetiu pelo menos uma vez.
 var fechada := false
-## Quem agiu por último (a figura «na vez» no modo dinâmico).
+## Quem agiu por último. Serve só para formar e reordenar a ordem emergente (D-AUD-03): NÃO é a figura «na vez» e não
+## se mostra no ecrã — a vez é a `vezId` do servidor, a mesma do banner e dos botões (ver `na_vez`).
 var ultimo := ""
 ## Quantas vezes distintas se registaram (para os testes e o registo).
 var vezes := 0
@@ -154,9 +155,11 @@ func ordem_visivel(iniciativa: Array, figuras: Dictionary) -> Array[String]:
 	return out
 
 
-## Quem está na vez: dinâmico = quem agiu por último; iniciativa = o `vezId` do servidor.
+## Quem está na vez: o `vezId` do servidor, nos DOIS modos (D-AUD-03: «a caixinha grande é quem tá jogando agora» —
+## a mesma figura do banner e dos botões, nunca quem já jogou). Só sem `vezId` (antes do primeiro `turno`, quando
+## ainda não há banner que contradizer) é que recua para quem agiu por último.
 func na_vez(vez_id: String) -> String:
-	return vez_id if modo == INICIATIVA else ultimo
+	return vez_id if vez_id != "" else ultimo
 
 
 static func _id(v) -> String:

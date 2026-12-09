@@ -181,10 +181,12 @@ func _init() -> void:
 
 ## Ordem CAIXA-EXPANDE: os PRÓXIMOS a jogar — a contar de quem está a seguir à vez, pela ordem, dando a volta; a
 ## figura na vez nunca entra (acabou de… está a jogar; quando acabar vai para o fim). Sem vez, a ordem desde o início.
+## D-AUD-03: se a vez é de uma figura que ainda não está na ordem (início da batalha, entrada a meio), os próximos são
+## a ordem desde o início — e ela continua de fora deles.
 static func proximos(ordem: Array[String], vez: String, n: int) -> Array[String]:
 	var seq := sequencia(ordem, vez)
-	if vez != "" and not seq.is_empty() and seq[0] == vez:
-		seq.remove_at(0)
+	if vez != "":
+		seq.erase(vez)
 	return seq.slice(0, maxi(n, 0))
 
 
@@ -204,11 +206,15 @@ static func sequencia(ordem: Array[String], vez: String) -> Array[String]:
 func mostrar(ordem: Array[String], vez: String, nomes: Dictionary, retratos: Dictionary, modo_novo: String) -> void:
 	modo = modo_novo
 	ids_mostrados = ordem.duplicate()
-	vez_mostrada = vez if ordem.has(vez) else ""
+	# D-AUD-03: a figura da vez vai para o cartão grande MESMO que ainda não esteja na ordem (ainda não agiu: início da
+	# batalha, entrada a meio) — basta existir (ter nome). Fica fora dos próximos e é a primeira da expandida.
+	vez_mostrada = vez if vez != "" and (ordem.has(vez) or nomes.has(vez)) else ""
 	ids_fila = proximos(ordem, vez_mostrada, MAX_FILA)
 	ids_expandida = sequencia(ordem, vez_mostrada)
+	if vez_mostrada != "" and not ordem.has(vez_mostrada):
+		ids_expandida.insert(0, vez_mostrada)
 	_nomes_completos = {}
-	for id in ordem:
+	for id in ids_expandida:
 		_nomes_completos[id] = str(nomes.get(id, id))
 	_modo_rotulo.text = "· " + (MODO_INICIATIVA if modo == "iniciativa" else MODO_DINAMICO)
 	_botao.visible = com_botao

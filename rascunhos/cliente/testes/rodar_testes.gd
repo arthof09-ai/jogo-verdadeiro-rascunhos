@@ -97,6 +97,9 @@ func _initialize() -> void:
 	_teste_mapa_jogavel_agua()
 	# Ordem CAIXA-EXPANDE: a caixa lê o rato e os toques (make_input_local) — precisa de estar na árvore: depois do quadro.
 	await _teste_caixa_ordem()
+	_teste_d_aud_03_caixa_igual_banner()
+	_teste_d_aud_03_entra_a_meio()
+	_teste_d_aud_03_pre_vez()
 	print("")
 	print("%d de %d verificações passaram." % [_total - _falhas, _total])
 	quit(1 if _falhas > 0 else 0)
@@ -1178,7 +1181,9 @@ func _teste_ordem_turnos_dinamica() -> void:
 	o.registar_evento(_ev("cura", {"curadorId": "j3", "alvoId": "j2"}))
 	o.registar_evento(_ev("ataque", {"atacanteId": "m", "alvoId": "j1", "ataqueDeOportunidade": false}))
 	_ok(o.ordem_visivel([], figs) == ["j1", "j2", "j3", "m"], "ordem HUD: a ordem emerge da sequência (1-2-3-monstro)")
-	_ok(not o.fechada and o.na_vez("j1") == "m", "ordem HUD: quem agiu por último está na vez; a volta ainda não fechou")
+	# D-AUD-03: na vez está a `vezId` do servidor (a do banner), não quem agiu por último; sem `vezId`, recua para ele.
+	_ok(not o.fechada and o.ultimo == "m" and o.na_vez("j1") == "j1" and o.na_vez("") == "m",
+		"ordem HUD (D-AUD-03): na vez está a vezId (j1), não quem agiu por último (m); sem vezId recua para m; a volta ainda não fechou")
 	o.registar_evento(_ev("ataque", {"atacanteId": "j1", "alvoId": "m", "ataqueDeOportunidade": false}))
 	_ok(o.fechada and o.ordem_visivel([], figs) == ["j1", "j2", "j3", "m"], "ordem HUD: a jogadora 1 volta a agir — a ordem repete-se igual")
 	o.registar_evento(_ev("ataque", {"atacanteId": "j3", "alvoId": "m", "ataqueDeOportunidade": false}))
@@ -1644,6 +1649,125 @@ func _teste_caixa_ordem() -> void:
 			filhos_ignoram = false
 	_ok(c.mouse_filter == Control.MOUSE_FILTER_STOP and filhos_ignoram,
 		"caixa: só o painel apanha o rato/toque (em cima dela abre a vista); fora dela o tabuleiro recebe-os")
+	c.queue_free()
+
+
+# ---------------------------------------------------------------- D-AUD-03: a caixa marca quem joga agora
+
+## Põe a caixa como o hud.gd e o mestre.gd a põem: `mostrar(ordem_visivel, na_vez(vezId), …)`.
+func _d03_mostrar(c, o, vez_id: String, iniciativa: Array, figs: Dictionary, nomes: Dictionary) -> void:
+	c.mostrar(o.ordem_visivel(iniciativa, figs), o.na_vez(vez_id), nomes, {}, o.modo)
+
+
+## A caixa diz o mesmo que o banner: cartão grande = vezId, com o nome dela, e fora dos próximos.
+func _d03_igual_banner(c, vez_id: String, nomes: Dictionary) -> bool:
+	var activa := c.find_child("NomeActiva", true, false) as Label
+	var cartao := c.find_child("Activa", true, false) as Control
+	return c.vez_mostrada == vez_id and cartao.visible and activa.text.begins_with(str(nomes[vez_id])) \
+		and not c.ids_fila.has(vez_id) and c.ids_expandida.size() > 0 and c.ids_expandida[0] == vez_id
+
+
+## Prova do plano: 20 passagens de vez seguidas, com caixa == banner, nos dois modos. Em cada passagem olha-se a caixa
+## logo que chega o `turno` (antes de a figura agir — era aqui que a caixa coroava quem já tinha jogado) e depois de ela
+## agir. No dinâmico há uma volta fora de sequência (o Mestre dita outra) e uma figura que entra a meio.
+func _teste_d_aud_03_caixa_igual_banner() -> void:
+	var nomes := {"j1": "Ong", "j2": "Ruiva", "j3": "Bardo", "m": "Lobo", "n": "Novato"}
+	var figs := {"j1": {}, "j2": {}, "j3": {}, "m": {}, "n": {}}
+	var vezes_dinamico: Array[String] = ["j1", "j2", "j3", "m", "j1", "j2", "j3", "m", "j3", "j1",
+		"j2", "m", "n", "j2", "j3", "m", "j1", "n", "j3", "j1"]
+	var ini := ["m", "j1", "n", "j2", "j3"]
+	var vezes_iniciativa: Array[String] = []
+	for k in 20:
+		vezes_iniciativa.append(ini[k % ini.size()])
+	for modo in [OrdemTurnos.DINAMICO, OrdemTurnos.INICIATIVA]:
+		var o = OrdemTurnos.new()
+		o.definir_modo(modo)
+		var c := CaixaOrdem.new()
+		get_root().add_child(c)
+		var vezes: Array[String] = vezes_dinamico if modo == OrdemTurnos.DINAMICO else vezes_iniciativa
+		var iguais := 0
+		var antes_diferia := 0  # com o na_vez de antes (dinâmico = `ultimo`), quantas vezes o cartão contradizia o banner
+		var falhas: Array[String] = []
+		for k in vezes.size():
+			var vez_id := vezes[k]
+			if o.ultimo != "" and o.ultimo != vez_id:
+				antes_diferia += 1
+			_d03_mostrar(c, o, vez_id, ini, figs, nomes)  # chegou o `turno`: a vez é dela, ainda não agiu
+			var ok_chegada := _d03_igual_banner(c, vez_id, nomes)
+			var na_chegada: String = c.vez_mostrada
+			o.registar_evento(_ev("ataque", {"atacanteId": vez_id, "alvoId": "m" if vez_id != "m" else "j1", "ataqueDeOportunidade": false}))
+			_d03_mostrar(c, o, vez_id, ini, figs, nomes)  # agiu: a vez continua dela até ao `turno` seguinte
+			var ok_agiu := _d03_igual_banner(c, vez_id, nomes)
+			if ok_chegada and ok_agiu:
+				iguais += 1
+			else:
+				falhas.append("%d: banner %s, caixa %s à chegada / %s depois de agir" % [k + 1, vez_id, na_chegada, c.vez_mostrada])
+		print("  MEDIDA D-AUD-03 %s: %d/%d passagens com caixa == banner; com o na_vez de antes o cartão contradiria o banner à chegada em %d" % [modo, iguais, vezes.size(), antes_diferia if modo == OrdemTurnos.DINAMICO else 0])
+		_ok(iguais == 20 and falhas.is_empty(),
+			"D-AUD-03 (%s): 20 passagens de vez seguidas, a caixa marca a vezId do banner à chegada e depois de agir (%d/20 %s)" % [modo, iguais, falhas])
+		c.queue_free()
+
+
+## Prova do plano: a figura que entra a meio e recebe a vez antes de ter agido tem o cartão grande; fica fora dos
+## próximos (que se contam a partir da vez real) e é a primeira da expandida. O mesmo no início da batalha.
+func _teste_d_aud_03_entra_a_meio() -> void:
+	var nomes := {"j1": "Ong", "j2": "Ruiva", "m": "Lobo", "n": "Novato"}
+	var figs := {"j1": {}, "j2": {}, "m": {}, "n": {}}
+	var o = OrdemTurnos.new()
+	var c := CaixaOrdem.new()
+	get_root().add_child(c)
+	# início da batalha: ninguém agiu, a vez é de j1
+	_d03_mostrar(c, o, "j1", [], figs, nomes)
+	_ok(c.vez_mostrada == "j1" and (c.find_child("Activa", true, false) as Control).visible and c.ids_fila.is_empty()
+		and c.ids_expandida == ["j1"], "D-AUD-03: no início da batalha (ordem vazia) a figura da vez já tem o cartão grande (%s, fila %s)" % [c.vez_mostrada, c.ids_fila])
+	for id in ["j1", "j2", "m", "j1"]:
+		o.registar_acao(id)
+	# n entra a meio e recebe a vez antes de ter agido
+	_d03_mostrar(c, o, "n", [], figs, nomes)
+	var activa := c.find_child("NomeActiva", true, false) as Label
+	_ok(not o.ordem_dinamica.has("n") and c.vez_mostrada == "n" and activa.text.begins_with("Novato"),
+		"D-AUD-03: quem entra a meio e recebe a vez antes de agir tem o cartão grande («%s»)" % activa.text.replace("\n", " · "))
+	_ok(c.ids_fila == ["j1", "j2", "m"] and not c.ids_fila.has("n") and c.ids_expandida == ["n", "j1", "j2", "m"],
+		"D-AUD-03: e fica fora dos próximos (%s); na expandida vem primeiro (%s)" % [c.ids_fila, c.ids_expandida])
+	o.registar_acao("n")
+	_d03_mostrar(c, o, "j2", [], figs, nomes)
+	_ok(c.vez_mostrada == "j2" and c.ids_fila == proximos_esperados(o.ordem_dinamica, "j2"),
+		"D-AUD-03: depois de agir, n entra na ordem; a vez seguinte (j2) conta os próximos a partir dela (%s)" % [c.ids_fila])
+	# uma vezId de uma figura que não existe no espelho não se inventa no cartão
+	_d03_mostrar(c, o, "fantasma", [], figs, nomes)
+	_ok(c.vez_mostrada == "" and not (c.find_child("Activa", true, false) as Control).visible,
+		"D-AUD-03: uma vezId sem figura no espelho não põe ninguém no cartão grande")
+	c.queue_free()
+
+
+static func proximos_esperados(ordem: Array[String], vez: String) -> Array[String]:
+	var i := ordem.find(vez)
+	var out: Array[String] = []
+	for k in range(1, ordem.size()):
+		out.append(ordem[(i + k) % ordem.size()])
+	return out.slice(0, CaixaOrdem.MAX_FILA)
+
+
+## Prova do plano: antes do primeiro `turno` (vezId vazia) não há banner — a caixa recua para quem agiu por último,
+## e sem ninguém ter agido não mostra ninguém. Nenhuma contradição possível.
+func _teste_d_aud_03_pre_vez() -> void:
+	var nomes := {"j1": "Ong", "j2": "Ruiva", "m": "Lobo"}
+	var figs := {"j1": {}, "j2": {}, "m": {}}
+	var c := CaixaOrdem.new()
+	get_root().add_child(c)
+	for modo in [OrdemTurnos.DINAMICO, OrdemTurnos.INICIATIVA]:
+		var o = OrdemTurnos.new()
+		o.definir_modo(modo)
+		_d03_mostrar(c, o, "", ["j1", "j2", "m"] if modo == OrdemTurnos.INICIATIVA else [], figs, nomes)
+		_ok(o.na_vez("") == "" and c.vez_mostrada == "" and not (c.find_child("Activa", true, false) as Control).visible,
+			"D-AUD-03 (%s): sem vezId e sem ninguém ter agido, o cartão grande fica vazio" % modo)
+		o.registar_acao("j1")
+		o.registar_acao("j2")
+		_d03_mostrar(c, o, "", ["j1", "j2", "m"] if modo == OrdemTurnos.INICIATIVA else [], figs, nomes)
+		_ok(o.na_vez("") == "j2" and c.vez_mostrada == "j2" and not c.ids_fila.has("j2"),
+			"D-AUD-03 (%s): sem vezId (pré-turno), o cartão recua para quem agiu por último (%s) — sem banner, sem contradição" % [modo, c.vez_mostrada])
+		_d03_mostrar(c, o, "m", ["j1", "j2", "m"] if modo == OrdemTurnos.INICIATIVA else [], figs, nomes)
+		_ok(c.vez_mostrada == "m" and o.ultimo == "j2", "D-AUD-03 (%s): chegado o `turno`, a vezId (m) ganha a quem agiu por último (j2)" % modo)
 	c.queue_free()
 
 

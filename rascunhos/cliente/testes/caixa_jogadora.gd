@@ -126,13 +126,17 @@ func _correr() -> void:
 	_ok(c["ids"] == ["j2", "j1"] and c["vez"] == "j1", "a ordem e a vez são as do servidor (%s, vez %s)" % [c["ids"], c["vez"]])
 
 	print("== 2. os eventos que ela recebe adiantam a caixa (as mesmas regras do servidor) ==")
+	# D-AUD-03: a vez é a do `turno` do servidor (a do banner); quem age só forma a ordem.
+	_evento("turno", {"figuraId": "m1", "rodada": 1, "narra": "x"})
 	_evento("movimento", {"figuraId": "m1", "de": {"x": 6, "y": 2}, "para": {"x": 6, "y": 3}, "caminho": []})
 	await _quadros(2)
 	c = hud.caixa_mostrada()
-	_ok(c["ids"] == ["j2", "j1", "m1"] and c["vez"] == "m1", "quem age pela 1.ª vez entra no fim e fica na vez (%s)" % [c["ids"]])
+	_ok(c["ids"] == ["j2", "j1", "m1"] and c["vez"] == "m1" and c["vez"] == _estado.vez_id,
+		"quem age pela 1.ª vez entra no fim; na vez está a do `turno`, a mesma do banner (%s, vez %s)" % [c["ids"], c["vez"]])
 	_evento("ataque", {"atacanteId": "j2", "alvoId": "m1", "arma": "x", "resultado": "erro", "ataqueDeOportunidade": true})
 	await _quadros(2)
 	_ok(hud.caixa_mostrada()["vez"] == "m1", "o ataque de oportunidade não é «ir»")
+	_evento("turno", {"figuraId": "j2", "rodada": 1, "narra": "x"})
 	_evento("ataque", {"atacanteId": "j2", "alvoId": "m1", "arma": "x", "resultado": "erro", "ataqueDeOportunidade": false})
 	await _quadros(2)
 	c = hud.caixa_mostrada()
@@ -205,7 +209,8 @@ func _correr() -> void:
 	hud._ao_redimensionar()
 	await _quadros(3)
 	c = hud.caixa_mostrada()
-	_ok(c["visivel"] and c["ids"] == ["j1", "m1", "j2"] and c["vez"] == "j2",
+	# D-AUD-03: sem `turno` novo, na vez continua a `vezId` do snapshot (a do banner: j1), não quem agiu por último (j2).
+	_ok(c["visivel"] and c["ids"] == ["j1", "m1", "j2"] and c["vez"] == _estado.vez_id and c["vez"] == "j1",
 		"os eventos de antes do HUD estão na caixa ao abrir (%s, vez %s), sem esperar pelo snapshot seguinte" % [c["ids"], c["vez"]])
 	_evento("movimento", {"figuraId": "j1", "de": {"x": 2, "y": 2}, "para": {"x": 2, "y": 3}, "caminho": []})
 	await _quadros(2)

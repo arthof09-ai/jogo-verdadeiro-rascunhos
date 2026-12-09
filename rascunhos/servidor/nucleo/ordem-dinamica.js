@@ -118,8 +118,9 @@ export function ordemParaVista(od, figuras) {
 // Antes (Ordem HUD, pendência 2) o «ligar/desligar a caixa» (aba Sala) e o «Modo iniciativa» (botão da caixa) viviam só
 // no cliente do Mestre: se ele saísse e voltasse a entrar a meio da batalha, a caixa voltava ligada e no modo dinâmico,
 // fosse qual fosse a escolha dele. Agora o servidor guarda-a no estado da sala (`caixaMestre`, no journal) e manda-a na
-// MASTER_VIEW; o cliente reconstrói a caixa com ela. A figura MOSTRADA na caixa (quem está na vez) já era do servidor:
-// `ordemDinamica.ultimo` no modo dinâmico e `vezId` no modo iniciativa — a escolha decide qual das duas se mostra.
+// MASTER_VIEW; o cliente reconstrói a caixa com ela. A figura MOSTRADA na caixa (quem está na vez) é do servidor: a
+// `vezId`, nos dois modos (D-AUD-03 — a mesma do banner); `ordemDinamica.ultimo` só forma a ordem e só aparece antes da
+// primeira vez (sem `vezId`). A escolha do modo decide a ORDEM que se mostra, não a figura na vez.
 //
 // É uma preferência de apresentação do Mestre, não um facto do mundo: NÃO entra nos pontos do «voltar» (voltar atrás na
 // batalha não religa uma caixa que o Mestre desligou depois), nem se apaga no «Recomeçar» ou numa batalha nova. Só um

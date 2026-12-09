@@ -123,12 +123,13 @@ func _correr() -> void:
 	_ok(_estado.eventos_desde_snapshot.size() == 2, "o Estado guardou os 2 eventos de depois do snapshot")
 	var hud := await _abrir_hud()
 	var c: Dictionary = hud.caixa_mostrada()
-	_ok(c["visivel"] and c["ids"] == ["f2", "f1", "f3", "f4"] and c["vez"] == "f4",
+	# D-AUD-03: na vez está a `vezId` do servidor (a do banner: f1, sem `turno` novo), não quem agiu por último (f4).
+	_ok(c["visivel"] and c["ids"] == ["f2", "f1", "f3", "f4"] and c["vez"] == _estado.vez_id and c["vez"] == "f1",
 		"ao abrir, a caixa já tem os eventos de antes do HUD (%s, vez %s), sem esperar pelo snapshot seguinte" % [c["ids"], c["vez"]])
 	_mover("f2")  # volta quem já estava: a volta fecha — o sinal continua ligado depois da repetição
 	await _quadros(2)
 	c = hud.caixa_mostrada()
-	_ok(c["ids"] == ["f2", "f1", "f3", "f4"] and c["vez"] == "f2", "depois de abrir, os eventos seguem pelo sinal, sem repetir os de antes (vez %s)" % c["vez"])
+	_ok(c["ids"] == ["f2", "f1", "f3", "f4"] and c["vez"] == _estado.vez_id, "depois de abrir, os eventos seguem pelo sinal, sem repetir os de antes (vez %s)" % c["vez"])
 	_ok(hud.ordem_turnos.vezes == 3, "cada evento contou uma só vez (repetidos no _ready: 2; pelo sinal: 1) — vezes %d" % hud.ordem_turnos.vezes)
 	await _fechar_hud(hud)
 	_snapshot({"ligada": true, "ordemPor": "dinamico", "ordemDinamica": {"ordem": ["f1"], "fechada": false, "ultimo": "f1"}})
