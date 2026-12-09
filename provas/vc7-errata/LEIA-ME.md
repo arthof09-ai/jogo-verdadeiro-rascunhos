@@ -1,7 +1,7 @@
 # provas/vc7-errata — arquivo da Volta de Código 4 (VC10, item 5)
 
 Data: 2026-12-09. Para a bancada poder conferir o item 3 da Volta 7 sem depender do PC onde a Volta 4 correu.
-Os dois ficheiros vieram das sedes da Volta 4 e da Volta 2 nesse PC. Os SHA-256 foram calculados nas cópias, aqui.
+Os três ficheiros vieram das sedes da Volta 4 e da Volta 2 nesse PC. Os SHA-256 foram calculados nas cópias, aqui.
 
 | Ficheiro | Origem (sede) | Bytes | SHA-256 da cópia | Igual ao original? |
 | --- | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ assim: a errata foi arquivada nesta pasta, ao lado do ESTADO-FINAL, no commit `a
 byte a byte. Corrige uma frase da secção «Item 1B — Errata» do ESTADO-FINAL acima: a errata da Volta 2 foi escrita
 **14 s depois** do commit do F137, não antes.
 
-| Ficheiro | Origem (sede) | Bytes | SHA-256 | Igual ao original? |
+| Ficheiro | Origem (sede) | Bytes da cópia | SHA-256 da cópia | Igual ao original? |
 | --- | --- | --- | --- | --- |
 | `ERRATA-ESTADO-FINAL-VOLTA-CODIGO-4.md` | sede da Volta 4 | 1054 | `6b2ad754110bf543e5e19bf7133f2fbf6719a2fda32a0f30654dc731e51362e3` | **Não: uma troca, abaixo.** O original da sede tem 1049 B e SHA-256 `1fd48216737598b64b924544be90d5a73243e71ae84328a9db80211ce4833b8a` (é o que `a5dd30a` cometeu). |
 
