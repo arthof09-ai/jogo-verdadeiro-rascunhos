@@ -1,7 +1,7 @@
 # V2.0c (Plano 2, F6 §4): os vagalumes, feitos DE RAIZ no mapa
 
-2026-12-09, conta 1. Base `09bd2f2` (ramo `fable/integracao-50`). Godot 4.7.2, `gl_compatibility`, NVIDIA GeForce
-RTX 4060. A premissa antiga («passar os vagalumes da Clareira para o mapa») era falsa
+2026-12-09, conta 1. Base `09bd2f2` (ramo `fable/integracao-50`). Godot 4.7.2, `gl_compatibility`, AMD Radeon
+RX 7900 XTX. A premissa antiga («passar os vagalumes da Clareira para o mapa») era falsa
 (`provas/vc5-f6-vagalumes/LEIA-ME.md`, `ERRATA-PLANO-2-V2.0c.md`): esta entrega **cria** o efeito.
 
 ## O que se fez
