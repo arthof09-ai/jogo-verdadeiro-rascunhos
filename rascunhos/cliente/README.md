@@ -125,7 +125,7 @@ Montado pelo script, tudo PLACEHOLDER: chão 44×44 m com textura de ruído, 6 �
 
 **O que ainda lhe falta:**
 
-1. **Os assets verdadeiros** (V2.1): FICA/LAPIDA, o T1 do chão, a Besta Cristalina, os vagalumes. Tudo o que lá está é placeholder.
+1. **Os assets verdadeiros** (V2.1): FICA/LAPIDA, o T1 do chão, a Besta Cristalina, os vagalumes. Tudo o que lá está é placeholder. (Os vagalumes já existem no mapa desde o `99fe93b`, efeito `arte/clima/vagalumes.gd`; a cena de prova continua com os placeholders dela.)
 2. **As rampas** (`rampa_<família>.png`): correr o `gerar_rampas.gd` no editor. Até lá, uma rampa genérica.
 3. **A máscara de pincel** verdadeira (V0.1): hoje é ruído.
 4. **Os shaders nunca foram compilados**: o Godot sem janela usa um renderizador vazio. Falta abrir a cena num computador com GPU (ou no telemóvel) para ver erros de shader e o aspecto.

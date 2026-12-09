@@ -8,6 +8,8 @@ extends Node3D
 ## >>> TUDO o que é geometria aqui é PLACEHOLDER (cilindros, esferas, caixas e cápsulas).
 ## >>> Nada disto vai ao olho do Mestre: a V2.1 troca pelos assets FICA/LAPIDA, o T1 do chão,
 ## >>> a Besta Cristalina e os vagalumes da V2.0c. Sem chibi e sem marcador na entrega.
+## >>> (Os vagalumes já existem no mapa desde o 99fe93b — efeito arte/clima/vagalumes.gd; esta cena de prova
+## >>> continua com os placeholders dela.)
 ##
 ## Teclas (só para a bancada): 1-4 = 6,5 h / 15 h / 18,5 h / 22 h; P = próximo perfil;
 ## C = liga/desliga o ciclo automático; M = imprime a medição (JSON) no console.
