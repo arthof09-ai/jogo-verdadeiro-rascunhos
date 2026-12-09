@@ -33,3 +33,5 @@ Dados completos: `medidas-antes.txt`, `medidas-depois.txt` e os logs `medir_nume
 - `numero-*.png`: recorte do ecrã à volta do número, com as cores do jogo. `rotulo-x8-*.png`: o rectângulo do rótulo ampliado ×8. `tinta-x8-*.png`: a máscara da tinta medida, ×8.
 - `ecra-1280x720.jpg`: o ecrã inteiro a 1280×720 no momento da medida.
 - Headless, o guião sai com 0 e diz que não mediu (não há píxeis). Por isso não entra no CI, que é headless.
+- `CONFIG-OCR.md`: a configuração fixada dos leitores dos números de dano. A v2 usa o RapidOCR 1.4.4 sobre a captura inteira (variante V-SEM-CLS). O §3 é o leitor de tinta desta prova.
+- `leitores/`: os leitores do OCR da F3, cometidos byte a byte da sede da F3, com os SHA-256 no §1 do `CONFIG-OCR.md`: `conferir-ocr2.py` (o oficial), `conferir-ocr.py` (com o classificador de ângulo, só registo) e `ocr.ps1` (o OCR do Windows, registo histórico).

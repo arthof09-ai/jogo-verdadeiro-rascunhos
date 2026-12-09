@@ -1,7 +1,8 @@
 # CONFIG-OCR — configuração fixada do leitor dos números de dano
 
-**Versão: 1** · fixada a 2026-12-09 · ordem «Configuração do leitor OCR dos números de dano» (vem da conferência da F3, sentença 795).
-Base: ponta `a4abf17` de `fable/integracao-50`.
+**Versão: 2** · fixada a 2026-12-09 · ordem «CONFIG-OCR v2: busca na sede da F3 + §2 em torno do RapidOCR»
+(conferência config-ocr, 640, que não aprovou a v1; a sentença 795 já o mandava).
+Base: ponta `bf7eab8` de `fable/integracao-50`. A v1 está no commit `aaf2090`.
 
 ## 0. A regra (do coordenador, desta ordem em diante)
 
@@ -18,31 +19,37 @@ Base: ponta `a4abf17` de `fable/integracao-50`.
    escrito para a v1, não conseguir fazer exactamente o que o §2 diz, isso é uma mudança de configuração (regra 2),
    não um ajuste.
 
-## 1. De onde veio esta configuração: o que se recuperou e o que não se recuperou
+## 1. De onde veio esta configuração: o que se recuperou
 
-**Lido com franqueza: a configuração do OCR não se recupera dos ficheiros cometidos nesta pasta.**
+**A v1 fixou o motor errado.** A régua da F3 foi o **RapidOCR 1.4.4** sobre a **captura inteira**. O OCR do Windows
+foi tentado primeiro e ficou como registo descartado. A v1 não tinha os leitores e partiu do comentário do
+`fotos_plano2_f3.gd` (l. 11, «o OCR do Windows corre fora»), que ficou desactualizado depois da troca de motor.
 
-- `provas/vc7-numeros-dano/` (18 ficheiros na ponta) tem só logs, imagens e textos (`LEIA-ME.md`, `ERRATA-VC7-ITEM2.md`).
-  **Nenhum script.** A prova da VC7 **não usa OCR**: mede a tinta do «7» ao píxel, com o guião
-  `rascunhos/cliente/testes/medir_numero_dano.gd`. Esse leitor de tinta recupera-se por inteiro e fica fixado no §3.
-- A bateria de **OCR** dos números de dano é a da F3 (critério do `PLANO-2-FECHO-DO-JOGO.md` l. 151: «O OCR lê o
-  dano e a fórmula em 20 de 20 capturas a 500 ms, sobre 4 fundos (P3 §B3)»). A parte do Godot está cometida:
-  `rascunhos/cliente/testes/fotos_plano2_f3.gd` tira as fotos, faz os recortes e escreve o `ESPERADO.json`.
-  **O leitor propriamente dito não está cometido.** O guião diz (l. 11): «o OCR do Windows corre fora,
-  `ferramentas/ocr.ps1` + `conferir-ocr.py` da sede». Procurei:
-  - em todos os ramos remotos (`git grep` por `conferir-ocr`, `OcrEngine` e `Windows.Media.Ocr`): só aparece a menção
-    no `fotos_plano2_f3.gd`;
-  - no PC desta ordem, na pasta do utilizador até 7 níveis de profundidade, incluindo todas as sedes locais:
-    nenhum `ocr.ps1` nem `conferir-ocr.py`.
-  A sede da F3 não está neste PC.
+**Os leitores da F3 recuperaram-se.** A busca desta ordem (2026-12-09) encontrou os três na pasta `ferramentas/` da
+sede da F3, no PC onde a F3 correu. Foram cometidos **byte a byte**, sem edição, em `leitores/` desta pasta:
 
-O que segue é a configuração **fixada a partir do script existente mais próximo** (`fotos_plano2_f3.gd`). Cada valor
-traz a origem:
-- **[R]** recuperado de código cometido (com o ficheiro e a linha);
-- **[F]** fixado por esta ordem porque o original se perdeu. É uma escolha e não uma reconstrução: não se sabe se a
-  corrida da F3 o usou assim.
+| ficheiro (em `provas/vc7-numeros-dano/leitores/`) | data na sede | SHA-256 (igual na sede e no commit) |
+|---|---|---|
+| `ocr.ps1` (OCR do Windows: registo histórico, §2.5) | 2026-12-08 06:21 | `6a5ecd560735365612ca3934a8c721796403a431f9fd35561d2c4b317c1feb36` |
+| `conferir-ocr.py` (RapidOCR, **com** classificador de ângulo) | 2026-12-08 06:29 | `738257b4f317f01cd4b293997c6134e60ef6a9055fa5d6df6209ede02ecf4503` |
+| `conferir-ocr2.py` (RapidOCR, **sem** classificador por omissão: **o leitor oficial**) | 2026-12-08 22:11 | `ce1fbdba08f5df092f9c65892f5147cbac7d5a4679b11b60cdd91a51412478dd` |
 
-Ficheiros de onde se recuperou (SHA-256 dos bytes cometidos na ponta `a4abf17`):
+Onde se procurou e o que se achou:
+- **sede da F3**, pasta inteira (`ferramentas/`, `tmp/`, `fotos*/`, `repo/`): os três estão em `ferramentas/`, um
+  exemplar de cada. Na mesma sede está também `tmp/rapid.py` (SHA-256
+  `f1be4804648867250f68d2ff25e9df8a32f0c65368564651402f4887e817fcd7`), um ensaio de 6 linhas que só imprime o texto
+  lido. Não confere nada e não entra na configuração;
+- **Drive, área 13** («Trabalho das cadeiras»), todas as subpastas: **nenhum** `ocr*.ps1`, `conferir-ocr*` nem
+  `*ocr*.py`. Não há casa da F3 na área 13.
+
+Os números da F3 vêm dos resultados que estão na sede, e esta ordem voltou a obtê-los com os leitores cometidos: a
+leitura oficial saiu igual byte a byte (§2.6).
+
+Cada valor do §2 traz a origem:
+- **[R]** recuperado de código ou de resultado da F3 (com o ficheiro e a linha);
+- **[F]** fixado por esta ordem. É uma escolha e não uma reconstrução.
+
+Ficheiros do jogo de onde se recuperou (SHA-256 dos bytes cometidos; não mudaram de `a4abf17` até `bf7eab8`):
 
 | ficheiro | último commit | SHA-256 |
 |---|---|---|
@@ -50,10 +57,10 @@ Ficheiros de onde se recuperou (SHA-256 dos bytes cometidos na ponta `a4abf17`):
 | `rascunhos/cliente/testes/medir_numero_dano.gd` | `c3a594b` | `a37f9710b2ef25a785a12c7462763f1b8331f034e50cf85873fc1ffee40fd3a5` |
 | `rascunhos/cliente/hud/formula_dado.gd` | `745ac39` | `ad0cf432461c82dd78c428253e93edf87b156996b81d905ccf789e18f11ee8ed` |
 
-Se algum destes ficheiros mudar, a bateria seguinte corre com uma configuração diferente: precisa de uma versão nova
-deste ficheiro (regra 2).
+Se algum destes ficheiros ou dos três leitores mudar, a bateria seguinte corre com uma configuração diferente e
+precisa de uma versão nova deste ficheiro (regra 2).
 
-## 2. Leitor OCR (bateria da F3: dano e fórmula, 20 fotos)
+## 2. Leitor OCR (bateria da F3: dano e fórmula, 20 fotos) — RapidOCR 1.4.4 sobre a captura inteira
 
 ### 2.1 Captura: o que vai ao OCR [R]
 
@@ -63,66 +70,116 @@ deste ficheiro (regra 2).
 | motor de jogo | Godot 4.7.x com janela. Sem janela não há píxeis. | l. 13 |
 | janela | 1920×1080 (`root.size`) | l. 271 |
 | fundos (4) | `relva` (24,24), `agua` (35,10), `sombra` (16,22), `colina` (36,37). O orc fica na casa ao lado (+1,0). | l. 275 |
-| fotos | 5 por fundo, 20 no total, `ocr-NN-<fundo>.png` | l. 294–310 |
+| fotos | 5 por fundo, 20 no total, `ocr-NN-<fundo>.png`. **Esta é a leitura primária: a captura inteira, 1920×1080, sem recorte.** | l. 294–310; `conferir-ocr2.py` l. 5, l. 31 |
 | espera | 0,5 s depois do evento (`ESPERA_S`), mais `frame_post_draw` | l. 17, l. 307–308 |
 | conteúdo | cada foto tem um ataque que acerta: dano partido em 2 partes (`cortante` 4–8, `fogo` 1–9) e a fórmula. A 4.ª foto de cada fundo leva Desvantagem 1 (2 conjuntos). | l. 294–306 |
-| recorte da fórmula | rectângulo real de `_hud._aviso`, alargado **6 px** para cada lado, cortado à imagem | l. 315 |
-| recorte do dano | caixa de **500×160 px** reais, centrada no centro da união dos rótulos de `_hud._numeros`, sem folga | l. 316–318 |
-| ampliação | cada recorte ×**2**, `Image.INTERPOLATE_CUBIC`, gravado em PNG | `_recorte`, l. 70–78 |
-| o que se espera ler | `ESPERADO.json`, uma entrada por foto: `danos` (os valores das partes, em texto), `formula` (a expressão, p. ex. `1d20+3`), `total` (`Total N`), `faces`, `aviso` (o texto inteiro do Aviso), `recorte_dano`, `recorte_formula`, `ficheiro`, `fundo` | l. 134, l. 315–326 |
+| recortes (**só diagnóstico**) | fórmula: rectângulo real de `_hud._aviso` alargado 6 px; dano: caixa de 500×160 px reais à volta dos rótulos de `_hud._numeros`; os dois ampliados ×2 (`INTERPOLATE_CUBIC`). **Lêem-se e registam-se, mas não entram no critério** (§2.3 ponto 5). | l. 70–78, l. 315–318; `conferir-ocr2.py` l. 32, l. 34, l. 45 |
+| o que se espera ler | `ESPERADO.json`, uma entrada por foto: `danos`, `formula`, `total`, `faces`, `aviso`, `recorte_dano`, `recorte_formula`, `ficheiro`, `fundo` | l. 134, l. 315–326 |
 
-**Discrepância no próprio guião [R]:** o comentário do cabeçalho (l. 10) diz que os 4 fundos são «dia, noite, neve,
-nevoeiro». O código usa 4 **sítios** do mapa com luz de dia (l. 273–275, «o evento `ambiente` não muda a luz da
-arena da jogadora»). **A v1 fixa os fundos do código** (relva, água, sombra, colina). Se a conferência quiser os
-fundos de luz e clima, isso é uma v2, com o guião mudado antes da bateria.
+**Discrepâncias no próprio guião [R]:**
+- o comentário do cabeçalho (l. 10) diz que os 4 fundos são «dia, noite, neve, nevoeiro», mas o código usa 4 **sítios**
+  do mapa com luz de dia (l. 273–275). A v2, como a v1, fixa os fundos do código (relva, água, sombra, colina);
+- o comentário da l. 11 («o OCR do Windows corre fora, `ferramentas/ocr.ps1` + `conferir-ocr.py`») e o da l. 316
+  ficaram de antes da troca de motor. Valem os leitores cometidos (§1), não esses comentários. Corrigir os comentários
+  mexe no guião cometido e não é preciso para a bateria.
 
-### 2.2 Motor de OCR
+### 2.2 Motor de OCR [R]
 
-| parâmetro | valor v1 | origem |
+| parâmetro | valor | origem |
 |---|---|---|
-| ferramenta | **OCR do Windows**: `Windows.Media.Ocr.OcrEngine` (WinRT), chamado de Windows PowerShell 5.1 | [R] o motor (l. 11, l. 316, «o OCR do Windows»); [F] a chamada por PowerShell 5.1 (o nome `ocr.ps1` sugere-a, mas o guião perdeu-se) |
-| versão | o motor vem com o Windows e não tem versão própria. **A versão é a build do SO**, que o relatório da bateria regista. Referência deste PC à data: Windows build **26300.10075** (26H2), `MaxImageDimension` = 10000. | [F] |
-| língua | **`pt-BR`** (`OcrEngine.TryCreateFromLanguage`). Se a língua não estiver instalada, o guião pára com erro; não cai para outra língua nem para `TryCreateFromUserProfileLanguages`. Neste PC estão instaladas `en-US`, `it-IT` e `pt-BR`. | [F]: não se sabe que língua a F3 usou |
-| entrada | o PNG do recorte (§2.1), **tal como foi gravado**: descodificado com `BitmapDecoder` para `SoftwareBitmap` (BGRA8) | [F] |
-| pré-processamento | **nenhum** além do ×2 cúbico feito no Godot (§2.1): sem binarização, sem limiar, sem inversão, sem mais escala, sem nitidez nem filtros | [R] o ×2; [F] «nada mais» |
-| PSM / modo de página | **não se aplica**: o OCR do Windows não tem PSM (isso é do Tesseract). O motor detecta as linhas sozinho. | — |
-| limiares de confiança | **não se aplica**: o `OcrResult` do Windows não dá confiança por palavra. Não se filtra nada por confiança. | — |
-| ângulo | `OcrResult.TextAngle` regista-se mas não se usa | [F] |
+| ferramenta | **RapidOCR**, pacote `rapidocr-onnxruntime` **1.4.4**, chamado em Python por `RapidOCR()` com a configuração do pacote | `conferir-ocr2.py` l. 3, l. 10, l. 14 |
+| ambiente | um **venv local** só para o OCR, corrido com `python -I`, **sem rede**: os modelos vêm dentro do pacote e não se descarregam. No venv da F3: Python 3.12.10, `onnxruntime` 1.32.0, `opencv-python` 5.1.0.95, `numpy` 2.5.5, instalados a 2026-12-08 às 06:28, antes de todas as leituras da F3 | `conferir-ocr2.py` l. 2–3; venv da sede da F3 (`pip list`, `pyvenv.cfg`) |
+| modelos (ONNX, dentro do pacote) | detecção `ch_PP-OCRv4_det_infer.onnx` (SHA-256 `d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9`); reconhecimento `ch_PP-OCRv4_rec_infer.onnx` (`48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b`); classificador de ângulo `ch_ppocr_mobile_v2.0_cls_infer.onnx` (`e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c`) | venv da F3 |
+| parâmetros | os do `config.yaml` do pacote, **sem mudança nenhuma** (SHA-256 `bf94a1da4cba828e67b1d61e27cee14d9e7da27c9f272e04048a17e41ae97332`): `text_score` 0,5; det `thresh` 0,3, `box_thresh` 0,5, `unclip_ratio` 1,6, `limit_side_len` 736 (`min`); `max_side_len` 2000; cls `cls_thresh` 0,9. Só `use_cls` muda, e só por chamada (§2.4). | venv da F3; `conferir-ocr2.py` l. 14, l. 20 |
+| entrada | o caminho do PNG, que o RapidOCR abre sozinho | `conferir-ocr2.py` l. 20 |
+| pré-processamento | **nenhum** da nossa parte: a captura inteira vai como foi gravada | `conferir-ocr2.py` l. 20, l. 31 |
+| língua | não se escolhe: o modelo de reconhecimento é o do pacote (chinês e latim, algarismos incluídos) | pacote |
 
-### 2.3 Procedimento de leitura
+### 2.3 Procedimento de leitura [R] (`conferir-ocr2.py`, sem opções)
+
+O §0 (regra 4) fala do «`ocr.ps1` e do `conferir-ocr.py`» porque o texto vem da v1 sem mudança. Na v2, o guião que
+lê a bateria é o **`conferir-ocr2.py`**. Os três leitores estão cometidos em `leitores/` (§1), e o relatório cita o
+SHA-256 do `conferir-ocr2.py`.
 
 Para cada uma das 20 entradas do `ESPERADO.json`, pela ordem do ficheiro:
 
-1. **Ler.** `ocr.ps1` faz o OCR de `recorte_dano` e de `recorte_formula`, uma vez a cada um (sem repetições nem
-   «melhor de N»). Guarda, por recorte, o texto bruto: as `OcrLine.Text` pela ordem do motor, unidas por `\n`.
-   O texto bruto vai inteiro para o relatório.
-2. **Normalizar** (no `conferir-ocr.py`, igual para os dois recortes):
-   - Unicode NFC;
-   - tirar **todos** os espaços em branco (o motor parte `1d20+3` em `1d20 +3` conforme o espaçamento);
-   - **sem substituição de caracteres**: `O` por `0`, `l` por `1`, `S` por `5` e as outras trocas **não** se corrigem.
-     Uma troca destas é leitura errada;
-   - maiúsculas e minúsculas: mantêm-se (o `d` de `1d20` e o `Total` comparam-se tal como estão).
-3. **Dano: quando a leitura está completa.** Os *tokens* são as sequências máximas de algarismos (`[0-9]+`) no texto
-   normalizado do `recorte_dano`. A leitura está **completa** se cada valor de `danos` casa com um token **diferente**
-   que tem exactamente esse valor (emparelhamento um-para-um). Assim um «12» não conta como «1» e «2», e dois
-   valores iguais precisam de dois tokens. Os tokens que sobram **não chumbam**, mas vão para o relatório (ver §4,
-   lacuna L5).
-4. **Fórmula: quando a leitura está completa.** No texto normalizado do `recorte_formula` têm de aparecer, como
-   sub-cadeias:
-   - a `formula` sem espaços (p. ex. `1d20+3`);
-   - cada face de cada conjunto, como `[N]`;
-   - o `total` sem espaços (`TotalN`).
-   O resto do `aviso` (o «com Desvantagem 1», o «-2 = 14», etc.) não se exige. O texto lido fica registado na mesma.
-5. **Classificar cada foto:**
-   - **completa**: o dano está completo **e** a fórmula está completa;
-   - **parcial**: pelo menos um dos itens dos pontos 3–4 foi lido, mas não todos. O relatório diz quais faltaram;
-   - **nula**: nenhum item lido, ou o OCR devolveu texto vazio.
-6. **Critério.** Passa com **20 de 20 completas**, como diz o PLANO-2 l. 151. Uma parcial é chumbo. Não há segunda
-   leitura, outra língua nem outro recorte para «salvar» uma foto.
-7. **Relatório** (cometido com a bateria): a versão e o SHA-256 deste ficheiro; os SHA-256 do `ocr.ps1`, do
-   `conferir-ocr.py`, do `fotos_plano2_f3.gd` e do `ESPERADO.json`; o commit do jogo; a build do Windows; a versão
-   do Godot e o renderizador; o PC. Depois, por foto: o fundo, o texto bruto dos 2 recortes, os tokens, o que se
-   esperava e a classificação.
+1. **Ler a captura inteira** (`ficheiro`), uma vez (l. 31). O resultado é a lista dos textos que o motor devolve,
+   um por caixa detectada, pela ordem do motor. A lista inteira fica no relatório (`inteira.lido`).
+2. **Normalizar:** só se tiram os espaços em branco de cada texto (l. 17, l. 24). **Mais nada:** sem trocar `O` por
+   `0`, `l` ou `I` por `1`, sem mudar maiúsculas, sem juntar caixas diferentes.
+3. **Fórmula** (l. 25): é lida se **um mesmo texto** (uma caixa) contém, como sub-cadeias, a `formula` (p. ex.
+   `1d20+3`), o `total` (`TotalN`) e cada conjunto de faces como `[f]`.
+4. **Dano** (l. 26): é lido se **um texto (uma caixa) é exactamente igual** aos algarismos das partes, juntos e por
+   ordem (danos `5` e `9` → a caixa tem de ser `59`, ou `5 9` antes de tirar os espaços).
+   **Não há tokens soltos.** Um algarismo que aparece noutra caixa (o «Orc 1» do rótulo do alvo, um número de outra
+   HUD) **não conta como leitura** do dano, nem sozinho nem junto com outro. Esses textos aparecem no `lido` só
+   porque o `lido` guarda tudo o que o motor devolveu: não são uma leitura parcial e não vão para nenhuma contagem.
+5. **Recortes, só para diagnóstico** (l. 32, l. 34): o mesmo procedimento corre sobre `recorte_formula` +
+   `recorte_dano` e é registado em `recortes`. **Não entra no critério nem no código de saída** (l. 45).
+6. **Classificar a foto:** passa se a fórmula **e** o dano foram lidos na captura inteira (l. 35).
+7. **Critério:** a bateria passa com **20 de 20 fotos** a passar na **captura inteira**, como na F3 (PLANO-2 l. 151:
+   «O OCR lê o dano e a fórmula em 20 de 20 capturas»). Código de saída 0 só nesse caso (l. 45). Não há segunda
+   leitura nem outra variante para «salvar» uma foto. As contagens de fórmula e de dano em separado ficam no
+   relatório, mas não substituem o critério.
+8. **Relatório** (cometido com a bateria): a versão e o SHA-256 deste ficheiro; os SHA-256 do `conferir-ocr2.py`, do
+   `fotos_plano2_f3.gd` e do `ESPERADO.json`; as versões do RapidOCR, do `onnxruntime`, do `opencv-python`, do `numpy` e
+   do Python, e os SHA-256 do `config.yaml` e dos 3 modelos; o commit do jogo; a versão do Godot e o renderizador;
+   o `RESULTADO-OCR-sem-cls.json` inteiro.
+
+Uso: `python -I conferir-ocr2.py <pasta-das-fotos>` → `RESULTADO-OCR-sem-cls.json`.
+
+### 2.4 Variantes do classificador de ângulo (nomeadas)
+
+O RapidOCR tem um classificador que decide se cada caixa está a 0° ou a 180° e, se lhe parecer 180°, vira-a antes de
+ler. O HUD do jogo **nunca desenha texto rodado**.
+
+| variante | como se corre | estado | resultado na F3 (`fotos-7`, captura inteira) |
+|---|---|---|---|
+| **V-SEM-CLS** | `conferir-ocr2.py <pasta>` (por omissão: `use_cls=False`, l. 15, l. 20) | **OFICIAL** | fórmula **20/20**, dano 8/20, fotos que passam 8/20 |
+| V-COM-CLS | `conferir-ocr.py <pasta>` (configuração do pacote, `use_cls` ligado), ou `conferir-ocr2.py <pasta> --com-cls` | registo; não conta | fórmula 19/20 (a `ocr-19-colina` lida rodada 180°), dano 8/20, fotos que passam 8/20 |
+
+A escolha da V-SEM-CLS é da F3: é a «fórmula 20/20» do `ESTADO-FINAL-F3-NUCLEO`, e esta versão fixa-a por escrito.
+Daqui em diante, correr a V-COM-CLS numa bateria é **outra variante** e não conta para o critério. Trocar de variante
+a meio de uma bateria anula-a (regra 3).
+
+### 2.5 OCR do Windows: só registo histórico
+
+O `ocr.ps1` (`Windows.Media.Ocr.OcrEngine` em Windows PowerShell; `TryCreateFromUserProfileLanguages`, e `en-US` se
+falhar, l. 10–11) foi **o primeiro leitor tentado** na F3. O ESTADO da F3 registou-o com **`pt-BR`**: é um facto da
+corrida da F3 e não uma escolha desta configuração. Lia a fórmula mas **não lia os algarismos soltos** nem o «Orc 1»
+sobre a relva. Na leitura da F3 (`fotos-5`), o dano ficou vazio nas 20 fotos e passaram 0 de 20. Por isso a F3
+**descartou-o como régua**. Fica cometido para se saber o que foi tentado. **Não é leitor de nenhuma bateria desta
+configuração.** A leitura `fotos-5` foi conferida por uma versão anterior do conferidor, que a versão de 06:29 do
+`conferir-ocr.py` substituiu na sede (a leitura é de 06:25). Essa versão não se recupera, mas não faz falta, porque
+o motor foi descartado.
+
+### 2.6 Números da F3: a referência da decisão pendente [R]
+
+Estes números são a **referência válida** da decisão que está à espera do Mestre e do coordenador. Ou se aceita o
+estilo actual dos números e se reformula o critério do dano, ou se muda a legibilidade dos números e se repete a
+bateria (`ESTADO-FINAL-F3-NUCLEO`, §OCR). Medem a mesma captura com o mesmo leitor que esta v2 fixa.
+
+| leitura da F3 (sede da F3) | SHA-256 do resultado | fórmula (inteira) | dano (inteira) | passam (inteira) | recortes: fórmula · dano · passam |
+|---|---|---|---|---|---|
+| `fotos-7` · V-SEM-CLS (`conferir-ocr2.py`) · **oficial** | `78062b886cdd044ba4b101f403b7e25d0d3805c1121abede14dd9c220a0814df` | **20/20** | **8/20** | **8/20** | 20 · 18 · 18 |
+| `fotos-7` · V-COM-CLS (`conferir-ocr.py`) | `7c2b8e67c53b7a12ab1ac5b9e549d53741efcf4901e52fcb43a280ef6b2ea21f` | 19/20 | 8/20 | 8/20 | 17 · 18 · 16 |
+| `fotos-6` · V-COM-CLS (antes da ponta cometida) | `a78c6cc7dc51d4ae0175b38d43e0a5550406cf8b734121b8b46a984b9d4df2c5` | 19/20 | 9/20 | 9/20 | 18 · 17 · 15 |
+| `fotos-5` · OCR do Windows (registo, §2.5) | `83262603f83245f8f9a5cf60b998dc2333d9aaa6a87a29f4a38a996e0a98bc54` | — | 0/20 (vazio) | 0/20 | — |
+
+`ESPERADO.json` de `fotos-7`: SHA-256 `7729103dd79b82f895890549a9f35ffdb52745176d70b3090e90720232595fdd`.
+Dano na captura inteira por fundo (V-SEM-CLS): água 4/5, sombra 2/5, colina 2/5, relva 0/5.
+
+**Pelo critério do §2.3, a bateria da F3 não passa:** 8 de 20. A fórmula cumpre, o dano não.
+
+**Repetição por esta ordem (2026-12-09).** Os leitores cometidos em `leitores/` correram outra vez, no venv da F3, sobre
+uma cópia das 60 imagens `ocr-*` e do `ESPERADO.json` de `fotos-7`:
+- `conferir-ocr2.py` (V-SEM-CLS) deu um `RESULTADO-OCR-sem-cls.json` **igual byte a byte** ao da F3 (o mesmo SHA-256,
+  `78062b886cdd044ba4b101f403b7e25d0d3805c1121abede14dd9c220a0814df`);
+- `conferir-ocr2.py --com-cls` (V-COM-CLS) deu os mesmos textos lidos que o `RESULTADO-OCR.json` da F3, nas 20 fotos e
+  em todos os recortes, e as mesmas contagens. O ficheiro difere só pela chave `classificador_angulo` e pelo nome
+  (SHA-256 `0e0c82cf77335644e906238c0773ab42902e0270ef9ca8670c5db832beb2184a`).
+
+Isto não é uma bateria nova (§0): é a prova de que os leitores cometidos são os que produziram os números da F3.
 
 ## 3. Leitor de tinta da VC7 (não é OCR): tamanho do «7» em píxeis [R, tudo]
 
@@ -146,32 +203,43 @@ medido (LEIA-ME, «Ficheiros»). **Isso não conta como leitura.**
 
 ## 4. Lacunas declaradas
 
-- **L1.** O `ocr.ps1` e o `conferir-ocr.py` da F3 **perderam-se** (não estão cometidos nem neste PC). Não se sabe como
-  a F3 os chamou nem como conferiu. Tudo o que no §2.2–2.3 está marcado [F] é escolha desta ordem.
-- **L2.** **Não se sabe que língua do OCR a F3 usou.** A v1 fixa `pt-BR`.
-- **L3.** Não se sabe a build do Windows, a versão do Godot nem o renderizador da corrida da F3. A VC7 diz Godot 4.7.2,
-  gl_compatibility e PCDANASA, mas isso é a prova de tinta e não a do OCR.
-- **L4.** **A afinação a meio que a conferência registou não se reconstitui.** Os comentários cometidos mostram duas
-  marcas de afinação durante o desenvolvimento: «com "→" o OCR engolia as faces curtas» (`formula_dado.gd` l. 13) e
-  «o OCR do Windows não lê 2 algarismos soltos num recorte justo», que levou à caixa de 500×160 (`fotos_plano2_f3.gd`
-  l. 316). Não se sabe que valores tinha o leitor antes e depois. **Nenhum resultado da bateria da F3 se compara com
-  baterias feitas com esta v1.**
-- **L5.** O recorte do dano (500×160 à volta do alvo) pode apanhar outros algarismos: o nome «Orc 1», se estiver
-  desenhado, e números de outras HUD. Como os tokens a mais não chumbam (§2.3 ponto 3), um «1» alheio pode casar com
-  um `fogo` de valor 1. A v1 **não** resolve isto, porque mudar o recorte seria mudar o guião cometido. Os tokens a
-  mais ficam no relatório para a conferência ver. Corrigir isto é trabalho de uma v2.
-- **L6.** Os fundos do código não são os do comentário do guião (§2.1, «Discrepância»).
-- **L7.** O OCR do Windows não tem PSM nem confiança. Se uma bateria futura quiser o Tesseract, isso não é afinar,
-  é **outro leitor**: precisa de uma versão nova deste ficheiro, com a versão do Tesseract, o PSM, o OEM, a língua e
-  o pré-processamento todos fixados.
+- **L1. Fechada na v2.** O `ocr.ps1`, o `conferir-ocr.py` e o `conferir-ocr2.py` **não se perderam**: estavam na sede
+  da F3 e estão cometidos em `leitores/` com SHA-256 (§1). Na v1 a busca não chegou à sede da F3, que não estava
+  naquele PC. Fica de fora só a versão do conferidor que leu `fotos-5` com o OCR do Windows (§2.5). Não é precisa,
+  porque esse motor foi descartado.
+- **L2. Corrigida.** A v1 dizia que não se sabia a língua da F3 e escolhia `pt-BR` para o OCR do Windows. **É facto,
+  não escolha:** o ESTADO da F3 registou o OCR do Windows com `pt-BR`. E o OCR do Windows já não é o leitor (§2.5).
+  O RapidOCR não tem escolha de língua: o modelo é o do pacote (§2.2).
+- **L3.** Não se sabe a versão do Godot nem o renderizador das capturas `fotos-7`. O ESTADO da F3 regista Godot 4.7.2
+  nos testes do cliente, mas não diz o renderizador das capturas. A próxima bateria regista os dois (§2.3 ponto 8).
+- **L4. Corrigida: a afinação a meio está documentada.** Na F3, o `conferir-ocr.py` (06:29, classificador de ângulo
+  ligado, a configuração do pacote) leu a fórmula em **19/20**: a `ocr-19-colina` foi lida rodada 180°. O
+  `conferir-ocr2.py` (22:11) é o mesmo leitor **sem o classificador** e leu **20/20** (§2.4). O resto do leitor (o
+  motor, os modelos, a normalização e os critérios das l. 23–27) é igual nos dois ficheiros, linha a linha. Os
+  números da F3 do §2.6 valem de novo como referência: foram medidos com o leitor que esta v2 fixa. As duas marcas de
+  afinação do lado do jogo que a v1 citou (as setas «→» em `formula_dado.gd` l. 13 e a caixa 500×160 em
+  `fotos_plano2_f3.gd` l. 316) são de antes da troca para o RapidOCR e não mudaram desde então.
+- **L5. Fechada na v2.** A porta falsa da v1 (tokens de algarismos de rótulos alheios a casar com uma parte do dano, e
+  os que sobravam «para o relatório») sai: o dano só é lido quando uma caixa inteira é exactamente os algarismos
+  das partes (§2.3 ponto 4).
+- **L6.** Os fundos do código não são os do comentário do guião (§2.1, «Discrepâncias»).
+- **L7.** Os comentários do `fotos_plano2_f3.gd` (l. 11, l. 316) ainda nomeiam o OCR do Windows e o `conferir-ocr.py`
+  (§2.1). Valem os leitores cometidos.
+- **L8.** As versões do §2.2 são as do venv da F3 tal como estava a 2026-12-09. As pastas foram instaladas a
+  2026-12-08 às 06:28, antes de todas as leituras da F3. Não há registo à parte das versões no momento da corrida.
+- **L9.** Outro motor (o Tesseract, o OCR do Windows de volta, outro pacote ou outra versão do RapidOCR) ou outros
+  parâmetros do `config.yaml` **não são afinação, são outro leitor.** Precisam de uma versão nova deste ficheiro,
+  com tudo fixado antes da bateria.
 
 ## 5. Como citar
 
-> Leitor: `provas/vc7-numeros-dano/CONFIG-OCR.md` v1, commit `<c>`, SHA-256 `<h>`; `ocr.ps1` SHA-256 `<…>`;
-> `conferir-ocr.py` SHA-256 `<…>`.
+> Leitor: `provas/vc7-numeros-dano/CONFIG-OCR.md` v2, commit `<c>`, SHA-256 `<h>`; variante V-SEM-CLS;
+> `conferir-ocr2.py` SHA-256 `ce1fbdba08f5df092f9c65892f5147cbac7d5a4679b11b60cdd91a51412478dd`;
+> `rapidocr-onnxruntime` 1.4.4, `config.yaml` SHA-256 `bf94a1da4cba828e67b1d61e27cee14d9e7da27c9f272e04048a17e41ae97332`.
 
 ## 6. Histórico de versões
 
 | versão | data | o que mudou | bateria recomeçada |
 |---|---|---|---|
 | 1 | 2026-12-09 | Primeira fixação, a partir de `fotos_plano2_f3.gd` e `medir_numero_dano.gd` (ponta `a4abf17`). Lacunas L1–L7. | — (nenhuma bateria corrida com a v1) |
+| 2 | 2026-12-09 | Conferência config-ocr (640, v1 não aprovada). Os leitores da F3 foram achados na sede da F3 e cometidos em `leitores/` (L1 fechada). §2 reescrita em torno do RapidOCR 1.4.4: a leitura primária é a captura inteira; os recortes servem só para diagnóstico; o oficial é a variante V-SEM-CLS; o OCR do Windows passa a registo histórico. L2 e L4 corrigidas, L5 fechada (sem tokens soltos). Os números da F3 voltam a valer como referência. §0 e §3 iguais aos da v1. | — (nenhuma bateria corrida com a v1; a da F3 é a referência e não se junta a baterias novas) |
