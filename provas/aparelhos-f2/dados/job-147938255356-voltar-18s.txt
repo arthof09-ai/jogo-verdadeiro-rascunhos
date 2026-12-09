@@ -1,0 +1,40 @@
+[1970.0 s] [consola] diag-in f=745 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1970.0 s] [diag] arrasto 1 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1970.0 s] [consola] diag-in f=745 botao_up @Button@259
+[1970.0 s] [consola] diag-in f=745 touch idx=0 pressed=false pos=(960.0, 2746.398) cancel=false
+[1975.2 s] [consola] diag-in f=747 mouse_btn 1 pressed=true pos=(960.0, 3173.023)
+[1975.2 s] [consola] diag-in f=747 botao_down @Button@263
+[1975.2 s] [consola] diag-in f=747 touch idx=0 pressed=true pos=(960.0, 3173.023) cancel=false
+[1975.2 s] [consola] diag-in f=747 sob_rato @Button@263(Button)
+[1980.3 s] [consola] diag-in f=749 sob_rato @Button@262(Button)
+[1985.5 s] [consola] diag-in f=751 sob_rato @Button@263(Button)
+[2014.0 s] [consola] diag-in f=762 sob_rato Encolher(Button)
+[2014.0 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,635 Cartao=180,335 ListaEscolha=180,595
+[2021.9 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,627 Cartao=180,335 ListaEscolha=180,595
+[2027.0 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,619 Cartao=180,335 ListaEscolha=180,595
+[2032.2 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 VoltarEscolha=176,618 Cartao=180,335 ListaEscolha=180,595
+[2045.0 s] [diag] arrasto 2 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[2045.0 s] [consola] diag-in f=774 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[2045.0 s] [consola] diag-in f=774 botao_up @Button@263
+[2045.0 s] [consola] diag-in f=774 touch idx=0 pressed=false pos=(960.0, 2746.398) cancel=false
+[2046.5 s] [diag] toque em 176,618
+[2050.2 s] [consola] diag-in f=776 mouse_btn 1 pressed=true pos=(938.6667, 3295.678)
+[2050.2 s] [consola] diag-in f=776 botao_down VoltarEscolha
+[2050.2 s] [consola] diag-in f=776 touch idx=0 pressed=true pos=(938.6667, 3295.678) cancel=false
+[2050.2 s] [consola] diag-in f=776 sob_rato VoltarEscolha(Button)
+[2055.4 s] [consola] diag-in f=778 mouse_btn 1 pressed=false pos=(938.6667, 3295.678)
+[2055.4 s] [consola] diag-in f=778 botao_up VoltarEscolha
+[2055.4 s] [consola] diag-in f=778 botao_pressed VoltarEscolha
+[2055.4 s] [consola] diag-in f=778 touch idx=0 pressed=false pos=(938.6667, 3295.678) cancel=false
+[2055.4 s] [consola] diag-in f=778 sob_rato -
+[2073.8 s] [consola] mestre: ecra retrato texto_min_css=14.00 (nome 3D «Lobo de Bancada 1 (Lobo 1)») toque_min_css=44.00 (CamaraLivre/Entrar) folha=[0, 159, 360, 481] tabuleiro=[0, 0, 360, 159] fora_css=0.00 () nomes_sobre_caixas=0 nomes_vistos=4/4 nomes_colados=3/4 nomes_escondidos=0 nomes_fora=0 aviso_nomes=nao glifos
+[2073.8 s] [consola] mestre: abas_css Figuras=37,572 Agir=92,572 Mesa=139,572 Ambiente=204,572 Registo=276,572 Sala=331,572 Encolher=180,528 Entrar=95,36 Escolher=180,440 Cartao=180,335
+[2073.8 s] [diag] latência Mestre em retrato, retrato: cartão de desgraça: a 1.ª medida chegou 18.4 s depois do gesto — PASSA DOS 15 s
+  ok    Mestre em retrato, retrato: cartão de desgraça: a medida é a do ecrã assente (assente=sim)
+  ok    Mestre em retrato, retrato: cartão de desgraça: cada nome à vista colado à figura ou com o desvio medido (3 colados + 1 descolados = 4 à vista)
+  ok    Mestre em retrato, retrato: cartão de desgraça: cada colado, cada descolado e cada escondido com o id da sua figura (3 de 3 colados + 1 descolados + 0 de 0 escondidos: ["f5da59358f6bc254c","f383a1010a15f2899","f0a861c556f438897","f88684fd845534f58"])
+  ok    Mestre em retrato, retrato: cartão de desgraça: letra ≥ 13 e toque ≥ 44 px CSS (14 / 44)
+  ok    Mestre em retrato, retrato: cartão de desgraça: nenhum texto (glifos) passa da borda, do contentor ou da barra de rolar (0 px CSS fora)
+  ok    Mestre em retrato, retrato: cartão de desgraça: nenhum nome de figura cruza uma caixa (0)
+  ok    Mestre em retrato, retrato: cartão de desgraça: todas as letras existem na letra do jogo (0 em falta)
+  ok    Mestre em retrato, retrato: cartão de desgraça: a caixa da ordem não tapa nenhum texto da folha (0)

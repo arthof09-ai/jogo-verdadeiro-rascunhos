@@ -1,0 +1,45 @@
+== job 147903202112
+[1534.4 s] [consola] diag-in f=769 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1534.4 s] [diag] arrasto 1 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1568.0 s] [consola] mestre: abas_css VoltarEscolha=176,635
+[1571.9 s] [consola] mestre: abas_css VoltarEscolha=176,627
+[1573.8 s] [consola] mestre: abas_css VoltarEscolha=176,619
+[1579.8 s] [consola] mestre: abas_css VoltarEscolha=176,618
+[1585.6 s] [consola] diag-in f=795 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1585.6 s] [diag] arrasto 2 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1587.1 s] [diag] toque em 176,618
+[1589.5 s] [consola] diag-in f=797 mouse_btn 1 pressed=true pos=(938.6667, 3295.678)
+[1589.5 s] [consola] diag-in f=797 botao_down VoltarEscolha
+[1595.5 s] [consola] diag-in f=800 mouse_btn 1 pressed=false pos=(938.6667, 3295.678)
+[1595.5 s] [consola] diag-in f=800 botao_pressed VoltarEscolha
+[1605.3 s] [diag] latência Mestre em retrato, retrato: cartão de desgraça: a 1.ª medida chegou 9.7 s depois do gesto
+== job 147904131330
+[1737.1 s] [diag] arrasto 1 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1737.1 s] [consola] diag-in f=763 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1775.3 s] [consola] mestre: abas_css VoltarEscolha=176,635
+[1782.2 s] [consola] mestre: abas_css VoltarEscolha=176,627
+[1788.9 s] [consola] mestre: abas_css VoltarEscolha=176,619
+[1793.4 s] [consola] mestre: abas_css VoltarEscolha=176,618
+[1802.4 s] [consola] diag-in f=792 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1802.4 s] [diag] arrasto 2 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1803.9 s] [diag] toque em 176,618
+[1809.3 s] [consola] diag-in f=795 mouse_btn 1 pressed=true pos=(938.6667, 3295.678)
+[1809.3 s] [consola] diag-in f=795 botao_down VoltarEscolha
+[1813.8 s] [consola] diag-in f=797 mouse_btn 1 pressed=false pos=(938.6667, 3295.678)
+[1813.8 s] [consola] diag-in f=797 botao_pressed VoltarEscolha
+[1818.3 s] [diag] latência Mestre em retrato, retrato: cartão de desgraça: a 1.ª medida chegou 4.5 s depois do gesto
+== job 147904670722
+[1708.3 s] [consola] diag-in f=759 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1708.3 s] [diag] arrasto 1 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1741.5 s] [consola] mestre: abas_css VoltarEscolha=176,635
+[1748.2 s] [consola] mestre: abas_css VoltarEscolha=176,627
+[1752.7 s] [consola] mestre: abas_css VoltarEscolha=176,619
+[1759.3 s] [consola] mestre: abas_css VoltarEscolha=176,618
+[1768.3 s] [diag] arrasto 2 em ListaEscolha=180,595 (a procurar VoltarEscolha)
+[1768.3 s] [consola] diag-in f=786 mouse_btn 1 pressed=false pos=(960.0, 2746.398)
+[1769.8 s] [diag] toque em 176,618
+[1772.8 s] [consola] diag-in f=788 mouse_btn 1 pressed=true pos=(938.6667, 3295.678)
+[1772.8 s] [consola] diag-in f=788 botao_down VoltarEscolha
+[1777.3 s] [consola] diag-in f=790 mouse_btn 1 pressed=false pos=(938.6667, 3295.678)
+[1777.3 s] [consola] diag-in f=790 botao_pressed VoltarEscolha
+[1788.6 s] [diag] latência Mestre em retrato, retrato: cartão de desgraça: a 1.ª medida chegou 11.2 s depois do gesto

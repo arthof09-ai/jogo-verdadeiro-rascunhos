@@ -1,0 +1,150 @@
+diff --git a/rascunhos/cliente/diag_entrada.gd b/rascunhos/cliente/diag_entrada.gd
+new file mode 100644
+index 0000000..7a8a1c8
+--- /dev/null
++++ b/rascunhos/cliente/diag_entrada.gd
+@@ -0,0 +1,34 @@
++extends Node
++## DIAGNÓSTICO (aparelhos-f2, 08/12/2026) — só no .pck de diagnóstico, nunca comitado no cliente.
++## Imprime cada evento de entrada (com o n.º do quadro), o controlo sob o rato quando muda e os sinais dos botões.
++
++var _sob := ""
++
++func _ready() -> void:
++	process_priority = -1000
++	get_tree().node_added.connect(_no)
++
++func _no(n: Node) -> void:
++	if n is BaseButton:
++		var b := n as BaseButton
++		b.button_down.connect(func(): print("diag-in f=%d botao_down %s" % [Engine.get_process_frames(), b.name]))
++		b.button_up.connect(func(): print("diag-in f=%d botao_up %s" % [Engine.get_process_frames(), b.name]))
++		b.pressed.connect(func(): print("diag-in f=%d botao_pressed %s" % [Engine.get_process_frames(), b.name]))
++
++func _input(e: InputEvent) -> void:
++	var f := Engine.get_process_frames()
++	if e is InputEventScreenTouch:
++		print("diag-in f=%d touch idx=%d pressed=%s pos=%s cancel=%s" % [f, e.index, e.pressed, e.position, e.canceled])
++	elif e is InputEventScreenDrag:
++		print("diag-in f=%d drag idx=%d pos=%s" % [f, e.index, e.position])
++	elif e is InputEventMouseButton:
++		print("diag-in f=%d mouse_btn %d pressed=%s pos=%s" % [f, e.button_index, e.pressed, e.position])
++	elif e is InputEventMouseMotion:
++		print("diag-in f=%d mouse_mov pos=%s mask=%d" % [f, e.position, e.button_mask])
++
++func _process(_d: float) -> void:
++	var c := get_viewport().gui_get_hovered_control()
++	var s := (str(c.get_path()).get_file() + "(" + c.get_class() + ")") if c != null else "-"
++	if s != _sob:
++		_sob = s
++		print("diag-in f=%d sob_rato %s" % [Engine.get_process_frames(), s])
+diff --git a/rascunhos/cliente/project.godot b/rascunhos/cliente/project.godot
+index d5f5cf7..4809547 100644
+--- a/rascunhos/cliente/project.godot
++++ b/rascunhos/cliente/project.godot
+@@ -26,6 +26,7 @@ Estado="*res://estado/estado.gd"
+ Medicao="*res://medicao/medicao.gd"
+ ; Ordem CORRECÇÃO DA ENTRADA (27/11): a ponte com a porta HTML da web (web/entrada). Fora da web não faz nada.
+ EntradaWeb="*res://rede/entrada_web.gd"
++DiagEntrada="*res://diag_entrada.gd"
+ 
+ [display]
+ 
+diff --git a/rascunhos/servidor/aparelhos/prova-web.mjs b/rascunhos/servidor/aparelhos/prova-web.mjs
+index 4f280d8..06460a0 100644
+--- a/rascunhos/servidor/aparelhos/prova-web.mjs
++++ b/rascunhos/servidor/aparelhos/prova-web.mjs
+@@ -30,6 +30,7 @@ const saida = path.resolve(a.saida);
+ const medicoes = path.join(saida, 'medicoes-servidor');
+ mkdirSync(medicoes, { recursive: true });
+ const t0 = Date.now();
++process.env.PROVA_DIAG ??= '1'; // RAMO DE DIAGNÓSTICO (não vai para a integracao-50)
+ const log = (t) => console.log(`[${((Date.now() - t0) / 1000).toFixed(1).padStart(6)} s] ${t}`);
+ const PIN = '13572468';
+ const LIMITE_PRONTO_S = 30;
+@@ -262,6 +263,7 @@ try {
+       };
+     };
+     const tocarEm = async (x, y) => {
++      if (process.env.PROVA_DIAG) log(`[diag] toque em ${x},${y}`);
+       await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+       await new Promise((r) => setTimeout(r, 60));
+       await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+@@ -408,7 +410,8 @@ try {
+       // Mede um estado: espera pela medida dele com o ecrã assente, guarda-a (com o rasto da transitória) e confere-a.
+       f.medirDepois = async (d, reMedida, onde, todos, foto) => {
+         const t0 = Date.now();
+-        await p.esperarConsola(reMedida, 15000, d);
++        const prim = await p.esperarConsola(reMedida, process.env.PROVA_DIAG ? 120000 : 15000, d);
++        if (process.env.PROVA_DIAG) log(`[diag] latência ${G}, ${onde}: a 1.ª medida chegou ${((prim.t - t0) / 1000).toFixed(1)} s depois do gesto${prim.t - t0 > 15000 ? ' — PASSA DOS 15 s' : ''}`);
+         const esperou = await assente(d, reMedida);
+         const linhas = p.consola.slice(d).filter((x) => reGeo('').test(x.texto));
+         const doEstado = linhas.filter((x) => reMedida.test(x.texto));
+@@ -444,6 +447,7 @@ try {
+             await p.enviar('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - k * 8 }] });
+           }
+           await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
++          if (process.env.PROVA_DIAG) log(`[diag] arrasto ${rolou + 1} em ${alca}=${x},${y} (a procurar ${nome})`);
+           rolou += 1;
+           await new Promise((r) => setTimeout(r, 1500));
+         }
+@@ -748,6 +752,59 @@ try {
+       const fr = ferramentas('retrato', desdeRetrato2);
+       fr.estados = cartoes.estados;
+       await fr.medirDepois(desdeRetrato2, fr.reGeo('.* cartao=desgraca .*escolha=aberta'), 'retrato: «Escolher outra» aberto', false, 'web-16-mestre-retrato-escolher-outra.png');
++      if (process.env.PROVA_DIAG_VOLTAR) {
++        // DIAGNÓSTICO (aparelhos-f2, 08/12/2026): N vezes «lista ao cimo → rolar até ao Voltar → tocar», com o toque
++        // logo que o Voltar aparece (PROVA_DIAG_MODO=imediato, o que a prova faz) ou só com o centro dele parado.
++        const N = Number(process.env.PROVA_DIAG_VOLTAR), modo = process.env.PROVA_DIAG_MODO || 'imediato';
++        const linhaAbas = () => fr.ultimosCentros() || '';
++        const centro = (n) => (new RegExp(` ${n}=(\\d+),(\\d+)`).exec(linhaAbas()) || []).slice(1).map(Number);
++        const arrastar = async (x, y, dy) => {
++          await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
++          for (let k = 1; k <= 10; k++) { await new Promise((r) => setTimeout(r, 40)); await p.enviar('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + k * dy }] }); }
++          await p.enviar('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
++        };
++        const diag = [];
++        if (process.env.PROVA_DIAG_CPU) { await p.enviar('Emulation.setCPUThrottlingRate', { rate: Number(process.env.PROVA_DIAG_CPU) }); log(`[diag-voltar] CPU ${process.env.PROVA_DIAG_CPU}× mais lenta`); }
++        for (let i = 0; i < N; i++) {
++          // ao cimo: arrastar a lista para baixo até o Voltar sair da vista e o centro do título ficar parado
++          for (let k = 0; k < 8 && centro('VoltarEscolha').length; k++) { const [lx, ly] = centro('ListaEscolha'); await arrastar(lx, ly - 60, 8); await new Promise((r) => setTimeout(r, 1500)); }
++          await new Promise((r) => setTimeout(r, 4000));
++          const rol = await fr.rolarAte('VoltarEscolha', 'ListaEscolha');
++          const tVis = Date.now(), visto = centro('VoltarEscolha');
++          if (modo === 'parado') {
++            // o centro do Voltar igual durante 3 s seguidos (nenhuma linha abas_css nova)
++            let ult = linhaAbas(), desde = Date.now();
++            while (Date.now() - desde < 3000) { await new Promise((r) => setTimeout(r, 100)); if (linhaAbas() !== ult) { ult = linhaAbas(); desde = Date.now(); } }
++          }
++          const [vx, vy] = centro('VoltarEscolha');
++          if (modo === 'colado') {
++            // um arrasto na lista (já no fundo: não mexe) e o toque logo a seguir ao touchEnd, sem espera
++            const [lx, ly] = centro('ListaEscolha');
++            await arrastar(lx, ly, -8);
++            log('[diag] arrasto colado acabou; toque já');
++          }
++          const d0 = p.consola.length, tToque = Date.now();
++          await tocarEm(vx, vy);
++          let fechou = true;
++          try { await p.esperarConsola(fr.reGeo('.* cartao=desgraca .*escolha=fechada'), 20000, d0); } catch { fechou = false; }
++          // o que o Voltar fez depois do toque: as linhas abas_css até ao fim da espera
++          const depois = p.consola.slice(d0).filter((x) => /^mestre: abas_css /.test(x.texto)).map((x) => ({ s: Number(((x.t - tToque) / 1000).toFixed(1)), v: (/ VoltarEscolha=(\d+,\d+)/.exec(x.texto) || [])[1] || '-' }));
++          const r = { i, modo, arrastos: rol, vistoEm: visto.join(','), tocadoEm: `${vx},${vy}`, esperaAteToqueMs: tToque - tVis, fechou, depois };
++          diag.push(r);
++          log('[diag-voltar] ' + JSON.stringify(r));
++          if (fechou) {
++            await new Promise((r2) => setTimeout(r2, 3000));
++            const d1 = p.consola.length;
++            const [ex, ey] = centro('Escolher');
++            await tocarEm(ex, ey);
++            await p.esperarConsola(fr.reGeo('.* cartao=desgraca .*escolha=aberta'), 30000, d1);
++            await new Promise((r2) => setTimeout(r2, 3000));
++          }
++        }
++        writeFileSync(path.join(saida, `diag-voltar-${modo}.json`), JSON.stringify(diag, null, 1));
++        log(`[diag-voltar] ${modo}: ${diag.filter((x) => !x.fechou).length} toques perdidos em ${diag.length}`);
++        throw new Error('fim do diagnóstico (PROVA_DIAG_VOLTAR)');
++      }
+       // a pega é a parte à vista da própria lista (que rola): os botões dela deixam o dedo rolar (R1)
+       cartoes.rolouParaVoltar = await fr.rolarAte('VoltarEscolha', 'ListaEscolha');
+       await fr.tocarNome('VoltarEscolha', fr.reGeo('.* cartao=desgraca .*escolha=fechada'), 'retrato: cartão de desgraça', false, 'web-17-mestre-retrato-cartao-desgraca.png');

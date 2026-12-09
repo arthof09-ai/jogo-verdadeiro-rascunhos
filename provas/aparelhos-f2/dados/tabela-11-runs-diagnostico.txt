@@ -1,0 +1,12 @@
+job          toque     down      pressed   fecho     lat_s    maior latência (estado)
+147903202112.txt 1587.1    1589.5@f=797 1595.5@f=800 1605.3    9.7      9.7 Mestre em retrato, retrato: cartão de desgraça
+147904131330.txt 1803.9    1809.3@f=795 1813.8@f=797 1818.3    4.5      6.7 Mestre em paisagem, cartão de desgraça
+147904670722.txt 1769.8    1772.8@f=788 1777.3@f=790 1788.6    11.2     11.2 Mestre em retrato, retrato: cartão de desgraça
+147938255356.txt 2046.5    2050.2@f=776 2055.4@f=778 2073.8    18.4     18.4 Mestre em retrato, retrato: cartão de desgraça
+147938267069.txt 1990.5    1994.0@f=783 1999.1@f=785 2011.7    12.6     12.6 Mestre em retrato, retrato: cartão de desgraça
+147938285087.txt 2043.8    2050.0@f=778 2055.1@f=780 2068.4    13.3     13.3 Mestre em retrato, retrato: cartão de desgraça
+147938401500.txt 2057.3    2063.4@f=787 2068.6@f=789 2079.2    10.6     10.6 Mestre em retrato, retrato: cartão de desgraça
+147938489550.txt 1122.2    1124.3@f=838 1126.7@f=840 1135.1    8.3      8.3 Mestre em retrato, retrato: cartão de desgraça
+147938721979.txt 2089.6    2093.4@f=791 2101.3@f=794 2101.4    0.0      8.5 Mestre em paisagem, cartão de dados
+147938789008.txt 1761.8    1766.9@f=790 1773.5@f=793 1786.7    13.2     13.2 Mestre em retrato, retrato: cartão de desgraça
+147939157732.txt 1102.9    1105.0@f=834 1108.8@f=837 1110.0    1.2      4.1 Mestre em paisagem, cartão de dados
