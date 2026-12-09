@@ -1,5 +1,5 @@
 # ERRATA ao ESTADO-FINAL da Volta de Código 4
-Data: 2026-12-08. Escrita na Volta de Código 7 (item 3), PCDANASA, conta 1. O original `ESTADO-FINAL-VOLTA-CODIGO-4.md` não foi editado.
+Data: 2026-12-08. Escrita na Volta de Código 7 (item 3), PC do cunhado, conta 1. O original `ESTADO-FINAL-VOLTA-CODIGO-4.md` não foi editado.
 
 ## A frase errada (secção «Item 1B — Errata»)
 > A errata foi escrita antes de existir o commit do F137 e diz que ele fechou em `62707b6`.
