@@ -31,7 +31,8 @@ O defeito está na junção das duas coisas, que é o sítio que a auditoria apo
 
 ## 2. A correcção
 
-O «Colocar» e o «Mover» passam a excluir-se: **fica armado só o último que o Mestre escolheu**.
+O «Colocar» e o «Mover» passam a excluir-se: **fica armado só o último que o Mestre escolheu**. Isto é uma
+**terceira semântica**, diferente das duas do Plano 2: **exclusão mútua simétrica** — fica armado só o último.
 
 | Ficheiro | Mudança |
 |---|---|
@@ -44,11 +45,15 @@ O que **não** mudou: o servidor; o «Colocar» continua a ficar armado depois d
 põe outro, até «Parar de colocar» ou até se armar o Mover); o esquema L5; os textos.
 
 **Relação com o Plano 2 (entrado na linha durante a obra, `e08f908`):** o `PLANO-2-FECHO-DO-JOGO.md` (F1, item 2)
-deixa como **[DECISÃO DO MESTRE]** escolher entre «o Colocar desarma depois de cada `MASTER_PLACE`» e «o Mover tem
-prioridade». **Esta correcção não escolhe nenhuma das duas.** Não muda o que o Colocar faz sozinho e não dá ao Mover
-uma prioridade fixa. Só impede que os dois fiquem armados ao mesmo tempo, que é o que cria a cópia. Se o Mestre
-decidir que o Colocar desarma depois de cada `MASTER_PLACE`, isso cabe por cima disto, numa linha em
-`aba_mesa.colocar()`. A decisão continua em aberto e é dele.
+deixa como **[DECISÃO DO MESTRE]** escolher entre (a) «o Colocar desarma depois de cada `MASTER_PLACE`» e (b) «o
+Mover tem prioridade». Esta correcção não é nenhuma das duas: é uma **terceira semântica** (exclusão mútua simétrica
+— fica armado só o último). Com ela, a opção (b) fica **precludida na forma literal**: o Mover e o Colocar nunca
+estão armados ao mesmo tempo, por isso não há toque em disputa a que dar prioridade. A opção (a) continua a caber
+por cima disto, numa linha em `aba_mesa.colocar()`.
+
+**Decisão a submeter ao Mestre (não é um detalhe):** armar o «Colocar» com o «Mover» armado cancela o Mover
+(`parar_mover()`), e o estado do Mover perde-se — as casas a azul e o destaque apagam-se, e o Mestre tem de premir
+Mover outra vez. Se isso é o comportamento certo é escolha do Mestre.
 
 ## 3. As provas (`provas/ordem-d-aud-01/`, mapa no README)
 
