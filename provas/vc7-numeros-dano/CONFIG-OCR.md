@@ -32,7 +32,7 @@ Base: ponta `a4abf17` de `fable/integracao-50`.
   `ferramentas/ocr.ps1` + `conferir-ocr.py` da sede». Procurei:
   - em todos os ramos remotos (`git grep` por `conferir-ocr`, `OcrEngine` e `Windows.Media.Ocr`): só aparece a menção
     no `fotos_plano2_f3.gd`;
-  - neste PC (DESKTOP-335QQAS), em `C:\Users\Pierre` até 7 níveis, incluindo todas as sedes de `RPG_Local`:
+  - no PC desta ordem, na pasta do utilizador até 7 níveis de profundidade, incluindo todas as sedes locais:
     nenhum `ocr.ps1` nem `conferir-ocr.py`.
   A sede da F3 não está neste PC.
 
