@@ -1,0 +1,866 @@
+{
+	"amostras_por_orientacao": 1,
+	"camera": {
+		"inclinacao": 55.0,
+		"modo": "fixa",
+		"orientacoes": 8,
+		"zoom": 1.5
+	},
+	"casas_das_figuras": [
+		[
+			23,
+			24
+		],
+		[
+			26,
+			23
+		],
+		[
+			27,
+			26
+		],
+		[
+			24,
+			27
+		]
+	],
+	"estacao": "primavera",
+	"fase_da_lua": "cheia",
+	"ferramenta": "cenas/arena/ferramentas/medir_b3_horas.gd",
+	"figuras": [
+		"Heroína Teste (marcador, 2.25 m)",
+		"Aliada Teste (marcador, 2.25 m)",
+		"Orc 1 (marcador, 3.60 m)",
+		"Lobo 1 (marcador-lobo, 1.35 m)"
+	],
+	"medidas": [
+		{
+			"chamadas": {
+				"max": 113.0,
+				"n": 240,
+				"p50": 108.0,
+				"p95": 113.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "665e7f",
+				"cor_luz": "2c2946",
+				"cor_sombra": "423e66",
+				"lua_energia": 0.0,
+				"lua_iluminada": 0.0,
+				"lume": 0.89,
+				"noite": 0.026,
+				"ressalto": 0.095,
+				"sol_elevacao": -2.8662,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.0
+			},
+			"fase": "entardecer",
+			"figura_luz": {
+				"L_max": 55.7,
+				"L_mediana": 55.7,
+				"L_min": 54.8,
+				"px": 51631,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 19.25,
+			"lua_fase": "nova",
+			"lua_idade": 0.0,
+			"luzes_figuras": {
+				"ambiente_energia": 9.337,
+				"lua_energia_luz": 0.0,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 1.8,
+			"px_L_menor_5_total": 298278,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.527,
+				"minimo": 1.997,
+				"ok_maior_igual_2": 31,
+				"p5": 2.008,
+				"percentagem_ok": 96.9,
+				"por_figura": {
+					"0": {
+						"mediana": 2.527,
+						"min": 2.301,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.27,
+						"min": 2.008,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 2.923,
+						"min": 2.789,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.442,
+						"min": 1.997,
+						"n": 8,
+						"ok": 7
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 5.05,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 114.6,
+				"p5_L_mediana": 2.7,
+				"p5_L_por_quadro_min": 0.3
+			}
+		},
+		{
+			"chamadas": {
+				"max": 113.0,
+				"n": 240,
+				"p50": 108.0,
+				"p95": 113.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "504f77",
+				"cor_luz": "22223f",
+				"cor_sombra": "34345c",
+				"lua_energia": 0.0,
+				"lua_iluminada": 0.0,
+				"lume": 1.0,
+				"noite": 0.3701,
+				"ressalto": 0.0804,
+				"sol_elevacao": -5.7123,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.0
+			},
+			"fase": "entardecer",
+			"figura_luz": {
+				"L_max": 55.5,
+				"L_mediana": 55.4,
+				"L_min": 54.6,
+				"px": 51543,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 19.5,
+			"lua_fase": "nova",
+			"lua_idade": 0.0,
+			"luzes_figuras": {
+				"ambiente_energia": 13.389,
+				"lua_energia_luz": 0.0,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 8.49,
+			"px_L_menor_5_total": 1408816,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.813,
+				"minimo": 2.172,
+				"ok_maior_igual_2": 32,
+				"p5": 2.181,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 2.813,
+						"min": 2.49,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.505,
+						"min": 2.172,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 3.423,
+						"min": 3.21,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.761,
+						"min": 2.181,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 1.66,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 199.5,
+				"p5_L_mediana": 2.1,
+				"p5_L_por_quadro_min": 0.0
+			}
+		},
+		{
+			"chamadas": {
+				"max": 113.0,
+				"n": 240,
+				"p50": 108.0,
+				"p95": 113.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "21305b",
+				"cor_luz": "081028",
+				"cor_sombra": "101c3d",
+				"lua_energia": 0.0,
+				"lua_iluminada": 0.0,
+				"lume": 1.0,
+				"noite": 1.0,
+				"ressalto": 0.04,
+				"sol_elevacao": -30.9957,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.0
+			},
+			"fase": "noite",
+			"figura_luz": {
+				"L_max": 54.2,
+				"L_mediana": 54.2,
+				"L_min": 54.0,
+				"px": 51496,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 22.0,
+			"lua_fase": "nova",
+			"lua_idade": 0.0,
+			"luzes_figuras": {
+				"ambiente_energia": 34.65,
+				"lua_energia_luz": 0.0,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 98.37,
+			"px_L_menor_5_total": 16317778,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.865,
+				"minimo": 2.176,
+				"ok_maior_igual_2": 32,
+				"p5": 2.213,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 2.854,
+						"min": 2.492,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.533,
+						"min": 2.176,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 3.536,
+						"min": 3.286,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.865,
+						"min": 2.232,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 3.78,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 268.7,
+				"p5_L_mediana": 0.0,
+				"p5_L_por_quadro_min": 0.0
+			}
+		},
+		{
+			"chamadas": {
+				"max": 120.0,
+				"n": 240,
+				"p50": 115.0,
+				"p95": 120.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "665e7f",
+				"cor_luz": "2c2946",
+				"cor_sombra": "423e66",
+				"lua_energia": 0.0106,
+				"lua_iluminada": 0.5,
+				"lume": 0.89,
+				"noite": 0.026,
+				"ressalto": 0.0993,
+				"sol_elevacao": -2.8662,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.0001
+			},
+			"fase": "entardecer",
+			"figura_luz": {
+				"L_max": 56.0,
+				"L_mediana": 55.7,
+				"L_min": 54.8,
+				"px": 51632,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 19.25,
+			"lua_fase": "crescente",
+			"lua_idade": 7.0,
+			"luzes_figuras": {
+				"ambiente_energia": 9.337,
+				"lua_energia_luz": 0.011,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 1.79,
+			"px_L_menor_5_total": 297008,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.534,
+				"minimo": 2.009,
+				"ok_maior_igual_2": 32,
+				"p5": 2.011,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 2.534,
+						"min": 2.301,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.284,
+						"min": 2.011,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 2.925,
+						"min": 2.813,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.441,
+						"min": 2.009,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 5.05,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 114.6,
+				"p5_L_mediana": 2.9,
+				"p5_L_por_quadro_min": 0.3
+			}
+		},
+		{
+			"chamadas": {
+				"max": 120.0,
+				"n": 240,
+				"p50": 115.0,
+				"p95": 120.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "504f77",
+				"cor_luz": "4f5b74",
+				"cor_sombra": "34345c",
+				"lua_energia": 0.197,
+				"lua_iluminada": 0.5,
+				"lume": 1.0,
+				"noite": 0.3701,
+				"ressalto": 0.1592,
+				"sol_elevacao": -5.7123,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.3046
+			},
+			"fase": "entardecer",
+			"figura_luz": {
+				"L_max": 67.6,
+				"L_mediana": 60.8,
+				"L_min": 55.4,
+				"px": 51553,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 19.5,
+			"lua_fase": "crescente",
+			"lua_idade": 7.0,
+			"luzes_figuras": {
+				"ambiente_energia": 13.389,
+				"lua_energia_luz": 0.197,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 3.96,
+			"px_L_menor_5_total": 656540,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 3.253,
+				"minimo": 2.341,
+				"ok_maior_igual_2": 32,
+				"p5": 2.488,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 3.183,
+						"min": 2.523,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.752,
+						"min": 2.341,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 3.646,
+						"min": 3.445,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 3.241,
+						"min": 2.705,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 2.72,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 172.2,
+				"p5_L_mediana": 2.8,
+				"p5_L_por_quadro_min": 0.3
+			}
+		},
+		{
+			"chamadas": {
+				"max": 120.0,
+				"n": 240,
+				"p50": 115.0,
+				"p95": 120.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "21305b",
+				"cor_luz": "4c576f",
+				"cor_sombra": "101c3d",
+				"lua_energia": 0.18,
+				"lua_iluminada": 0.5,
+				"lume": 1.0,
+				"noite": 1.0,
+				"ressalto": 0.112,
+				"sol_elevacao": -30.9957,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.62
+			},
+			"fase": "noite",
+			"figura_luz": {
+				"L_max": 65.8,
+				"L_mediana": 60.1,
+				"L_min": 55.6,
+				"px": 51655,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 22.0,
+			"lua_fase": "crescente",
+			"lua_idade": 7.0,
+			"luzes_figuras": {
+				"ambiente_energia": 34.65,
+				"lua_energia_luz": 0.18,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 9.68,
+			"px_L_menor_5_total": 1605197,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.961,
+				"minimo": 2.045,
+				"ok_maior_igual_2": 32,
+				"p5": 2.246,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 2.929,
+						"min": 2.293,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.413,
+						"min": 2.045,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 3.104,
+						"min": 2.961,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.717,
+						"min": 2.408,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 6.07,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 256.5,
+				"p5_L_mediana": 0.1,
+				"p5_L_por_quadro_min": 0.0
+			}
+		},
+		{
+			"chamadas": {
+				"max": 120.0,
+				"n": 240,
+				"p50": 115.0,
+				"p95": 120.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "665e7f",
+				"cor_luz": "2c2946",
+				"cor_sombra": "423e66",
+				"lua_energia": 0.0211,
+				"lua_iluminada": 1.0,
+				"lume": 0.89,
+				"noite": 0.026,
+				"ressalto": 0.1035,
+				"sol_elevacao": -2.8662,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.0002
+			},
+			"fase": "entardecer",
+			"figura_luz": {
+				"L_max": 57.4,
+				"L_mediana": 56.0,
+				"L_min": 54.8,
+				"px": 51631,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 19.25,
+			"lua_fase": "cheia",
+			"lua_idade": 14.0,
+			"luzes_figuras": {
+				"ambiente_energia": 9.337,
+				"lua_energia_luz": 0.021,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 1.79,
+			"px_L_menor_5_total": 296891,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.548,
+				"minimo": 2.027,
+				"ok_maior_igual_2": 32,
+				"p5": 2.064,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 2.548,
+						"min": 2.303,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.343,
+						"min": 2.027,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 2.935,
+						"min": 2.89,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.446,
+						"min": 2.064,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 5.03,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 114.6,
+				"p5_L_mediana": 2.7,
+				"p5_L_por_quadro_min": 0.3
+			}
+		},
+		{
+			"chamadas": {
+				"max": 120.0,
+				"n": 240,
+				"p50": 115.0,
+				"p95": 120.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "504f77",
+				"cor_luz": "6e7ea0",
+				"cor_sombra": "34345c",
+				"lua_energia": 0.3939,
+				"lua_iluminada": 1.0,
+				"lume": 1.0,
+				"noite": 0.3701,
+				"ressalto": 0.238,
+				"sol_elevacao": -5.7123,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.3046
+			},
+			"fase": "entardecer",
+			"figura_luz": {
+				"L_max": 73.5,
+				"L_mediana": 63.8,
+				"L_min": 55.8,
+				"px": 51567,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 19.5,
+			"lua_fase": "cheia",
+			"lua_idade": 14.0,
+			"luzes_figuras": {
+				"ambiente_energia": 13.389,
+				"lua_energia_luz": 0.394,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 2.91,
+			"px_L_menor_5_total": 483364,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 3.427,
+				"minimo": 2.434,
+				"ok_maior_igual_2": 32,
+				"p5": 2.469,
+				"percentagem_ok": 100.0,
+				"por_figura": {
+					"0": {
+						"mediana": 3.408,
+						"min": 2.545,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.798,
+						"min": 2.434,
+						"n": 8,
+						"ok": 8
+					},
+					"2": {
+						"mediana": 3.736,
+						"min": 3.405,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 3.181,
+						"min": 2.712,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 2.96,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 168.3,
+				"p5_L_mediana": 3.2,
+				"p5_L_por_quadro_min": 0.5
+			}
+		},
+		{
+			"chamadas": {
+				"max": 120.0,
+				"n": 240,
+				"p50": 115.0,
+				"p95": 120.0
+			},
+			"de_dia": false,
+			"estado_ciclo": {
+				"cor_ceu": "21305b",
+				"cor_luz": "6a7999",
+				"cor_sombra": "101c3d",
+				"lua_energia": 0.36,
+				"lua_iluminada": 1.0,
+				"lume": 1.0,
+				"noite": 1.0,
+				"ressalto": 0.184,
+				"sol_elevacao": -30.9957,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.62
+			},
+			"fase": "noite",
+			"figura_luz": {
+				"L_max": 70.9,
+				"L_mediana": 63.1,
+				"L_min": 56.6,
+				"px": 51730,
+				"px_L_maior_90": 0,
+				"px_L_maior_90_%": 0.0
+			},
+			"hora": 22.0,
+			"lua_fase": "cheia",
+			"lua_idade": 14.0,
+			"luzes_figuras": {
+				"ambiente_energia": 34.65,
+				"lua_energia_luz": 0.36,
+				"sol_energia_luz": 0.0
+			},
+			"px_L_menor_5_%": 6.47,
+			"px_L_menor_5_total": 1073701,
+			"px_jogo_total": 16588800,
+			"reforco": [
+				37.5,
+				0.0,
+				0.0,
+				0.25
+			],
+			"res": "1920x1080",
+			"silhueta": {
+				"figura_fora_da_imagem": 0,
+				"mediana": 2.715,
+				"minimo": 1.957,
+				"ok_maior_igual_2": 31,
+				"p5": 2.073,
+				"percentagem_ok": 96.9,
+				"por_figura": {
+					"0": {
+						"mediana": 2.883,
+						"min": 2.174,
+						"n": 8,
+						"ok": 8
+					},
+					"1": {
+						"mediana": 2.462,
+						"min": 1.957,
+						"n": 8,
+						"ok": 7
+					},
+					"2": {
+						"mediana": 2.833,
+						"min": 2.599,
+						"n": 8,
+						"ok": 8
+					},
+					"3": {
+						"mediana": 2.594,
+						"min": 2.183,
+						"n": 8,
+						"ok": 8
+					}
+				},
+				"quadros_figura": 32
+			},
+			"sombra": {
+				"croma_mediana": 6.53,
+				"limiar_p5_L": 10.0,
+				"matiz_mediana": 254.0,
+				"p5_L_mediana": 0.1,
+				"p5_L_por_quadro_min": 0.0
+			}
+		}
+	],
+	"metodo": "gl_compatibility",
+	"motor": "4.7.2-stable (official)",
+	"placa": "NVIDIA GeForce RTX 4060",
+	"reforco_noite": {
+		"ambiente": 40.0,
+		"compensa_fase": 0.0,
+		"lua": 6.0,
+		"piso": 0.0
+	}
+}

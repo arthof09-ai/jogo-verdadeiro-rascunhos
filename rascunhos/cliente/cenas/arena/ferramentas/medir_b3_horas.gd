@@ -6,6 +6,11 @@ extends SceneTree
 ##   godot --path cliente -s res://cenas/arena/ferramentas/medir_b3_horas.gd -- --pasta=<pasta absoluta>
 ##   opções:  --horas=6.5,15,18.5,22  ·  --res=1920x1080,873x393  ·  --amostras=3  ·  --quadros-chamadas=30
 ##            --etiqueta=<texto>  (vai para o nome do JSON: medicao-<etiqueta>.json)
+##            --luas=0,7,14,21  (VC8: idades da lua a medir em cada hora; sem a opção, a lua do arranque = cheia)
+##            --reforco=a,l[,c[,p]] (VC8: c = compensação da fase na ambiente, `reforco_noite_compensa_fase`;
+##                              p = `reforco_noite_piso`, o piso do peso no crepúsculo)
+##            --reforcos=a/l/c/p,a/l/c/p...  (VC8: vários reforços na mesma corrida, para a grelha de calibração)
+##            --sem-fotos       (não grava os JPG; para a grelha de calibração)
 ##
 ## Precisa de janela (GPU): NÃO corre com --headless.
 ##
@@ -24,6 +29,8 @@ extends SceneTree
 ##   - SILHUETA: por figura visível (≥ 40 píxeis na máscara), o contraste (L1 + 0,05) / (L2 + 0,05) entre a
 ##     luminância relativa média da figura e a de um anel de 12 px à volta dela (dilatação quadrada de 12 px, sem os
 ##     píxeis de nenhuma figura). Critério: ≥ 2,0 em ≥ 95 % dos quadros (figura × quadro).
+##   - (VC8) LAVAGEM: por quadro-figura, o L* da luminância média da figura e a % dos píxeis da figura com L* ≥ 90
+##     («quase branca»). O critério (LEIA-ME de provas/vc8-noite-fases/) compara com a figura ao sol das 15 h.
 ##   - CHAMADAS: RenderingServer RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME (todas as passagens, sombras incluídas),
 ##     `quadros-chamadas` quadros normais por orientação; p95 por hora e resolução. Critério: ≤ 150.
 
@@ -41,7 +48,10 @@ var _horas: Array = HORAS_PADRAO.duplicate()
 var _resolucoes: Array = [Vector2i(1920, 1080), Vector2i(873, 393)]
 var _amostras := 3
 var _quadros_chamadas := 30
-var _reforco: Array = []  # [ambiente, lua] só para calibrar (--reforco=a,l); vazio = os valores do mapa
+var _reforco: Array = []  # [ambiente, lua(, compensa(, piso))] só para calibrar (--reforco=a,l[,c[,p]]); vazio = os do mapa
+var _luas: Array = []  # (VC8) idades da lua; vazio = a do arranque
+var _fotos := true
+var _reforcos: Array = []  # (VC8) [[a, l, c, p], ...]
 var _rede: Node
 var _seq := 0
 var _vp: SubViewport
@@ -69,6 +79,18 @@ func _init() -> void:
 		elif a.begins_with("--reforco="):
 			var p := a.trim_prefix("--reforco=").split(",")
 			_reforco = [float(p[0]), float(p[1])]
+			for j in range(2, mini(p.size(), 4)):
+				_reforco.append(float(p[j]))
+		elif a.begins_with("--luas="):
+			_luas = []
+			for s in a.trim_prefix("--luas=").split(","):
+				_luas.append(float(s))
+		elif a.begins_with("--reforcos="):
+			for item in a.trim_prefix("--reforcos=").split(","):
+				var q := item.split("/")
+				_reforcos.append([float(q[0]), float(q[1]), float(q[2]) if q.size() > 2 else 0.0, float(q[3]) if q.size() > 3 else 0.0])
+		elif a == "--sem-fotos":
+			_fotos = false
 		elif a.begins_with("--quadros-chamadas="):
 			_quadros_chamadas = int(a.trim_prefix("--quadros-chamadas="))
 	_lin.resize(256)
@@ -168,6 +190,10 @@ func _correr() -> void:
 	if not _reforco.is_empty():
 		mapa.set("reforco_noite_ambiente", _reforco[0])
 		mapa.set("reforco_noite_lua", _reforco[1])
+		if _reforco.size() > 2:
+			mapa.set("reforco_noite_compensa_fase", _reforco[2])
+		if _reforco.size() > 3:
+			mapa.set("reforco_noite_piso", _reforco[3])
 	var malhas: Array = []  # por figura: [MeshInstance3D...]
 	for f in figs:
 		var no := _arena._nos.get(str(f["id"])) as Node3D
@@ -186,25 +212,42 @@ func _correr() -> void:
 		"casas_das_figuras": casas.map(func(c): return [c.x, c.y]),
 		"figuras": figs.map(func(f): return "%s (%s, %.2f m)" % [f["nomePublico"], f["visual"]["marcador"], f["visual"]["alturaM"]]),
 		"fase_da_lua": mapa.fase_da_lua(),
-		"reforco_noite": {"ambiente": mapa.get("reforco_noite_ambiente"), "lua": mapa.get("reforco_noite_lua")},
+		"reforco_noite": {"ambiente": mapa.get("reforco_noite_ambiente"), "lua": mapa.get("reforco_noite_lua"),
+			"compensa_fase": mapa.get("reforco_noite_compensa_fase"), "piso": mapa.get("reforco_noite_piso")},
 		"estacao": mapa.estacao(),
 		"camera": {"modo": "fixa", "zoom": 1.5, "inclinacao": cam.inclinacao, "orientacoes": 8},
 		"amostras_por_orientacao": _amostras,
 		"medidas": [],
 	}
+	var luas: Array = _luas if not _luas.is_empty() else [mapa.ciclo.idade_da_lua()]
+	var grelha: Array = _reforcos if not _reforcos.is_empty() else [null]
 	for res in _resolucoes:
-		_vp.size = res
-		await _quadros(4)
-		for h in _horas:
-			mapa.ciclo.definir_hora(float(h))
-			mapa.set("_hora_aplicada", -1.0)
-			mapa.aplicar_ciclo()
-			await _quadros(90)  # o forno das sombras e o céu (radiância incremental) assentam
-			var m := await _medir_hora(float(h), res, cam, malhas, env)
-			m["fase"] = mapa.ciclo.fase()
-			m["estado_ciclo"] = _resumo_ciclo(mapa.ciclo.estado())
-			resultado["medidas"].append(m)
-			print("[b3] %s" % JSON.stringify(_linha_curta(m)))
+		for rf in grelha:
+			if rf != null:
+				mapa.set("reforco_noite_ambiente", rf[0])
+				mapa.set("reforco_noite_lua", rf[1])
+				mapa.set("reforco_noite_compensa_fase", rf[2])
+				mapa.set("reforco_noite_piso", rf[3])
+			_vp.size = res
+			await _quadros(4)
+			for idade in luas:
+				mapa.ciclo.definir_idade_da_lua(float(idade))
+				for h in _horas:
+					mapa.ciclo.definir_hora(float(h))
+					mapa.set("_hora_aplicada", -1.0)
+					mapa.aplicar_ciclo()
+					await _quadros(90)  # o forno das sombras e o céu (radiância incremental) assentam
+					var m := await _medir_hora(float(h), res, cam, malhas, env, float(idade))
+					m["fase"] = mapa.ciclo.fase()
+					m["lua_idade"] = float(idade)
+					m["reforco"] = [mapa.get("reforco_noite_ambiente"), mapa.get("reforco_noite_lua"), mapa.get("reforco_noite_compensa_fase"), mapa.get("reforco_noite_piso")]
+					m["lua_fase"] = mapa.ciclo.fase_da_lua()
+					m["estado_ciclo"] = _resumo_ciclo(mapa.ciclo.estado())
+					m["luzes_figuras"] = {"ambiente_energia": snappedf(env.ambient_light_energy, 0.001),
+						"lua_energia_luz": snappedf(mapa.lua.light_energy, 0.001) if mapa.lua.visible else 0.0,
+						"sol_energia_luz": snappedf(mapa._sol.light_energy, 0.001) if mapa._sol.visible else 0.0}
+					resultado["medidas"].append(m)
+					print("[b3] %s" % JSON.stringify(_linha_curta(m)))
 	var f := FileAccess.open(_pasta.path_join("medicao-%s.json" % _etiqueta), FileAccess.WRITE)
 	f.store_string(JSON.stringify(resultado, "\t"))
 	f.close()
@@ -245,7 +288,7 @@ func _casas_secas() -> Array:
 
 func _resumo_ciclo(e: Dictionary) -> Dictionary:
 	var r := {}
-	for k in ["sol_energia", "lua_energia", "noite", "lume", "sombra_forca", "ressalto"]:
+	for k in ["sol_energia", "lua_energia", "lua_iluminada", "noite", "lume", "sombra_forca", "ressalto", "sol_elevacao"]:
 		if e.has(k):
 			r[k] = snappedf(float(e[k]), 0.0001)
 	for k in ["cor_ceu", "cor_sombra", "cor_luz"]:
@@ -255,13 +298,15 @@ func _resumo_ciclo(e: Dictionary) -> Dictionary:
 
 
 func _linha_curta(m: Dictionary) -> Dictionary:
-	return {"hora": m["hora"], "res": m["res"], "sombra_p5_L": m["sombra"]["p5_L_mediana"],
+	return {"hora": m["hora"], "lua": m.get("lua_idade", -1.0), "reforco": m.get("reforco", []), "res": m["res"], "noite": m["estado_ciclo"].get("noite", -1.0),
+		"fig_L_mediana": m["figura_luz"]["L_mediana"], "fig_L_max": m["figura_luz"]["L_max"],
+		"fig_px_L90_%": m["figura_luz"]["px_L_maior_90_%"], "sombra_p5_L": m["sombra"]["p5_L_mediana"],
 		"croma": m["sombra"]["croma_mediana"], "matiz": m["sombra"]["matiz_mediana"],
 		"px_L_menor_5_%": m["px_L_menor_5_%"], "silhueta_%_ok": m["silhueta"]["percentagem_ok"],
 		"silhueta_min": m["silhueta"]["minimo"], "chamadas_p95": m["chamadas"]["p95"]}
 
 
-func _medir_hora(h: float, res: Vector2i, cam, malhas: Array, env: Environment) -> Dictionary:
+func _medir_hora(h: float, res: Vector2i, cam, malhas: Array, env: Environment, idade: float = -1.0) -> Dictionary:
 	var chamadas := PackedFloat32Array()
 	var p5s := PackedFloat32Array()
 	var cromas := PackedFloat32Array()
@@ -270,7 +315,12 @@ func _medir_hora(h: float, res: Vector2i, cam, malhas: Array, env: Environment) 
 	var px_jogo_total := 0
 	var contrastes: Array = []  # [orientação, figura, contraste]
 	var nao_visiveis := 0
+	var fig_L := PackedFloat32Array()  # (VC8) L* da luminância média de cada quadro-figura
+	var fig_px := 0
+	var fig_px90 := 0
 	var tag := "%s_%dx%d" % [str(h).replace(".", ","), res.x, res.y]
+	if idade >= 0.0:
+		tag += "_lua%s" % str(idade).replace(".", ",")
 	for o in 8:
 		cam.rumo = 45.0 * o
 		cam._saltar()
@@ -294,7 +344,10 @@ func _medir_hora(h: float, res: Vector2i, cam, malhas: Array, env: Environment) 
 					nao_visiveis += 1
 				else:
 					contrastes.append([o, i, c])
-			if o == 0 and a == 0:
+					fig_L.append(r["fig_L"][i])
+			fig_px += int(r["fig_px"])
+			fig_px90 += int(r["fig_px90"])
+			if o == 0 and a == 0 and _fotos:
 				normal.save_jpg(_pasta.path_join("%s_%s_rumo0.jpg" % [_etiqueta, tag]), 0.92)
 				if res.x >= 1920:
 					depur.save_jpg(_pasta.path_join("%s_%s_rumo0_DEPURACAO.jpg" % [_etiqueta, tag]), 0.92)
@@ -331,6 +384,9 @@ func _medir_hora(h: float, res: Vector2i, cam, malhas: Array, env: Environment) 
 			"percentagem_ok": snappedf(100.0 * ok / maxf(1.0, vals.size()), 0.1),
 			"minimo": snappedf(_pct(vals, 0.0), 0.001), "p5": snappedf(_pct(vals, 5.0), 0.001),
 			"mediana": snappedf(_pct(vals, 50.0), 0.001), "figura_fora_da_imagem": nao_visiveis, "por_figura": fig_resumo},
+		"figura_luz": {"L_min": snappedf(_pct(fig_L, 0.0), 0.1), "L_mediana": snappedf(_pct(fig_L, 50.0), 0.1),
+			"L_max": snappedf(_pct(fig_L, 100.0), 0.1), "px": fig_px, "px_L_maior_90": fig_px90,
+			"px_L_maior_90_%": snappedf(100.0 * fig_px90 / maxf(1.0, fig_px), 0.01)},
 		"chamadas": {"n": chamadas.size(), "p50": _pct(chamadas, 50.0), "p95": _pct(chamadas, 95.0), "max": _pct(chamadas, 100.0)},
 	}
 
@@ -384,6 +440,12 @@ func _analisar(normal: Image, depur: Image, n_fig: int) -> Dictionary:
 	Ypx.resize(total)
 	var n_jogo := 0
 	var abaixo5 := 0
+	var fig_soma := PackedFloat32Array()
+	fig_soma.resize(n_fig)
+	var fig_n := PackedInt32Array()
+	fig_n.resize(n_fig)
+	var fig_px := 0
+	var fig_px90 := 0
 	for p in total:
 		var k := p * 3
 		var r := dd[k]
@@ -408,6 +470,12 @@ func _analisar(normal: Image, depur: Image, n_fig: int) -> Dictionary:
 		n_jogo += 1
 		if L < 5.0:
 			abaixo5 += 1
+		if lab >= 0:
+			fig_soma[lab] += y
+			fig_n[lab] += 1
+			fig_px += 1
+			if L >= 90.0:
+				fig_px90 += 1
 	# p25 dos píxeis de jogo -> a sombra; p5 de L* dentro dela; croma e matiz
 	var p25 := _pct_hist(hist, n_jogo, 25.0)
 	var hist_s := PackedInt32Array()
@@ -432,7 +500,10 @@ func _analisar(normal: Image, depur: Image, n_fig: int) -> Dictionary:
 	var contrastes: Array = []
 	for i in n_fig:
 		contrastes.append(_contraste(rot, Ypx, w, hh, i))
-	return {"sombra_p5_L": p5_s, "sombra_croma": _pct(cromas, 50.0), "sombra_matiz": _mediana_circular(matizes),
+	var fig_L := PackedFloat32Array()
+	for i in n_fig:
+		fig_L.append(116.0 * _f_lab(fig_soma[i] / maxf(1.0, fig_n[i])) - 16.0 if fig_n[i] > 0 else -1.0)
+	return {"fig_L": fig_L, "fig_px": fig_px, "fig_px90": fig_px90, "sombra_p5_L": p5_s, "sombra_croma": _pct(cromas, 50.0), "sombra_matiz": _mediana_circular(matizes),
 		"px_L_menor_5": abaixo5, "px_jogo": n_jogo, "contrastes": contrastes}
 
 

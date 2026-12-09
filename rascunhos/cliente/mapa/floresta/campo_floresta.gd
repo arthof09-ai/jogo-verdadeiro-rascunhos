@@ -163,8 +163,17 @@ const AMBIENTE_ENERGIA := 0.9
 ## Calibrados às 22 h (lua cheia) com cenas/arena/ferramentas/medir_b3_horas.gd --reforco=a,l, a 1920×1080:
 ## (0,0) 15,6 % · (10,3) 50 % · (16,10) 87,5 % · (40,6) 100 % (mín 2,51) dos quadros-figura com silhueta ≥ 2,0.
 ## A ambiente sozinha não chega (a cor do céu à noite é escura, 21305b); a lua sozinha só acende um lado.
-@export var reforco_noite_ambiente: float = 40.0
-@export var reforco_noite_lua: float = 6.0
+## (VC8) Recalibrados em TODAS as fases (lua 0/7/14/21 d) e nos crepúsculos (19,25–19,75 h e 5,25–5,75 h), nas duas
+## resoluções da casa: o menor reforço com silhueta ≥ 2,0 em ≥ 95 % dos quadros e sem lavar a figura é (37,5 · 0) com
+## piso 0,25 — a lua a ×6 era o que lavava a figura na cheia (L* 79). Tabela em provas/vc8-noite-fases/.
+@export var reforco_noite_ambiente: float = 37.5
+@export var reforco_noite_lua: float = 0.0
+## (VC8) o reforço extra da ambiente quando a lua NÃO ilumina: × (1 − lua_iluminada) — 0 na cheia, inteiro na nova.
+@export var reforco_noite_compensa_fase: float = 0.0
+## (VC8) o piso do peso do reforço no crepúsculo: peso = max(noite, piso × suave(0, RAMPA_PISO, noite)). Com o peso
+## linear (V5) o início do crepúsculo (noite ≈ 0,03, ~19,25 h) ficava sem reforço e a figura com a luminância do chão.
+@export var reforco_noite_piso: float = 0.25
+const RAMPA_PISO := 0.02  # a noite a que o piso fica inteiro (~19,2 h e ~5,8 h)
 
 @onready var _ambiente: WorldEnvironment = get_node(no_ambiente)
 @onready var _sol: DirectionalLight3D = get_node(no_sol)
@@ -661,7 +670,9 @@ func aplicar_ciclo() -> void:
 	env.fog_density = e["nevoa_tecto"]
 	env.ambient_light_color = e["cor_ceu"]
 	var noite := float(e["noite"])
-	env.ambient_light_energy = AMBIENTE_ENERGIA * (1.0 + reforco_noite_ambiente * noite)
+	noite = maxf(noite, reforco_noite_piso * smoothstep(0.0, RAMPA_PISO, noite))  # (VC8) o peso do reforço nocturno
+	var falta_lua := 1.0 - float(e["lua_iluminada"])
+	env.ambient_light_energy = AMBIENTE_ENERGIA * (1.0 + (reforco_noite_ambiente + reforco_noite_compensa_fase * falta_lua) * noite)
 	# ---- as luzes direccionais do mundo (para as figuras): o sol É o sol, a lua é a lua
 	var ds: Vector3 = e["dir_sol"]
 	var dl: Vector3 = e["dir_lua"]
