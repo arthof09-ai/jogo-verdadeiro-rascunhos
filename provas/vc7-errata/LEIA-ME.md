@@ -3,7 +3,7 @@
 Data: 2026-12-09. Para a bancada poder conferir o item 3 da Volta 7 sem depender do PC onde a Volta 4 correu.
 Os três ficheiros vieram das sedes da Volta 4 e da Volta 2 nesse PC. Os SHA-256 foram calculados nas cópias, aqui.
 
-| Ficheiro | Origem (sede) | Bytes | SHA-256 da cópia | Igual ao original? |
+| Ficheiro | Origem (sede) | Bytes da cópia | SHA-256 da cópia | Igual ao original? |
 | --- | --- | --- | --- | --- |
 | `ERRATA-ESTADO-FINAL-VOLTA-CODIGO-2.md` | sede da Volta 2 | 1588 | `453730d30a58cd5c21430b8c7fda86c84efa4bbf8dbc47c03ac5c53516a6fd5f` | **Sim, byte a byte.** Bate no `453730d3…` registado no item 1B da VC4. |
 | `ESTADO-FINAL-VOLTA-CODIGO-4.md` | sede da Volta 4 | 8538 | `14f3ff57292f019224ed29bc55a7bac1f8371f2d8e1e7c69cec84ed14b4bf7d6` | **Não: uma troca, abaixo.** O original tem 8533 B e SHA-256 `92ec805f29f721ec8f9c208252cfab2db45712a11c45332527db3b05a1369568`. |
