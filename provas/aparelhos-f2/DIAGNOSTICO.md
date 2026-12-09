@@ -77,6 +77,37 @@ que já cumpria; só o tempo dado ao renderizador por software. Cada estado pass
 (`prova-web.json`) — a próxima vez que a cauda crescer vê-se nos artefactos, sem ramo de diagnóstico. Margem: 18,4 s
 medidos contra 60 s; o custo só existe quando o ecrã está lento (o tecto de 75 min do job não precisa de mudar).
 
+### 4.1 Errata (09/12/2026, follow-up F1 da conferência): `primeiraMedidaMs` misturava duas bases de tempo
+
+**O defeito.** Em `medirDepois` o relógio partia de um `Date.now()` tirado à entrada da função, depois do gesto. As
+linhas da consola, essas, procuravam-se a partir do índice `d`, que os chamadores tiram ANTES do gesto. No SwiftShader
+cada `Input.dispatchTouchEvent` espera um quadro, por isso o gesto leva segundos (a pinça, com 30 movimentos, leva
+dezenas). Uma medida impressa durante o gesto entrava como «1.ª medida» com a hora antes de `t0`, e o campo saía
+**negativo**. O `s` do rasto (`transitoria`) contava da mesma base e também saía negativo. Com isto, o «do fim do gesto
+à 1.ª medida» que o campo prometia não se cumpria.
+
+Medido no artefacto `prova-web` do run verde 48203566341 (ponta 8ecf951): **48 tempos negativos**. São 4
+`primeiraMedidaMs` (aba Ambiente −3 979, aba Registo −1 289, olhar arrastado −37 835 e a pinça em retrato −74 104 ms) e
+44 `s` do rasto (do olhar arrastado e da pinça). Os valores citados nesta entrega (11 775 e 2 509 ms do fecho) são
+positivos e saíram da mesma conta mista.
+
+**O que não muda.** A causa (§3) continua de pé. A espera de 15 s também contava a partir da entrada em `medirDepois`
+e procurava a partir de `d`. Por isso a latência com base mista do ramo de diagnóstico (`prim.t − t0`, §2.3, a tabela
+dos 11 runs) é exactamente a grandeza que o portão comparava com 15 s, sempre que é positiva: o 18,4 s do job
+147938255356 é o chumbo. Os negativos só ocorrem quando a linha chega antes de `t0`, e aí o portão passava logo.
+`analisa-diag.sh` já tirava a pinça e o olhar da coluna «maior latência» e aceitava negativos, mas a entrega não o disse.
+
+**A correcção** (commit do follow-up F1, em `prova-web.mjs`): o índice e o instante passam a tirar-se juntos.
+`marca()` devolve o índice da consola e guarda o `Date.now()` desse momento; `instanteDe(d)` devolve-o (e falha se o
+índice não foi marcado). `medirDepois` e a entrada da `bateria` contam o tempo dessa marca. Uma linha com índice ≥ d
+chega sempre depois da marca de d, por isso `primeiraMedidaMs` e o `s` do rasto são ≥ 0 por construção. O campo mede
+agora **do início do gesto (a marca de `d`) à 1.ª medida do estado**, a linha que a espera apanha. O novo `gestoMs` diz
+quanto disso foi o próprio gesto. O critério, as linhas consideradas e as esperas não mudam. Fecho: artefacto
+`prova-web` de um run verde com 0 tempos negativos (contados por `primeiraMedidaMs`, `esperouMs` e `transitoria[].s`; os
+`dy` negativos são desvios geométricos, não tempos). **Medido:** run 48310597333 (ponta 44b2552), web-chromium success,
+artefacto `prova-web`: 0 negativos em 190 tempos, `falhas` vazio. O `gestoMs` mostra o tamanho do problema antigo: no
+CI a pinça em retrato levou 175 012 ms e o olhar arrastado 112 814 ms só de gesto.
+
 ## 5. Remendos ao workflow
 
 **Nenhum.** A causa está no código da prova; o `f2-aparelhos.yml` fica como está (o tecto de 75 min chega: a duração
@@ -98,3 +129,27 @@ não muda). Não há nada para o coordenador aplicar com a credencial `workflow`
 - O ramo `diag/aparelhos-webchromium` ficou no remoto (só diagnóstico; os runs dele foram cancelados depois do
   web-chromium; o «Testes» chumba lá por causa do ficheiro de diagnóstico, que o manifesto e a retoma não conhecem). Pode
   apagar-se.
+
+## 8. Adenda (09/12/2026, follow-up F2 da conferência): as falhas que a entrega omitiu
+
+A entrega dos Aparelhos dizia «Testes + Sonda success na ponta» e não mostrava duas falhas pelo caminho. Ficam aqui, com
+os runs (lidos pela API):
+
+**(a) O `retoma-pc` vermelho no commit da correcção, 3a6f75a.** No run 48202819038 («Testes dos rascunhos», 3a6f75a) o
+job `retoma-pc` (147959199120) chumbou com `CLONE DIFERENTE: rascunhos/servidor/aparelhos/prova-web.mjs`. Os outros 11
+jobs ficaram verdes. 3a6f75a mudou `prova-web.mjs` sem refazer as listas da retoma (`MANIFESTO-SHA256.txt`,
+`retoma-i0004/depois.txt`), e elas só se sincronizaram no commit seguinte, 8ecf951. Isto foi contra a regra da casa:
+as listas sincronizam-se no MESMO commit que muda `rascunhos/`. O ESTADO-FINAL dava isto como «esperado». Não era: foi
+um commit vermelho que se podia ter evitado. Nos follow-ups, o commit do F1 leva as listas consigo.
+
+**(b) Os Testes da ponta 8ecf951 só verdes à 2.ª tentativa.** O run 48203566342 chumbou na tentativa 1 (início
+01:17:36Z) no job `cliente` (147961713984), passo 28 «Relato da caixa», com `teste_relato_caixa.gd` a 30 de 31:
+`FALHA a hora é a LOCAL do sistema (fuso UTC, bias 0 min): 01:21:12 ∈ [01:21:11, 01:21:11]`. Passou na tentativa 2,
+relançada sem mudanças (início 01:22:18Z). O ESTADO-FINAL dava a ponta como «Testes success» e só mencionava a 2.ª
+tentativa entre parênteses. A tabela de aceitação devia ter dito «success à attempt=2». A causa e a correcção (o
+follow-up F3) estão no commit do F3 e no ESTADO-FINAL dos follow-ups.
+
+**Nota (não pedida, para o quadro ficar completo).** Os dois runs do «Aparelhos (F2)» que a entrega cita (48202819044 e
+48203566341) têm o `web-chromium` success. Mesmo assim o run acabou **cancelled**, porque a `web-grelha` foi cancelada
+ao chegar às 6 h (01:14→07:15 e 01:19→07:19 UTC). A entrega fechou com a grelha «ainda a correr». A grelha fica fora
+desta ordem.
