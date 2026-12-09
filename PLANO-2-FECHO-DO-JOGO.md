@@ -75,9 +75,13 @@ Mestre já não cria uma 2.ª cópia.
 - 0 colocações duplicadas no journal da corrida.
 - Em 20 vezes seguidas, o «na vez» da caixa é igual ao banner (ou à regra decidida no ponto 3).
 - A figura da jogadora fica dentro do terço central da imagem no arranque e depois de cada movimento (captura).
-- A distribuição das faces na corrida do ponto 6 fica dentro de ±0,06 pp de 5 % por face (a barra da medição
-  da auditoria: 4,94–5,05 % por face em 200 000 sementes, D-AUD-15); a sequência registada é
-  igual à simulada.
+- A equidade das faces na corrida do ponto 6 julga-se pelo critério reformulado pela bancada (sentença da
+  Volta de Código 13, 09/12/2026; provas em `provas/vc13-dados/`): (1) integridade exacta — a sequência
+  registada é igual à simulada, 0 divergências; (2) equidade estatística — χ² das 20 faces (gl = 19) com
+  limiar pré-declarado p ≥ 0,01 a N = 200 000; (3) o desvio máximo por face é apenas reportado, julgado
+  contra a sua distribuição nula (se um dia houver banda por face: ±3,0 σ, tol = 3,0·√(p(1−p)/N)). A barra
+  antiga de ±0,06 pp valia 1,23 σ — um dado perfeito cumpria-a em ~0,9 % das corridas; a medição contra ela
+  fica no histórico. **D-AUD-15 CUMPRIDO e encerrado por esta reformulação (χ² p = 0,706/0,718).**
 - Suites verdes e canários a 10/10.
 
 ---
