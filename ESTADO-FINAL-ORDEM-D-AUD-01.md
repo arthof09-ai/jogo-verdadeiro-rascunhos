@@ -73,8 +73,6 @@ no tabuleiro → a jogadora encerra → vez do orc#1 → Agir → Mover → cliq
 - **Capturas:** `a16-mestre-figuras` (antes: 3 orcs, e o orc#1 não saiu do sítio), `d16-mestre-figuras` (depois: 2 orcs,
   e o orc#1 andou), `d17-mestre-mesa-desarmada` (depois do Mover, a Mesa já não mostra «Parar de colocar»), e as dos
   passos intermédios.
-- **Logs dos clientes da corrida «depois»:** 0 `SCRIPT ERROR / Parse Error / Compile Error` (jogadora 6 linhas,
-  Mestre 10 linhas).
 - **Teste de unidade, antes e depois:** `pecas_mestre` sem a correcção deu **16 FALHA — 3 das 4 novas D-AUD-01 +
   13 outras; 274 de 290** (`suites/pecas_mestre-ANTES-da-correccao.log`). As 3 novas que falham são l. 63, 64 e
   69; a pré-condição (l. 62) passou. As 13 outras passam todas depois da correcção (290/290); a ligação causal de
@@ -98,7 +96,6 @@ Os logs estão em `provas/ordem-d-aud-01/suites/`. Todas deram exit 0 e 0 `SCRIP
 | `caixa_jogadora` | **70 de 70** | 70 |
 | `caixa_janela` | **123 de 123** | 123 |
 | canário de privacidade | **10 de 10** | 10 |
-| comandos do Mestre contra os schemas v2 (`validar-mensagens.py`) | `pecas_mestre` 26 mensagens, 0 falhas (mínimo 16); `abrir_mestre` 9, 0 falhas (mínimo 5) | — |
 
 As suites correram sobre `8e9bf81` com a correcção. O fast-forward para `e08f908` só trouxe ficheiros `.md` e não
 mexeu em nada do que elas correm.
