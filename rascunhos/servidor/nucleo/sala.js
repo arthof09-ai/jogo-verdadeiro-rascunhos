@@ -103,8 +103,9 @@ function danoTotalDe(saida) {
  *  - VLAB real, várias parcelas: o motor só aceita RD com UMA parcela (RD_SEM_DISTRIBUICAO_POR_TIPO), por isso aqui
  *    não houve RD e cada parcela é efectiva; partes do mesmo tipo juntam-se (um número por tipo);
  *  - motor falso (dano em número) ou sem parcelas: só quando a técnica tem UM tipo.
- * Sem partes, fica o total: tipo em falta, subtotal de parcela que não é inteiro ≥ 0, RD com várias parcelas ou soma
- * diferente do `dano` → null; quem chama omite `partes` e o evento `dano` leva só o `valor` total (que é sempre o certo).
+ * Sem partes, fica o total: `dano` que não é finito ou é ≤ 0, tipo em falta, subtotal de parcela que não é inteiro ≥ 0,
+ * RD com várias parcelas ou soma diferente do `dano` → null; quem chama omite `partes` e o evento `dano` leva só o
+ * `valor` total (que é sempre o certo).
  * Não é uma recusa nem um erro: o ataque segue igual, só não se mostra o dano partido por tipo.
  */
 export function partesDoDano(saida, tiposTecnica, dano) {
