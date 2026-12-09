@@ -64,6 +64,9 @@ extends SceneTree
 ##    de segurança é a lista permitida, e um carácter não-ASCII que sobre depois de `_normal` (fora o «—» e o «·» das
 ##    palavras fixas) já não serve de separador — conta como palavra fora da lista e retém a linha.
 ##    Continua 31/31: nenhuma verificação nova, a forma e o resíduo não-ASCII entram em `_achados_em`.
+## Aparelhos follow-ups (F3, 09/12/2026): o caso da hora (B5) começa longe da fronteira do segundo — o oráculo
+##    (`get_time_string_from_system`, relógio grosso do SO) e o ajudante (relógio fino) discordavam na fronteira e o
+##    teste chumbava ~1 vez em muitas. A verificação não muda. Continua 31/31.
 ##
 ## Correr (na raiz do repo):
 ##   godot --headless --path rascunhos/cliente -s "$PWD/provas/ordem-caixa-relato/ferramentas/teste_relato_caixa.gd"
@@ -161,6 +164,16 @@ func _init() -> void:
 
 	# --- B3: a hora leva milissegundos — dois snapshots aplicados no mesmo segundo distinguem-se.
 	# B5: a hora local do sistema (só HH:MM:SS) antes e depois de cada leitura — a do ajudante tem de cair entre elas.
+	# APARELHOS-FOLLOWUPS (F3, 09/12/2026): o bloco começa LONGE da fronteira do segundo. O ajudante lê o relógio fino
+	# (`get_unix_time_from_system`) e o oráculo lê a hora do SO (`get_time_string_from_system`); no Linux do CI esta vem
+	# do relógio grosso, que vai uns ms atrás, e na fronteira os dois dão segundos diferentes — o «Testes» da ponta
+	# 8ecf951 (run 48203566342, 1.ª tentativa) chumbou com o ajudante a 01:21:12.000 e o oráculo a 01:21:11 antes E
+	# depois. Espera-se até a fracção do segundo estar em [0,15; 0,75[ (o bloco leva ~25 ms): as duas fontes caem no
+	# mesmo segundo. A verificação é a MESMA (a hora do ajudante entre as do sistema, sem folga); só se escolhe quando
+	# medir. Um `hora_ms()` que esquecesse o fuso continua a falhar fora de UTC, e o caso injectado (B6) não muda.
+	var frac := fmod(Time.get_unix_time_from_system(), 1.0)
+	if frac < 0.15 or frac >= 0.75:
+		OS.delay_msec(int(((1.15 if frac >= 0.75 else 0.15) - frac) * 1000.0) + 1)
 	var antes1 := Time.get_time_string_from_system()
 	var s1: Dictionary = R.novo_snap(13, 10)
 	var depois1 := Time.get_time_string_from_system()
