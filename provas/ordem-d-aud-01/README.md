@@ -7,7 +7,7 @@ O defeito D-AUD-01 é este: com «Colocar» armado, o clique de Mover coloca uma
 da auditoria) e o journal do servidor é lido por `ferramentas/journal.mjs`, que troca os ids das figuras por `ficha#n`.
 Só aparecem nomes fictícios das fichas de teste.
 
-Correu-se o **mesmo guião duas vezes, com as mesmas coordenadas de clique**: a 1.ª na ponta `8e9bf81` sem a
+Correu-se o **mesmo guião duas vezes**: a 1.ª na ponta `8e9bf81` sem a
 correcção (`a*`, `antes-*`) e a 2.ª com a correcção (`d*`, `depois-*`). O guião foi este:
 
 1. o porteiro da bancada prepara a batalha e põe o orc#1 no lago, em (38,11);
@@ -16,6 +16,11 @@ correcção (`a*`, `antes-*`) e a 2.ª com a correcção (`d*`, `depois-*`). O g
    continua à vista, ou seja, o modo fica armado (é assim de propósito: há o botão «Parar de colocar»);
 4. a jogadora prime Encerrar → «Sim, encerrar», e a vez passa ao orc#1;
 5. no Agir, o Mestre prime **Mover** (aparecem 40 casas a azul) e clica na casa azul (ecrã 585,158), que é a casa **(35,12)**.
+
+**Ressalva — a corrida «antes» foi interrompida.** Durou 548 s (19:10:06→19:19:14), com 7m38s de silêncio e uma
+pausa `mestre_desconectado` de 42 s seguida de re-login; a corrida «depois» durou 68 s. O vídeo `antes-mestre.mp4`
+(108 s) não cobre os primeiros ~7 min da corrida «antes». Não há registo dos cliques cometido, por isso a
+comparação entre as duas corridas mantém-se ao nível dos eventos do journal.
 
 ## O resultado, lido no journal do servidor
 
@@ -45,7 +50,7 @@ O «evento 10» de antes é o mesmo número que a auditoria registou (journal se
 
 | Ficheiro | O que prova |
 |---|---|
-| `antes-mestre.mp4` (1:48, 1280×720) | o guião inteiro no ecrã do Mestre, sem a correcção: o clique de Mover faz aparecer um 3.º peão na casa azul |
+| `antes-mestre.mp4` (1:48, 1280×720) | o fim da corrida «antes» no ecrã do Mestre (não cobre os primeiros ~7 min), sem a correcção: o clique de Mover faz aparecer um 3.º peão na casa azul |
 | `antes-jogadora.mp4` (0:36) | o lado da jogadora no mesmo momento: encerra a vez e passa a «O Mestre narra». O orc a mais **não se vê** neste enquadramento (fica na água e fora da câmara dela: D-AUD-02/05). Que chegou à Party, prova-o o journal (`colocacao` com `visivel: de_pe`) |
 | `depois-mestre.mp4` (1:04) | o mesmo guião com a correcção: o orc#1 anda e não aparece peão nenhum |
 | `depois-jogadora.mp4` (1:04) | o lado da jogadora com a correcção (com o mesmo limite de enquadramento) |

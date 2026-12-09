@@ -60,8 +60,13 @@ Mover outra vez. Se isso é o comportamento certo é escolha do Mestre.
 A rota é a da auditoria: a bancada de rede (`bancada-rede/lancar.ps1`), com o servidor de produção e o motor real VLAB
 (SHA-256 `a91c021c…3261`), 2 clientes Godot 4.7.2 com janela, input por PostMessage e o journal do servidor.
 Correu-se **o mesmo guião duas vezes**: a corrida «antes» em `8e9bf81`, sem a correcção, e a corrida «depois», com a
-correcção na árvore de trabalho. Os cliques foram os mesmos, nas mesmas coordenadas: «Colocar orc-teste» → 1 clique
+correcção na árvore de trabalho. Os passos foram estes: «Colocar orc-teste» → 1 clique
 no tabuleiro → a jogadora encerra → vez do orc#1 → Agir → Mover → clique na casa azul (35,12).
+
+**Ressalva — a corrida «antes» foi interrompida.** Durou 548 s (19:10:06→19:19:14), com 7m38s de silêncio e uma
+pausa `mestre_desconectado` de 42 s seguida de re-login; a corrida «depois» durou 68 s. O vídeo `antes-mestre.mp4`
+(108 s) não cobre os primeiros ~7 min da corrida «antes». Não há registo dos cliques cometido, por isso a
+comparação entre as duas corridas mantém-se ao nível dos eventos do journal.
 
 | Journal do servidor | antes (`journal-antes.txt`) | depois (`journal-depois.txt`) |
 |---|---|---|
