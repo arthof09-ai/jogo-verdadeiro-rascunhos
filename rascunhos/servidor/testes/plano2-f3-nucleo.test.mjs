@@ -32,7 +32,7 @@ test('F3 dano por tipo: VLAB real com várias parcelas (sem RD) — um número p
   assert.deepEqual(partesDoDano(saida, ['cortante', 'fogo'], 11), [{ tipo: 'cortante', valor: 8 }, { tipo: 'fogo', valor: 3 }]);
 });
 
-test('F3 dano por tipo: falha fechada — soma diferente, RD com várias parcelas, tipo em falta, motor falso com 2 tipos', () => {
+test('F3 dano por tipo: sem partes, fica o valor total — soma diferente, RD com várias parcelas, tipo em falta, motor falso com 2 tipos', () => {
   const p = (subs) => ({ danoAplicado: { parcelas: subs.map(([tipo, subtotal]) => ({ tipo, subtotal, faces: [] })), total: 0 }, rdAplicada: null });
   assert.equal(partesDoDano(p([['cortante', 5], ['fogo', 4]]), [], 8), null, 'soma 9 ≠ dano 8');
   assert.equal(partesDoDano({ ...p([['cortante', 5], ['fogo', 4]]), rdAplicada: 2 }, [], 7), null, 'o motor não reparte RD: não se inventa');

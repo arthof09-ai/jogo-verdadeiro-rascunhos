@@ -512,7 +512,8 @@ func _aplicar_evento(msg: Dictionary) -> void:
 ## Servidor real: {alvoId, autorId} (+ valor, tipos, partes só a quem causou ou recebeu, v0.2.1).
 ## Plano 2, F3 item 1 («números de dano por tipo», palavra do Mestre): o servidor manda `partes` [{tipo, valor}] — o dano
 ## EFECTIVO por tipo, soma = `valor` (sala.js partesDoDano) — e sai um número por tipo. Sem `partes` (servidor antigo,
-## ou uma técnica de vários tipos que o motor não partiu), fica o `valor` com a cor do 1.º tipo, como antes.
+## uma técnica de vários tipos que o motor não partiu, ou parcelas cuja soma não bate com o `valor`: o servidor omite
+## `partes`), fica o `valor` total com a cor do 1.º tipo, como antes.
 func _emitir_dano(dados: Dictionary) -> void:
 	var alvo := _texto(dados.get("alvoId"))
 	var em_mim := alvo != "" and alvo == minha_figura_id
