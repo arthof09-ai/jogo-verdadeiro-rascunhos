@@ -64,6 +64,22 @@ const conferir = (ok, texto) => {
 
 const nav = await abrirNavegador({ registo: log, gpu: Boolean(a.gpu) });
 const p = nav.pagina;
+// APARELHOS-FOLLOWUPS (F1, 09/12/2026): UMA base de tempo para o índice e para o relógio. `marca()` devolve o índice da
+// consola de agora (o `d` de um gesto) e guarda o instante em que foi tirado; `instanteDe(d)` devolve-o. Os tempos de
+// `medirDepois` (`primeiraMedidaMs`, o `s` do rasto) contam-se desse instante. Antes contavam-se de um `Date.now()` tirado
+// DEPOIS do gesto, mas as linhas vinham do índice tirado ANTES dele: no SwiftShader cada `dispatchTouchEvent` espera um
+// quadro, a pinça leva dezenas de segundos, e o relatório trazia tempos negativos (−74 104 ms no run 48203566341).
+// Uma linha de índice ≥ d chega sempre depois da marca de d: os tempos são ≥ 0 por construção.
+const instantes = new Map();
+const marca = () => {
+  const i = p.consola.length;
+  instantes.set(i, Date.now());
+  return i;
+};
+const instanteDe = (i) => {
+  if (!instantes.has(i)) throw new Error(`índice da consola ${i} sem marca (usa marca(), não p.consola.length)`);
+  return instantes.get(i);
+};
 try {
   // 2. «pronto» em ≤ 30 s.
   const tNav = Date.now();
@@ -203,7 +219,7 @@ try {
   //    o PIN como o teclado do celular o insere, tocar «Entrar». Aceite: o ecrã do Mestre recebe a MASTER_VIEW do
   //    combate e, em retrato, mede-se a si próprio (F1): a menor letra ≥ 13 px CSS, o menor toque ≥ 44 px CSS e a
   //    folha com a largura do ecrã. Sem o armazenamento da origem (o token da jogadora entrava sozinho).
-  const desdeMestre = p.consola.length;
+  const desdeMestre = marca();
   try {
     await p.enviar('Storage.clearDataForOrigin', { origin: origem, storageTypes: 'all' });
     await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true });
@@ -412,8 +428,13 @@ try {
       // toque à medida impressa (o botão recebe o toque; o relayout em dois passes + o temporizador de 0,5 s da medida são
       // vários quadros): 7 falhas «… em 15 s» de 06/12 a 08/12, e o 18,4 s medido no job 147938255356. 60 s, como as
       // esperas da grelha. O critério não muda (o estado tem de chegar e medir-se assente); a espera fica no relatório.
+      // APARELHOS-FOLLOWUPS (F1, 09/12/2026): os tempos contam-se do instante em que o índice `d` foi marcado (`marca()`,
+      // antes do gesto ou do comando que muda o estado) — a mesma base para as linhas e para o relógio. `primeiraMedidaMs`
+      // é do início do gesto à 1.ª medida do estado (a linha que a espera de cima apanha); `gestoMs` é a parte disso que
+      // o próprio gesto levou (da marca à chamada daqui: no SwiftShader cada evento de toque espera um quadro).
       f.medirDepois = async (d, reMedida, onde, todos, foto) => {
-        const t0 = Date.now();
+        const t0 = instanteDe(d);
+        const gestoMs = Date.now() - t0;
         const primeira = await p.esperarConsola(reMedida, ESPERA_1A_MEDIDA_MS, d);
         const esperou = await assente(d, reMedida);
         const linhas = p.consola.slice(d).filter((x) => reGeo('').test(x.texto));
@@ -423,7 +444,8 @@ try {
         const ate = linhas.indexOf(medida);
         if (ate > 0) m.transitoria = rasto(linhas.slice(0, ate), t0);
         m.esperouMs = esperou;
-        m.primeiraMedidaMs = primeira.t - t0; // do fim do gesto à 1.ª medida do estado (APARELHOS-F2)
+        m.primeiraMedidaMs = primeira.t - t0; // do início do gesto (a marca de d) à 1.ª medida do estado (APARELHOS-F2; F1)
+        m.gestoMs = gestoMs;
         f.estados.push({ onde, ...m });
         criterio(onde, m, todos);
         await new Promise((r) => setTimeout(r, 1200));
@@ -463,7 +485,7 @@ try {
         const c = / Olhar=(\d+),(\d+)/.exec(lc || '');
         if (!c) throw new Error(`${G}: a consola não deu o ponto «Olhar»: ${lc}`);
         const x = Number(c[1]), y = Number(c[2]);
-        const d = p.consola.length;
+        const d = marca();
         await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
         for (let k = 1; k <= 10; k++) {
           await new Promise((r) => setTimeout(r, 40));
@@ -479,7 +501,7 @@ try {
         f.linhaCentros = ultimosCentros() || f.linhaCentros || (await p.esperarConsola(/^mestre: abas_css /, 15000, desde)).texto;
         const c = new RegExp(` ${nome}=(\\d+),(\\d+)`).exec(f.linhaCentros);
         if (!c) throw new Error(`${G}: a consola não deu o centro de «${nome}»: ${f.linhaCentros}`);
-        const d = p.consola.length;
+        const d = marca();
         await tocarEm(Number(c[1]), Number(c[2]));
         // (retoma FU-1 volta 2) a 1.ª medida depois do toque pode sair a meio da transição (a câmara a reenquadrar as
         // figuras). O critério é o ecrã assente (`assente`) e lê-se a última medida deste estado; o caminho até lá fica
@@ -496,7 +518,7 @@ try {
         if (tab.length !== 4) throw new Error(`${G}: a consola não deu o tabuleiro para a pinça`);
         const cx = tab[0] + tab[2] / 2, cy = tab[1] + tab[3] / 2, D0 = 60, D1 = 110, PASSOS = 15, ESPERA_MS = 2500;
         const pts = (dd) => [{ x: cx - dd / 2, y: cy, id: 0 }, { x: cx + dd / 2, y: cy, id: 1 }];
-        const d = p.consola.length;
+        const d = marca();
         await p.enviar('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pts(D0) });
         for (let i = 1; i <= PASSOS; i++) {
           await new Promise((r) => setTimeout(r, 40));
@@ -643,7 +665,8 @@ try {
       const { G, reGeo, assente, rasto, criterio, tocarNome } = f;
       // A entrada: a medida desta geometria com o ecrã assente — o critério é o ecrã assente (ao rodar, a câmara
       // reenquadra as figuras); o caminho até lá fica no relatório (`transitoria`, o rasto).
-      const t0 = Date.now();
+      // APARELHOS-FOLLOWUPS (F1): o rasto conta-se da marca de `desde` (a mesma base das linhas), como em medirDepois.
+      const t0 = instanteDe(desde);
       await p.esperarConsola(reGeo(''), 30000, desde);
       const esperouEntrada = await assente(desde, reGeo(''));
       const daGeo = p.consola.slice(desde).filter((x) => reGeo('').test(x.texto));
@@ -687,7 +710,7 @@ try {
     relatorio.resultados.mestre = { vista: vistaM.texto, ...mRetrato };
     // ORDEM PAISAGEM: o mesmo celular deitado (640×360 px CSS, DPR 3) — o ecrã volta a arranjar-se e mede-se outra vez,
     // com a mesma bateria. Fail-closed: sem a paisagem no relatório, o passo do CI chumba.
-    const desdePaisagem = p.consola.length;
+    const desdePaisagem = marca();
     await p.enviar('Emulation.setDeviceMetricsOverride', { width: 640, height: 360, deviceScaleFactor: 3, mobile: true,
       screenOrientation: { type: 'landscapePrimary', angle: 90 } });
     relatorio.resultados.mestre.paisagem = await bateria('paisagem', desdePaisagem, { entrar: 'web-09-mestre-paisagem.png',
@@ -705,7 +728,7 @@ try {
     try {
       const fp = ferramentas('paisagem', desdePaisagem);
       fp.estados = cartoes.estados;
-      let d = p.consola.length;
+      let d = marca();
       let lobo = null;
       for (const casa of CASAS_LOBO) {
         try {
@@ -736,20 +759,20 @@ try {
           antes(m);
         };
       });
-      d = p.consola.length;
+      d = marca();
       arq.ws.send(JSON.stringify({ v: 2, type: 'ROOM_INTENT', roomId: arq.roomId, intentId, revision: arq.revision,
         acao: { tipo: 'atacar', alvoId: lobo.figuraId, arma: 'arco-bancada' }, dadosFisicos: { faces: [1] } }));
       const r1 = await Promise.race([recibo, new Promise((r) => setTimeout(() => r({ estado: 'sem recibo em 10 s' }), 10000))]);
       cartoes.reciboAtaque = r1.estado ?? r1.motivo;
       conferir(r1.estado === 'AGUARDANDO_MESTRE', `Mestre, cartões: o ataque com dados físicos fica à espera do Mestre (${cartoes.reciboAtaque})`);
       await fp.medirDepois(d, fp.reGeo('.* cartao=dados .*escolha=fechada'), 'cartão de dados', true, 'web-13-mestre-paisagem-cartao-dados.png');
-      d = p.consola.length;
+      d = marca();
       await mestre.comando('MASTER_CONFIRM_DICE', { intentId, aceitar: true });
       await fp.medirDepois(d, fp.reGeo('.* cartao=desgraca .*escolha=fechada'), 'cartão de desgraça', true, 'web-14-mestre-paisagem-cartao-desgraca.png');
       cartoes.rolouParaEscolher = await fp.rolarAte('Escolher');
       await fp.tocarNome('Escolher', fp.reGeo('.* cartao=desgraca .*escolha=aberta'), '«Escolher outra» aberto', true, 'web-15-mestre-paisagem-escolher-outra.png');
       // O celular de volta ao retrato, com o cartão e a lista abertos.
-      const desdeRetrato2 = p.consola.length;
+      const desdeRetrato2 = marca();
       await p.enviar('Emulation.setDeviceMetricsOverride', { width: 360, height: 640, deviceScaleFactor: 3, mobile: true,
         screenOrientation: { type: 'portraitPrimary', angle: 0 } });
       const fr = ferramentas('retrato', desdeRetrato2);
