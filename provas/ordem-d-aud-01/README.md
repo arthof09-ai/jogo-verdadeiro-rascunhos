@@ -65,3 +65,16 @@ ESTADO-FINAL). `pecas_mestre` tem 4 verificações novas (D-AUD-01). `pecas_mest
 3 das 4 novas D-AUD-01 + 13 outras; 274 de 290**. As 3 novas que falham são l. 63, 64 e 69; a pré-condição
 (l. 62) passou. As 13 outras passam todas depois da correcção (290/290); a ligação causal de cada uma não foi
 isolada, por isso não se afirma que sejam "em cascata".
+
+## Notas (errata A5)
+
+- **Recibos truncados:** o `ferramentas/journal.mjs` corta cada linha a 240 caracteres (`.slice(0, 240)`). Os
+  recibos saem truncados: 7 em cada journal, 14 no total. O evento 10 de `journal-depois.txt` sobreviveu inteiro
+  (224/240 car.).
+- **«figuras no fim»:** as coordenadas dessa secção dos journals são as da **colocação** de cada figura, não a
+  posição actual (o orc#1 de `journal-depois.txt` aparece em (38,11) embora tenha andado para (35,12)).
+- **25 vs 26 comandos:** `pecas_mestre` escreveu 25 comandos sem a correcção
+  (`suites/pecas_mestre-ANTES-da-correccao.log`) e 26 com ela (`suites/pecas_mestre.log`). O ESTADO-FINAL citava o
+  número do depois, 26 (na linha do `validar-mensagens.py`, retirada pela errata A2).
+- **33 vs 40 casas:** o cenário do teste `pecas_mestre` destaca 33 casas no «Mover»; na corrida viva da bancada
+  apareceram 40 casas a azul (passo 5 do guião).
