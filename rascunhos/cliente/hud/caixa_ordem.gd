@@ -49,6 +49,9 @@ const LADO_ACTIVA_EM_LETRAS := 4.6
 const MAX_LETRAS_NOME := 10
 ## VC15: a largura mínima do texto da caixa vazia (letras) quando o cartão da vez está deitado ao lado dele.
 const VAZIA_MIN_DEITADO_EM_LETRAS := 6.0
+## FU-A da VC15: o intervalo (letras) entre o nome da vez, com o cartão deitado, e o texto da caixa vazia ao lado. É uma
+## margem à esquerda DENTRO do rótulo do texto: a largura do rótulo continua a que a caixa deixa (nada passa da faixa).
+const INTERVALO_VAZIA_DEITADO_EM_LETRAS := 0.25
 ## Ordem CAIXA-EXPANDE: quantas caixinhas pequenas (os próximos a jogar) a vista compacta mostra. Escolha do
 ## coordenador, delegada pelo Mestre («3, 4 ou 5»): 4.
 const MAX_FILA := 4
@@ -355,15 +358,26 @@ func _aplicar_vista() -> void:
 ## VC15: com o cartão deitado ao lado, o mínimo de sempre do texto da caixa vazia (12 letras), somado ao cartão, passava
 ## da largura da faixa. Com `encher_largura`, o texto fica com a largura que a caixa ainda deixa (`limitar_largura`):
 ## com menos, partia em mais linhas e a faixa crescia. Nunca abaixo de VAZIA_MIN_DEITADO_EM_LETRAS nem acima das 12.
+## FU-A da VC15: deitado, o texto leva à esquerda um intervalo (INTERVALO_VAZIA_DEITADO_EM_LETRAS) que o separa do nome
+## da vez. O intervalo é margem do rótulo: com `encher_largura` sai da largura do texto (o rótulo não passa da caixa);
+## sem ela, soma-se ao mínimo (o texto continua com as mesmas letras de largura).
 func _largura_vazia() -> void:
 	var minimo := float(_fonte) * 12.0
+	var intervalo := 0.0
 	if cartao_deitado and _activa.visible:
-		minimo = float(_fonte) * VAZIA_MIN_DEITADO_EM_LETRAS
+		intervalo = roundf(float(_fonte) * INTERVALO_VAZIA_DEITADO_EM_LETRAS)
+		minimo = float(_fonte) * VAZIA_MIN_DEITADO_EM_LETRAS + intervalo
 	if cartao_deitado and _activa.visible and encher_largura and _max_largura > 0.0:
 		var fundo := get_theme_stylebox("panel")
 		var lados := fundo.get_minimum_size().x if fundo != null else 0.0
 		var livre := _max_largura - lados - _activa.get_combined_minimum_size().x - float(_corpo.get_theme_constant("separation"))
-		minimo = clampf(floorf(livre), minimo, float(_fonte) * 12.0)
+		minimo = clampf(floorf(livre), minimo, float(_fonte) * 12.0 + intervalo)
+	if intervalo > 0.0:
+		var margem := StyleBoxEmpty.new()
+		margem.content_margin_left = intervalo
+		_vazia.add_theme_stylebox_override("normal", margem)
+	elif _vazia.has_theme_stylebox_override("normal"):
+		_vazia.remove_theme_stylebox_override("normal")
 	_vazia.custom_minimum_size.x = minimo
 
 
