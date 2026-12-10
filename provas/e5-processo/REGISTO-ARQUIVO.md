@@ -25,7 +25,7 @@ Feito em 2026-12-10 (UTC) pela conta 1 do PC do Pierre (ordem E5-ARQUIVO).
 - Nota: os 56.578.985 B citados na sentença são o tamanho **do zip** (`size_in_bytes` da API); o APK descompactado tem 56.947.379 B.
 
 ## Onde vive o binário (fora do git)
-1. Sede local: `C:\Users\pierre\RPG_Local\e5-arquivo-1\artefacto\controlo-gles.apk` (e o zip original ao lado).
-2. Casa no Drive (área 13): `H:\Meu Drive\RPG Assimilação\13 — Trabalho das cadeiras\e5-arquivo\controlo-gles.apk` — SHA-256 reconferido depois da cópia, idêntico.
+1. Sede local: `sede e5-arquivo-1 no PC do Pierre, pasta artefacto\controlo-gles.apk` (e o zip original ao lado).
+2. Casa no Drive (área 13): `área 13 da pasta partilhada, pasta e5-arquivo\controlo-gles.apk` — SHA-256 reconferido depois da cópia, idêntico.
 
 O binário **não** entra no git.
