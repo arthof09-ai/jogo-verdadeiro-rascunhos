@@ -64,6 +64,7 @@ adb exec-out screencap -p > "$SAIDA/controlo-gles.png" || true
 adb logcat -d > "$SAIDA/controlo-gles-logcat.log" 2>&1 || true
 adb logcat -d -s godot:* > "$SAIDA/controlo-gles-godot.log" 2>&1 || true
 adb shell am force-stop "$PACOTE" || true
+cp "$T/controlo-gles.apk" "$SAIDA/controlo-gles.apk" || true   # o APK do controlo fica como artefacto do CI (controlo-gles-apk): os hashes do .so e do .dex recalculam-se dele
 rm -rf "$T"
 
 contar() {  # <log> -> os «Program linking failed» por shader do motor, o tecto declarado e o driver
