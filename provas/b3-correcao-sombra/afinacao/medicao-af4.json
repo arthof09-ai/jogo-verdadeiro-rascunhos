@@ -1,0 +1,193 @@
+{
+	"amostras_por_orientacao": 3,
+	"camera": {
+		"inclinacao": 55.0,
+		"modo": "fixa",
+		"orientacoes": 8,
+		"zoom": 1.5
+	},
+	"casas_das_figuras": [
+		[
+			23,
+			24
+		],
+		[
+			26,
+			23
+		],
+		[
+			27,
+			26
+		],
+		[
+			24,
+			27
+		]
+	],
+	"estacao": "primavera",
+	"fase_da_lua": "cheia",
+	"ferramenta": "cenas/arena/ferramentas/medir_b3_sombra_diferencial.gd",
+	"figuras": [
+		"Heroína Teste (marcador, 2.25 m)",
+		"Aliada Teste (marcador, 2.25 m)",
+		"Orc 1 (marcador, 3.60 m)",
+		"Lobo 1 (marcador-lobo, 1.35 m)"
+	],
+	"interruptor": {
+		"contactos": 4,
+		"forno_malhas": 2,
+		"lua_sombra_de_origem": true,
+		"materiais_cor_sombra": 12,
+		"sol_sombra_de_origem": false
+	},
+	"limiar_delta_L": 3.0,
+	"limiar_estavel_L": 1.0,
+	"limiar_vermelho_delta_a": 5.0,
+	"medidas": [
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 25.95,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 24.35,
+				"cinzenta_%_jogo_mediana": 21.21,
+				"croma_mediana": 10.42,
+				"croma_pior": 10.19,
+				"delta_L_mediana": 4.51,
+				"matiz_max_quadro": 278.6,
+				"matiz_mediana": 278.1,
+				"matiz_min_quadro": 277.91,
+				"p5_L_mediana": 15.2,
+				"p5_L_pior": 14.9,
+				"px_%_jogo_mediana": 51.29,
+				"px_%_jogo_min": 43.95
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a1a1ae",
+				"cor_luz": "d4a670",
+				"cor_sombra": "525d85",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.6908,
+				"sol_elevacao": 5.8325,
+				"sol_energia": 0.6587,
+				"sombra_forca": 1.0
+			},
+			"fase": "madrugada",
+			"hora": 6.5,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 26.69,
+				"croma_mediana": 9.36,
+				"matiz_mediana": 277.1,
+				"p5_L_mediana": 12.2,
+				"precisao_%_mediana": 53.9
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.09,
+				"px_instaveis_%_mediana": 0.05
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 58.99,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 1.19,
+				"cinzenta_%_jogo_mediana": 1.04,
+				"croma_mediana": 14.73,
+				"croma_pior": 14.16,
+				"delta_L_mediana": 21.97,
+				"matiz_max_quadro": 269.81,
+				"matiz_mediana": 269.6,
+				"matiz_min_quadro": 269.33,
+				"p5_L_mediana": 18.6,
+				"p5_L_pior": 16.5,
+				"px_%_jogo_mediana": 12.92,
+				"px_%_jogo_min": 12.17
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a3b4bd",
+				"cor_luz": "f7e6c4",
+				"cor_sombra": "52658a",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.9435,
+				"sol_elevacao": 45.9075,
+				"sol_energia": 0.9294,
+				"sombra_forca": 1.0
+			},
+			"fase": "dia",
+			"hora": 15.0,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 90.97,
+				"croma_mediana": 14.72,
+				"matiz_mediana": 170.1,
+				"p5_L_mediana": 7.8,
+				"precisao_%_mediana": 47.37
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.01,
+				"px_instaveis_%_mediana": 0.0
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 25.19,
+				"L_menor_5_%_da_sombra_mediana": 0.03,
+				"cinzenta_%_jogo_max": 18.94,
+				"cinzenta_%_jogo_mediana": 14.2,
+				"croma_mediana": 10.18,
+				"croma_pior": 9.77,
+				"delta_L_mediana": 5.26,
+				"matiz_max_quadro": 285.74,
+				"matiz_mediana": 285.6,
+				"matiz_min_quadro": 285.53,
+				"p5_L_mediana": 13.0,
+				"p5_L_pior": 12.5,
+				"px_%_jogo_mediana": 50.67,
+				"px_%_jogo_min": 39.57
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a6999d",
+				"cor_luz": "d4925b",
+				"cor_sombra": "555b83",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.6908,
+				"sol_elevacao": 5.8325,
+				"sol_energia": 0.6587,
+				"sombra_forca": 1.0
+			},
+			"fase": "entardecer",
+			"hora": 18.5,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 26.73,
+				"croma_mediana": 8.65,
+				"matiz_mediana": 284.6,
+				"p5_L_mediana": 6.5,
+				"precisao_%_mediana": 53.93
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.1,
+				"px_instaveis_%_mediana": 0.05
+			}
+		}
+	],
+	"metodo": "gl_compatibility",
+	"motor": "4.7.2-stable (official)",
+	"placa": "NVIDIA GeForce RTX 4060",
+	"reposicoes": {
+		"falhas": 0,
+		"ok": 72
+	}
+}

@@ -1,0 +1,41 @@
+diff --git a/rascunhos/cliente/mapa/floresta/shaders/luz_floresta.gdshaderinc b/rascunhos/cliente/mapa/floresta/shaders/luz_floresta.gdshaderinc
+index ed9eb6e..811f36e 100644
+--- a/rascunhos/cliente/mapa/floresta/shaders/luz_floresta.gdshaderinc
++++ b/rascunhos/cliente/mapa/floresta/shaders/luz_floresta.gdshaderinc
+@@ -63,11 +63,34 @@ vec3 olho_noite(vec3 cor) {
+ 	return mix(cor, lum * vec3(0.74, 0.94, 1.42), noite * 0.52);
+ }
+ 
++// B3-CORRECCAO-SOMBRA (2026-12-10): a TINTA e o PISO da sombra projectada. Com a luz só a multiplicar o albedo,
++// a cor_sombra não virava a relva verde (o matiz da sombra ficava a 111–127°, o B3 pede 230–320°) e a sombra
++// caía demasiado (p5 de L* 13 às 15 h, 2,9 à noite). Onde há sombra do forno, a cor é puxada para a luminância
++// do próprio píxel pintada NA MATIZ da cor_sombra (o desenho do albedo fica: é a luminância dele que se pinta),
++// e essa luminância nunca desce abaixo de uma fracção da luz que o sítio teria sem a sombra (o piso é relativo:
++// o AO do mapa e as linhas da grelha, que multiplicam depois, escurecem a sombra e a luz por igual).
++// Só a sombra projectada: a face de costas (N·L) fica como estava.
++const vec3 LUM_709 = vec3(0.2126, 0.7152, 0.0722);
++const float TINTA_SOMBRA_DIA = 0.80;     // quanto da sombra vira tinta (0 = a de antes)
++const float TINTA_SOMBRA_NOITE = 0.90;
++const float PISO_SOMBRA_DIA = 0.65;      // a sombra nunca abaixo desta fracção da luminância ao sol
++const float PISO_SOMBRA_NOITE = 0.50;
++
++vec3 tingir_sombra(vec3 cor, vec3 sem_sombra, float vis_cru) {
++	float s = (1.0 - vis_cru) * smoothstep(0.0, 0.5, sombra_forca);
++	vec3 tinta = cor_sombra / max(dot(cor_sombra, LUM_709), 0.0001);
++	float y = max(dot(cor, LUM_709), mix(PISO_SOMBRA_DIA, PISO_SOMBRA_NOITE, noite) * dot(sem_sombra, LUM_709));
++	return mix(cor, y * tinta, s * mix(TINTA_SOMBRA_DIA, TINTA_SOMBRA_NOITE, noite));
++}
++
+ vec3 luz_pintada(vec3 albedo, vec3 n, float vis) {
++	float vis_cru = vis;
+ 	vis = mix(1.0, vis, sombra_forca);
+ 	float ndl = dot(n, dir_luz);
+-	float k = smoothstep(-0.10, 0.92, ndl) * vis;
++	float k0 = smoothstep(-0.10, 0.92, ndl);
++	float k = k0 * vis;
+ 	vec3 amb = cor_ceu * (0.30 + 0.20 * n.y) + ressalto_chao(n);
+ 	vec3 direta = mix(cor_sombra * 0.40, cor_sol * 1.42, k);
+-	return olho_noite(albedo * (amb + direta));
++	vec3 sem_sombra = albedo * (amb + mix(cor_sombra * 0.40, cor_sol * 1.42, k0));
++	return olho_noite(tingir_sombra(albedo * (amb + direta), sem_sombra, vis_cru));
+ }
