@@ -1,0 +1,519 @@
+{
+	"amostras_por_orientacao": 3,
+	"camera": {
+		"inclinacao": 55.0,
+		"modo": "fixa",
+		"orientacoes": 8,
+		"zoom": 1.5
+	},
+	"casas_das_figuras": [
+		[
+			23,
+			24
+		],
+		[
+			26,
+			23
+		],
+		[
+			27,
+			26
+		],
+		[
+			24,
+			27
+		]
+	],
+	"estacao": "primavera",
+	"fase_da_lua": "cheia",
+	"ferramenta": "cenas/arena/ferramentas/medir_b3_sombra_diferencial.gd",
+	"figuras": [
+		"Heroína Teste (marcador, 2.25 m)",
+		"Aliada Teste (marcador, 2.25 m)",
+		"Orc 1 (marcador, 3.60 m)",
+		"Lobo 1 (marcador-lobo, 1.35 m)"
+	],
+	"interruptor": {
+		"contactos": 4,
+		"forno_malhas": 2,
+		"lua_sombra_de_origem": true,
+		"materiais_cor_sombra": 12,
+		"sol_sombra_de_origem": false
+	},
+	"limiar_delta_L": 3.0,
+	"limiar_estavel_L": 1.0,
+	"limiar_vermelho_delta_a": 5.0,
+	"medidas": [
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 25.92,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 23.3,
+				"cinzenta_%_jogo_mediana": 19.24,
+				"croma_mediana": 10.45,
+				"croma_pior": 10.45,
+				"delta_L_mediana": 4.4,
+				"matiz_max_quadro": 278.17,
+				"matiz_mediana": 277.9,
+				"matiz_min_quadro": 277.84,
+				"p5_L_mediana": 17.0,
+				"p5_L_pior": 16.1,
+				"px_%_jogo_mediana": 54.18,
+				"px_%_jogo_min": 44.92
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a1a1ae",
+				"cor_luz": "d4a670",
+				"cor_sombra": "525d85",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.6908,
+				"sol_elevacao": 5.8326,
+				"sol_energia": 0.6587,
+				"sombra_forca": 1.0
+			},
+			"fase": "madrugada",
+			"hora": 6.5,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 26.84,
+				"croma_mediana": 9.89,
+				"matiz_mediana": 277.0,
+				"p5_L_mediana": 13.5,
+				"precisao_%_mediana": 60.52
+			},
+			"res": "1920x1080",
+			"ruido": {
+				"px_instaveis_%_max": 0.21,
+				"px_instaveis_%_mediana": 0.14
+			},
+			"vermelho": {
+				"croma_mediana": 10.48,
+				"dif_dentro_verm_%_mediana": 99.92,
+				"matiz_mediana": 277.1,
+				"p5_L_mediana": 16.5,
+				"p5_L_pior": 15.5,
+				"px_%_jogo_mediana": 98.03,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 117.1,
+				"so_verm_p5_L_mediana": 15.6,
+				"verm_dentro_dif_%_mediana": 55.25
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 62.75,
+				"L_menor_5_%_da_sombra_mediana": 0.01,
+				"cinzenta_%_jogo_max": 0.61,
+				"cinzenta_%_jogo_mediana": 0.48,
+				"croma_mediana": 15.8,
+				"croma_pior": 15.18,
+				"delta_L_mediana": 23.95,
+				"matiz_max_quadro": 270.46,
+				"matiz_mediana": 270.1,
+				"matiz_min_quadro": 269.92,
+				"p5_L_mediana": 20.2,
+				"p5_L_pior": 17.0,
+				"px_%_jogo_mediana": 9.65,
+				"px_%_jogo_min": 6.87
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a3b4bd",
+				"cor_luz": "f7e6c4",
+				"cor_sombra": "52658a",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.9435,
+				"sol_elevacao": 45.9075,
+				"sol_energia": 0.9294,
+				"sombra_forca": 1.0
+			},
+			"fase": "dia",
+			"hora": 15.0,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 96.71,
+				"croma_mediana": 17.48,
+				"matiz_mediana": 127.9,
+				"p5_L_mediana": 12.5,
+				"precisao_%_mediana": 37.66
+			},
+			"res": "1920x1080",
+			"ruido": {
+				"px_instaveis_%_max": 0.02,
+				"px_instaveis_%_mediana": 0.01
+			},
+			"vermelho": {
+				"croma_mediana": 17.34,
+				"dif_dentro_verm_%_mediana": 98.72,
+				"matiz_mediana": 160.3,
+				"p5_L_mediana": 11.7,
+				"p5_L_pior": 5.9,
+				"px_%_jogo_mediana": 20.27,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 113.3,
+				"so_verm_p5_L_mediana": 6.7,
+				"verm_dentro_dif_%_mediana": 45.9
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 25.65,
+				"L_menor_5_%_da_sombra_mediana": 0.01,
+				"cinzenta_%_jogo_max": 14.66,
+				"cinzenta_%_jogo_mediana": 10.97,
+				"croma_mediana": 10.25,
+				"croma_pior": 10.23,
+				"delta_L_mediana": 5.32,
+				"matiz_max_quadro": 285.68,
+				"matiz_mediana": 285.6,
+				"matiz_min_quadro": 285.58,
+				"p5_L_mediana": 14.3,
+				"p5_L_pior": 13.5,
+				"px_%_jogo_mediana": 52.3,
+				"px_%_jogo_min": 41.23
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a6999d",
+				"cor_luz": "d4925b",
+				"cor_sombra": "555b83",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.6908,
+				"sol_elevacao": 5.8326,
+				"sol_energia": 0.6587,
+				"sombra_forca": 1.0
+			},
+			"fase": "entardecer",
+			"hora": 18.5,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 29.16,
+				"croma_mediana": 9.21,
+				"matiz_mediana": 285.1,
+				"p5_L_mediana": 8.5,
+				"precisao_%_mediana": 57.71
+			},
+			"res": "1920x1080",
+			"ruido": {
+				"px_instaveis_%_max": 0.23,
+				"px_instaveis_%_mediana": 0.15
+			},
+			"vermelho": {
+				"croma_mediana": 10.76,
+				"dif_dentro_verm_%_mediana": 99.89,
+				"matiz_mediana": 286.1,
+				"p5_L_mediana": 13.5,
+				"p5_L_pior": 12.8,
+				"px_%_jogo_mediana": 98.95,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 101.2,
+				"so_verm_p5_L_mediana": 12.7,
+				"verm_dentro_dif_%_mediana": 52.7
+			}
+		},
+		{
+			"de_dia": false,
+			"diferencial": {
+				"L_desligadas_mediana": 23.01,
+				"L_menor_5_%_da_sombra_mediana": 10.26,
+				"cinzenta_%_jogo_max": 1.34,
+				"cinzenta_%_jogo_mediana": 0.97,
+				"croma_mediana": 20.04,
+				"croma_pior": 19.55,
+				"delta_L_mediana": 12.72,
+				"matiz_max_quadro": 284.84,
+				"matiz_mediana": 284.8,
+				"matiz_min_quadro": 284.59,
+				"p5_L_mediana": 3.6,
+				"p5_L_pior": 3.1,
+				"px_%_jogo_mediana": 11.57,
+				"px_%_jogo_min": 6.71
+			},
+			"estado_ciclo": {
+				"cor_ceu": "21305b",
+				"cor_luz": "6a7999",
+				"cor_sombra": "101c3d",
+				"lua_energia": 0.36,
+				"noite": 1.0,
+				"ressalto": 0.184,
+				"sol_elevacao": -30.9957,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.62
+			},
+			"fase": "noite",
+			"hora": 22.0,
+			"limiar_p5_L": 10.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 96.64,
+				"croma_mediana": 13.74,
+				"matiz_mediana": 282.6,
+				"p5_L_mediana": 0.2,
+				"precisao_%_mediana": 45.4
+			},
+			"res": "1920x1080",
+			"ruido": {
+				"px_instaveis_%_max": 0.58,
+				"px_instaveis_%_mediana": 0.3
+			},
+			"vermelho": {
+				"croma_mediana": 18.84,
+				"dif_dentro_verm_%_mediana": 99.08,
+				"matiz_mediana": 284.5,
+				"p5_L_mediana": 0.5,
+				"p5_L_pior": 0.2,
+				"px_%_jogo_mediana": 17.39,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 280.1,
+				"so_verm_p5_L_mediana": 0.0,
+				"verm_dentro_dif_%_mediana": 71.8
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 25.9,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 24.65,
+				"cinzenta_%_jogo_mediana": 21.32,
+				"croma_mediana": 10.39,
+				"croma_pior": 9.96,
+				"delta_L_mediana": 4.49,
+				"matiz_max_quadro": 278.53,
+				"matiz_mediana": 278.1,
+				"matiz_min_quadro": 277.91,
+				"p5_L_mediana": 15.1,
+				"p5_L_pior": 14.7,
+				"px_%_jogo_mediana": 50.89,
+				"px_%_jogo_min": 43.61
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a1a1ae",
+				"cor_luz": "d4a670",
+				"cor_sombra": "525d85",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.6908,
+				"sol_elevacao": 5.8326,
+				"sol_energia": 0.6587,
+				"sombra_forca": 1.0
+			},
+			"fase": "madrugada",
+			"hora": 6.5,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 26.96,
+				"croma_mediana": 9.34,
+				"matiz_mediana": 277.1,
+				"p5_L_mediana": 12.2,
+				"precisao_%_mediana": 53.41
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.13,
+				"px_instaveis_%_mediana": 0.03
+			},
+			"vermelho": {
+				"croma_mediana": 10.45,
+				"dif_dentro_verm_%_mediana": 99.92,
+				"matiz_mediana": 277.4,
+				"p5_L_mediana": 14.6,
+				"p5_L_pior": 14.1,
+				"px_%_jogo_mediana": 96.87,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 117.0,
+				"so_verm_p5_L_mediana": 14.2,
+				"verm_dentro_dif_%_mediana": 52.7
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 58.88,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 1.19,
+				"cinzenta_%_jogo_mediana": 1.04,
+				"croma_mediana": 14.72,
+				"croma_pior": 14.16,
+				"delta_L_mediana": 22.0,
+				"matiz_max_quadro": 269.81,
+				"matiz_mediana": 269.6,
+				"matiz_min_quadro": 269.36,
+				"p5_L_mediana": 18.6,
+				"p5_L_pior": 16.5,
+				"px_%_jogo_mediana": 12.92,
+				"px_%_jogo_min": 12.17
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a3b4bd",
+				"cor_luz": "f7e6c4",
+				"cor_sombra": "52658a",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.9435,
+				"sol_elevacao": 45.9075,
+				"sol_energia": 0.9294,
+				"sombra_forca": 1.0
+			},
+			"fase": "dia",
+			"hora": 15.0,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 91.05,
+				"croma_mediana": 14.71,
+				"matiz_mediana": 170.2,
+				"p5_L_mediana": 7.8,
+				"precisao_%_mediana": 47.52
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.01,
+				"px_instaveis_%_mediana": 0.0
+			},
+			"vermelho": {
+				"croma_mediana": 15.8,
+				"dif_dentro_verm_%_mediana": 99.04,
+				"matiz_mediana": 161.0,
+				"p5_L_mediana": 8.6,
+				"p5_L_pior": 6.4,
+				"px_%_jogo_mediana": 25.64,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 114.1,
+				"so_verm_p5_L_mediana": 6.7,
+				"verm_dentro_dif_%_mediana": 48.99
+			}
+		},
+		{
+			"de_dia": true,
+			"diferencial": {
+				"L_desligadas_mediana": 25.21,
+				"L_menor_5_%_da_sombra_mediana": 0.03,
+				"cinzenta_%_jogo_max": 18.85,
+				"cinzenta_%_jogo_mediana": 14.18,
+				"croma_mediana": 10.18,
+				"croma_pior": 9.77,
+				"delta_L_mediana": 5.26,
+				"matiz_max_quadro": 285.74,
+				"matiz_mediana": 285.6,
+				"matiz_min_quadro": 285.53,
+				"p5_L_mediana": 13.0,
+				"p5_L_pior": 12.5,
+				"px_%_jogo_mediana": 50.71,
+				"px_%_jogo_min": 39.56
+			},
+			"estado_ciclo": {
+				"cor_ceu": "a6999d",
+				"cor_luz": "d4925b",
+				"cor_sombra": "555b83",
+				"lua_energia": 0.0,
+				"noite": 0.0,
+				"ressalto": 0.6908,
+				"sol_elevacao": 5.8326,
+				"sol_energia": 0.6587,
+				"sombra_forca": 1.0
+			},
+			"fase": "entardecer",
+			"hora": 18.5,
+			"limiar_p5_L": 15.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 26.52,
+				"croma_mediana": 8.62,
+				"matiz_mediana": 284.6,
+				"p5_L_mediana": 6.5,
+				"precisao_%_mediana": 53.88
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.12,
+				"px_instaveis_%_mediana": 0.03
+			},
+			"vermelho": {
+				"croma_mediana": 10.28,
+				"dif_dentro_verm_%_mediana": 99.87,
+				"matiz_mediana": 286.1,
+				"p5_L_mediana": 11.7,
+				"p5_L_pior": 10.3,
+				"px_%_jogo_mediana": 98.55,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 101.3,
+				"so_verm_p5_L_mediana": 10.4,
+				"verm_dentro_dif_%_mediana": 50.94
+			}
+		},
+		{
+			"de_dia": false,
+			"diferencial": {
+				"L_desligadas_mediana": 22.58,
+				"L_menor_5_%_da_sombra_mediana": 11.32,
+				"cinzenta_%_jogo_max": 2.2,
+				"cinzenta_%_jogo_mediana": 1.76,
+				"croma_mediana": 19.3,
+				"croma_pior": 18.96,
+				"delta_L_mediana": 12.42,
+				"matiz_max_quadro": 284.69,
+				"matiz_mediana": 284.6,
+				"matiz_min_quadro": 284.45,
+				"p5_L_mediana": 3.7,
+				"p5_L_pior": 3.2,
+				"px_%_jogo_mediana": 16.7,
+				"px_%_jogo_min": 14.18
+			},
+			"estado_ciclo": {
+				"cor_ceu": "21305b",
+				"cor_luz": "6a7999",
+				"cor_sombra": "101c3d",
+				"lua_energia": 0.36,
+				"noite": 1.0,
+				"ressalto": 0.184,
+				"sol_elevacao": -30.9957,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.62
+			},
+			"fase": "noite",
+			"hora": 22.0,
+			"limiar_p5_L": 10.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 87.35,
+				"croma_mediana": 15.57,
+				"matiz_mediana": 283.9,
+				"p5_L_mediana": 0.1,
+				"precisao_%_mediana": 58.68
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.34,
+				"px_instaveis_%_mediana": 0.08
+			},
+			"vermelho": {
+				"croma_mediana": 17.48,
+				"dif_dentro_verm_%_mediana": 99.36,
+				"matiz_mediana": 284.2,
+				"p5_L_mediana": 0.4,
+				"p5_L_pior": 0.2,
+				"px_%_jogo_mediana": 24.51,
+				"quadros": 8,
+				"so_verm_matiz_mediana": 279.4,
+				"so_verm_p5_L_mediana": 0.1,
+				"verm_dentro_dif_%_mediana": 74.79
+			}
+		}
+	],
+	"metodo": "gl_compatibility",
+	"motor": "4.7.2-stable (official)",
+	"placa": "NVIDIA GeForce RTX 4060",
+	"reposicoes": {
+		"falhas": 0,
+		"ok": 256
+	}
+}

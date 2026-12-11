@@ -1,0 +1,12 @@
+árvore: 68012dbfc889f71d2e03874188022eec62670555 +  M mapa/floresta/shaders/luz_floresta.gdshaderinc 
+import: omitido (projecto já importado; a VC8 corre em paralelo no mesmo .godot)
+abrir_scripts rc=0 erros_script_shader=0
+rodar_testes rc=0 erros_script_shader=0
+abrir_clareira rc=0 erros_script_shader=0
+medir_painel_config rc=0 erros_script_shader=0
+abrir_mestre rc=0 erros_script_shader=0
+pecas_mestre rc=0 erros_script_shader=0
+medir_mestre rc=0 erros_script_shader=0
+ecra_mestre_retrato rc=0 erros_script_shader=0
+372 de 372 verificações passaram.
+ecrã do Mestre: 0 falha(s), 0 sem medida
