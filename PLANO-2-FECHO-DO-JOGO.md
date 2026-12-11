@@ -111,6 +111,7 @@ perder nada.
   recebem o `ROOM_SNAPSHOT` de um servidor de teste (JV2.1b).
 - As duas jogadoras entram pelo QR sem instalar nada; a reconexão demora ≤ 30 s e nada se perde (JV3.4b).
 - O JSON da V1.0 do telemóvel do Mestre traz todos os campos; repetir dá o mesmo com ±10 %.
+- **O critério ±10 % da linha anterior, fixado [DECISÃO DO COORDENADOR — 10/12/2026, sentença 910 da conferência `f1f2-followups-ci`]:** mede-se sobre `fps_mediana`, `fps_p5` e `chamadas_mediana` das duas medições da prova web; cumpre-se quando, em cada um dos três, |x−y| ≤ 0,1·max(|x|,|y|) (a fórmula de `prova-web.mjs`). Ambiente: o Chromium do CI (SwiftShader). Se só este critério falhar, o passo da prova sai com `::warning::` visível e o job NÃO chumba; qualquer outra falha chumba na hora (item 1 dos follow-ups de CI, aplicado em `d1e67a6`). Mudar este regime = decisão registada nova.
 - Relatório de 5 blocos, com fotos dos aparelhos e os logs.
 
 ---
