@@ -1,6 +1,6 @@
 #!/bin/sh
 # Os passos Godot do job «cliente» do testes.yml, na árvore final (repo/). Um log por passo + resumo.
-G=/c/Users/txcga/godot-472/Godot_v4.7.2-stable_win64.exe
+G=${GODOT_EXE:-godot}
 S=/d/RPG_Local/b3-aplicar-tinta-1/med/testes-final; mkdir -p $S; R=$S/resumo.txt; : > $R
 cd /d/RPG_Local/b3-aplicar-tinta-1/repo/rascunhos/cliente
 echo "árvore: $(git rev-parse HEAD) + $(git status --short | tr '\n' ' ')" >> $R

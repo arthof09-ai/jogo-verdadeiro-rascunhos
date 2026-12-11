@@ -1,6 +1,6 @@
 #!/bin/sh
 # corre.sh <arvore repo|base> <script> <saida> [args...]
-G=/c/Users/txcga/godot-472/Godot_v4.7.2-stable_win64.exe
+G=${GODOT_EXE:-godot}
 A=$1; SC=$2; S=/d/RPG_Local/b3-aplicar-tinta-1/med/$3; shift 3; mkdir -p $S
 sh /d/RPG_Local/b3-aplicar-tinta-1/ferr/espera_gpu.sh > $S/espera.log
 cd /d/RPG_Local/b3-aplicar-tinta-1/$A/rascunhos/cliente
