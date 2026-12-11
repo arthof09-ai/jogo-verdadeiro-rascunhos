@@ -124,6 +124,12 @@ jobs:
     needs: exportar
     runs-on: ubuntu-latest
     timeout-minutes: 75  # FU-1 volta 4: a espera pelo ecrã assente vai até 120 s por estado (46407491379: assentes de 25 a 61 s); antes 45 — duas geometrias × espera pelo ecrã assente (46354256793 passou dos 15) + a fase dos cartões (FU-1 volta 3): 46368356365 levou 25 min 34 s; o tecto é do job, os critérios não mudam
+    # F1/F2 FOLLOW-UPS DE CI, item 1 (10/12/2026; ressalva B1.3 do fecho-4dez): `shell: bash` explícito dá
+    # `bash --noprofile --norc -eo pipefail {0}` a TODOS os passos de shell do job (o default sem `shell:` é `bash -e`,
+    # sem pipefail): um comando que falhe a meio de um pipe falha o passo, e o job, na hora.
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -135,13 +141,35 @@ jobs:
           path: build/web
       - name: O export web no Chromium sem janela — «pronto», lobby, ROOM_SNAPSHOT e a medição V1.0
         working-directory: rascunhos/servidor
+        # F1/F2 FOLLOW-UPS DE CI, item 1: o exit da prova PROPAGA-SE (pipefail). O `grep -v` só filtra o log; o exit 1
+        # dele (nenhuma linha restou) não conta. A prova sai com 1 quando o relatório tem falhas: aí o passo lê o
+        # relatório e chumba NA HORA, com «::error::» e a lista no log, se houver alguma falha que não seja a
+        # repetibilidade ±10 % da V1.0. Se a única falha for a ±10 % (o critério com SwiftShader continua por decidir
+        # pelo coordenador, B1.3), sai um «::warning::» bem visível (deixa de ficar escondida) e o passo segue. Exit ≠ 0
+        # e ≠ 1 (uso, morte, timeout), ou 1 sem `prova-web.json` (a prova rebentou antes do relatório), chumba sempre.
         run: |
           google-chrome --version
-          node aparelhos/prova-web.mjs --estatica=../../build/web --saida="$RUNNER_TEMP/prova-web" --medir --repetir-medicao 2>&1 \
-            | grep -vE "^\[ *[0-9.]+ s\] \[consola\] (WARNING|   at)"
+          rm -f "$RUNNER_TEMP/prova-web/prova-web.json"
+          rc=0
+          { node aparelhos/prova-web.mjs --estatica=../../build/web --saida="$RUNNER_TEMP/prova-web" --medir --repetir-medicao 2>&1 \
+              | { grep -vE "^\[ *[0-9.]+ s\] \[consola\] (WARNING|   at)" || [ $? -eq 1 ]; }; } || rc=$?
+          echo "exit da prova-web.mjs (com pipefail): $rc"
+          if [ "$rc" -eq 0 ]; then exit 0; fi
+          if [ "$rc" -ne 1 ] || [ ! -s "$RUNNER_TEMP/prova-web/prova-web.json" ]; then
+            echo "::error::prova-web.mjs saiu com $rc$( [ -s "$RUNNER_TEMP/prova-web/prova-web.json" ] || echo ' e sem prova-web.json' )"
+            exit "$rc"
+          fi
+          node -e '
+            const falhas = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).falhas || [];
+            const dez = falhas.filter((f) => f.startsWith("repetir dá o mesmo ±10 %"));
+            const outras = falhas.filter((f) => !dez.includes(f));
+            if (dez.length) console.log("::warning::repetibilidade ±10 % da V1.0 (B1.3, critério por decidir): " + dez.join(" | "));
+            if (outras.length) { console.log("::error::prova-web.mjs falhou (" + outras.length + "): " + outras.join(" | ")); process.exit(1); }
+            if (!falhas.length) { console.log("::error::prova-web.mjs saiu com 1 mas o relatório não tem falhas"); process.exit(1); }
+          ' "$RUNNER_TEMP/prova-web/prova-web.json"
       - name: A porta e a entrada por toque na prova web (todas as falhas menos a repetibilidade ±10 % da V1.0)
-        # O passo de cima não propaga o exit (o grep do fim; ressalva B1.3 do fecho-4dez, por decidir). Aqui confere-se
-        # o relatório: qualquer falha que não seja «repetir dá o mesmo ±10 %» chumba o job.
+        # O passo de cima já propaga o exit (item 1 dos follow-ups de CI F1/F2) e só deixa passar a ±10 % sozinha. Este
+        # confere o relatório de novo (e o ROOM_SNAPSHOT): qualquer falha que não seja «repetir dá o mesmo ±10 %» chumba.
         run: |
           node -e '
             const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
