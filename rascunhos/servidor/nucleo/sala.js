@@ -451,6 +451,9 @@ export function criarSala({
   // nenhuma ligação aberta no núcleo. `lobbyMostrado`: desde a última vez que mordeu, alguém recebeu o lobby de espera
   // (é preciso mandar-lhe a batalha quando o Mestre se volta a ligar só com a ligação).
   let lobbyMostrado = false;
+  // FU-1 (re-fumo 2, 12/12/2026): o mesmo, lugar a lugar — quem recebeu o lobby de espera nesta sala e ainda não recebeu
+  // a batalha. É por ele que o fim da espera pela mensagem do Mestre decide a quem manda o snapshot.
+  const lobbyVistoPor = new Set();
   const checkpoints = new Map(); // journalSeq → mundo (para MASTER_SUPERVISOR voltar)
   // L8 do desenho JV3.1 (I0004, 08/11): o resumo de cada ponto guardado, para o Mestre saber a que pontos
   // pode voltar. Vai SÓ na MASTER_VIEW (o lugar do Mestre), em `pontos`.
@@ -1095,7 +1098,10 @@ export function criarSala({
   // =================================================================== mensagens
   function mensagemSnapshot(m, s, ts) {
     const espera = naEspera(s);
-    if (espera) lobbyMostrado = true;
+    if (espera) {
+      lobbyMostrado = true;
+      lobbyVistoPor.add(s.seatId);
+    }
     const mundo = espera ? mundoDeEspera(m, s) : m;
     return { v: PROTOCOLO, type: 'ROOM_SNAPSHOT', roomId, seq: s.seq, revision: s.revision, ts, ...snapshotDoLugar(mundo, s) };
   }
@@ -3527,28 +3533,40 @@ export function criarSala({
   /**
    * Espera do Mestre (fumo do passo 7): o Mestre ligado e activo não é «Mestre ausente». Faz o mesmo que o ROOM_JOIN
    * dele (ordem 22, 17-2; ordem 32, V31): desliga a espera, marca o `seqEspera` de cada lugar que não é o Mestre (sem
-   * eventos no journal) e manda a cada um o snapshot da batalha e as opções. Destinatários: os lugares cujas ligações o
-   * núcleo não sabe fechadas. Depois de uma hibernação o adaptador pode não ter contado as ligações que sobreviveram
-   * (`conexoes` vazio); o adaptador só entrega a quem tem socket, por isso o desconhecido recebe e o fechado não.
+   * eventos no journal) e manda o snapshot da batalha e as opções a quem pode ter o lobby no ecrã.
+   *
+   * FU-1 (re-fumo 2): quem pode ter o lobby no ecrã, lugar a lugar (não pela `lobbyMostrado`, que é da sala toda):
+   *  - quem o recebeu nesta sala (`lobbyVistoPor`) e não tem a ligação fechada no núcleo; ou
+   *  - quem tem a ligação DESCONHECIDA (`conexoes` sem entrada): depois de uma hibernação, se o adaptador não contou as
+   *    ligações que sobreviveram, o núcleo não sabe se a pessoa está ligada nem se viu o lobby numa encarnação anterior
+   *    da sala (a memória perdeu-se, o ecrã dela não). Recebe, como antes do FU-1; o adaptador só entrega a quem tem
+   *    socket.
+   * O `seqEspera` (V31, gravado) não serve para isto: marca o seq em que o lobby PODIA ter saído, e é posto aqui mesmo a
+   * todos os lugares; não diz quem o viu. Continua a ser marcado a todos, como antes: quem volta com esse lastSeq
+   * recebe a batalha.
+   * Quem está ligado (contado pelo adaptador) e nunca viu o lobby já tem a batalha no ecrã: não recebe nada por aqui, só
+   * o que a mensagem do Mestre produzir (na nuvem, sem isto, a cada restauração saía um SNAPSHOT+OPTIONS repetido).
    */
   function acabarEsperaPorPresencaDoMestre() {
     esperaMestre = false;
     const { saidas } = transacao((tx) => {
       for (const l of Object.values(tx.estado.lugares)) if (l.papel !== 'mestre') l.seqEspera = l.seq;
     });
-    saidas.push(...mensagensDaSalaDeEspera());
+    saidas.push(...mensagensDaSalaDeEspera((s) => lobbyVistoPor.has(s.seatId) || !conexoes.has(s.seatId)));
+    lobbyVistoPor.clear();
     return saidas;
   }
 
   /**
    * O snapshot (e as opções, fora da espera) de cada lugar que não é o Mestre e cuja ligação o núcleo não sabe fechada:
-   * a batalha quando a espera deixa de morder, o lobby quando volta a morder (sem opções: naEspera).
+   * a batalha quando a espera deixa de morder, o lobby quando volta a morder (sem opções: naEspera). `incluir` (FU-1):
+   * filtro extra, por lugar.
    */
-  function mensagensDaSalaDeEspera() {
+  function mensagensDaSalaDeEspera(incluir = () => true) {
     const saidas = [];
     const ts = isoAgora();
     for (const s of Object.values(journal.estado.lugares)) {
-      if (s.papel === 'mestre' || conexoes.get(s.seatId) === 0) continue;
+      if (s.papel === 'mestre' || conexoes.get(s.seatId) === 0 || !incluir(s)) continue;
       saidas.push({ seatId: s.seatId, msg: mensagemSnapshot(journal.estado, s, ts) });
       if (naEspera(s)) continue;
       const o = opcoesDoLugar(journal.estado, s);
@@ -3768,6 +3786,7 @@ export function criarSala({
     conexoes.set(seatId, (conexoes.get(seatId) ?? 0) + 1);
     if (!voltaOMestre || !lobbyMostrado) return [];
     lobbyMostrado = false;
+    lobbyVistoPor.clear(); // FU-1: a batalha sai a seguir a quem viu o lobby; a mensagem do Mestre já não a repete
     const { saidas } = transacao((tx) => {
       for (const l of Object.values(tx.estado.lugares)) if (l.papel !== 'mestre') l.seqEspera = l.seq;
     });

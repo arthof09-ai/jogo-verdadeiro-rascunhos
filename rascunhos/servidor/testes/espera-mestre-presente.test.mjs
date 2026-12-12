@@ -140,12 +140,18 @@ for (const adaptadorReligaSockets of [true, false]) {
     const r = reciboDe(respostaA(moverHeroina(sala, H), H));
     assert.equal(r?.motivo, undefined, 'sem fora_da_vez com o Mestre presente');
     assert.equal(r?.estado, 'APLICADA', 'move: ' + JSON.stringify(r));
-    eBatalha(paraEla.find((x) => x.type === 'ROOM_SNAPSHOT'));
+    // FU-1: com o adaptador a religar os sockets ela nunca viu o lobby (a espera não mordeu: correcção 2) e já tem a
+    // batalha no ecrã — o fim da espera não lhe repete o snapshot. Sem aviso do adaptador o núcleo não sabe: recebe.
+    if (adaptadorReligaSockets) assert.ok(!paraEla.some((x) => x.type === 'ROOM_SNAPSHOT'), 'FU-1: sem snapshot repetido');
+    else eBatalha(paraEla.find((x) => x.type === 'ROOM_SNAPSHOT'));
   });
 }
 
+// FU-1: estes dois corriam na variante «adaptador religa os sockets», onde a jogadora nunca vê o lobby e por isso já não
+// recebe o snapshot do fim da espera (espera-mestre-snapshot-lobby.test.mjs). Passaram para a variante em que o núcleo
+// não sabe das ligações, onde o snapshot continua a sair; o que afirmam não mudou.
 test('espera (Mestre presente): mesmo uma mensagem do Mestre só de leitura (RESYNC) prova que ele está lá', () => {
-  const { sala, H, M } = acordarComOsDoisLigados({ adaptadorReligaSockets: true });
+  const { sala, H, M } = acordarComOsDoisLigados({ adaptadorReligaSockets: false });
   // Um RESYNC do Mestre (o cliente dele pede-o ao voltar do segundo plano): não escreve nada, mas é o Mestre.
   const seq = sala.depuracao.journalSeq();
   const saidas = sala.receber(M, { v: 2, type: 'ROOM_RESYNC', lastSeq: 0 });
@@ -155,7 +161,7 @@ test('espera (Mestre presente): mesmo uma mensagem do Mestre só de leitura (RES
 });
 
 test('espera (Mestre presente): o fim da espera sai uma só vez; as mensagens seguintes do Mestre não repetem o snapshot', () => {
-  const { sala, H, M } = acordarComOsDoisLigados({ adaptadorReligaSockets: true });
+  const { sala, H, M } = acordarComOsDoisLigados({ adaptadorReligaSockets: false });
   assert.ok(respostaA(mestreMudaClima(sala, M), H).some((x) => x.type === 'ROOM_SNAPSHOT'));
   const segunda = respostaA(sala.receber(M, { v: 2, type: 'ROOM_RESYNC', lastSeq: 0 }), H);
   assert.ok(!segunda.some((x) => x.type === 'ROOM_SNAPSHOT'), 'nada de snapshot repetido para a jogadora');
