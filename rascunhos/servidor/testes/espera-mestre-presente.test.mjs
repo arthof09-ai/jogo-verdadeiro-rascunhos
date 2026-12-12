@@ -98,7 +98,9 @@ function acordarComOsDoisLigados({ adaptadorReligaSockets }) {
 for (const adaptadorReligaSockets of [true, false]) {
   const rotulo = adaptadorReligaSockets ? 'adaptador religa os sockets' : 'adaptador não diz nada ao núcleo';
 
-  test(`espera (Mestre presente, ${rotulo}): a jogadora fala primeiro → ainda espera; o Mestre manda uma mensagem → a espera cai e ela joga`, () => {
+  // Correcção 2 (espera-mestre-ligado.test.mjs): com o adaptador a religar os sockets o Mestre está LIGADO no núcleo e a
+  // espera não morde — a jogadora que fala primeiro já joga. «Ainda espera» só vale quando o núcleo não sabe do Mestre.
+  if (!adaptadorReligaSockets) test(`espera (Mestre presente, ${rotulo}): a jogadora fala primeiro → ainda espera; o Mestre manda uma mensagem → a espera cai e ela joga`, () => {
     const { sala, H, M, figuraH } = acordarComOsDoisLigados({ adaptadorReligaSockets });
 
     // A jogadora fala primeiro depois do acordar: o Mestre ainda não deu sinal → sala de espera (ordem 22, intacta).

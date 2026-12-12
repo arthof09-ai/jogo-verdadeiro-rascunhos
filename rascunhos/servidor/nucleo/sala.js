@@ -447,6 +447,10 @@ export function criarSala({
   // dela continua a gravar-se). Quando o Mestre entra (ROOM_JOIN dele), cada lugar ligado recebe o snapshot da
   // batalha e as opções. Substitui a pausa da ordem 18 (a 1.ª entrada de outro lugar pausava a mesa). Só em memória.
   let esperaMestre = false;
+  // Correcção 2 do fumo do passo 7 (12/12/2026): a espera ARMADA só MORDE (naEspera) enquanto o lugar do Mestre não tem
+  // nenhuma ligação aberta no núcleo. `lobbyMostrado`: desde a última vez que mordeu, alguém recebeu o lobby de espera
+  // (é preciso mandar-lhe a batalha quando o Mestre se volta a ligar só com a ligação).
+  let lobbyMostrado = false;
   const checkpoints = new Map(); // journalSeq → mundo (para MASTER_SUPERVISOR voltar)
   // L8 do desenho JV3.1 (I0004, 08/11): o resumo de cada ponto guardado, para o Mestre saber a que pontos
   // pode voltar. Vai SÓ na MASTER_VIEW (o lugar do Mestre), em `pontos`.
@@ -525,7 +529,16 @@ export function criarSala({
   }
   /** Ordem 22 (17-2): este lugar está na sala de espera (sala restaurada a meio da batalha, o Mestre ainda fora). */
   function naEspera(s) {
-    return esperaMestre && s.papel !== 'mestre';
+    return esperaMestre && s.papel !== 'mestre' && !mestreLigado();
+  }
+  /**
+   * Correcção 2 (fumo do passo 7): o Mestre tem pelo menos uma ligação aberta no núcleo (`conexaoAberta`, que o
+   * adaptador também chama para os sockets que sobrevivem à hibernação). Com ele ligado a espera não morde: a espera
+   * diz «o Mestre não está ligado», um facto do presente, e não «a sala foi restaurada».
+   */
+  function mestreLigado() {
+    for (const l of Object.values(journal.estado.lugares)) if (l.papel === 'mestre' && (conexoes.get(l.seatId) ?? 0) > 0) return true;
+    return false;
   }
   /**
    * Ordem 27 (N23-1, palavra do Mestre 11/11/2026: sim): a guarda do motor, a mesma no restauro (pausa de manutenção
@@ -1081,7 +1094,9 @@ export function criarSala({
 
   // =================================================================== mensagens
   function mensagemSnapshot(m, s, ts) {
-    const mundo = naEspera(s) ? mundoDeEspera(m, s) : m;
+    const espera = naEspera(s);
+    if (espera) lobbyMostrado = true;
+    const mundo = espera ? mundoDeEspera(m, s) : m;
     return { v: PROTOCOLO, type: 'ROOM_SNAPSHOT', roomId, seq: s.seq, revision: s.revision, ts, ...snapshotDoLugar(mundo, s) };
   }
   /** O snapshot projectado do lugar + (F3, contador V/D) a caixa dela em repouso dentro da `propria`. */
@@ -3521,10 +3536,21 @@ export function criarSala({
     const { saidas } = transacao((tx) => {
       for (const l of Object.values(tx.estado.lugares)) if (l.papel !== 'mestre') l.seqEspera = l.seq;
     });
+    saidas.push(...mensagensDaSalaDeEspera());
+    return saidas;
+  }
+
+  /**
+   * O snapshot (e as opções, fora da espera) de cada lugar que não é o Mestre e cuja ligação o núcleo não sabe fechada:
+   * a batalha quando a espera deixa de morder, o lobby quando volta a morder (sem opções: naEspera).
+   */
+  function mensagensDaSalaDeEspera() {
+    const saidas = [];
     const ts = isoAgora();
     for (const s of Object.values(journal.estado.lugares)) {
       if (s.papel === 'mestre' || conexoes.get(s.seatId) === 0) continue;
       saidas.push({ seatId: s.seatId, msg: mensagemSnapshot(journal.estado, s, ts) });
+      if (naEspera(s)) continue;
       const o = opcoesDoLugar(journal.estado, s);
       if (o) saidas.push({ seatId: s.seatId, msg: mensagemOpcoes(s, o) });
     }
@@ -3736,8 +3762,17 @@ export function criarSala({
   function conexaoAberta(seatId) {
     const s = journal.estado.lugares[seatId];
     if (!s) return [];
+    // Correcção 2: o Mestre volta a ter uma ligação com a espera armada → ela deixa de morder. Quem viu o lobby entretanto
+    // recebe a batalha (como no fim da espera); se ninguém o viu (o caso da hibernação), não sai nada.
+    const voltaOMestre = s.papel === 'mestre' && esperaMestre && !mestreLigado();
     conexoes.set(seatId, (conexoes.get(seatId) ?? 0) + 1);
-    return [];
+    if (!voltaOMestre || !lobbyMostrado) return [];
+    lobbyMostrado = false;
+    const { saidas } = transacao((tx) => {
+      for (const l of Object.values(tx.estado.lugares)) if (l.papel !== 'mestre') l.seqEspera = l.seq;
+    });
+    saidas.push(...mensagensDaSalaDeEspera());
+    return saidas;
   }
 
   function conexaoFechada(seatId) {
@@ -3746,7 +3781,13 @@ export function criarSala({
     const n = Math.max(0, (conexoes.get(seatId) ?? 0) - 1);
     conexoes.set(seatId, n);
     // E-C4: Mestre caído = zero ligações de Mestre vivas → a mesa congela.
-    if (s.papel === 'mestre' && n === 0) return transacao((tx) => pausar(tx, 'mestre_desconectado', 'desconexao')).saidas;
+    if (s.papel === 'mestre' && n === 0) {
+      const { saidas } = transacao((tx) => pausar(tx, 'mestre_desconectado', 'desconexao'));
+      // Correcção 2: a última ligação do Mestre fechou com a espera armada → a espera volta a morder; quem está ligado
+      // recebe o lobby de espera (o anúncio da pausa já não lhe chega: ordem 22, 17-2).
+      if (esperaMestre && !mestreLigado()) saidas.push(...mensagensDaSalaDeEspera());
+      return saidas;
+    }
     return [];
   }
 
