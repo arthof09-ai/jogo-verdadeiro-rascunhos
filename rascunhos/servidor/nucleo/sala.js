@@ -3502,6 +3502,36 @@ export function criarSala({
     if ((msg.type === 'ROOM_RESYNC' || msg.type === 'RECEIPT_QUERY') && !dentroDoRitmo(seatId, ritmoSinc)) {
       return [{ seatId, msg: rejeicaoNaoGravada('intentId', null, 'formato') }];
     }
+    // Espera do Mestre (fumo do passo 7, 12/12/2026): uma mensagem válida do lugar do Mestre prova que ele está presente
+    // (na nuvem a sala hiberna e é restaurada com o socket do Mestre vivo, sem novo ROOM_JOIN). A espera cai ANTES de a
+    // mensagem dele ser tratada: a sala de espera recebe a batalha primeiro e, a seguir, o que esta mensagem fizer.
+    if (esperaMestre && seat.papel === 'mestre') return [...acabarEsperaPorPresencaDoMestre(), ...despachar(seat, seatId, msg)];
+    return despachar(seat, seatId, msg);
+  }
+
+  /**
+   * Espera do Mestre (fumo do passo 7): o Mestre ligado e activo não é «Mestre ausente». Faz o mesmo que o ROOM_JOIN
+   * dele (ordem 22, 17-2; ordem 32, V31): desliga a espera, marca o `seqEspera` de cada lugar que não é o Mestre (sem
+   * eventos no journal) e manda a cada um o snapshot da batalha e as opções. Destinatários: os lugares cujas ligações o
+   * núcleo não sabe fechadas. Depois de uma hibernação o adaptador pode não ter contado as ligações que sobreviveram
+   * (`conexoes` vazio); o adaptador só entrega a quem tem socket, por isso o desconhecido recebe e o fechado não.
+   */
+  function acabarEsperaPorPresencaDoMestre() {
+    esperaMestre = false;
+    const { saidas } = transacao((tx) => {
+      for (const l of Object.values(tx.estado.lugares)) if (l.papel !== 'mestre') l.seqEspera = l.seq;
+    });
+    const ts = isoAgora();
+    for (const s of Object.values(journal.estado.lugares)) {
+      if (s.papel === 'mestre' || conexoes.get(s.seatId) === 0) continue;
+      saidas.push({ seatId: s.seatId, msg: mensagemSnapshot(journal.estado, s, ts) });
+      const o = opcoesDoLugar(journal.estado, s);
+      if (o) saidas.push({ seatId: s.seatId, msg: mensagemOpcoes(s, o) });
+    }
+    return saidas;
+  }
+
+  function despachar(seat, seatId, msg) {
     switch (msg.type) {
       case 'ROOM_INTENT':
         if (seat.papel !== 'jogadora') return [{ seatId, msg: msgErro('proibido', 'Este papel não envia intenções.') }];
