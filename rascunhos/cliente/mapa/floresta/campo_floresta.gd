@@ -166,7 +166,10 @@ const AMBIENTE_ENERGIA := 0.9
 ## (VC8) Recalibrados em TODAS as fases (lua 0/7/14/21 d) e nos crepúsculos (19,25–19,75 h e 5,25–5,75 h), nas duas
 ## resoluções da casa: o menor reforço com silhueta ≥ 2,0 em ≥ 95 % dos quadros e sem lavar a figura é (37,5 · 0) com
 ## piso 0,25 — a lua a ×6 era o que lavava a figura na cheia (L* 79). Tabela em provas/vc8-noite-fases/.
-@export var reforco_noite_ambiente: float = 37.5
+## (B3-SEPARA-LUZ-REFORCO) 37,5 → 38,0: com a exposição da sombra (ciclo_dia.gd, EXPO_*) o chão em sombra clareia e
+## tira contraste à figura; o menor degrau (de 0,5 em 0,5) que repõe a silhueta ≥ 2,0 em ≥ 95 % na lua 0 · 19,5 h e na
+## lua 14 · 22 h sem levar a figura acima de L* 70 (lua 14 · 5,25 h: 69,7). Tabela em provas/b3-separa-luz-reforco/.
+@export var reforco_noite_ambiente: float = 38.0
 @export var reforco_noite_lua: float = 0.0
 ## (VC8) o reforço extra da ambiente quando a lua NÃO ilumina: × (1 − lua_iluminada) — 0 na cheia, inteiro na nova.
 @export var reforco_noite_compensa_fase: float = 0.0

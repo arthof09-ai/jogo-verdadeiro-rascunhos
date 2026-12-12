@@ -1,0 +1,2 @@
+inicio 12:32:27 arvore=08596a6 
+rc=0 fim 12:37:28

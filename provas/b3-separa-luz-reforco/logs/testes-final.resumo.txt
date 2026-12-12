@@ -1,0 +1,17 @@
+árvore: 08596a6 +  M mapa/floresta/campo_floresta.gd  M mapa/floresta/ciclo_dia.gd  M ../servidor/dados/terreno-floresta.json 
+abrir_scripts rc=0 erros=0 | 
+rodar_testes rc=0 erros=0 | 372 de 372 verificações passaram.
+abrir_clareira rc=0 erros=0 | 22 de 22 verificações passaram.
+medir_painel_config rc=0 erros=0 | painel ⚙: 0 falha(s), 0 sem medida
+abrir_mestre rc=0 erros=0 | 67 de 67 verificações passaram.
+pecas_mestre rc=0 erros=0 | 337 de 337 verificações passaram.
+medir_mestre rc=0 erros=0 | ecrã do Mestre: 0 falha(s), 0 sem medida
+ecra_mestre_retrato rc=0 erros=0 | 855 de 855 verificações passaram.
+hud_acoes rc=0 erros=0 | 70 de 70 verificações passaram.
+caixa_jogadora rc=0 erros=0 | 70 de 70 verificações passaram.
+camera_segue rc=0 erros=0 | 22 de 22 verificações passaram.
+plano2_f3 rc=0 erros=0 | 38 de 38 verificações passaram.
+feedback_golpe rc=0 erros=0 | 16 de 16 verificações passaram.
+figuras_no_lago rc=0 erros=0 | 23 de 23 verificações passaram.
+caixa_janela rc=0 erros=0 | 123 de 123 verificações passaram.
+canario_privacidade rc=0 erros=0 | 10 de 10 verificações passaram.

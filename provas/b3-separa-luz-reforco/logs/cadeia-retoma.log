@@ -1,0 +1,63 @@
+12:58:56 vc8 parte r1920-l0-a (1920x1080 lua 0 h 19.25,19.5,19.75) inicio
+13:09:36 vc8 parte r1920-l0-a fim
+13:09:38 parte r1920-l0-a abortada (espera GPU 99% de 12:58 a 13:09, alheia; passou do limite do primeiro plano) — processos parados, pasta guardada como _abortada-1309-*
+13:09:41 vc8 parte r1920-l0-a (1920x1080 lua 0 h 19.25,19.5,19.75) inicio
+13:13:36 vc8 parte r1920-l0-a fim
+13:13:41 vc8 parte r1920-l0-b (1920x1080 lua 0 h 22,5.25,5.5,5.75) inicio
+13:18:54 vc8 parte r1920-l0-b fim
+13:18:57 vc8 parte r1920-l14-a (1920x1080 lua 14 h 19.25,19.5,19.75) inicio
+13:22:54 vc8 parte r1920-l14-a fim
+13:22:58 vc8 parte r1920-l14-b (1920x1080 lua 14 h 22,5.25,5.5,5.75) inicio
+13:25:08 vc8 parte r1920-l14-b fim
+13:28:13 vc8 parte r1920-l14-b (1920x1080 lua 14 h 22,5.25,5.5,5.75) inicio
+13:34:13 vc8 parte r1920-l14-b fim
+13:34:18 vc8 parte r1920-l7-a (1920x1080 lua 7 h 19.25,19.5,19.75) inicio
+13:38:37 vc8 parte r1920-l7-a fim
+13:38:40 vc8 parte r1920-l7-b (1920x1080 lua 7 h 22,5.25,5.5,5.75) inicio
+13:40:50 vc8 parte r1920-l7-b fim
+13:45:16 vc8 parte r1920-l7-b (1920x1080 lua 7 h 22,5.25,5.5,5.75) inicio
+13:47:26 vc8 parte r1920-l7-b fim
+13:54:31 vc8 parte r1920-l7-b (1920x1080 lua 7 h 22,5.25,5.5,5.75) inicio
+14:02:02 vc8 parte r1920-l7-b fim
+14:02:42 vc8 parte r1920-l21-a (1920x1080 lua 21 h 19.25,19.5,19.75) inicio
+14:07:54 vc8 parte r1920-l21-a fim
+14:09:35 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:11:46 vc8 parte r1920-l21-b1 fim
+14:14:04 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:16:14 vc8 parte r1920-l21-b1 fim
+14:19:04 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:19:06 vc8 parte r1920-l21-b1 fim
+14:20:16 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:20:18 vc8 parte r1920-l21-b1 fim
+14:26:41 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:26:44 vc8 parte r1920-l21-b1 fim
+14:27:02 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:27:05 vc8 parte r1920-l21-b1 fim
+14:28:48 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:28:51 vc8 parte r1920-l21-b1 fim
+14:29:10 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:29:12 vc8 parte r1920-l21-b1 fim
+14:30:05 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:30:07 vc8 parte r1920-l21-b1 fim
+14:30:26 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:30:29 vc8 parte r1920-l21-b1 fim
+14:32:34 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:32:36 vc8 parte r1920-l21-b1 fim
+14:33:12 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:33:14 vc8 parte r1920-l21-b1 fim
+14:35:49 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio
+14:38:24 vc8 parte r1920-l21-b1 fim
+14:39:03 vc8 parte r1920-l21-b1 (1920x1080 lua 21 h 22,5.25) inicio: base
+14:41:37 vc8 parte r1920-l21-b1 fim
+14:42:16 vc8 parte r1920-l21-b2 (1920x1080 lua 21 h 5.5,5.75) inicio: final base
+14:44:56 vc8 parte r1920-l21-b2 fim
+14:45:17 vc8 parte r873-l0-a (873x393 lua 0 h 19.25,19.5,19.75,22) inicio: final base
+14:46:50 vc8 parte r873-l0-a fim
+14:47:13 vc8 parte r873-l0-b (873x393 lua 0 h 5.25,5.5,5.75) inicio: final base
+14:48:33 vc8 parte r873-l0-b fim
+14:49:26 vc8 parte r873-l7 (873x393 lua 7 h 19.25,19.5,19.75,22,5.25,5.5,5.75) inicio: final base
+14:52:54 vc8 parte r873-l7 fim
+14:52:59 vc8 parte r873-l14 (873x393 lua 14 h 19.25,19.5,19.75,22,5.25,5.5,5.75) inicio: final base
+14:56:37 vc8 parte r873-l14 fim
+14:56:39 vc8 parte r873-l21 (873x393 lua 21 h 19.25,19.5,19.75,22,5.25,5.5,5.75) inicio: final base
+15:00:13 vc8 parte r873-l21 fim

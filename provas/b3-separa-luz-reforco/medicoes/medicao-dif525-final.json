@@ -1,0 +1,147 @@
+{
+	"amostras_por_orientacao": 3,
+	"camera": {
+		"inclinacao": 55.0,
+		"modo": "fixa",
+		"orientacoes": 8,
+		"zoom": 1.5
+	},
+	"casas_das_figuras": [
+		[
+			23,
+			24
+		],
+		[
+			26,
+			23
+		],
+		[
+			27,
+			26
+		],
+		[
+			24,
+			27
+		]
+	],
+	"estacao": "primavera",
+	"fase_da_lua": "cheia",
+	"ferramenta": "cenas/arena/ferramentas/medir_b3_sombra_diferencial.gd",
+	"figuras": [
+		"Heroína Teste (marcador, 2.25 m)",
+		"Aliada Teste (marcador, 2.25 m)",
+		"Orc 1 (marcador, 3.60 m)",
+		"Lobo 1 (marcador-lobo, 1.35 m)"
+	],
+	"interruptor": {
+		"contactos": 4,
+		"forno_malhas": 2,
+		"lua_sombra_de_origem": true,
+		"materiais_cor_sombra": 12,
+		"sol_sombra_de_origem": false
+	},
+	"limiar_delta_L": 3.0,
+	"limiar_estavel_L": 1.0,
+	"limiar_vermelho_delta_a": 5.0,
+	"medidas": [
+		{
+			"de_dia": false,
+			"diferencial": {
+				"L_desligadas_mediana": 27.15,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 48.79,
+				"cinzenta_%_jogo_mediana": 41.24,
+				"croma_mediana": 23.09,
+				"croma_pior": 22.95,
+				"delta_L_mediana": 3.38,
+				"matiz_max_quadro": 282.75,
+				"matiz_mediana": 282.7,
+				"matiz_min_quadro": 282.56,
+				"p5_L_mediana": 18.8,
+				"p5_L_pior": 17.4,
+				"px_%_jogo_mediana": 19.25,
+				"px_%_jogo_min": 17.82
+			},
+			"estado_ciclo": {
+				"cor_ceu": "313f6f",
+				"cor_luz": "7788ac",
+				"cor_sombra": "9dd4ff",
+				"lua_energia": 0.4667,
+				"noite": 0.8144,
+				"ressalto": 0.2474,
+				"sol_elevacao": -8.5228,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.6105
+			},
+			"fase": "noite",
+			"hora": 5.25,
+			"limiar_p5_L": 10.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 10.28,
+				"croma_mediana": 19.17,
+				"matiz_mediana": 282.2,
+				"p5_L_mediana": 10.7,
+				"precisao_%_mediana": 8.99
+			},
+			"res": "1920x1080",
+			"ruido": {
+				"px_instaveis_%_max": 0.12,
+				"px_instaveis_%_mediana": 0.07
+			}
+		},
+		{
+			"de_dia": false,
+			"diferencial": {
+				"L_desligadas_mediana": 26.71,
+				"L_menor_5_%_da_sombra_mediana": 0.0,
+				"cinzenta_%_jogo_max": 53.16,
+				"cinzenta_%_jogo_mediana": 41.47,
+				"croma_mediana": 22.9,
+				"croma_pior": 22.89,
+				"delta_L_mediana": 3.4,
+				"matiz_max_quadro": 282.83,
+				"matiz_mediana": 282.7,
+				"matiz_min_quadro": 282.56,
+				"p5_L_mediana": 16.5,
+				"p5_L_pior": 15.8,
+				"px_%_jogo_mediana": 15.7,
+				"px_%_jogo_min": 14.2
+			},
+			"estado_ciclo": {
+				"cor_ceu": "313f6f",
+				"cor_luz": "7788ac",
+				"cor_sombra": "9dd4ff",
+				"lua_energia": 0.4667,
+				"noite": 0.8144,
+				"ressalto": 0.2474,
+				"sol_elevacao": -8.5228,
+				"sol_energia": 0.0,
+				"sombra_forca": 0.6105
+			},
+			"fase": "noite",
+			"hora": 5.25,
+			"limiar_p5_L": 10.0,
+			"quadros": 24,
+			"quartil_escuro": {
+				"cobertura_%_mediana": 10.13,
+				"croma_mediana": 17.88,
+				"matiz_mediana": 282.0,
+				"p5_L_mediana": 9.4,
+				"precisao_%_mediana": 7.47
+			},
+			"res": "873x393",
+			"ruido": {
+				"px_instaveis_%_max": 0.04,
+				"px_instaveis_%_mediana": 0.01
+			}
+		}
+	],
+	"metodo": "gl_compatibility",
+	"motor": "4.7.2-stable (official)",
+	"placa": "AMD Radeon RX 7900 XTX",
+	"reposicoes": {
+		"falhas": 0,
+		"ok": 48
+	}
+}

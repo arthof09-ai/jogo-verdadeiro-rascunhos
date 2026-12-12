@@ -1,0 +1,2 @@
+inicio 13:34:20 arvore=08596a6  M mapa/floresta/campo_floresta.gd  M mapa/floresta/ciclo_dia.gd 
+rc=0 fim 13:38:36

@@ -1,0 +1,2 @@
+inicio 14:56:40 arvore=08596a6  M mapa/floresta/campo_floresta.gd  M mapa/floresta/ciclo_dia.gd  M ../servidor/dados/terreno-floresta.json 
+rc=0 fim 15:00:09

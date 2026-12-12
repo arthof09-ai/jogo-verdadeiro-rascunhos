@@ -118,6 +118,12 @@ const AMBIENTE_M: Array[String] = ["4e6cc0", "5870c0", "7c88c0", "a8a8c4", "b0b0
 const AMBIENTE_T: Array[String] = ["4e6cc0", "5c6ab8", "8880b4", "b49ea8", "b6a8ac", "a8b2ba", "a3b4bd"]
 ## Quanta luz o céu dá (1 = dia). De noite nunca chega a zero: noite jogável, nunca breu.
 const CEU_LUZ: Array[float] = [0.20, 0.30, 0.44, 0.62, 0.82, 0.95, 1.0]
+## (B3-SEPARA-LUZ) A exposição extra da SOMBRA ao entardecer e de noite. Multiplica (em luz linear) SÓ a
+## `cor_sombra` que sai para os shaders, depois de calculada: a `cor_ceu` (ambiente do terreno e das figuras), o
+## `ressalto`, a `cor_luz` e o céu visível não mudam — a figura fica fora do factor.
+## factor = 1 + max(EXPO_ENTARDECER × arrebol × (1 − manha), EXPO_NOITE × noite)
+const EXPO_ENTARDECER := 1.4
+const EXPO_NOITE := 37.0
 
 const COR_LUA := Color("#a9c0f2")
 const LUA_ENERGIA := 0.36
@@ -547,6 +553,11 @@ static func calcular(h: float, idade_lua_dias: float = LUA_CHEIA, dia_do_ano_d: 
 	# (as duas energias nunca se sobrepõem: o sol acende aos −1,5°, a lua apaga aos −2,2°)
 	var chave := _max_luz(_escalar(cor_sol, sol_energia), _escalar(COR_LUA, lua_energia))
 	d["cor_luz"] = _max_luz(chave, _escalar(sombra, 0.46))
+	# (B3-SEPARA-LUZ) a exposição extra vai SÓ para a sombra, nunca para a figura: aplica-se à cor_sombra já
+	# calculada (e depois da cor_luz, que continua a ler a sombra sem o factor)
+	var expo := 1.0 + maxf(EXPO_ENTARDECER * float(d["arrebol"]) * (1.0 - manha), EXPO_NOITE * float(d["noite"]))
+	d["exposicao_sombra"] = expo
+	d["cor_sombra"] = _escalar(sombra, expo)
 	# a direcção da luz-chave; com o astro rasante a geometria da luz fica presa nos 3° (a luz
 	# já vem quase a zero nessa altura). Na passagem lua↔sol a direcção RODA por cima (a soma
 	# dos dois vectores quase opostos passa pelo alto): sem salto, e com a luz no mínimo
