@@ -772,10 +772,10 @@ func _por_cima_da_relva(mi: MeshInstance3D, prioridade: int) -> void:
 
 ## Ordem 44 (parte B), agora a regra do modelo comum: a base inclina-se com a encosta (a normal no espaço da figura,
 ## que só roda à volta do Y pela orientação); o corpo de pé fica a prumo; o caído deita-se no plano da base.
-func _assentar_corpo(no: Node3D, c: Vector2i, deitada: bool) -> void:
+func _assentar_corpo(no: Node3D, c: Vector2i, deitada: bool, viva: bool) -> void:
 	var pg := pegada_figura(c)
 	var n: Vector3 = no.basis.inverse() * (pg["normal"] as Vector3)
-	ModeloFigura.assentar(no.get_node("Marcador") as Node3D, n, deitada, float(pg["tona"]))
+	ModeloFigura.assentar(no.get_node("Marcador") as Node3D, n, deitada, float(pg["tona"]), viva)
 
 
 func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> void:
@@ -800,7 +800,7 @@ func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> vo
 	var ori = f.get("orientacao")
 	if ori is String and RUMO_ORIENTACAO.has(ori.to_upper()):
 		no.rotation_degrees.y = float(RUMO_ORIENTACAO[ori.to_upper()])
-	_assentar_corpo(no, c, deitada)
+	_assentar_corpo(no, c, deitada, visivel != "morta")
 	var rotulo: Label3D = no.get_node("Nome")
 	var texto = f.get("nomePublico")
 	rotulo.text = texto if texto is String else ""

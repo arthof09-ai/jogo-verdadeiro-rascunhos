@@ -23,6 +23,25 @@ const PREFIXO_GLB := "res://"
 const ALTURA_ANEL := 0.035
 
 
+## Só o pivô do corpo respira. O anel, o contacto e a posição usada pelo golpe
+## continuam no modelo assente. O nó interno não acompanha a cópia do retrato.
+class Respiracao extends Node:
+	const PERIODO := 2.8
+	const AMPLITUDE := 0.04
+
+	var pivo: Node3D
+	var repouso := Basis.IDENTITY
+	var fase := 0.0
+
+	func _process(delta: float) -> void:
+		fase = fmod(fase + delta * TAU / PERIODO, TAU)
+		aplicar()
+
+	func aplicar() -> void:
+		var altura := 1.0 + AMPLITUDE * sin(fase)
+		pivo.basis = repouso.scaled_local(Vector3(1.0, altura, 1.0))
+
+
 ## O visual de uma figura tal como chega (Party: `visual`; Mestre: `visual`, e as vistas de antes desta ordem com
 ## `alturaM`/`marcador` soltos na figura) → {glb: String ("" = sem), alturaM: float (0 = padrão), marcador: String}.
 static func visual_de(f: Dictionary) -> Dictionary:
@@ -57,6 +76,11 @@ static func criar(visual: Dictionary, indice_cor: int) -> Node3D:
 	raiz.add_to_group(Clima.GRUPO_FIGURA)  # ordem 40: a figura responde ao clima (molhada, neve em cima)
 	for mi in _malhas(raiz.get_node("Pivo")):
 		mi.add_to_group(GRUPO_PERFIL)
+	var respiracao := Respiracao.new()
+	respiracao.name = "Respiracao"
+	respiracao.pivo = raiz.get_node("Pivo")
+	respiracao.fase = fposmod(indice_cor * 2.4, TAU)
+	raiz.add_child(respiracao, false, Node.INTERNAL_MODE_BACK)
 	return raiz
 
 
@@ -95,7 +119,7 @@ static func abrir_glb(caminho: String) -> Node3D:
 ## cisalhamento. Deitada: o corpo deita-se no plano (Marcador.deitar). Num chão plano é tudo a identidade.
 ## D-AUD-02: `tona` = os metros de água acima da base (0 em seco). Na água o ANEL de identificação sobe à tona
 ## (fica à vista onde a figura está, por mais funda que vá); a sombra de contacto (do chão) não se desenha.
-static func assentar(modelo: Node3D, normal: Vector3, deitada: bool, tona: float = 0.0) -> void:
+static func assentar(modelo: Node3D, normal: Vector3, deitada: bool, tona: float = 0.0, viva: bool = true) -> void:
 	var pivo := modelo.get_node("Pivo") as Node3D
 	var cabeca := pivo.get_node_or_null("Cabeca") as Node3D
 	# repor o prumo (como o site o cria) antes de deitar ou de assentar outra vez
@@ -114,12 +138,16 @@ static func assentar(modelo: Node3D, normal: Vector3, deitada: bool, tona: float
 	var contacto := modelo.get_node_or_null("Contacto") as Node3D
 	if contacto != null:
 		contacto.visible = tona <= 0.0
-	if deitada:
-		return
-	var s := cisalha(Vector2(-n.x / n.y, -n.z / n.y))
-	pivo.transform = Transform3D(inclina.inverse() * s, Vector3.ZERO)
-	if cabeca != null:
-		cabeca.transform = Transform3D(s.inverse(), cabeca.position)
+	if not deitada:
+		var s := cisalha(Vector2(-n.x / n.y, -n.z / n.y))
+		pivo.transform = Transform3D(inclina.inverse() * s, Vector3.ZERO)
+		if cabeca != null:
+			cabeca.transform = Transform3D(s.inverse(), cabeca.position)
+	var respiracao: Respiracao = modelo.get_node("Respiracao")
+	respiracao.repouso = pivo.basis
+	respiracao.set_process(viva)
+	if viva and modelo.is_inside_tree():
+		respiracao.aplicar()
 
 
 ## O cisalhamento vertical do plano y = gx·x + gz·z: (x, y, z) → (x, y + gx·x + gz·z, z).
