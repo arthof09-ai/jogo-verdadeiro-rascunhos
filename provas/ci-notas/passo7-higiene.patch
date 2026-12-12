@@ -1,0 +1,28 @@
+diff --git a/.github/workflows/f2-aparelhos.yml b/.github/workflows/f2-aparelhos.yml
+index cfe8cfd..4fcae6f 100644
+--- a/.github/workflows/f2-aparelhos.yml
++++ b/.github/workflows/f2-aparelhos.yml
+@@ -171,6 +171,11 @@ jobs:
+         # O passo de cima já propaga o exit (item 1 dos follow-ups de CI F1/F2) e só deixa passar a ±10 % sozinha. Este
+         # confere o relatório de novo (e o ROOM_SNAPSHOT): qualquer falha que não seja «repetir dá o mesmo ±10 %» chumba.
+         run: |
++          # CI-PASSO7-HIGIENE (FU-3 da CI-NOTAS-5): sem relatório, chumbo limpo (::error::, exit 1) em vez da pilha ENOENT.
++          if [ ! -s "$RUNNER_TEMP/prova-web/prova-web.json" ]; then
++            echo "::error::a prova web não produziu relatório (prova-web.json ausente ou vazio): a conferência da porta e da entrada por toque não tem o que conferir"
++            exit 1
++          fi
+           node -e '
+             const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+             const outras = (r.falhas || []).filter((f) => !f.startsWith("repetir dá o mesmo ±10 %"));
+@@ -185,6 +190,11 @@ jobs:
+       - name: A entrada do Mestre pelo PIN por toque na prova web (o ecrã do Mestre abre e lê-se em retrato e em paisagem)
+         if: always()
+         run: |
++          # CI-PASSO7-HIGIENE (FU-3 da CI-NOTAS-5): sem relatório, chumbo limpo (::error::, exit 1) em vez da pilha ENOENT.
++          if [ ! -s "$RUNNER_TEMP/prova-web/prova-web.json" ]; then
++            echo "::error::a prova web não produziu relatório (prova-web.json ausente ou vazio): a conferência da entrada do Mestre pelo PIN não tem o que conferir"
++            exit 1
++          fi
+           node -e '
+             const r = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+             const m = r.resultados && r.resultados.mestre;
