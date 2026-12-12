@@ -330,7 +330,7 @@ func aplicar_vista(vista: Dictionary) -> void:
 		var deitada: bool = f.get("caido") == true or f.get("vivo") == false
 		# D-AUD-11: a regra da base inclinada é a do modelo comum (a mesma da arena da jogadora).
 		var pg_f := pegada_figura(c)
-		ModeloFigura.assentar(no.get_node("Marcador") as Node3D, pg_f["normal"], deitada, float(pg_f["tona"]))
+		ModeloFigura.assentar(no.get_node("Marcador") as Node3D, pg_f["normal"], deitada, float(pg_f["tona"]), f.get("vivo") != false)
 		# ORDEM MAPA-JOGÁVEL: a casa de água pisa-se; a figura mexe o lago (salpico, anéis — ORDEM ÁGUA-REAÇÃO).
 		CampoDaMesa.seguir_na_agua(mapa, no, casa_m * Assentamento.RAIO_PEGADA_FRAC)
 	for id in _nos.keys():

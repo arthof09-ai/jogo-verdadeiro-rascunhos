@@ -93,6 +93,7 @@ func _initialize() -> void:
 	_teste_mapa_jogavel_geometria()
 	# Ordem ÁGUA-REAÇÃO: o lago segue nós que estão na árvore — e no _initialize a raiz ainda não está; um quadro.
 	await process_frame
+	await _teste_respiracao()
 	_teste_agua_reacao()
 	_teste_mapa_jogavel_agua()
 	# Ordem CAIXA-EXPANDE: a caixa lê o rato e os toques (make_input_local) — precisa de estar na árvore: depois do quadro.
@@ -1261,6 +1262,40 @@ func _teste_um_so_modelo() -> void:
 		var m := ModeloFiguraT.criar({"glb": mau, "alturaM": 2.25, "marcador": "marcador"}, 0)
 		_ok(str(m.get_meta("modelo")) == "marcador", "D-AUD-11: GLB «%s» não serve — fica o marcador (recurso)" % mau)
 		m.free()
+
+
+## F5: exercita o ciclo real da árvore, o reassentamento numa encosta e os estados públicos.
+func _teste_respiracao() -> void:
+	var modelo := ModeloFiguraT.criar({"alturaM": 2.25}, 0)
+	root.add_child(modelo)
+	var pivo := modelo.get_node("Pivo") as Node3D
+	var normal := Vector3(0.2, 1.0, 0.1).normalized()
+	ModeloFiguraT.assentar(modelo, normal, false, 0.4)
+	var repouso := pivo.transform
+	var base := modelo.transform
+	var anel := (modelo.get_node("Anel") as Node3D).transform
+	await create_timer(0.12).timeout
+	_ok(not pivo.transform.is_equal_approx(repouso), "F5: o corpo vivo respira entre quadros")
+	_ok(modelo.transform == base and (modelo.get_node("Anel") as Node3D).transform == anel
+		and pivo.transform.origin == repouso.origin and pivo.basis.x == repouso.basis.x and pivo.basis.z == repouso.basis.z,
+		"F5: pé, plano da encosta e anel à tona ficam assentes")
+	var antes := pivo.transform
+	ModeloFiguraT.assentar(modelo, normal, false, 0.4)
+	_ok(pivo.transform.is_equal_approx(antes), "F5: atualizar a vista preserva a fase e não acumula escala")
+	ModeloFiguraT.assentar(modelo, normal, true, 0.0, true)
+	antes = pivo.transform
+	await create_timer(0.12).timeout
+	_ok(not pivo.transform.is_equal_approx(antes), "F5: a figura caída viva continua a respirar")
+	ModeloFiguraT.assentar(modelo, normal, true, 0.0, false)
+	antes = pivo.transform
+	await create_timer(0.12).timeout
+	_ok(pivo.transform == antes and absf(MarcadorSite._y_minimo(pivo) - 0.03) < 0.005,
+		"F5: o corpo morto fica quieto e assente")
+	ModeloFiguraT.assentar(modelo, normal, false)
+	antes = pivo.transform
+	await create_timer(0.12).timeout
+	_ok(not pivo.transform.is_equal_approx(antes), "F5: o modelo volta a respirar ao levantar-se")
+	modelo.free()
 
 
 ## O retrato é uma cópia do PRÓPRIO modelo em cena: as mesmas malhas, sem o chão nem rótulos, sem grupos.
