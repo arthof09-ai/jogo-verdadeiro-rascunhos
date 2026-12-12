@@ -78,7 +78,10 @@ void fragment() {
 """
 
 var arena = null  # a cena da arena (definida por ela)
-var pref := {"perfil": "medio", "camera": "fixa", "tela_vermelha": true, "pulso": true, "contador_vd": true}
+## Ordem DEFINIÇÕES-INTERRUPTORES (auditoria mesa × protótipo, 12/12): «numeros_dano» e «ajuda_grid» nascem Ligados e
+## guardam-se com as outras (user://preferencias.cfg, [pref]); são preferência de ecrã deste aparelho, nada vai ao servidor.
+var pref := {"perfil": "medio", "camera": "fixa", "tela_vermelha": true, "pulso": true, "contador_vd": true,
+	"numeros_dano": true, "ajuda_grid": true}
 
 @onready var _raiz: Control = $Raiz
 @onready var _tela_vermelha: ColorRect = $Raiz/TelaVermelha
@@ -110,6 +113,8 @@ var _op_camera: OptionButton
 var _chk_vermelha: CheckButton
 var _chk_pulso: CheckButton
 var _chk_contador: CheckButton
+var _chk_numeros: CheckButton
+var _chk_ajuda_grid: CheckButton
 var _placa_aviso: Panel
 var _contador: ContadorVD
 ## Plano 2, F3 (§4.2): a caixa em DECLARAÇÃO contra o alvo marcado (a `vd` da opção de ataque); vazio = repouso.
@@ -346,17 +351,42 @@ func _montar_config() -> void:
 	repor.pressed.connect(_ao_repor_zoom)
 	caixa.add_child(repor)
 
+	# Ordem DEFINIÇÕES-INTERRUPTORES: os interruptores de apresentação em duas colunas — com os dois novos, numa coluna
+	# só o «Fechar» saía do ecrã a 780×360 (REF_20, testes/medir_painel_config.gd); ao alto há largura de sobra.
+	var interruptores := GridContainer.new()
+	interruptores.name = "Interruptores"
+	interruptores.columns = 2
+	interruptores.add_theme_constant_override("h_separation", 18)
+	interruptores.add_theme_constant_override("v_separation", 12)
+	caixa.add_child(interruptores)
+
 	_chk_vermelha = CheckButton.new()
 	_chk_vermelha.text = "Tela vermelha"
 	_chk_vermelha.set_pressed_no_signal(bool(pref["tela_vermelha"]))
 	_chk_vermelha.toggled.connect(_ao_chk_vermelha)
-	caixa.add_child(_chk_vermelha)
+	interruptores.add_child(_chk_vermelha)
 
 	_chk_pulso = CheckButton.new()
 	_chk_pulso.text = "Pulso da tela vermelha"
 	_chk_pulso.set_pressed_no_signal(bool(pref["pulso"]))
 	_chk_pulso.toggled.connect(_ao_chk_pulso)
-	caixa.add_child(_chk_pulso)
+	interruptores.add_child(_chk_pulso)
+
+	# Ordem DEFINIÇÕES-INTERRUPTORES: os dois interruptores de apresentação do protótipo (DESENHO-CONTADOR-VD-v2 §8:
+	# «ajuda do grid, números de dano»). Ligado = como sempre; Desligado = a ajuda/os números não se desenham aqui.
+	_chk_ajuda_grid = CheckButton.new()
+	_chk_ajuda_grid.name = "AjudaGrid"
+	_chk_ajuda_grid.text = "Ajuda do grid"
+	_chk_ajuda_grid.set_pressed_no_signal(bool(pref["ajuda_grid"]))
+	_chk_ajuda_grid.toggled.connect(_ao_chk_ajuda_grid)
+	interruptores.add_child(_chk_ajuda_grid)
+
+	_chk_numeros = CheckButton.new()
+	_chk_numeros.name = "NumerosDano"
+	_chk_numeros.text = "Números de dano"
+	_chk_numeros.set_pressed_no_signal(bool(pref["numeros_dano"]))
+	_chk_numeros.toggled.connect(_ao_chk_numeros)
+	interruptores.add_child(_chk_numeros)
 
 	# Plano 2, F3 (desenho §8): um interruptor só, junto aos de apresentação. Nasce Ligado; Desligado esconde a caixa e
 	# o painel (a fórmula continua no recibo de cada rolagem).
@@ -365,7 +395,7 @@ func _montar_config() -> void:
 	_chk_contador.text = "Contador de Vantagem"
 	_chk_contador.set_pressed_no_signal(bool(pref["contador_vd"]))
 	_chk_contador.toggled.connect(_ao_chk_contador)
-	caixa.add_child(_chk_contador)
+	interruptores.add_child(_chk_contador)
 
 	var sair := Button.new()
 	sair.text = "Sair da mesa"
@@ -855,6 +885,19 @@ func _ao_chk_contador(v: bool) -> void:
 	_atualizar_contador()
 
 
+## Desligado também limpa os números que ainda sobem (o interruptor vale já, não só no golpe seguinte).
+func _ao_chk_numeros(v: bool) -> void:
+	_mudar_pref("numeros_dano", v)
+	if not v:
+		for c in _numeros.get_children():
+			c.queue_free()
+
+
+## A arena ouve a mudança (preferencia_mudou «ajuda_grid») e refaz os destaques, o cursor e os marcadores de alvo.
+func _ao_chk_ajuda_grid(v: bool) -> void:
+	_mudar_pref("ajuda_grid", v)
+
+
 func _mudar_pref(chave: String, valor) -> void:
 	pref[chave] = valor
 	_guardar_preferencias()
@@ -862,6 +905,8 @@ func _mudar_pref(chave: String, valor) -> void:
 
 
 func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
+	if not bool(pref.get("numeros_dano", true)):
+		return  # Ordem DEFINIÇÕES-INTERRUPTORES: Desligado = nenhum número flutuante neste aparelho
 	var p = null
 	if arena != null:
 		p = arena.posicao_tela(alvo_id)

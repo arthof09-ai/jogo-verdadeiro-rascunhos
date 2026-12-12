@@ -101,6 +101,9 @@ func _initialize() -> void:
 	_teste_d_aud_03_caixa_igual_banner()
 	_teste_d_aud_03_entra_a_meio()
 	_teste_d_aud_03_pre_vez()
+	# Ordem DEFINIÇÕES-INTERRUPTORES: o HUD lê a janela e o Estado (autoloads): depois do quadro.
+	await _teste_interruptores_definicoes()
+	_teste_interruptor_ajuda_grid_arena()
 	print("")
 	print("%d de %d verificações passaram." % [_total - _falhas, _total])
 	quit(1 if _falhas > 0 else 0)
@@ -2081,3 +2084,145 @@ func _teste_mapa_jogavel_agua() -> void:
 	lago2.avancar(0.016)
 	_ok(lago2.a_seguir() == 0, "a figura libertada sai do lago no passo seguinte")
 	mapa.free()
+
+
+# ---------------------------------------------------------------- Ordem DEFINIÇÕES-INTERRUPTORES (⚙: «Números de dano»
+# e «Ajuda do grid»; auditoria mesa × protótipo, 12/12)
+
+## Quantos números de dano estão vivos (os que o interruptor limpa saem com queue_free).
+func _numeros_vivos(hud) -> int:
+	var n := 0
+	for c in hud._numeros.get_children():
+		if not c.is_queued_for_deletion():
+			n += 1
+	return n
+
+
+func _teste_interruptores_definicoes() -> void:
+	print("Definições ⚙: «Números de dano» e «Ajuda do grid» (nascem Ligados, guardam-se com as outras):")
+	const ARQ := "user://preferencias.cfg"
+	# O ficheiro de preferências deste aparelho não se perde: guarda-se e repõe-se no fim.
+	var antes := FileAccess.get_file_as_bytes(ARQ) if FileAccess.file_exists(ARQ) else PackedByteArray()
+	var existia := FileAccess.file_exists(ARQ)
+	if existia:
+		DirAccess.remove_absolute(ARQ)
+	var hud = (load("res://hud/hud.tscn") as PackedScene).instantiate()
+	root.add_child(hud)
+	await process_frame
+	var caixa: Node = hud._painel_config.find_child("Interruptores", true, false)
+	_ok(caixa != null, "o painel ⚙ tem o grupo dos interruptores de apresentação")
+	if caixa == null:
+		hud.free()
+		return
+	var chk_n: CheckButton = caixa.get_node_or_null("NumerosDano")
+	var chk_g: CheckButton = caixa.get_node_or_null("AjudaGrid")
+	_ok(chk_n != null and chk_n.text == "Números de dano" and chk_g != null and chk_g.text == "Ajuda do grid",
+		"os dois interruptores estão no painel ⚙, com os nomes do protótipo")
+	if chk_n == null or chk_g == null:
+		hud.free()
+		return
+	var contador: Node = caixa.get_node("ContadorVantagem")
+	_ok(absi(chk_n.get_index() - contador.get_index()) <= 2 and absi(chk_g.get_index() - contador.get_index()) <= 2,
+		"ao lado dos interruptores de apresentação que já lá vivem (Contador de Vantagem)")
+	_ok(chk_n.button_pressed and chk_g.button_pressed and hud.pref["numeros_dano"] == true and hud.pref["ajuda_grid"] == true,
+		"sem preferências guardadas, os dois nascem Ligados")
+	# Ligado: o comportamento de sempre — um número por parcela/tipo.
+	hud._ao_dano("fB", 6, "cortante", false)
+	hud._ao_dano("fB", 3, "fogo", false)
+	_ok(_numeros_vivos(hud) == 2, "Números de dano Ligado: um golpe com duas parcelas dá dois números (%d)" % _numeros_vivos(hud))
+	var mudancas: Array = []
+	hud.preferencia_mudou.connect(func(k, v): mudancas.append([k, v]))
+	chk_n.button_pressed = false
+	_ok(_numeros_vivos(hud) == 0, "Desligar limpa já os números que ainda subiam")
+	hud._ao_dano("fB", 6, "cortante", false)
+	hud._ao_dano("fB", 3, "fogo", true)
+	_ok(_numeros_vivos(hud) == 0, "Números de dano Desligado: nenhum número flutuante aparece (nem o que me acerta)")
+	chk_g.button_pressed = false
+	_ok(mudancas.has(["numeros_dano", false]) and mudancas.has(["ajuda_grid", false]),
+		"cada interruptor avisa a mesa (preferencia_mudou %s)" % [mudancas])
+	var cfg := ConfigFile.new()
+	_ok(cfg.load(ARQ) == OK and cfg.get_value("pref", "numeros_dano", true) == false and cfg.get_value("pref", "ajuda_grid", true) == false
+		and cfg.has_section_key("pref", "contador_vd"),
+		"Desligados, ficam em user://preferencias.cfg, [pref], ao lado dos outros interruptores")
+	hud.queue_free()
+	await process_frame
+	# Volta à mesa: lêem-se do ficheiro e o arranque passa-os à arena.
+	var hud2 = (load("res://hud/hud.tscn") as PackedScene).instantiate()
+	root.add_child(hud2)
+	await process_frame
+	var c2: Node = hud2._painel_config.find_child("Interruptores", true, false)
+	_ok(not (c2.get_node("NumerosDano") as CheckButton).button_pressed and not (c2.get_node("AjudaGrid") as CheckButton).button_pressed
+		and hud2.pref["numeros_dano"] == false and hud2.pref["ajuda_grid"] == false,
+		"ao reabrir a mesa, os dois voltam Desligados (persistem)")
+	var iniciais := {}
+	hud2.preferencia_mudou.connect(func(k, v): iniciais[k] = v)
+	hud2.aplicar_preferencias_iniciais()
+	_ok(iniciais.get("ajuda_grid") == false and iniciais.get("numeros_dano") == false, "o arranque entrega os valores guardados à arena")
+	hud2._ao_dano("fB", 4, "perfurante", false)
+	_ok(_numeros_vivos(hud2) == 0, "reaberta Desligada: continua sem números")
+	(c2.get_node("NumerosDano") as CheckButton).button_pressed = true
+	(c2.get_node("AjudaGrid") as CheckButton).button_pressed = true
+	hud2._ao_dano("fB", 4, "perfurante", false)
+	_ok(_numeros_vivos(hud2) == 1, "religado: os números voltam")
+	cfg = ConfigFile.new()
+	_ok(cfg.load(ARQ) == OK and cfg.get_value("pref", "numeros_dano", false) == true and cfg.get_value("pref", "ajuda_grid", false) == true,
+		"religados, o ficheiro volta a dizer Ligado")
+	hud2.queue_free()
+	await process_frame
+	DirAccess.remove_absolute(ARQ)
+	if existia:
+		var f := FileAccess.open(ARQ, FileAccess.WRITE)
+		f.store_buffer(antes)
+		f.close()
+
+
+## A lógica da arena (sem a cena: só o script e as três camadas). Ligado = como sempre; Desligado = sem casas do Mover,
+## sem cursor/custo e sem marcadores de alvo; o modo aberto continua aberto.
+func _teste_interruptor_ajuda_grid_arena() -> void:
+	print("Ajuda do grid na arena (casas do Mover, cursor e custo, marcadores ao mirar):")
+	var estado = root.get_node("Estado")
+	var figuras_antes: Dictionary = estado.figuras
+	var arena = load("res://cenas/arena/arena.gd").new()
+	var Modo: Dictionary = arena.Modo
+	var palco := Node3D.new()
+	root.add_child(palco)
+	arena._destaques = MeshInstance3D.new()
+	arena._marcador = MeshInstance3D.new()
+	arena._rotulo_custo = Label3D.new()
+	arena._marcas_alvo = Node3D.new()
+	palco.add_child(arena._marcas_alvo)
+	var fig := Node3D.new()
+	palco.add_child(fig)
+	arena._nos = {"fB": fig}
+	estado.figuras = {"fB": {"id": "fB", "x": 3, "y": 2}}
+	arena._casas = {Vector2i(2, 3): 1.5, Vector2i(3, 3): 3.0}
+	arena._alvos = {"fB": true}
+	var vertices := func() -> int:
+		var m: Mesh = arena._destaques.mesh
+		if m == null or m.get_surface_count() == 0:
+			return 0
+		return (m.surface_get_arrays(0)[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+	_ok(arena.ajuda_grid == true, "a arena nasce com a ajuda do grid Ligada")
+	arena.modo = Modo.MOVER
+	arena._cursor = Vector2i(2, 3)
+	arena._mostrar_destaques()
+	arena._atualizar_cursor()
+	_ok(vertices.call() > 0 and arena._marcador.visible and arena._rotulo_custo.visible and arena._rotulo_custo.text == "1,5 m",
+		"Ligada, Mover: as casas alcançáveis iluminam-se, com o cursor e o custo (%d vértices)" % vertices.call())
+	arena._ao_preferencia("ajuda_grid", false)
+	_ok(vertices.call() == 0 and not arena._marcador.visible and not arena._rotulo_custo.visible and arena.modo == Modo.MOVER,
+		"Desligada, Mover: nenhuma casa iluminada, nem cursor nem custo (o Mover continua aberto)")
+	arena.definir_ajuda_grid(true)
+	_ok(vertices.call() > 0 and arena._marcador.visible, "religada no meio do Mover: as casas voltam já")
+	arena.modo = Modo.ATAQUE
+	_ok(arena.mostrar_alvos() == 1 and arena.marcadores_alvo().has("fB"), "Ligada, Ataque: o alvo leva o marcador")
+	arena.definir_ajuda_grid(false)
+	_ok(arena.mostrar_alvos() == 0 and arena.marcadores_alvo().is_empty(), "Desligada, Ataque: ao mirar não aparece marcador de alvo")
+	arena.definir_ajuda_grid(true)
+	_ok(arena.marcadores_alvo().has("fB"), "religada a mirar: o marcador volta")
+	estado.figuras = figuras_antes
+	palco.free()
+	arena._destaques.free()
+	arena._marcador.free()
+	arena._rotulo_custo.free()
+	arena.free()

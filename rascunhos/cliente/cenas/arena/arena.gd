@@ -118,6 +118,9 @@ var _marcas_alvo: Node3D
 var _mat_destaque: ShaderMaterial
 var _relva_com_clima := false
 var _rotulo_custo: Label3D
+## Ordem DEFINIÇÕES-INTERRUPTORES: o interruptor «Ajuda do grid» da ⚙ (hud.pref «ajuda_grid»). Desligado = sem as casas
+## iluminadas do Mover, sem o cursor/custo e sem os marcadores de alvo ao mirar; as linhas e o fogo ficam (são o mapa).
+var ajuda_grid := true
 var _nos: Dictionary = {}  # figuraId -> Node3D
 ## A prioridade de desenho dos nomes das figuras (a do Mestre: arena_mestre.gd PRIORIDADE_NOME), acima da água.
 const PRIORIDADE_NOME := 10
@@ -605,11 +608,18 @@ func _direcao_tela(v: Vector2) -> Vector2i:
 
 # ---------------------------------------------------------------- desenho
 
+## Ordem DEFINIÇÕES-INTERRUPTORES: liga/desliga a ajuda do grid e redesenha já (o modo aberto não se fecha).
+func definir_ajuda_grid(v: bool) -> void:
+	ajuda_grid = v
+	_mostrar_destaques()
+	_atualizar_cursor()
+
+
 func _mostrar_destaques() -> void:
 	if _destaques == null:
 		return
 	var lista: Array = []
-	if modo == Modo.MOVER:
+	if modo == Modo.MOVER and ajuda_grid:
 		for c in _casas:
 			if dentro(c):
 				lista.append([c, COR_MOVER])
@@ -621,7 +631,7 @@ func _mostrar_destaques() -> void:
 ## marcador de alvo (cenas/comum/marcador_alvo.gd), à altura dela e visível dentro de água. Devolve quantos há.
 func mostrar_alvos() -> int:
 	var ids: Array = []
-	if modo == Modo.ATAQUE or modo == Modo.CONSUMIVEL:
+	if ajuda_grid and (modo == Modo.ATAQUE or modo == Modo.CONSUMIVEL):
 		for fid in _alvos:
 			if dentro(Estado.casa_de(Estado.figuras.get(fid))):
 				ids.append(str(fid))
@@ -663,7 +673,7 @@ func mostrar_fogo() -> int:
 func _atualizar_cursor() -> void:
 	if _marcador == null:
 		return
-	var ver := modo == Modo.MOVER and dentro(_cursor)
+	var ver := ajuda_grid and modo == Modo.MOVER and dentro(_cursor)
 	_marcador.visible = ver
 	_rotulo_custo.visible = false
 	if not ver:
@@ -909,6 +919,8 @@ func _ao_preferencia(chave: String, valor) -> void:
 			camera.definir_modo_por_nome(str(valor))
 		"zoom_padrao":
 			camera.repor_zoom()
+		"ajuda_grid":
+			definir_ajuda_grid(bool(valor))
 		"clima":
 			# Ordem 40: parâmetro de apresentação ("nenhum", "chuva-fraca", "chuva-forte", "neve-fraca", "neve-forte").
 			clima.definir_por_nome(str(valor))
