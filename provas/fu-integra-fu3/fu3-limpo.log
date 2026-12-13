@@ -1,0 +1,8 @@
+### ensaio fu3-limpo — cenario limpo — clone no 16842f2 (autocrlf=false)
+### powershell aplicar-no-pc.ps1 -Original <orig simulado no 9cbaca8> (ensaio)
+Clone: <SEDE>\med\ensaio-fu3-limpo\clone
+Original: <SEDE>\med\ensaio-fu3-limpo\orig
+38 a substituir, 501 no total
+Conferencia das listas: 501 listados, 40 iguais ao 9cbaca8, 0 fora das listas
+ENSAIO OK: nada foi escrito. Correr de novo com -Aplicar para copiar.
+rc=0

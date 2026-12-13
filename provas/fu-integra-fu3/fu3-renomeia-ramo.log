@@ -1,0 +1,22 @@
+### ensaio fu3-renomeia-ramo — cenario renomeia-novo — clone no 16842f2 (autocrlf=false)
+### git diff --name-status 9cbaca8 HEAD (o que o git ve do ficheiro do ensaio)
+A	rascunhos/cliente/testes/estatua_renomeada.gd
+### git diff --name-status HEAD~1 HEAD (entre commits do ramo)
+R098	rascunhos/cliente/testes/estatua.gd	rascunhos/cliente/testes/estatua_renomeada.gd
+### python retoma-i0004/actualizar-listas.py
+antes.txt: 38 · depois.txt: 501 · MANIFESTO: 544 ficheiros (1 novos, 1 tirados nesta passagem)
+rc actualizar-listas=0
+### o que as listas (cometidas) dizem dos ficheiros do ensaio
+depois.txt: 0 entrada(s) para rascunhos/cliente/testes/estatua.gd 
+antes.txt:  0 entrada(s) para rascunhos/cliente/testes/estatua.gd
+MANIFESTO:  0 entrada(s) para rascunhos/cliente/testes/estatua.gd
+depois.txt: 1 entrada(s) para rascunhos/cliente/testes/estatua_renomeada.gd 88de97c2ee24
+antes.txt:  0 entrada(s) para rascunhos/cliente/testes/estatua_renomeada.gd
+MANIFESTO:  1 entrada(s) para rascunhos/cliente/testes/estatua_renomeada.gd
+### powershell aplicar-no-pc.ps1 -Original <orig simulado no 9cbaca8> (ensaio)
+Clone: <SEDE>\med\ensaio-fu3-renomeia-ramo\clone
+Original: <SEDE>\med\ensaio-fu3-renomeia-ramo\orig
+38 a substituir, 501 no total
+Conferencia das listas: 501 listados, 40 iguais ao 9cbaca8, 0 fora das listas
+ENSAIO OK: nada foi escrito. Correr de novo com -Aplicar para copiar.
+rc=0

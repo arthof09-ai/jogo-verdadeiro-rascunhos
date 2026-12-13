@@ -1,0 +1,31 @@
+### VARIANTE AMR LITERAL: neste clone o actualizar-listas.py nao para nas renomeacoes (1 linha trocada)
+### ensaio fu3-amr-literal — cenario renomeia-base — clone no 16842f2 (autocrlf=false)
+### git diff --name-status 9cbaca8 HEAD (o que o git ve do ficheiro do ensaio)
+R097	rascunhos/servidor/nucleo/util.js	rascunhos/servidor/nucleo/util_renomeado.js
+### python retoma-i0004/actualizar-listas.py
+antes.txt: 38 · depois.txt: 502 · MANIFESTO: 544 ficheiros (1 novos, 1 tirados nesta passagem)
+rc actualizar-listas=0
+### o que as listas (cometidas) dizem dos ficheiros do ensaio
+depois.txt: 0 entrada(s) para rascunhos/servidor/nucleo/util.js 
+antes.txt:  0 entrada(s) para rascunhos/servidor/nucleo/util.js
+MANIFESTO:  0 entrada(s) para rascunhos/servidor/nucleo/util.js
+depois.txt: 1 entrada(s) para rascunhos/servidor/nucleo/util_renomeado.js 6c6feb793638
+antes.txt:  0 entrada(s) para rascunhos/servidor/nucleo/util_renomeado.js
+MANIFESTO:  1 entrada(s) para rascunhos/servidor/nucleo/util_renomeado.js
+### powershell aplicar-no-pc.ps1 -Original <orig simulado no 9cbaca8> (ensaio)
+Clone: <SEDE>\med\ensaio-fu3-amr-literal\clone
+Original: <SEDE>\med\ensaio-fu3-amr-literal\orig
+38 a substituir, 502 no total
+Conferencia das listas: 502 listados, 39 iguais ao 9cbaca8, 0 fora das listas
+ENSAIO OK: nada foi escrito. Correr de novo com -Aplicar para copiar.
+rc=0
+### powershell aplicar-no-pc.ps1 -Original <orig> -Aplicar (copia a serio para o orig simulado)
+Clone: <SEDE>\med\ensaio-fu3-amr-literal\clone
+Original: <SEDE>\med\ensaio-fu3-amr-literal\orig
+38 a substituir, 502 no total
+Conferencia das listas: 502 listados, 39 iguais ao 9cbaca8, 0 fora das listas
+Copia de seguranca: <SEDE>\med\ensaio-fu3-amr-literal\orig-antes-i0004-20261213-0732
+FEITO: 502 ficheiros no PC iguais ao ramo (SHA conferido).
+rc -Aplicar=0
+no PC depois de aplicar: EXISTE rascunhos/servidor/nucleo/util.js
+no PC depois de aplicar: EXISTE rascunhos/servidor/nucleo/util_renomeado.js

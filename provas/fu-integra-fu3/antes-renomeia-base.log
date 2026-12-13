@@ -1,0 +1,29 @@
+### ensaio antes-renomeia-base — cenario renomeia-base — clone no d4f9514 (autocrlf=false)
+### git diff --name-status 9cbaca8 HEAD (o que o git ve do ficheiro do ensaio)
+R097	rascunhos/servidor/nucleo/util.js	rascunhos/servidor/nucleo/util_renomeado.js
+### python retoma-i0004/actualizar-listas.py
+antes.txt: 38 · depois.txt: 501 · MANIFESTO: 543 ficheiros (0 novos, 1 tirados nesta passagem)
+rc actualizar-listas=0
+### o que as listas (cometidas) dizem dos ficheiros do ensaio
+depois.txt: 0 entrada(s) para rascunhos/servidor/nucleo/util.js 
+antes.txt:  0 entrada(s) para rascunhos/servidor/nucleo/util.js
+MANIFESTO:  0 entrada(s) para rascunhos/servidor/nucleo/util.js
+depois.txt: 0 entrada(s) para rascunhos/servidor/nucleo/util_renomeado.js 
+antes.txt:  0 entrada(s) para rascunhos/servidor/nucleo/util_renomeado.js
+MANIFESTO:  0 entrada(s) para rascunhos/servidor/nucleo/util_renomeado.js
+### powershell aplicar-no-pc.ps1 -Original <orig simulado no 9cbaca8> (ensaio)
+Clone: <SEDE>\med\ensaio-antes-renomeia-base\clone
+Original: <SEDE>\med\ensaio-antes-renomeia-base\orig
+38 a substituir, 501 no total
+NOVO E POR LISTAR: rascunhos/servidor/nucleo/util_renomeado.js
+Conferencia das listas: 501 listados, 39 iguais ao 9cbaca8, 1 fora das listas
+Correr python3 retoma-i0004/actualizar-listas.py (depois de cometer) e cometer as listas.
+PARAR: o clone nao bate com depois.txt.
+No <SEDE>\med\ensaio-antes-renomeia-base\clone\retoma-i0004\aplicar-no-pc.ps1:88 
+caractere:21
++ if ($erros -gt 0) { throw 'PARAR: o clone nao bate com depois.txt.' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (PARAR: o clone nao bate com depois.txt.:String) [], RuntimeException
+    + FullyQualifiedErrorId : PARAR: o clone nao bate com depois.txt.
+ 
+rc=1

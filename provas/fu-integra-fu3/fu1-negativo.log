@@ -1,0 +1,18 @@
+### ensaio fu1-negativo — cenario novo-por-listar — clone no 16842f2 (autocrlf=false)
+### rascunhos/cliente/testes/fantasma.gd criado e cometido, listas NAO actualizadas
+### powershell aplicar-no-pc.ps1 -Original <orig simulado no 9cbaca8> (ensaio)
+Clone: <SEDE>\med\ensaio-fu1-negativo\clone
+Original: <SEDE>\med\ensaio-fu1-negativo\orig
+38 a substituir, 501 no total
+NOVO E POR LISTAR: rascunhos/cliente/testes/fantasma.gd
+Conferencia das listas: 501 listados, 40 iguais ao 9cbaca8, 1 fora das listas
+Correr python3 retoma-i0004/actualizar-listas.py (depois de cometer) e cometer as listas.
+PARAR: o clone nao bate com depois.txt.
+No <SEDE>\med\ensaio-fu1-negativo\clone\retoma-i0004\aplicar-no-pc.ps1:88 
+caractere:21
++ if ($erros -gt 0) { throw 'PARAR: o clone nao bate com depois.txt.' }
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (PARAR: o clone nao bate com depois.txt.:String) [], RuntimeException
+    + FullyQualifiedErrorId : PARAR: o clone nao bate com depois.txt.
+ 
+rc=1
