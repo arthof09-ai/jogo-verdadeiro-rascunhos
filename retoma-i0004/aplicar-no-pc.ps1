@@ -8,7 +8,11 @@ Por defeito e um ENSAIO: confere tudo e nao escreve nada. Para copiar, correr co
   powershell -ExecutionPolicy Bypass -File .\retoma-i0004\aplicar-no-pc.ps1 -Aplicar
 
 Para se:
-  - o clone nao bater com depois.txt;
+  - o clone nao bater com depois.txt: entrada listada que nao existe, ou SHA diferente;
+  - houver em rascunhos/ do clone um ficheiro fora das listas: nao esta em depois.txt e nao e
+    igual ao do 9cbaca8 (novo ou mexido sem correr actualizar-listas.py). Conta tanto o que esta
+    cometido como o que esta solto na arvore (menos o que o .gitignore exclui). Precisa do git
+    e do 9cbaca8 no clone (clone completo; no CI, fetch-depth: 0);
   - algum dos 13 ficheiros a substituir no PC ja nao for o do 9cbaca8 (antes.txt);
   - algum ficheiro novo ja existir no PC com outro conteudo.
 Nesses casos NAO copia nada: avisar o Muse (CM-000009).
@@ -42,8 +46,45 @@ $erros = 0
 # 1. O clone tem exactamente os ficheiros do ramo.
 foreach ($par in $depois) {
   $p = Caminho $Clone $par[1]
-  if (-not (Test-Path -LiteralPath $p) -or (Sha $p) -ne $par[0]) { Write-Host ("CLONE DIFERENTE: {0}" -f $par[1]); $erros++ }
+  if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { Write-Host ("LISTADO MAS NAO EXISTE NO CLONE: {0}" -f $par[1]); $erros++ }
+  elseif ((Sha $p) -ne $par[0]) { Write-Host ("CLONE DIFERENTE: {0}" -f $par[1]); $erros++ }
 }
+
+# 1b. Nenhum ficheiro de rascunhos/ fica de fora das listas. Os que nao estao em depois.txt
+#     tem de ser iguais ao 9cbaca8 (comparados pelo objecto git, como o actualizar-listas.py).
+$BASE = '9cbaca88b6e4951d41e518579afd3b32d846fee6'
+function Correr-Git([string[]]$a) {
+  $enc = [Console]::OutputEncoding
+  try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch {}
+  try { $o = & git -C $Clone -c core.quotepath=false @a } finally { try { [Console]::OutputEncoding = $enc } catch {} }
+  if ($LASTEXITCODE -ne 0) { throw ("PARAR: falhou 'git {0}' no clone (e preciso o git e o 9cbaca8 no clone)." -f ($a -join ' ')) }
+  return ,@($o | Where-Object { $_ })
+}
+$listados = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+foreach ($par in $depois) { [void]$listados.Add($par[1]) }
+$naBase = New-Object 'System.Collections.Generic.Dictionary[string,string]' ([StringComparer]::Ordinal)
+foreach ($l in (Correr-Git @('ls-tree', '-r', $BASE, '--', 'rascunhos'))) {
+  $t = $l.IndexOf("`t")  # <modo> blob <objecto>\t<caminho>
+  $naBase[$l.Substring($t + 1)] = $l.Substring(0, $t).Split(' ')[2]
+}
+$foraDaLista = @()
+foreach ($rel in (Correr-Git @('ls-files', '--cached', '--others', '--exclude-standard', '--', 'rascunhos'))) {
+  if ($listados.Contains($rel)) { continue }
+  if (-not (Test-Path -LiteralPath (Caminho $Clone $rel) -PathType Leaf)) { continue }  # apagado na arvore: nao e ficheiro
+  $foraDaLista += $rel
+}
+$deFora = 0
+if ($foraDaLista.Count -gt 0) {
+  $obj = Correr-Git (@('hash-object', '--') + $foraDaLista)
+  for ($i = 0; $i -lt $foraDaLista.Count; $i++) {
+    $rel = $foraDaLista[$i]
+    if ($naBase.ContainsKey($rel) -and $naBase[$rel] -eq $obj[$i]) { continue }  # igual ao 9cbaca8: nao se lista
+    if ($naBase.ContainsKey($rel)) { Write-Host ("MEXIDO E POR LISTAR: {0}" -f $rel) } else { Write-Host ("NOVO E POR LISTAR: {0}" -f $rel) }
+    $deFora++; $erros++
+  }
+}
+Write-Host ("Conferencia das listas: {0} listados, {1} iguais ao 9cbaca8, {2} fora das listas" -f $listados.Count, ($foraDaLista.Count - $deFora), $deFora)
+if ($deFora -gt 0) { Write-Host 'Correr python3 retoma-i0004/actualizar-listas.py (depois de cometer) e cometer as listas.' }
 if ($erros -gt 0) { throw 'PARAR: o clone nao bate com depois.txt.' }
 
 # 2. O original do PC ainda esta no 9cbaca8 (os que mudam) e os novos nao existem com outro conteudo.
