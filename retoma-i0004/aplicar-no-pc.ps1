@@ -13,7 +13,7 @@ Para se:
     igual ao do 9cbaca8 (novo ou mexido sem correr actualizar-listas.py). Conta tanto o que esta
     cometido como o que esta solto na arvore (menos o que o .gitignore exclui). Precisa do git
     e do 9cbaca8 no clone (clone completo; no CI, fetch-depth: 0);
-  - algum dos 13 ficheiros a substituir no PC ja nao for o do 9cbaca8 (antes.txt);
+  - algum dos ficheiros a substituir no PC (os de antes.txt; 38 na ponta d4f9514) ja nao for o do 9cbaca8;
   - algum ficheiro novo ja existir no PC com outro conteudo.
 Nesses casos NAO copia nada: avisar o Muse (CM-000009).
 #>
@@ -105,7 +105,7 @@ if ($erros -gt 0) { throw ("PARAR: {0} diferenca(s). Nao copiar; avisar o Muse."
 
 if (-not $Aplicar) { Write-Host 'ENSAIO OK: nada foi escrito. Correr de novo com -Aplicar para copiar.'; return }
 
-# 3. Copia de seguranca dos 13 que vao ser substituidos.
+# 3. Copia de seguranca dos que vao ser substituidos (os de antes.txt).
 $bk = '{0}-antes-i0004-{1}' -f $Original, (Get-Date -Format 'yyyyMMdd-HHmm')
 foreach ($par in $antes) {
   $de = Caminho $Original $par[1]

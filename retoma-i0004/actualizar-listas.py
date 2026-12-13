@@ -7,12 +7,18 @@ trabalho: um ficheiro solto, por cometer, não entra), e cometer o resultado:
 
 O que faz (só isto; não confere nada nem falha por listas erradas):
 - depois.txt: reescreve-o com o SHA-256 (bytes do objecto git no HEAD) de cada ficheiro de rascunhos/ que
-  `git diff --diff-filter=AM 9cbaca8 HEAD` dá como mudado ou novo. Os iguais ao 9cbaca8 não entram.
+  `git diff --diff-filter=AMR 9cbaca8 HEAD` dá como mudado, novo ou destino de uma renomeação. Os iguais ao
+  9cbaca8 não entram.
 - antes.txt:  reescreve-o com o SHA-256 no 9cbaca8 dos desses que já existiam lá (os que o script do PC
   substitui, com cópia de segurança).
-- MANIFESTO:  as linhas rascunhos/ listadas em depois.txt ficam com o SHA de agora; as que faltam entram por
-  ordem alfabética; as linhas rascunhos/ de ficheiros que já não existem no HEAD saem; o resto não se toca.
-- Pára (sem escrever nada) se o ramo apagar ficheiros de rascunhos/ que existiam no 9cbaca8.
+- MANIFESTO:  as linhas rascunhos/ listadas em depois.txt ficam com o SHA de agora, no sítio onde estão; as
+  linhas rascunhos/ de ficheiros que já não existem no HEAD saem. Se faltarem linhas (ficheiros novos), entram
+  e TODAS as linhas de ficheiro entre o cabeçalho e os comentários do fim (também as que não são de
+  rascunhos/) são reordenadas pelo caminho; o cabeçalho e os comentários do fim ficam como estão. Sem
+  ficheiros novos, a ordem não muda.
+- Pára (sem escrever nada) se o ramo apagar ou renomear ficheiros de rascunhos/ que existiam no 9cbaca8 (para
+  o PC, renomear é apagar o nome antigo, e o script do PC não sabe apagar). A mensagem diz que ficheiros são,
+  e nas renomeações dá os dois nomes.
 
 Quem confere é o retoma-i0004/aplicar-no-pc.ps1, que o job retoma-pc do CI corre em ensaio: falha se um
 ficheiro listado em depois.txt não existir ou tiver outro SHA-256, e (passo 1b) se houver em rascunhos/ um
@@ -37,10 +43,27 @@ def sha(dados):
 
 
 def main():
-    mudados = [l for l in git('diff', '--name-only', '--diff-filter=AM', BASE, 'HEAD', '--', 'rascunhos').splitlines() if l]
-    apagados = [l for l in git('diff', '--name-only', '--diff-filter=D', BASE, 'HEAD', '--', 'rascunhos').splitlines() if l]
-    if apagados:
-        sys.exit('PARAR: o ramo apaga ficheiros de rascunhos/ (%s); o script do PC não sabe apagar.' % ', '.join(apagados))
+    # -z: caminhos sem aspas nem escapes; nas renomeações vêm o nome antigo e o novo («R097\0antigo\0novo»).
+    campos = git('diff', '--name-status', '-z', '--diff-filter=AMRD', BASE, 'HEAD', '--', 'rascunhos').split('\0')
+    mudados, apagados, renomeados = [], [], []
+    i = 0
+    while i < len(campos) and campos[i]:
+        estado = campos[i]
+        if estado.startswith('R'):
+            renomeados.append((campos[i + 1], campos[i + 2]))
+            mudados.append(campos[i + 2])
+            i += 3
+        else:
+            (apagados if estado == 'D' else mudados).append(campos[i + 1])
+            i += 2
+    if apagados or renomeados:
+        motivos = []
+        if apagados:
+            motivos.append('apaga ficheiros de rascunhos/ (%s)' % ', '.join(apagados))
+        if renomeados:
+            motivos.append('renomeia ficheiros do 9cbaca8 (%s); no PC o nome antigo ficaria' % ', '.join(
+                '%s -> %s' % r for r in renomeados))
+        sys.exit('PARAR: o ramo %s; o script do PC não sabe apagar.' % '; '.join(motivos))
     na_base = set(git('ls-tree', '-r', '--name-only', BASE, 'rascunhos').splitlines())
     depois = {p: sha(git('show', 'HEAD:' + p, binario=True)) for p in sorted(mudados)}
     antes = {p: sha(git('show', BASE + ':' + p, binario=True)) for p in sorted(mudados) if p in na_base}
@@ -72,7 +95,6 @@ def main():
     novos = [p for p in depois if p not in vistos]
     if novos:
         # Entram a seguir à última linha de ficheiro, por ordem alfabética com as outras de rascunhos/.
-        corpo = [l for l in saida if l and not l.startswith('#')]
         comentarios_fim = []
         while saida and (saida[-1] == '' or saida[-1].startswith('#')):
             comentarios_fim.insert(0, saida.pop())
