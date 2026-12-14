@@ -69,6 +69,10 @@ const COR_FUNDO_FORA := Color(0.20, 0.09, 0.08, 0.9)
 ## Contorno dos números de dano: quando o golpe é em mim (vermelho escuro) e quando não é (preto).
 const COR_CONTORNO_DANO_EM_MIM := Color(0.55, 0.0, 0.0)
 const COR_CONTORNO_DANO := Color(0.0, 0.0, 0.0)
+## F3-LEGIBILIDADE (opção A do Mestre, 2026-12-14): o traço dos números de dano engrossa (FontVariation.variation_embolden
+## sobre a mesma letra). Medido na bateria canónica (CONFIG-OCR v2, captura inteira 1920×1080): sem negrito o detector do
+## leitor perde números de dois algarismos sobre água e sombra.
+const NEGRITO_DANO := 1.0
 
 ## Cores dos números de dano por tipo (PROVISÓRIO desde o HUD: a paleta final é da V1.2, Plano B).
 ## As chaves "cortante" e "perfurante" são as das fichas de exemplo do servidor.
@@ -205,8 +209,10 @@ const NUMERO_DANO_MAX_PX := 36.0
 ## VC7 item 2 (medição na janela, testes/medir_numero_dano.gd): o desenho perde 1–2 px face a font_size × escala. Por
 ## exemplo, a 1280×720, 42 un. × 0,6667 = 27,9999 e a fonte rasteriza a 27; com o contorno, o «7» lê-se como 26 px.
 ## Por isso o tamanho visa o MEIO da gama (31–34 px) e não as bordas, e a medida fica dentro dos 28–36.
+## F3-LEGIBILIDADE: o teto do alvo sobe de 34 para 36 px (a borda de cima da gama V1.2): a bateria canónica mediu que a
+## ALTURA do número é o que o detector do leitor precisa; a prova medida (testes/medir_numero_dano.gd) continua em 28–36.
 const NUMERO_DANO_ALVO_MIN_PX := 31.0
-const NUMERO_DANO_ALVO_MAX_PX := 34.0
+const NUMERO_DANO_ALVO_MAX_PX := 36.0
 const MARGEM_BASE := 24.0
 
 # ================================================================ câmara da mesa

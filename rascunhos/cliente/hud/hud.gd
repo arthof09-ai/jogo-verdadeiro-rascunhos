@@ -124,6 +124,7 @@ var _vd_alvo := ""
 var _dano_quadro := -1
 var _dano_alvo := ""
 var _dano_x := 0.0
+var _fonte_numero: FontVariation = null
 var _caixa_escolha: VBoxContainer
 var _titulo_escolha: Label
 
@@ -919,8 +920,9 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var ls := LabelSettings.new()
 	ls.font_size = tamanho_numero_dano(_fonte, _escala)  # V1.2: 28–36 px reais
+	ls.font = _fonte_dano()  # F3-LEGIBILIDADE: a mesma letra, com o traço engrossado
 	ls.font_color = _cor_dano(tipo_dano)
-	ls.outline_size = maxi(4, int(_fonte * 0.35))
+	ls.outline_size = maxi(6, int(_fonte * 0.6))  # F3-LEGIBILIDADE: o contorno era maxi(4, _fonte × 0,35)
 	ls.outline_color = Apresentacao.COR_CONTORNO_DANO_EM_MIM if em_mim else Apresentacao.COR_CONTORNO_DANO
 	rotulo.label_settings = ls
 	_numeros.add_child(rotulo)
@@ -935,7 +937,7 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 		_dano_alvo = alvo_id
 		_dano_x = 0.0
 		desvio = Vector2.ZERO
-	_dano_x += rotulo.size.x + float(_fonte) * 0.6
+	_dano_x += rotulo.size.x + float(_fonte) * 0.2  # F3-LEGIBILIDADE: a folga era _fonte × 0,6 (as partes liam-se separadas)
 	rotulo.position = Vector2(p) - rotulo.size * 0.5 + desvio
 	var tw := rotulo.create_tween()
 	tw.set_parallel(true)
@@ -943,6 +945,16 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(rotulo, "modulate:a", 0.0, 0.6).set_delay(0.8)
 	tw.chain().tween_callback(rotulo.queue_free)
+
+
+## F3-LEGIBILIDADE: a letra do número de dano — a do tema (a de sempre), com o traço engrossado (Apresentacao.NEGRITO_DANO).
+## Uma só por HUD (todos os números partilham-na).
+func _fonte_dano() -> Font:
+	if _fonte_numero == null:
+		_fonte_numero = FontVariation.new()
+		_fonte_numero.base_font = _numeros.get_theme_default_font()
+		_fonte_numero.variation_embolden = Apresentacao.NEGRITO_DANO
+	return _fonte_numero
 
 
 ## V1.2 (Plano 2, F5 §4): o tamanho da letra do número de dano (em unidades do HUD; 1 unidade = `escala` px reais)
