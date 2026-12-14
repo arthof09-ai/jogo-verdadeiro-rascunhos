@@ -1,0 +1,374 @@
+[
+  {
+    "aviso": "Acertou! 1d20+3: [10] +3. Total 13.",
+    "danos": [
+      "5",
+      "9"
+    ],
+    "faces": [
+      [
+        10
+      ]
+    ],
+    "ficheiro": "ocr-01-relva.png",
+    "formula": "1d20+3",
+    "fundo": "relva",
+    "recorte_dano": "ocr-01-relva-dano.png",
+    "recorte_formula": "ocr-01-relva-formula.png",
+    "total": "Total 13"
+  },
+  {
+    "aviso": "Acertou! 1d20+4: [17] +4. Total 21.",
+    "danos": [
+      "6",
+      "3"
+    ],
+    "faces": [
+      [
+        17
+      ]
+    ],
+    "ficheiro": "ocr-02-relva.png",
+    "formula": "1d20+4",
+    "fundo": "relva",
+    "recorte_dano": "ocr-02-relva-dano.png",
+    "recorte_formula": "ocr-02-relva-formula.png",
+    "total": "Total 21"
+  },
+  {
+    "aviso": "Acertou! 1d20+5: [7] +5. Total 12.",
+    "danos": [
+      "7",
+      "7"
+    ],
+    "faces": [
+      [
+        7
+      ]
+    ],
+    "ficheiro": "ocr-03-relva.png",
+    "formula": "1d20+5",
+    "fundo": "relva",
+    "recorte_dano": "ocr-03-relva-dano.png",
+    "recorte_formula": "ocr-03-relva-formula.png",
+    "total": "Total 12"
+  },
+  {
+    "aviso": "Acertou! 1d20+6 com Desvantagem 1: [14] +6 -2 = 18 | [6] +6 -2 = 10. Total 10.",
+    "danos": [
+      "8",
+      "1"
+    ],
+    "faces": [
+      [
+        14
+      ],
+      [
+        6
+      ]
+    ],
+    "ficheiro": "ocr-04-relva.png",
+    "formula": "1d20+6",
+    "fundo": "relva",
+    "recorte_dano": "ocr-04-relva-dano.png",
+    "recorte_formula": "ocr-04-relva-formula.png",
+    "total": "Total 10"
+  },
+  {
+    "aviso": "Acertou! 1d20+7: [4] +7. Total 11.",
+    "danos": [
+      "4",
+      "9"
+    ],
+    "faces": [
+      [
+        4
+      ]
+    ],
+    "ficheiro": "ocr-05-relva.png",
+    "formula": "1d20+7",
+    "fundo": "relva",
+    "recorte_dano": "ocr-05-relva-dano.png",
+    "recorte_formula": "ocr-05-relva-formula.png",
+    "total": "Total 11"
+  },
+  {
+    "aviso": "Acertou! 1d20+3: [11] +3. Total 14.",
+    "danos": [
+      "5",
+      "3"
+    ],
+    "faces": [
+      [
+        11
+      ]
+    ],
+    "ficheiro": "ocr-06-agua.png",
+    "formula": "1d20+3",
+    "fundo": "agua",
+    "recorte_dano": "ocr-06-agua-dano.png",
+    "recorte_formula": "ocr-06-agua-formula.png",
+    "total": "Total 14"
+  },
+  {
+    "aviso": "Acertou! 1d20+4: [18] +4. Total 22.",
+    "danos": [
+      "6",
+      "7"
+    ],
+    "faces": [
+      [
+        18
+      ]
+    ],
+    "ficheiro": "ocr-07-agua.png",
+    "formula": "1d20+4",
+    "fundo": "agua",
+    "recorte_dano": "ocr-07-agua-dano.png",
+    "recorte_formula": "ocr-07-agua-formula.png",
+    "total": "Total 22"
+  },
+  {
+    "aviso": "Acertou! 1d20+5: [8] +5. Total 13.",
+    "danos": [
+      "7",
+      "1"
+    ],
+    "faces": [
+      [
+        8
+      ]
+    ],
+    "ficheiro": "ocr-08-agua.png",
+    "formula": "1d20+5",
+    "fundo": "agua",
+    "recorte_dano": "ocr-08-agua-dano.png",
+    "recorte_formula": "ocr-08-agua-formula.png",
+    "total": "Total 13"
+  },
+  {
+    "aviso": "Acertou! 1d20+6 com Desvantagem 1: [15] +6 -2 = 19 | [5] +6 -2 = 9. Total 9.",
+    "danos": [
+      "8",
+      "9"
+    ],
+    "faces": [
+      [
+        15
+      ],
+      [
+        5
+      ]
+    ],
+    "ficheiro": "ocr-09-agua.png",
+    "formula": "1d20+6",
+    "fundo": "agua",
+    "recorte_dano": "ocr-09-agua-dano.png",
+    "recorte_formula": "ocr-09-agua-formula.png",
+    "total": "Total 9"
+  },
+  {
+    "aviso": "Acertou! 1d20+7: [5] +7. Total 12.",
+    "danos": [
+      "4",
+      "3"
+    ],
+    "faces": [
+      [
+        5
+      ]
+    ],
+    "ficheiro": "ocr-10-agua.png",
+    "formula": "1d20+7",
+    "fundo": "agua",
+    "recorte_dano": "ocr-10-agua-dano.png",
+    "recorte_formula": "ocr-10-agua-formula.png",
+    "total": "Total 12"
+  },
+  {
+    "aviso": "Acertou! 1d20+3: [12] +3. Total 15.",
+    "danos": [
+      "5",
+      "7"
+    ],
+    "faces": [
+      [
+        12
+      ]
+    ],
+    "ficheiro": "ocr-11-sombra.png",
+    "formula": "1d20+3",
+    "fundo": "sombra",
+    "recorte_dano": "ocr-11-sombra-dano.png",
+    "recorte_formula": "ocr-11-sombra-formula.png",
+    "total": "Total 15"
+  },
+  {
+    "aviso": "Acertou! 1d20+4: [19] +4. Total 23.",
+    "danos": [
+      "6",
+      "1"
+    ],
+    "faces": [
+      [
+        19
+      ]
+    ],
+    "ficheiro": "ocr-12-sombra.png",
+    "formula": "1d20+4",
+    "fundo": "sombra",
+    "recorte_dano": "ocr-12-sombra-dano.png",
+    "recorte_formula": "ocr-12-sombra-formula.png",
+    "total": "Total 23"
+  },
+  {
+    "aviso": "Acertou! 1d20+5: [9] +5. Total 14.",
+    "danos": [
+      "7",
+      "9"
+    ],
+    "faces": [
+      [
+        9
+      ]
+    ],
+    "ficheiro": "ocr-13-sombra.png",
+    "formula": "1d20+5",
+    "fundo": "sombra",
+    "recorte_dano": "ocr-13-sombra-dano.png",
+    "recorte_formula": "ocr-13-sombra-formula.png",
+    "total": "Total 14"
+  },
+  {
+    "aviso": "Acertou! 1d20+6 com Desvantagem 1: [16] +6 -2 = 20 | [4] +6 -2 = 8. Total 8.",
+    "danos": [
+      "8",
+      "3"
+    ],
+    "faces": [
+      [
+        16
+      ],
+      [
+        4
+      ]
+    ],
+    "ficheiro": "ocr-14-sombra.png",
+    "formula": "1d20+6",
+    "fundo": "sombra",
+    "recorte_dano": "ocr-14-sombra-dano.png",
+    "recorte_formula": "ocr-14-sombra-formula.png",
+    "total": "Total 8"
+  },
+  {
+    "aviso": "Acertou! 1d20+7: [6] +7. Total 13.",
+    "danos": [
+      "4",
+      "7"
+    ],
+    "faces": [
+      [
+        6
+      ]
+    ],
+    "ficheiro": "ocr-15-sombra.png",
+    "formula": "1d20+7",
+    "fundo": "sombra",
+    "recorte_dano": "ocr-15-sombra-dano.png",
+    "recorte_formula": "ocr-15-sombra-formula.png",
+    "total": "Total 13"
+  },
+  {
+    "aviso": "Acertou! 1d20+3: [13] +3. Total 16.",
+    "danos": [
+      "5",
+      "1"
+    ],
+    "faces": [
+      [
+        13
+      ]
+    ],
+    "ficheiro": "ocr-16-colina.png",
+    "formula": "1d20+3",
+    "fundo": "colina",
+    "recorte_dano": "ocr-16-colina-dano.png",
+    "recorte_formula": "ocr-16-colina-formula.png",
+    "total": "Total 16"
+  },
+  {
+    "aviso": "Acertou! 1d20+4: [3] +4. Total 7.",
+    "danos": [
+      "6",
+      "9"
+    ],
+    "faces": [
+      [
+        3
+      ]
+    ],
+    "ficheiro": "ocr-17-colina.png",
+    "formula": "1d20+4",
+    "fundo": "colina",
+    "recorte_dano": "ocr-17-colina-dano.png",
+    "recorte_formula": "ocr-17-colina-formula.png",
+    "total": "Total 7"
+  },
+  {
+    "aviso": "Acertou! 1d20+5: [10] +5. Total 15.",
+    "danos": [
+      "7",
+      "3"
+    ],
+    "faces": [
+      [
+        10
+      ]
+    ],
+    "ficheiro": "ocr-18-colina.png",
+    "formula": "1d20+5",
+    "fundo": "colina",
+    "recorte_dano": "ocr-18-colina-dano.png",
+    "recorte_formula": "ocr-18-colina-formula.png",
+    "total": "Total 15"
+  },
+  {
+    "aviso": "Acertou! 1d20+6 com Desvantagem 1: [17] +6 -2 = 21 | [3] +6 -2 = 7. Total 7.",
+    "danos": [
+      "8",
+      "7"
+    ],
+    "faces": [
+      [
+        17
+      ],
+      [
+        3
+      ]
+    ],
+    "ficheiro": "ocr-19-colina.png",
+    "formula": "1d20+6",
+    "fundo": "colina",
+    "recorte_dano": "ocr-19-colina-dano.png",
+    "recorte_formula": "ocr-19-colina-formula.png",
+    "total": "Total 7"
+  },
+  {
+    "aviso": "Acertou! 1d20+7: [7] +7. Total 14.",
+    "danos": [
+      "4",
+      "1"
+    ],
+    "faces": [
+      [
+        7
+      ]
+    ],
+    "ficheiro": "ocr-20-colina.png",
+    "formula": "1d20+7",
+    "fundo": "colina",
+    "recorte_dano": "ocr-20-colina-dano.png",
+    "recorte_formula": "ocr-20-colina-formula.png",
+    "total": "Total 14"
+  }
+]

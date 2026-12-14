@@ -1,0 +1,65 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Failed to request display timeout override.
+OpenGL API 3.3.0 NVIDIA 621.40 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4060
+
+[floresta] pronta em 2128 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":2128,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+pronto
+rede: ROOM_SNAPSHOT seq=1 fase=combate plataforma=Windows
+[floresta] pronta em 1858 ms | {"ancestral_altura_m":260.0,"ancestral_cimo_medido_m":259.8,"ancestral_dist_m":580.0,"ancestral_largura_medida_m":412.3,"ancestral_outeiro_tri":22820,"ancestral_pagodes":42,"ancestral_pagodes_no_ar":0,"ancestral_partes":{"construcao":15368,"folha":57720,"luz":2160,"madeira":17069},"ancestral_tri":92317,"anel_arvores":720,"anel_longe_tri":6912,"anel_tri":169596,"arvores_arena":24,"arvores_orla":244,"arvores_tri":225536,"carga_ms":1858,"casas":2500,"casas_bloqueadas":283,"casas_livres":2217,"casas_livres_isoladas":0,"centro_livre":true,"erros":0,"estrato_arbustos":96,"estrato_fetos":240,"estrato_folhaslargas":210,"estrato_silvados":44,"estrato_tri":162944,"hastes_espiga":1303,"hastes_flor":927,"hastes_junco":48,"hastes_tri":39998,"lago_area_m2":453.4,"lago_estrato_tirado":14,"lago_funda_m2":288.8,"lago_fundura_max_m":2.52,"lago_nivel_m":-1.522,"lago_rasa_m2":104.2,"lago_tri":6902,"mapa_chao_cozeduras":1,"marcos_tri":2116,"relva_alto_malha":[0.997865557670593,0.591062247753143],"relva_blocos":50,"relva_tri":771120,"relva_tufos":42840,"rochas":94,"rochas_tri":20160,"sombra_lancadores":2003,"terreno_fino_tri":25088,"terreno_largo_tri":12376,"zona_tirados_arvores":2,"zona_tirados_estrato":5,"zona_tirados_rochas":24,"zona_tronco_tombado_m":12.7}
+== 1. itens 1 e 2: o ataque que acerta e o que erra ==
+  foto  <sede>/fotos-v0/1920x1080-1-acerta.png  (1920, 1080)
+  ok    1920x1080 acerta: «Acertou! 1d20+4: [15] +4. Total 19.»
+  ok    1920x1080 acerta: dois números (cortante 6, fogo 3)
+  foto  <sede>/fotos-v0/1920x1080-2-erra.png  (1920, 1080)
+  ok    1920x1080 erra: «Errou. 1d20+4 com Desvantagem 1: [12] +4 -2 = 14 | [5] +4 -2 = 7. Total 7.»
+  ok    1920x1080: a caixa diz DESVANTAGEM 1 (= os níveis da fórmula)
+  foto  <sede>/fotos-v0/844x390-1-acerta.png  (844, 390)
+  ok    844x390 acerta: «Acertou! 1d20+4: [15] +4. Total 19.»
+  ok    844x390 acerta: dois números (cortante 6, fogo 3)
+  foto  <sede>/fotos-v0/844x390-2-erra.png  (844, 390)
+  ok    844x390 erra: «Errou. 1d20+4 com Desvantagem 1: [12] +4 -2 = 14 | [5] +4 -2 = 7. Total 7.»
+  ok    844x390: a caixa diz DESVANTAGEM 1 (= os níveis da fórmula)
+== 2. item 3: a caixa nos casos das P-VD-1..4 ==
+  foto  <sede>/fotos-v0/1920x1080-3-vd-repouso-neutro.png  (1920, 1080)
+  foto  <sede>/fotos-v0/1920x1080-4-vd-pvd1-desvantagem3-dois-vermelhos.png  (1920, 1080)
+  ok    1920x1080 P-VD-1: DESVANTAGEM 3 com o painel
+  foto  <sede>/fotos-v0/1920x1080-5-vd-pvd1-soma-inteira-9-menos-2-(forma-do-servidor-a-mao).png  (1920, 1080)
+  ok    1920x1080 P-VD-1: 11 de Desv. − 2 de Vant. = DESVANTAGEM 7, sem tecto
+  foto  <sede>/fotos-v0/1920x1080-6-vd-pvd2-4-ela-em-cima-vantagem1.png  (1920, 1080)
+  ok    1920x1080 P-VD-2/4: VANTAGEM 1 (você está por cima dele), em declaração
+  foto  <sede>/fotos-v0/1920x1080-7-vd-pvd3-ela-em-baixo-neutro.png  (1920, 1080)
+  ok    1920x1080 P-VD-3: em baixo, NEUTRO 0
+  foto  <sede>/fotos-v0/844x390-3-vd-repouso-neutro.png  (844, 390)
+  foto  <sede>/fotos-v0/844x390-4-vd-pvd1-desvantagem3-dois-vermelhos.png  (844, 390)
+  ok    844x390 P-VD-1: DESVANTAGEM 3 com o painel
+  foto  <sede>/fotos-v0/844x390-5-vd-pvd1-soma-inteira-9-menos-2-(forma-do-servidor-a-mao).png  (844, 390)
+  ok    844x390 P-VD-1: 11 de Desv. − 2 de Vant. = DESVANTAGEM 7, sem tecto
+  foto  <sede>/fotos-v0/844x390-6-vd-pvd2-4-ela-em-cima-vantagem1.png  (844, 390)
+  ok    844x390 P-VD-2/4: VANTAGEM 1 (você está por cima dele), em declaração
+  foto  <sede>/fotos-v0/844x390-7-vd-pvd3-ela-em-baixo-neutro.png  (844, 390)
+  ok    844x390 P-VD-3: em baixo, NEUTRO 0
+== 3. a bateria do OCR: 20 fotos a 500 ms sobre 4 fundos ==
+  foto  <sede>/fotos-v0/ocr-01-relva.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-02-relva.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-03-relva.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-04-relva.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-05-relva.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-06-agua.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-07-agua.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-08-agua.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-09-agua.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-10-agua.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-11-sombra.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-12-sombra.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-13-sombra.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-14-sombra.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-15-sombra.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-16-colina.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-17-colina.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-18-colina.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-19-colina.png  (1920, 1080)
+  foto  <sede>/fotos-v0/ocr-20-colina.png  (1920, 1080)
+  ok    20 fotos do OCR (4 fundos × 5)
+
+17 de 17 verificações passaram.
+rc=0

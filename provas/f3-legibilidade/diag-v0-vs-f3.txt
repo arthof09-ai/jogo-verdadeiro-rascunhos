@@ -1,0 +1,20 @@
+ocr-01-relva.png   dano F3=False agora=False 
+ocr-02-relva.png   dano F3=False agora=False 
+ocr-03-relva.png   dano F3=False agora=False 
+ocr-04-relva.png   dano F3=False agora=False 
+ocr-05-relva.png   dano F3=False agora=False 
+ocr-06-agua.png    dano F3=True  agora=True  
+ocr-07-agua.png    dano F3=True  agora=True  
+ocr-08-agua.png    dano F3=True  agora=True  
+ocr-09-agua.png    dano F3=False agora=False 
+ocr-10-agua.png    dano F3=True  agora=True  
+ocr-11-sombra.png  dano F3=False agora=True  <-- muda
+ocr-12-sombra.png  dano F3=False agora=False 
+ocr-13-sombra.png  dano F3=False agora=False 
+ocr-14-sombra.png  dano F3=True  agora=False <-- muda
+ocr-15-sombra.png  dano F3=True  agora=True  
+ocr-16-colina.png  dano F3=True  agora=True  
+ocr-17-colina.png  dano F3=False agora=False 
+ocr-18-colina.png  dano F3=True  agora=True  
+ocr-19-colina.png  dano F3=False agora=False 
+ocr-20-colina.png  dano F3=False agora=True  <-- muda
