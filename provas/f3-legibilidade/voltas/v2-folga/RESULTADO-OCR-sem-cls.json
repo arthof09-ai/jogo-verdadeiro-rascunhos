@@ -1,0 +1,927 @@
+{
+ "motor": "rapidocr-onnxruntime 1.4.4",
+ "classificador_angulo": "sem",
+ "total": 20,
+ "captura_inteira": 18,
+ "recortes": 20,
+ "fotos": [
+  {
+   "foto": "ocr-01-relva.png",
+   "fundo": "relva",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asua vez",
+     "Acertou! 1d20+3: [10] +3. Total 13.",
+     "FICHA",
+     "59",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "CJ",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+3: [10] +3. Total 13.",
+     "59",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+3",
+    "faces": [
+     [
+      10
+     ]
+    ],
+    "total": "Total 13",
+    "danos": [
+     "5",
+     "9"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-02-relva.png",
+   "fundo": "relva",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asua vez",
+     "Acertou! 1d20+4: [17] +4. Total 21.",
+     "FICHA",
+     "63",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "CJ",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+4: [17] +4. Total 21.",
+     "63",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+4",
+    "faces": [
+     [
+      17
+     ]
+    ],
+    "total": "Total 21",
+    "danos": [
+     "6",
+     "3"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-03-relva.png",
+   "fundo": "relva",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asua vez",
+     "Acertou! 1d20+5: [7] +5. Total 12.",
+     "FICHA",
+     "77",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+5: [7] +5. Total 12.",
+     "77",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+5",
+    "faces": [
+     [
+      7
+     ]
+    ],
+    "total": "Total 12",
+    "danos": [
+     "7",
+     "7"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-04-relva.png",
+   "fundo": "relva",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asua vez",
+     "Acertou! 1d20+6 com Desvantagem 1: [14] +6 -2 = 18 | [6] +6 -2 = 10. Total 10.",
+     "FICHA *",
+     "81",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "J",
+     "DESVANTAGEM",
+     "1",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+6 com Desvantagem 1: [14] +6 -2 = 18 | [6] +6 -2 = 10. Total 10.",
+     "81",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+6",
+    "faces": [
+     [
+      14
+     ],
+     [
+      6
+     ]
+    ],
+    "total": "Total 10",
+    "danos": [
+     "8",
+     "1"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-05-relva.png",
+   "fundo": "relva",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asua vez",
+     "Acertou! 1d20+7: [4] +7. Total 11.",
+     "FICHA",
+     "49",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "CJ",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+7: [4] +7. Total 11.",
+     "49",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+7",
+    "faces": [
+     [
+      4
+     ]
+    ],
+    "total": "Total 11",
+    "danos": [
+     "4",
+     "9"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-06-agua.png",
+   "fundo": "agua",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou!1d20+3:[11]+3.Total 14.",
+     "FICHA ",
+     "53",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+3: [11] +3. Total 14.",
+     "53",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+3",
+    "faces": [
+     [
+      11
+     ]
+    ],
+    "total": "Total 14",
+    "danos": [
+     "5",
+     "3"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-07-agua.png",
+   "fundo": "agua",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou!1d20+4:[18]+4.Total22.",
+     "FICHA ",
+     "67",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+4: [18] +4. Total 22.",
+     "67",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+4",
+    "faces": [
+     [
+      18
+     ]
+    ],
+    "total": "Total 22",
+    "danos": [
+     "6",
+     "7"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-08-agua.png",
+   "fundo": "agua",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou!1d20+5:[8]+5.Total13.",
+     "FICHA ",
+     "71",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou!1d20+5:[8] +5.Total 13.",
+     "71",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+5",
+    "faces": [
+     [
+      8
+     ]
+    ],
+    "total": "Total 13",
+    "danos": [
+     "7",
+     "1"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-09-agua.png",
+   "fundo": "agua",
+   "inteira": {
+    "formula": true,
+    "dano": false,
+    "lido": [
+     "Asuavez",
+     "Acertou! 1d20+6 com Desvantagem 1: [15] +6 -2 = 19 | [5] +6 -2 = 9. Total 9.",
+     "FICHA ",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "DESVANTAGEM",
+     "1",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+6 com Desvantagem 1: [15] +6 -2 = 19 I [5] +6 -2 = 9. Total 9.",
+     "89",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+6",
+    "faces": [
+     [
+      15
+     ],
+     [
+      5
+     ]
+    ],
+    "total": "Total 9",
+    "danos": [
+     "8",
+     "9"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-10-agua.png",
+   "fundo": "agua",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "女",
+     "A sua vez",
+     "Acertou! 1d20+7: [5] +7.Total 12.",
+     "FICHA ",
+     "43",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+7:[5] +7.Total 12.",
+     "43",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+7",
+    "faces": [
+     [
+      5
+     ]
+    ],
+    "total": "Total 12",
+    "danos": [
+     "4",
+     "3"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-11-sombra.png",
+   "fundo": "sombra",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+3: [12] +3. Total 15.",
+     "FICHA ",
+     "57",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+3: [12] +3. Total 15.",
+     "57",
+     "Orc 1",
+     "Argueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+3",
+    "faces": [
+     [
+      12
+     ]
+    ],
+    "total": "Total 15",
+    "danos": [
+     "5",
+     "7"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-12-sombra.png",
+   "fundo": "sombra",
+   "inteira": {
+    "formula": true,
+    "dano": false,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+4: [19] +4. Total 23.",
+     "FICHA",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+4: [19] +4. Total 23.",
+     "61",
+     "Orc 1",
+     "Argueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+4",
+    "faces": [
+     [
+      19
+     ]
+    ],
+    "total": "Total 23",
+    "danos": [
+     "6",
+     "1"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-13-sombra.png",
+   "fundo": "sombra",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "女",
+     "A sua vez",
+     "Acertou! 1d20+5: [9] +5. Total 14.",
+     "FICHA ",
+     "79",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+5:[9] +5.Total 14.",
+     "79",
+     "Orc 1",
+     "Argueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+5",
+    "faces": [
+     [
+      9
+     ]
+    ],
+    "total": "Total 14",
+    "danos": [
+     "7",
+     "9"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-14-sombra.png",
+   "fundo": "sombra",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+6 com Desvantagem 1: [16] +6 -2 = 20 | [4] +6 -2 = 8. Total 8.",
+     "FICHA ",
+     "83",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "DESVANTAGEM",
+     "1",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+6 com Desvantagem 1: [16] +6 -2 = 20 I [4] +6 -2 = 8. Total 8.",
+     "83",
+     "Orc 1",
+     "Argueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+6",
+    "faces": [
+     [
+      16
+     ],
+     [
+      4
+     ]
+    ],
+    "total": "Total 8",
+    "danos": [
+     "8",
+     "3"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-15-sombra.png",
+   "fundo": "sombra",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+7: [6] +7. Total 13.",
+     "FICHA",
+     "47",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "tU",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+7: [6] +7. Total 13.",
+     "47",
+     "Orc 1",
+     "Argueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+7",
+    "faces": [
+     [
+      6
+     ]
+    ],
+    "total": "Total 13",
+    "danos": [
+     "4",
+     "7"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-16-colina.png",
+   "fundo": "colina",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asua vez",
+     "双",
+     "Acertou! 1d20+3: [13] +3. Total 16.",
+     "FICHA ",
+     "51",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+3: [13] +3. Total 16.",
+     "51",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+3",
+    "faces": [
+     [
+      13
+     ]
+    ],
+    "total": "Total 16",
+    "danos": [
+     "5",
+     "1"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-17-colina.png",
+   "fundo": "colina",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+4: [3] +4. Total 7.",
+     "FICHA ",
+     "69",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+4: [3] +4. Total 7.",
+     "69",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+4",
+    "faces": [
+     [
+      3
+     ]
+    ],
+    "total": "Total 7",
+    "danos": [
+     "6",
+     "9"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-18-colina.png",
+   "fundo": "colina",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+5: [10] +5. Total 15.",
+     "FICHA ",
+     "73",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+5: [10] +5. Total 15.",
+     "73",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+5",
+    "faces": [
+     [
+      10
+     ]
+    ],
+    "total": "Total 15",
+    "danos": [
+     "7",
+     "3"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-19-colina.png",
+   "fundo": "colina",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Asuavez",
+     "Acertou! 1d20+6 com Desvantagem 1: [17] +6 -2 = 21 I [3] +6 -2 = 7. Total 7.",
+     "FICHA ",
+     "87",
+     "Orc 1",
+     "Arqueira deBancada",
+     "DESVANTAGEM",
+     "1",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+6 com Desvantagem 1: [17] +6 -2 = 21 I [3] +6 -2 = 7. Total 7.",
+     "87",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+6",
+    "faces": [
+     [
+      17
+     ],
+     [
+      3
+     ]
+    ],
+    "total": "Total 7",
+    "danos": [
+     "8",
+     "7"
+    ]
+   }
+  },
+  {
+   "foto": "ocr-20-colina.png",
+   "fundo": "colina",
+   "inteira": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "A sua vez",
+     "Acertou! 1d20+7: [7] +7. Total 14.",
+     "FICHA ",
+     "41",
+     "Orc 1",
+     "Arqueira de Bancada",
+     "NEUTRO",
+     "0",
+     "Ataque",
+     "Mover",
+     "Consumivel",
+     "Encerrar"
+    ]
+   },
+   "recortes": {
+    "formula": true,
+    "dano": true,
+    "lido": [
+     "Acertou! 1d20+7: [7] +7. Total 14.",
+     "41",
+     "Orc 1",
+     "Arqueira de Bancada"
+    ]
+   },
+   "esperado": {
+    "formula": "1d20+7",
+    "faces": [
+     [
+      7
+     ]
+    ],
+    "total": "Total 14",
+    "danos": [
+     "4",
+     "1"
+    ]
+   }
+  }
+ ]
+}

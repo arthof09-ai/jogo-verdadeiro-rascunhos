@@ -1,0 +1,268 @@
+extends SceneTree
+## Plano 2, F3 (núcleo decidido): as FOTOS do que a jogadora vê de novo, na arena a sério (arena.tscn com o HUD, o
+## Estado e a Rede, sem servidor — as mensagens têm a forma exacta do servidor: sala.js partesDoDano/formulaDoAtaque,
+## contador-vd.js; os testes do servidor provam que ele as gera assim).
+##
+##  1. Item 1 + 2: um ataque que ACERTA (dano partido por tipo + fórmula) e um que ERRA (fórmula com Desvantagem 1),
+##     a 1920×1080 e no ecrã de telemóvel (844×390; a V1.0 do telemóvel do Mestre [FALTA] — RESOLUCOES=LxA,LxA muda).
+##     Cada foto tira-se 500 ms depois do evento (P3 §B3).
+##  2. Item 3: a caixa V/D nos casos das P-VD-1..4 (painel aberto), e os dois vermelhos juntos (§1.4).
+##  3. A bateria do OCR: 20 fotos a 500 ms, 5 em cada um de 4 fundos (dia, noite, neve, nevoeiro) — com o que se espera
+##     ler em ESPERADO.json (o OCR do Windows corre fora, ferramentas/ocr.ps1 + conferir-ocr.py da sede).
+##
+## Só com janela. CAPTURAS=<pasta> (obrigatório). Código de saída 0 se tudo o que se confere aqui passa.
+
+const CASA_DELA := Vector2i(24, 24)
+const CASA_ORC := Vector2i(25, 24)
+const ESPERA_S := 0.5
+
+var _total := 0
+var _falhas := 0
+var _rede: Node
+var _seq := 0
+var _pasta := ""
+var _arena
+var _hud
+var _esperado: Array = []
+var _rev := 6
+
+
+func _init() -> void:
+	process_frame.connect(_correr, CONNECT_ONE_SHOT)
+
+
+func _ok(cond: bool, nome: String) -> void:
+	_total += 1
+	if cond:
+		print("  ok    ", nome)
+	else:
+		_falhas += 1
+		printerr("  FALHA ", nome)
+
+
+func _receber(msg: Dictionary) -> void:
+	msg["v"] = 2
+	msg["roomId"] = "sala-teste"
+	_rede._ao_receber(JSON.stringify(msg))
+
+
+func _evento(tipo: String, dados: Dictionary) -> void:
+	_seq += 1
+	_receber({"type": "ROOM_EVENT", "seq": _seq, "revision": _rev, "ts": "2026-12-08T06:00:00.000Z", "tipo": tipo, "dados": dados})
+
+
+func _figura(id: String, nome: String, lado: String, c: Vector2i, orientacao: String) -> Dictionary:
+	return {"id": id, "nomePublico": nome, "lado": lado, "x": c.x, "y": c.y, "orientacao": orientacao, "visivel": "de_pe",
+		"visual": {"glb": null, "alturaM": 2.25 if lado == "jogadora" else 2.6, "marcador": "marcador"}}
+
+
+func _quadros(n: int) -> void:
+	for i in n:
+		await process_frame
+
+
+## O rectângulo de um Control em píxeis REAIS da janela (a transformação final do ecrã × a do controlo).
+func _rect_real(c: Control) -> Rect2:
+	return root.get_final_transform() * c.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, c.size)
+
+
+## Recorta `zona` (px reais, com folga) da imagem e grava-a a 2× — o que o OCR lê (a linha da fórmula; os números).
+func _recorte(img: Image, zona: Rect2, folga: float, nome: String) -> String:
+	var r := Rect2i(zona.grow(folga)).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+	if not r.has_area():
+		return ""
+	var corte := img.get_region(r)
+	corte.resize(r.size.x * 2, r.size.y * 2, Image.INTERPOLATE_CUBIC)
+	var caminho := _pasta.path_join(nome + ".png")
+	corte.save_png(caminho)
+	return caminho.get_file()
+
+
+func _foto(nome: String) -> String:
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	var caminho := _pasta.path_join(nome + ".png")
+	img.save_png(caminho)
+	print("  foto  ", caminho, "  ", img.get_size())
+	return caminho
+
+
+## A forma exacta do servidor (contador-vd.js contadorVD).
+func _vd(fontes: Array) -> Dictionary:
+	var v := 0
+	var d := 0
+	var lista: Array = []
+	for f in fontes:
+		var lado: String = "vantagem" if f[0] in ["elevado", "flanco", "oportunidade"] else "desvantagem"
+		if lado == "vantagem":
+			v += int(f[1])
+		else:
+			d += int(f[1])
+		lista.append({"fonte": f[0], "lado": lado, "niveis": int(f[1])})
+	var liq := v - d
+	return {"estado": "vantagem" if liq > 0 else "desvantagem" if liq < 0 else "neutro", "numero": absi(liq), "liquido": liq,
+		"vantagem": v, "desvantagem": d, "anula": mini(v, d), "fontes": lista}
+
+
+## Um ataque DELA, como o servidor o manda à própria (+ o dano por tipo se acerta). Devolve o que o OCR tem de ler.
+func _ataque(acerta: bool, faces: Array, bonus: int, niveis: int, partes: Array) -> Dictionary:
+	var ajuste := 2 * niveis
+	var resultados: Array = []
+	for c in faces:
+		var soma := 0
+		for x in c:
+			soma += int(x)
+		resultados.append(soma + bonus + ajuste)  # (só para MONTAR a mensagem de prova, como o motor a monta)
+	var total: int = resultados[0]
+	for r in resultados:
+		total = maxi(total, r) if niveis > 0 else mini(total, r) if niveis < 0 else total
+	var formula := {"expressao": "1d20+%d" % bonus, "conjuntos": faces, "bonus": bonus, "ajusteVD": ajuste, "niveisVD": niveis,
+		"resultados": resultados, "total": total}
+	_evento("ataque", {"atacanteId": "j1", "alvoId": "c1", "arma": "chicote-teste", "resultado": "acerto" if acerta else "erro",
+		"ataqueDeOportunidade": false, "total": total, "faces": faces[0], "expressao": formula.expressao, "formula": formula})
+	var valor := 0
+	if acerta:
+		for p in partes:
+			valor += int(p.valor)
+		var tipos: Array = []
+		for p in partes:
+			tipos.append(p.tipo)
+		_evento("dano", {"alvoId": "c1", "autorId": "j1", "valor": valor, "tipos": tipos, "partes": partes})
+	var numeros: Array = []
+	for p in partes if acerta else []:
+		numeros.append(str(p.valor))
+	return {"formula": formula.expressao, "total": "Total %d" % total, "faces": faces, "danos": numeros, "aviso": _hud._aviso.text}
+
+
+func _limpar_numeros() -> void:
+	for c in _hud._numeros.get_children():
+		c.free()
+
+
+
+## DIAGNÓSTICO F3-LEGIBILIDADE (não é critério; não se comete no jogo): as 20 fotos do OCR, com variantes de estilo
+## aplicadas aos rótulos acabados de criar. VARIANTES="nome:contorno:folga:dtam;..." (contorno e folga × _fonte).
+func _aplicar(v: Array) -> void:
+	var f := float(_hud._fonte)
+	var x := -1.0
+	var caixa := Rect2()
+	var labels: Array = []
+	for c in _hud._numeros.get_children():
+		var l := c as Label
+		if l == null:
+			continue
+		labels.append(l)
+		var ls := l.label_settings
+		ls.outline_size = int(f * float(v[1]))
+		ls.font_size += int(v[3])
+		if v.size() > 4 and float(v[4]) > 0.0:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(0, 0, 0, float(v[4]))
+			sb.set_corner_radius_all(int(f * 0.4))
+			sb.content_margin_left = f * float(v[5])
+			sb.content_margin_right = f * float(v[5])
+			l.add_theme_stylebox_override("normal", sb)
+		if v.size() > 6 and float(v[6]) > 0.0:
+			ls.stacked_outline_count = 1
+			ls.set_stacked_outline_size(0, int(f * float(v[6])))
+			var g := float(v[7])
+			ls.set_stacked_outline_color(0, Color(g, g, g))
+		if v.size() > 9 and float(v[9]) != 0.0:
+			ls.font = _negrito(float(v[9]))
+		l.reset_size()
+		if x < 0.0:
+			x = l.position.x
+		l.position.x = x
+		x += l.size.x + f * float(v[2])
+		caixa = l.get_rect() if caixa.size == Vector2.ZERO else caixa.merge(l.get_rect())
+	if v.size() > 8 and float(v[8]) > 0.0 and labels.size() > 0:
+		var pl := Panel.new()
+		var sb2 := StyleBoxFlat.new()
+		sb2.bg_color = Color(0, 0, 0, float(v[8]))
+		sb2.set_corner_radius_all(int(f * 0.5))
+		pl.add_theme_stylebox_override("panel", sb2)
+		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var r := caixa.grow_individual(f * 0.4, -f * 0.1, f * 0.4, -f * 0.1)
+		var l0: Label = labels[0]
+		pl.show_behind_parent = true
+		l0.add_child(pl)
+		pl.position = r.position - l0.position
+		pl.size = r.size
+
+
+func _negrito(e: float) -> Font:
+	var fv := FontVariation.new()
+	fv.base_font = ThemeDB.fallback_font
+	fv.variation_embolden = e
+	return fv
+
+
+func _correr() -> void:
+	_pasta = OS.get_environment("CAPTURAS")
+	_rede = root.get_node("Rede")
+	root.size = Vector2i(1920, 1080)
+	await process_frame
+	_rede.persistir = false
+	_rede.papel = "jogadora"
+	_rede._ativo = true
+	_rede.estado_ligacao = _rede.Ligacao.NA_MESA
+	_rede._ws = WebSocketPeer.new()
+	_receber({"type": "ROOM_WELCOME", "seatId": "s1", "seatToken": "t", "papel": "jogadora"})
+	_arena = (load("res://cenas/arena/arena.tscn") as PackedScene).instantiate()
+	root.add_child(_arena)
+	await _quadros(4)
+	_arena.camera.definir_zoom(2.2)
+	_hud = _arena.hud
+	await _quadros(8)
+	var fundos := [["relva", Vector2i(24, 24)], ["agua", Vector2i(35, 10)], ["sombra", Vector2i(16, 22)], ["colina", Vector2i(36, 37)]]
+	var variantes: Array = []
+	for t in OS.get_environment("VARIANTES").split(";"):
+		variantes.append(t.split(":"))
+	for v in variantes:
+		var pasta: String = _pasta.path_join(v[0])
+		DirAccess.make_dir_recursive_absolute(pasta)
+		var esperado_v: Array = []
+		var n := 0
+		for f in fundos:
+			var ela: Vector2i = f[1]
+			var orc: Vector2i = ela + Vector2i(1, 0)
+			_seq += 1
+			_receber({
+				"type": "ROOM_SNAPSHOT", "seq": _seq, "revision": _rev, "ts": "2026-12-08T06:00:00.000Z", "fase": "combate",
+				"mapa": {"largura": 50, "altura": 50, "casaM": 1.5},
+				"figuras": [_figura("j1", "Arqueira de Bancada", "jogadora", ela, "E"), _figura("c1", "Orc 1", "criatura", orc, "W")],
+				"iniciativa": ["j1", "c1"], "vezId": "j1", "rodada": 1,
+				"ambiente": {"clima": "limpo", "luz": "dia"}, "fogo": {"casas": [], "aArder": []},
+				"propria": {"figuraId": "j1", "vidaActual": 22, "vidaTotal": 22, "paLivre": 6, "paTotal": 6, "estadoMorte": null,
+					"armaCaida": false, "armaQuebrada": false, "corpoPartido": false, "ficha": {}, "vd": _vd([])},
+			})
+			await _quadros(6)
+			_arena.camera.focar((_arena.centro_casa(ela) + _arena.centro_casa(orc)) * 0.5)
+			_arena.camera._saltar()
+			await create_timer(1.0).timeout
+			for i in 5:
+				n += 1
+				_limpar_numeros()
+				_hud._aviso.visible = false
+				await _quadros(2)
+				var face := 3 + (n * 7) % 17
+				if i == 3:
+					_evento("estado", {"figuraId": "j1", "visivel": "de_pe", "vidaActual": 2, "paLivre": 6, "estadoMorte": null, "vd": _vd([["fraca", 1]])})
+				elif i == 4:
+					_evento("estado", {"figuraId": "j1", "visivel": "de_pe", "vidaActual": 22, "paLivre": 6, "estadoMorte": null, "vd": _vd([])})
+				var esperado := _ataque(true, [[face]] if i != 3 else [[face], [20 - face]], 3 + i, 0 if i != 3 else -1,
+					[{"tipo": "cortante", "valor": 4 + n % 5}, {"tipo": "fogo", "valor": 1 + (n * 3) % 4 + (5 if n % 2 else 0)}])
+				_aplicar(v)
+				await create_timer(ESPERA_S).timeout
+				await RenderingServer.frame_post_draw
+				var img := root.get_texture().get_image()
+				var nome := "ocr-%02d-%s.png" % [n, f[0]]
+				img.save_png(pasta.path_join(nome))
+				esperado["ficheiro"] = nome
+				esperado["fundo"] = f[0]
+				esperado_v.append(esperado)
+		var fa := FileAccess.open(pasta.path_join("ESPERADO.json"), FileAccess.WRITE)
+		fa.store_string(JSON.stringify(esperado_v, "  "))
+		fa.close()
+		print("variante ", v[0], " feita")
+	quit(0)

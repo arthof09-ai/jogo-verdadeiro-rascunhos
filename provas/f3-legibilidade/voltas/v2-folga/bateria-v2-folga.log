@@ -1,0 +1,23 @@
+leitor sha256: ce1fbdba08f5df092f9c65892f5147cbac7d5a4679b11b60cdd91a51412478dd
+ok    ok    ocr-01-relva.png | fórmula True/True dano True/True | ['Acertou! 1d20+3: [10] +3. Total 13.', '59', '0']
+ok    ok    ocr-02-relva.png | fórmula True/True dano True/True | ['Acertou! 1d20+4: [17] +4. Total 21.', '63', '0']
+ok    ok    ocr-03-relva.png | fórmula True/True dano True/True | ['Acertou! 1d20+5: [7] +5. Total 12.', '77', '0']
+ok    ok    ocr-04-relva.png | fórmula True/True dano True/True | ['Acertou! 1d20+6 com Desvantagem 1: [14] +6 -2 = 18 | [6] +6 -2 = 10. Total 10.', '81', '1']
+ok    ok    ocr-05-relva.png | fórmula True/True dano True/True | ['Acertou! 1d20+7: [4] +7. Total 11.', '49', '0']
+ok    ok    ocr-06-agua.png | fórmula True/True dano True/True | ['Acertou!1d20+3:[11]+3.Total 14.', '53', '0']
+ok    ok    ocr-07-agua.png | fórmula True/True dano True/True | ['Acertou!1d20+4:[18]+4.Total22.', '67', '0']
+ok    ok    ocr-08-agua.png | fórmula True/True dano True/True | ['Acertou!1d20+5:[8]+5.Total13.', '71', '0']
+FALHA ok    ocr-09-agua.png | fórmula True/True dano False/True | ['Acertou! 1d20+6 com Desvantagem 1: [15] +6 -2 = 19 | [5] +6 -2 = 9. Total 9.', '1']
+ok    ok    ocr-10-agua.png | fórmula True/True dano True/True | ['Acertou! 1d20+7: [5] +7.Total 12.', '43', '0']
+ok    ok    ocr-11-sombra.png | fórmula True/True dano True/True | ['Acertou! 1d20+3: [12] +3. Total 15.', '57', '0']
+FALHA ok    ocr-12-sombra.png | fórmula True/True dano False/True | ['Acertou! 1d20+4: [19] +4. Total 23.', '0']
+ok    ok    ocr-13-sombra.png | fórmula True/True dano True/True | ['Acertou! 1d20+5: [9] +5. Total 14.', '79', '0']
+ok    ok    ocr-14-sombra.png | fórmula True/True dano True/True | ['Acertou! 1d20+6 com Desvantagem 1: [16] +6 -2 = 20 | [4] +6 -2 = 8. Total 8.', '83', '1']
+ok    ok    ocr-15-sombra.png | fórmula True/True dano True/True | ['Acertou! 1d20+7: [6] +7. Total 13.', '47', '0']
+ok    ok    ocr-16-colina.png | fórmula True/True dano True/True | ['Acertou! 1d20+3: [13] +3. Total 16.', '51', '0']
+ok    ok    ocr-17-colina.png | fórmula True/True dano True/True | ['Acertou! 1d20+4: [3] +4. Total 7.', '69', '0']
+ok    ok    ocr-18-colina.png | fórmula True/True dano True/True | ['Acertou! 1d20+5: [10] +5. Total 15.', '73', '0']
+ok    ok    ocr-19-colina.png | fórmula True/True dano True/True | ['Acertou! 1d20+6 com Desvantagem 1: [17] +6 -2 = 21 I [3] +6 -2 = 7. Total 7.', '87', '1']
+ok    ok    ocr-20-colina.png | fórmula True/True dano True/True | ['Acertou! 1d20+7: [7] +7. Total 14.', '41', '0']
+OCR na captura inteira: 18 de 20 · nos recortes: 20 de 20
+rc=1
