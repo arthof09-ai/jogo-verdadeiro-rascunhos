@@ -166,6 +166,33 @@ var _confirmar_fim := false
 ## 2.º Confirmar: {frase, formula, danos: [[alvo, valor, tipo, em_mim], ...]}.
 var _rolagem_alvo := ""
 var _rolagem: Dictionary = {}
+## Bloco B (itens 8, 9 e 23): a faixa de baixo do protótipo (#faixa) — o fundo de lado a lado, o indicador da vez à
+## esquerda («VEZ DE · nome a dourado · R n»; «FIM» no fim), a linha de mensagem ao meio (o `_aviso`) e as acções à
+## direita (a barra, ou as acções do estado). O chip da ficha (#fichachip) por cima da faixa, no canto de baixo à
+## esquerda: o nome dela, «FICHA ▸» e as barras de VIDA e de ALMA — SÓ os valores dela (Estado.propria).
+var _faixa_fundo: Panel
+var _vez: HBoxContainer
+var _vez_rotulo: Label
+var _vez_nome: Label
+var _vez_rodada: Label
+var _chip_nome: Label
+var _chip_alma: Label
+var _chip_vida_barra: Control
+var _chip_caixa: VBoxContainer
+var _chip_alma_barra: Control
+var _status_dito := ""
+var _modo_dito: int = 0
+var _frase_batalha_ms := -100000
+## Item 22: os totais do dano (a soma das parcelas DELE golpe), numa camada própria por cima das parcelas.
+var _totais: Control
+var _dano_soma := 0.0
+var _dano_partes := 0
+var _dano_total_pendente := false
+var _dano_total_alvo := ""
+var _dano_total_pos := Vector2.ZERO
+var _dano_total_em_mim := false
+var _dano_primeira_largura := 0.0
+var _dano_degrau := 0
 
 ## Ordem CAIXA-HUD-JOGADORA: a caixa da ordem de turnos (o que o Mestre escolheu, do servidor).
 var ordem_turnos := OrdemTurnos.new()
@@ -184,6 +211,7 @@ func _ready() -> void:
 	_montar_escolha()
 	_montar_gaveta()
 	_montar_acoes_estado()
+	_montar_faixa_baixo()
 	_montar_ficha()
 	_montar_caixa()
 	_montar_contador()
@@ -244,6 +272,16 @@ func ao_modo_mudou(m: int) -> void:
 	_b_mover.set_pressed_no_signal(m == Arena.Modo.MOVER)
 	_b_consumivel.set_pressed_no_signal(m == Arena.Modo.CONSUMIVEL)
 	_faixa.text = _texto_faixa()
+	# Item 9: as frases do protótipo ao entrar no modo (jogo.js :4449 e a escolha do alvo).
+	if m != _modo_dito:
+		_modo_dito = m
+		var andar_agora: bool = arena != null and bool(arena.get("andando"))
+		if m == Arena.Modo.MOVER and not andar_agora:
+			dizer("A mover %s · restam %s m — toque numa casa acesa ou ande pelas setas do teclado, casa a casa." % [
+				Estado.nome_de(Estado.minha_figura_id) if Estado.nome_de(Estado.minha_figura_id) != "" else "você",
+				_metros(maxf(0.0, Estado.orcamento_m()))])
+		elif m == Arena.Modo.ATAQUE and not _em_previa:
+			dizer("Escolha o alvo: toque no inimigo que você quer atacar.")
 
 
 ## Mostra uma lista de escolhas. `itens` = [[texto, Callable], ...]
@@ -340,6 +378,18 @@ func _montar_layout() -> void:
 	_placa_aviso.visible = false
 	$Raiz/Seguro/Camadas.add_child(_placa_aviso)
 	$Raiz/Seguro/Camadas.move_child(_placa_aviso, _aviso.get_index())  # por baixo da frase
+	# Bloco B: a faixa de cima já não se desenha — o estado e as frases vivem na faixa de baixo, como no protótipo. O nó
+	# fica (a caixa da ordem continua a arrumar-se pela largura que ele guardava).
+	_faixa.visible = false
+	_aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_aviso.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_aviso.max_lines_visible = 3
+	_aviso.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_aviso.clip_text = true
+	_aviso.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_aviso.remove_theme_constant_override("outline_size")
+	_aviso.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
 	_botao_config.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_coluna.add_theme_constant_override("separation", 10)
 	_barra.add_theme_constant_override("separation", 14)
@@ -477,7 +527,12 @@ func _ao_redimensionar() -> void:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 9.0, _fonte * 2.8)
 	for b in [_e_voltar, _e_confirmar, _e_parar, _e_sim]:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 7.5, _fonte * 2.8)
-	_b_ficha.custom_minimum_size = Vector2(_fonte * 6.0, _fonte * 2.4)
+	_vez_nome.add_theme_font_size_override("font_size", roundi(_fonte * 1.3))
+	# Item 9: a mensagem quebra em até 3 linhas dentro da faixa (#mensagem); a letra nunca fica abaixo dos 13 px reais.
+	_aviso.add_theme_font_size_override("font_size", maxi(ceili(FONTE_MIN_PX_REAIS / _escala), roundi(_fonte * 0.8)))
+	_aviso.add_theme_constant_override("line_spacing", -2)
+	for barra in [_chip_vida_barra, _chip_alma_barra]:
+		(barra as Control).custom_minimum_size = Vector2(0.0, maxf(6.0, _fonte * 0.4))
 	_painel_ficha.custom_minimum_size = Vector2(_fonte * 17.0, 0.0)
 	_caixa.ajustar(_fonte)
 	_contador.ajustar(_fonte)
@@ -509,31 +564,69 @@ func _reposicionar() -> void:
 	_faixa.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	_faixa.offset_left = float(_fonte) * 3.5  # não passa por cima da ⚙
 	_faixa.offset_right = -float(_fonte) * 3.5
-	_aviso.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	_aviso.offset_top = float(_fonte) * 2.4
-	_aviso.offset_left = float(_fonte) * 3.5
-	_aviso.offset_right = -float(_fonte) * 3.5
+	_aviso.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	_ancorar(_coluna, Control.PRESET_TOP_LEFT)
-	_ancorar(_barra, Control.PRESET_CENTER_BOTTOM)
+	_ancorar(_barra, Control.PRESET_BOTTOM_RIGHT)
 	_barra.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	# A gaveta fica logo acima da barra (a barra nunca muda de tamanho, como a faixa do site).
-	_ancorar(_gaveta, Control.PRESET_CENTER_BOTTOM)
+	_barra.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	# A gaveta fica logo acima da barra, encostada à direita como ela (a barra nunca muda de tamanho).
+	_ancorar(_gaveta, Control.PRESET_BOTTOM_RIGHT)
 	_gaveta.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var subir := _barra.get_combined_minimum_size().y + 14.0
+	_gaveta.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	var subir := _barra.get_combined_minimum_size().y + float(_fonte) * 0.9
 	_gaveta.offset_top -= subir
 	_gaveta.offset_bottom -= subir
 	_ancorar(_painel_escolha, Control.PRESET_CENTER)
 	if _acoes_estado != null:
-		_ancorar(_acoes_estado, Control.PRESET_CENTER_BOTTOM)
+		_ancorar(_acoes_estado, Control.PRESET_BOTTOM_RIGHT)
 		_acoes_estado.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_acoes_estado.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_posicionar_faixa_baixo()
 	_posicionar_caixa()
 	_posicionar_contador()
 
 
-## A faixa de baixo (bloco B): por agora, nada a pôr no sítio além da barra e das acções do estado.
+## Bloco B: põe no sítio a faixa de baixo — o fundo de lado a lado, o indicador da vez à esquerda, a linha de mensagem
+## entre ele e as acções (à direita), e o chip da ficha e a caixa V/D por cima da faixa, no canto de baixo à esquerda.
 func _posicionar_faixa_baixo() -> void:
-	pass
+	if _faixa_fundo == null or _vez == null:
+		return
+	var camadas := $Raiz/Seguro/Camadas as Control
+	var area: Vector2 = camadas.size
+	var em_batalha := Rede.na_mesa() and (Estado.fase == "combate" or Estado.fase == "fim")
+	_faixa_fundo.visible = em_batalha
+	_vez.visible = em_batalha
+	var h := _b_ataque.custom_minimum_size.y
+	var topo := area.y - h
+	var pad := float(_fonte) * 0.35
+	# O fundo vai de borda a borda do ecrã (a margem segura fica por dentro).
+	var g := camadas.get_global_rect()
+	var raiz_rect := _raiz.get_global_rect()
+	_faixa_fundo.position = Vector2(0.0, g.position.y + topo - pad - raiz_rect.position.y)
+	_faixa_fundo.size = Vector2(raiz_rect.size.x, raiz_rect.end.y - (g.position.y + topo - pad))
+	_vez.reset_size()
+	var vt := _vez.get_combined_minimum_size()
+	_vez.size = vt
+	_vez.position = Vector2(0.0, topo + (h - vt.y) * 0.5)
+	var direita := area.x
+	for c in [_barra, _acoes_estado]:
+		var ctl := c as Control
+		if ctl != null and ctl.visible:
+			direita = minf(direita, area.x - ctl.get_combined_minimum_size().x)
+	var esq := (vt.x + float(_fonte) * 0.8) if _vez.visible else 0.0
+	_aviso.position = Vector2(esq, topo - pad)
+	_aviso.size = Vector2(maxf(1.0, direita - esq - float(_fonte) * 0.8), h + pad * 2.0)
+	# O chip e a caixa V/D por cima da faixa, no canto dela (o chip encostado à faixa; a caixa V/D por cima do chip).
+	if _b_ficha != null and _b_ficha.visible and _chip_caixa != null:
+		# O Button não mede os filhos: o chip toma o tamanho do conteúdo (mais as margens do estilo) e o conteúdo enche-o.
+		var dentro := _chip_caixa.get_combined_minimum_size()
+		var tc := Vector2(maxf(float(_fonte) * 12.0, dentro.x + 24.0), dentro.y + 19.0)
+		_b_ficha.custom_minimum_size = tc
+		_b_ficha.size = tc
+		_b_ficha.position = Vector2(0.0, topo - pad * 2.0 - tc.y)
+		_chip_caixa.position = Vector2(12.0, 9.0)
+		_chip_caixa.size = tc - Vector2(24.0, 19.0)
+	_posicionar_contador()
 
 
 func _ancorar(c: Control, preset: int) -> void:
@@ -580,7 +673,42 @@ func _atualizar() -> void:
 	_atualizar_ficha(livre)
 	_atualizar_contador()
 	_faixa.text = _texto_faixa()
+	_atualizar_indicador()
+	_dizer_estado()
+	_posicionar_faixa_baixo.call_deferred()
 	_ver_reacao(livre)
+
+
+## Item 8: «VEZ DE · nome a dourado · R n» (no fim: «FIM · o nome dela · R n»), sempre à vista na faixa.
+func _atualizar_indicador() -> void:
+	if _vez == null:
+		return
+	var iv := indicador_vez()
+	_vez_rotulo.text = iv[0]
+	_vez_nome.text = iv[1]
+	_vez_rodada.text = iv[2]
+
+
+## Item 9: a frase de estado do jogo (a vez, a pausa, a ligação, o fim) entra na linha de mensagem quando MUDA — como o
+## `say` do protótipo na viragem da vez. Entre mudanças, a linha fica com a última frase dita (a do golpe, a do Mover…).
+func _dizer_estado() -> void:
+	var st := _texto_status()
+	if st == _status_dito:
+		return
+	_status_dito = st
+	# A frase do fim que o Estado acabou de dizer (a do site, mais completa) não é tapada pela de estado.
+	if st != "" and not (Estado.fase == "fim" and Time.get_ticks_msec() - _frase_batalha_ms < 1500):
+		dizer(st)
+
+
+## A frase de estado (a de `_texto_faixa`, sem o orçamento do Mover — esse vai nas frases do andar).
+func _texto_status() -> String:
+	if Rede.na_mesa() and not Estado.pausada and not Rede.aguardando_mestre() and Estado.fase == "combate" and Estado.e_minha_vez():
+		return "É a sua vez — escolha: Atacar, Mover, Consumível ou Encerrar."
+	if Estado.fase == "fim":
+		var frase := "Vitória!" if Estado.desfecho == "vitoria" else "Fim da batalha."
+		return frase
+	return _texto_faixa()
 
 
 func _texto_faixa() -> String:
@@ -824,8 +952,9 @@ func _atualizar_acoes_estado(ef: String, livre: bool) -> void:
 func _ancorar_acoes_estado() -> void:
 	if _acoes_estado == null:
 		return
-	_ancorar(_acoes_estado, Control.PRESET_CENTER_BOTTOM)
+	_ancorar(_acoes_estado, Control.PRESET_BOTTOM_RIGHT)
 	_acoes_estado.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_acoes_estado.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_posicionar_faixa_baixo()
 
 
@@ -896,13 +1025,123 @@ func aguardar_rolagem(alvo: String) -> void:
 	_rolagem_alvo = alvo
 
 
+func _montar_faixa_baixo() -> void:
+	_faixa_fundo = Panel.new()
+	_faixa_fundo.name = "FaixaBaixo"
+	_faixa_fundo.mouse_filter = Control.MOUSE_FILTER_STOP  # como o #faixa: o toque na faixa não cai no campo
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Apresentacao.COR_FAIXA_FUNDO
+	sb.border_color = Apresentacao.COR_FAIXA_LINHA
+	sb.border_width_top = 2
+	_faixa_fundo.add_theme_stylebox_override("panel", sb)
+	_faixa_fundo.visible = false
+	_raiz.add_child(_faixa_fundo)
+	_raiz.move_child(_faixa_fundo, _seguro.get_index())  # por baixo dos botões e das letras
+	_vez = HBoxContainer.new()
+	_vez.name = "IndicadorVez"
+	_vez.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_vez.add_theme_constant_override("separation", 10)
+	_vez_rotulo = Label.new()
+	_vez_rotulo.name = "Rotulo"
+	_vez_rotulo.text = "VEZ DE"
+	_vez_rotulo.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+	_vez_nome = Label.new()
+	_vez_nome.name = "Nome"
+	_vez_nome.add_theme_color_override("font_color", Apresentacao.COR_OURO_CLARO)
+	_vez_rodada = Label.new()
+	_vez_rodada.name = "Rodada"
+	_vez_rodada.add_theme_color_override("font_color", Apresentacao.COR_RODADA_TEXTO)
+	var rd := StyleBoxFlat.new()
+	rd.bg_color = Apresentacao.COR_OURO_PROTOTIPO
+	rd.set_corner_radius_all(5)
+	rd.content_margin_left = 8
+	rd.content_margin_right = 8
+	rd.content_margin_top = 2
+	rd.content_margin_bottom = 2
+	_vez_rodada.add_theme_stylebox_override("normal", rd)
+	for l in [_vez_rotulo, _vez_nome, _vez_rodada]:
+		(l as Label).vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		(l as Label).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_vez.add_child(l)
+	_vez.visible = false
+	$Raiz/Seguro/Camadas.add_child(_vez)
+	_totais = Control.new()
+	_totais.name = "Totais"
+	_totais.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_raiz.add_child(_totais)
+	_raiz.move_child(_totais, _numeros.get_index() + 1)
+	_totais.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+
+## Item 22: o texto do rótulo do tipo de uma parcela (jogo.js mostrarDano: `p.tipo || 'dano'`, em maiúsculas pelo CSS).
+static func rotulo_tipo_dano(tipo: String) -> String:
+	return (tipo if tipo != "" else "dano").to_upper()
+
+
+## Item 8: o que o indicador da vez diz agora — [rótulo, nome, rodada] (jogo.js atualizarVez).
+func indicador_vez() -> Array:
+	var fim := Estado.fase == "fim"
+	var nome := ""
+	if fim:
+		nome = Estado.nome_de(Estado.minha_figura_id)  # no fim, o nome é o DELA (correcção O-1 do protótipo)
+	elif Estado.vez_id != "":
+		nome = Estado.nome_de(Estado.vez_id)
+	return ["FIM" if fim else "VEZ DE", nome if nome != "" else "—", "R%d" % maxi(1, int(Estado.rodada))]
+
+
 func _montar_ficha() -> void:
+	# Item 23 (#fichachip): o chip da ficha DELA — nome a dourado, «FICHA ▸», e as barras de VIDA e de ALMA com os
+	# valores que o servidor projecta só para ela (Estado.propria). Nunca os de outra figura (lei de privacidade).
 	_b_ficha = Button.new()
 	_b_ficha.name = "BotaoFicha"
-	_b_ficha.text = "FICHA ▸"
-	_b_ficha.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_b_ficha.text = ""
+	_b_ficha.focus_mode = Control.FOCUS_NONE
 	_b_ficha.pressed.connect(_alternar_ficha)
-	_coluna.add_child(_b_ficha)
+	var sbc := StyleBoxFlat.new()
+	sbc.bg_color = Apresentacao.COR_FAIXA_FUNDO
+	sbc.border_color = Apresentacao.COR_FAIXA_LINHA
+	sbc.set_border_width_all(1)
+	sbc.set_corner_radius_all(11)
+	sbc.content_margin_left = 12
+	sbc.content_margin_right = 12
+	sbc.content_margin_top = 9
+	sbc.content_margin_bottom = 10
+	for estado_b in ["normal", "hover", "pressed", "focus"]:
+		_b_ficha.add_theme_stylebox_override(estado_b, sbc)
+	var caixa_chip := VBoxContainer.new()
+	caixa_chip.name = "Chip"
+	caixa_chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caixa_chip.add_theme_constant_override("separation", 4)
+	var cab := HBoxContainer.new()
+	cab.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_chip_nome = Label.new()
+	_chip_nome.name = "NomeChip"
+	_chip_nome.add_theme_color_override("font_color", Apresentacao.COR_OURO_CLARO)
+	_chip_nome.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var abrir := Label.new()
+	abrir.text = "FICHA ▸"
+	abrir.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+	cab.add_child(_chip_nome)
+	cab.add_child(abrir)
+	var rotulos := HBoxContainer.new()
+	rotulos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var lv := Label.new()
+	lv.text = "VIDA"
+	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_chip_alma = Label.new()
+	_chip_alma.name = "AlmaChip"
+	_chip_alma.text = "ALMA"
+	for l in [lv, _chip_alma]:
+		(l as Label).add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+	rotulos.add_child(lv)
+	rotulos.add_child(_chip_alma)
+	_chip_vida_barra = _barra_chip("BarraVida", Apresentacao.COR_BARRA_VIDA_A, Apresentacao.COR_BARRA_VIDA_B)
+	_chip_alma_barra = _barra_chip("BarraAlma", Apresentacao.COR_BARRA_ALMA_A, Apresentacao.COR_BARRA_ALMA_B)
+	for n in [cab, rotulos, _chip_vida_barra, _chip_alma_barra]:
+		caixa_chip.add_child(n)
+	_b_ficha.add_child(caixa_chip)
+	_chip_caixa = caixa_chip
+	$Raiz/Seguro/Camadas.add_child(_b_ficha)
 	_painel_ficha = PanelContainer.new()
 	_painel_ficha.name = "PainelFicha"
 	_painel_ficha.visible = false
@@ -963,7 +1202,15 @@ func _atualizar_gaveta(livre: bool) -> void:
 
 
 func _atualizar_ficha(livre: bool) -> void:
-	_b_ficha.visible = Rede.na_mesa() and Estado.fase == "combate"
+	_b_ficha.visible = Rede.na_mesa() and Estado.fase == "combate" and Estado.minha_figura_id != ""
+	var cv := chip_valores()
+	_chip_nome.text = str(cv["nome"]).to_upper() if str(cv["nome"]) != "" else "FICHA"
+	_chip_alma.text = "ALMA · PA %d" % int(cv["pa"]) if int(cv["pa"]) >= 0 else "ALMA"
+	for par in [[_chip_vida_barra, cv["vida"]], [_chip_alma_barra, cv["alma"]]]:
+		var barra: Control = par[0]
+		if not is_equal_approx(float(barra.get_meta("fracao", -1.0)), float(par[1])):
+			barra.set_meta("fracao", float(par[1]))
+			barra.queue_redraw()
 	if not _b_ficha.visible:
 		_painel_ficha.visible = false
 	var pode := Estado.tem_acao("defender")
@@ -972,6 +1219,40 @@ func _atualizar_ficha(livre: bool) -> void:
 	# As frases do site (seccaoReacaoDefender), sem números: o valor da Defesa é do Mestre (config da sala).
 	_texto_defender.text = ("Declara-se na vez dela, ANTES de a atacarem. Vale para o próximo ataque que a atinja e gasta-se com ele."
 		if pode else "DEFENDER — não está disponível agora (já declarada ou já usada nesta ronda). A Reacção renova na próxima vez dela.")
+
+
+## Uma barra do chip (`.bar`): o fundo claro e o enchimento em gradiente (as duas pontas do protótipo). `fracao` em meta.
+func _barra_chip(nome: String, a: Color, b: Color) -> Control:
+	var c := Control.new()
+	c.name = nome
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.set_meta("fracao", 1.0)
+	c.draw.connect(func():
+		var r := Rect2(Vector2.ZERO, c.size)
+		c.draw_rect(r, Apresentacao.COR_BARRA_FUNDO)
+		var f := clampf(float(c.get_meta("fracao", 0.0)), 0.0, 1.0)
+		if f > 0.0:
+			var w := r.size.x * f
+			c.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(w, 0), Vector2(w, r.size.y), Vector2(0, r.size.y)]),
+				PackedColorArray([a, a.lerp(b, f), a.lerp(b, f), a])))
+	return c
+
+
+## Item 23: os valores do chip — SÓ os dela (Estado.propria: vidaActual/vidaTotal, paLivre/paTotal). Sem eles, as barras
+## ficam vazias e a ALMA sem número; nunca se vai buscar nada a outra figura.
+func chip_valores() -> Dictionary:
+	var p: Dictionary = Estado.propria
+	var v = p.get("vidaActual")
+	var vt = p.get("vidaTotal")
+	var a = p.get("paLivre")
+	var at = p.get("paTotal")
+	var num := func(x): return x is int or x is float
+	return {
+		"nome": Estado.nome_de(Estado.minha_figura_id),
+		"vida": clampf(float(v) / float(vt), 0.0, 1.0) if num.call(v) and num.call(vt) and float(vt) > 0.0 else 0.0,
+		"alma": clampf(float(a) / float(at), 0.0, 1.0) if num.call(a) and num.call(at) and float(at) > 0.0 else (1.0 if num.call(a) else 0.0),
+		"pa": int(a) if num.call(a) else -1,
+	}
 
 
 func _custo_transformacao() -> int:
@@ -1067,6 +1348,9 @@ func _ao_chk_numeros(v: bool) -> void:
 	if not v:
 		for c in _numeros.get_children():
 			c.queue_free()
+		if _totais != null:
+			for c in _totais.get_children():
+				c.queue_free()
 
 
 ## A arena ouve a mudança (preferencia_mudou «ajuda_grid») e refaz os destaques, o cursor e os marcadores de alvo.
@@ -1115,14 +1399,126 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 		_dano_alvo = alvo_id
 		_dano_x = 0.0
 		desvio = Vector2.ZERO
+	# Item 22 (jogo.js mostrarDano, `.dano small`): o rótulo do tipo, da cor do valor, junto dele (por cima). É filho do número
+	# (sobe e desvanece com ele); o texto do número continua a ser só o valor. Os números do mesmo golpe ficam COLADOS
+	# (a folga da F3-LEGIBILIDADE: lêem-se como um só, régua canónica de leitura) e por isso os rótulos descem em escada —
+	# uma linha por parcela, cada um centrado debaixo do SEU valor — para nunca se taparem uns aos outros.
+	var tipo_l := Label.new()
+	tipo_l.name = "Tipo"
+	tipo_l.text = rotulo_tipo_dano(tipo_dano)
+	tipo_l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var lt := LabelSettings.new()
+	lt.font_size = tamanho_rotulo_dano(_fonte, _escala)
+	lt.font_color = ls.font_color
+	lt.outline_size = maxi(4, int(_fonte * 0.35))
+	lt.outline_color = ls.outline_color
+	tipo_l.label_settings = lt
+	rotulo.add_child(tipo_l)
+	tipo_l.reset_size()
+	var degrau := 0 if desvio.x == 0.0 else _dano_degrau
+	_dano_degrau = degrau + 1
+	# Por CIMA do valor (por baixo fica o nome da figura, que não se tapa), em escada para cima.
+	tipo_l.position = Vector2((rotulo.size.x - tipo_l.size.x) * 0.5,
+		-tipo_l.size.y - float(degrau) * (tipo_l.size.y - float(_fonte) * 0.1))
 	_dano_x += rotulo.size.x + float(_fonte) * 0.2  # F3-LEGIBILIDADE: a folga era _fonte × 0,6 (as partes liam-se separadas)
 	rotulo.position = Vector2(p) - rotulo.size * 0.5 + desvio
+	_somar_ao_total(alvo_id, valor, Vector2(p), em_mim, desvio.x == 0.0)
 	var tw := rotulo.create_tween()
 	tw.set_parallel(true)
 	tw.tween_property(rotulo, "position:y", rotulo.position.y - _fonte * 4.0, 1.3) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(rotulo, "modulate:a", 0.0, 0.6).set_delay(0.8)
 	tw.chain().tween_callback(rotulo.queue_free)
+
+
+## Item 22: a letra do rótulo do tipo — pequena ao lado do número, como no protótipo (`.dano small` 8,5 px para 26 px), mas
+## nunca abaixo dos 13 px reais da casa.
+static func tamanho_rotulo_dano(fonte: int, escala: float) -> int:
+	var e := escala if escala > 0.0 else 1.0
+	return maxi(ceili(FONTE_MIN_PX_REAIS / e), roundi(float(fonte) * 0.62))
+
+
+## Item 22: as parcelas do MESMO golpe somam-se; no fim do quadro sai o TOTAL, maior (34/26 das parcelas, a dourado
+## claro, «TOTAL» por baixo), por cima delas e depois delas (jogo.js mostrarDano: o total fecha a sequência). Soma-se o
+## que o servidor mandou (as parcelas que ela vê); não há conta de regra.
+func _somar_ao_total(alvo_id: String, valor, p: Vector2, em_mim: bool, primeiro: bool) -> void:
+	if primeiro or alvo_id != _dano_total_alvo:
+		# Um golpe novo no mesmo alvo substitui o total que ainda subia (um só total por figura de cada vez).
+		if _totais != null:
+			for c in _totais.get_children():
+				if str(c.get_meta("alvo", "")) == alvo_id:
+					c.queue_free()
+		_dano_soma = 0.0
+		_dano_partes = 0
+		_dano_total_alvo = alvo_id
+		_dano_total_pos = p
+		_dano_total_em_mim = em_mim
+		_dano_primeira_largura = _dano_x
+	if not (valor is int or valor is float):
+		_dano_partes = -1000  # uma parcela sem número: não há total a mostrar
+		return
+	_dano_soma += float(valor)
+	_dano_partes += 1
+	if not _dano_total_pendente:
+		_dano_total_pendente = true
+		_mostrar_total.call_deferred()
+
+
+func _mostrar_total() -> void:
+	_dano_total_pendente = false
+	if _dano_partes < 1 or _totais == null or not bool(pref.get("numeros_dano", true)):
+		return
+	var partes := _dano_partes
+	var t := Label.new()
+	t.name = "Total"
+	t.set_meta("alvo", _dano_total_alvo)
+	t.text = _texto_numero(_dano_soma)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ls := LabelSettings.new()
+	ls.font_size = roundi(float(tamanho_numero_dano(_fonte, _escala)) * Apresentacao.RAZAO_TOTAL_DANO)
+	ls.font = _fonte_dano()
+	ls.font_color = Apresentacao.COR_OURO_CLARO
+	ls.outline_size = maxi(6, int(_fonte * 0.6))
+	ls.outline_color = Apresentacao.COR_CONTORNO_DANO_EM_MIM if _dano_total_em_mim else Apresentacao.COR_CONTORNO_DANO
+	t.label_settings = ls
+	var tl := Label.new()
+	tl.name = "Tipo"
+	tl.text = "TOTAL"
+	var lt := LabelSettings.new()
+	lt.font_size = tamanho_rotulo_dano(_fonte, _escala)
+	lt.font_color = Apresentacao.COR_OURO_CLARO
+	lt.outline_size = maxi(4, int(_fonte * 0.35))
+	lt.outline_color = ls.outline_color
+	tl.label_settings = lt
+	t.add_child(tl)
+	_totais.add_child(t)
+	t.reset_size()
+	tl.reset_size()
+	tl.position = Vector2((t.size.x - tl.size.x) * 0.5, -tl.size.y)
+	# Por cima das parcelas (que nascem 2,4 letras acima da cabeça e sobem 4 letras), ao centro do grupo delas.
+	var centro_x := _dano_total_pos.x - _dano_primeira_largura * 0.5 + (_dano_x - float(_fonte) * 0.2) * 0.5
+	var degraus := float(maxi(1, partes)) * float(tamanho_rotulo_dano(_fonte, _escala)) * 1.3
+	t.position = Vector2(centro_x, _dano_total_pos.y) - t.size * 0.5 - Vector2(0.0, float(_fonte) * 2.4 + degraus + t.size.y + float(_fonte) * 1.6)
+	t.modulate.a = 0.0
+	var atraso := 0.1 * float(partes)  # depois das parcelas (o desfasamento de 100 ms por parcela do protótipo)
+	# A mesma vida das parcelas (sobe 1,3 s; desvanece 0,6 s a partir dos 0,8 s), só desfasada pelo atraso.
+	var tw := t.create_tween()
+	tw.set_parallel(true)
+	tw.tween_property(t, "modulate:a", 1.0, 0.12).set_delay(atraso)
+	tw.tween_property(t, "position:y", t.position.y - _fonte * 4.0, 1.3).set_delay(atraso) 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tw.tween_property(t, "modulate:a", 0.0, 0.6).set_delay(atraso + 0.8)
+	tw.chain().tween_callback(t.queue_free)
+
+
+## Para os testes: os totais à vista agora.
+func totais_mostrados() -> Array:
+	var r: Array = []
+	if _totais != null:
+		for c in _totais.get_children():
+			if not c.is_queued_for_deletion():
+				r.append({"texto": (c as Label).text, "rotulo": ((c as Label).get_node("Tipo") as Label).text,
+					"tamanho": (c as Label).label_settings.font_size})
+	return r
 
 
 ## F3-LEGIBILIDADE: a letra do número de dano — a do tema (a de sempre), com o traço engrossado (Apresentacao.NEGRITO_DANO).
@@ -1188,6 +1584,7 @@ func resolver_rolagem() -> void:
 
 ## Desgraça, relógio de morte e fim: a frase do site, um pouco mais tempo no ecrã.
 func _ao_frase_batalha(texto: String) -> void:
+	_frase_batalha_ms = Time.get_ticks_msec()
 	_mostrar_aviso(texto, SEGUNDOS_FRASE_BATALHA)
 
 
@@ -1375,9 +1772,8 @@ func _posicionar_caixa() -> void:
 		_caixa.position = Vector2(maxf(0.0, area.x - _caixa.size.x), 0.0)
 		dir = maxf(esq, _caixa.tamanho_compacto().x + folga)
 	var m := faixa_recentrada(area.x, esq, dir, largura_faixa_precisa())
-	for c in [_faixa, _aviso]:
-		(c as Control).offset_left = m.x
-		(c as Control).offset_right = -m.y
+	_faixa.offset_left = m.x  # bloco B: o `_aviso` vive na faixa de baixo; só a faixa de cima (por desenhar) segue a caixa
+	_faixa.offset_right = -m.y
 
 
 ## Ordem CAIXA-EXPANDE (F4): as margens (esquerda, direita) da faixa numa largura `largura`, com o espaço livre entre
@@ -1478,6 +1874,11 @@ func _posicionar_contador() -> void:
 	var tam := _contador.get_combined_minimum_size()
 	_contador.size = tam
 	var pos := Vector2(0.0, area.y - tam.y)
+	# Bloco B: o canto de baixo à esquerda é da faixa e do chip da ficha — a caixa V/D fica por cima do chip.
+	if _b_ficha != null and _b_ficha.visible:
+		pos.y = minf(pos.y, _b_ficha.position.y - tam.y - float(_fonte) * 0.4)
+	elif _vez != null and _vez.visible:
+		pos.y = minf(pos.y, _vez.position.y - tam.y - float(_fonte) * 0.6)
 	# Se a barra (ou a gaveta) chega ao canto em ecrãs estreitos, a caixa sobe para cima dela (nunca por baixo).
 	var r := Rect2(pos, tam)
 	for c in [_barra, _gaveta]:
@@ -1513,7 +1914,7 @@ func contador() -> ContadorVD:
 func _ajustar_placa_aviso() -> void:
 	if _placa_aviso == null:
 		return
-	_placa_aviso.visible = _aviso.visible and _aviso.text != ""
+	_placa_aviso.visible = false  # bloco B: a frase assenta no fundo da faixa de baixo (o `--painel` do protótipo)
 	if not _placa_aviso.visible:
 		return
 	var fonte: Font = _aviso.get_theme_font("font")

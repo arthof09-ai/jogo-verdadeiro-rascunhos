@@ -9,12 +9,20 @@ extends SceneTree
 ##      os números de dano guardados) e o «✓ Confirmar» seguinte resolve-o no ecrã dela.
 ##  21. A validação do alvo ao marcar e ao confirmar, com as frases do protótipo.
 ##   7. A faixa: prévia, rolagem, a andar e confirmar o fim da vez (← Voltar · ✓ Sim, encerrar).
+## Bloco B — a faixa e a HUD:
+##   6. A barra: Atacar · Mover · Consumível, e Encerrar só na vez dela; nada mais lá dentro.
+##   8. O indicador da vez: «VEZ DE · nome · R n» (no fim: «FIM · o nome dela · R n»).
+##   9. A linha de mensagem permanente: a frase de estado entra quando muda; não se apaga por tempo.
+##  22. Os números de dano: o rótulo do tipo junto de cada valor; o total, maior, depois das parcelas.
+##  23. O chip da ficha: VIDA e ALMA só com os valores dela (Estado.propria).
 ##
 ##   godot --headless --path cliente -s res://testes/hud_prototipo.gd
 ##
 ## A arena a sério (cenas/arena/arena.tscn), sem servidor: a Rede «na mesa» com um WebSocketPeer por ligar — as
 ## intenções registam-se na fila (é o que se lê) e os recibos e as opções novas entram à mão, como o servidor os mandaria.
 ## Código de saída 0 se tudo passa, 1 se algo falha.
+
+const Apresentacao := preload("res://dados/apresentacao.gd")
 
 var _rede: Node
 var _estado: Node
@@ -126,6 +134,7 @@ func _correr() -> void:
 	await _ataque_em_dois_passos(arena, hud, Modo)
 	await _validacao_do_alvo(arena, hud, Modo)
 	await _confirmar_fim(arena, hud)
+	await _faixa_e_hud(arena, hud)
 
 	_rede.fila._itens.clear()
 	_rede._ws = null
@@ -354,3 +363,75 @@ func _confirmar_fim(_arena, hud) -> void:
 	hud._e_sim.pressed.emit()
 	await _quadros(1)
 	_ok(_intencoes() == [{"tipo": "encerrar"}], "«✓ Sim, encerrar» manda o encerrar: %s" % [_intencoes()])
+
+
+# ---------------------------------------------------------------- bloco B: a faixa e a HUD
+
+func _faixa_e_hud(arena, hud) -> void:
+	print("== 6. A barra: Atacar · Mover · Consumível, e Encerrar só na vez dela ==")
+	_rede.fila._itens.clear()
+	_opcoes([], [], ["encerrar"])
+	await _quadros(2)
+	var nomes: Array = []
+	var textos: Array = []
+	for b in hud._barra.get_children():
+		nomes.append(str(b.name))
+		textos.append((b as Button).text)
+	_ok(nomes == ["BotaoAtaque", "BotaoMover", "BotaoConsumivel", "BotaoEncerrar"] and textos == ["Atacar", "Mover", "Consumível", "Encerrar"],
+		"a barra tem só as quatro, com os nomes do protótipo: %s" % [textos])
+	_ok(hud._b_encerrar.visible, "na vez dela, Encerrar à vista")
+	print("== 8. O indicador da vez ==")
+	_ok(hud.indicador_vez() == ["VEZ DE", "Ong", "R2"] and hud._vez.is_visible_in_tree() and hud._vez_nome.text == "Ong",
+		"«VEZ DE · Ong · R2» à vista: %s" % [hud.indicador_vez()])
+	_ok(hud._vez_nome.get_theme_color("font_color") == Apresentacao.COR_OURO_CLARO, "o nome a dourado (--ouro-claro)")
+	print("== 9. A linha de mensagem permanente ==")
+	_ok(hud._aviso.is_visible_in_tree(), "a linha de mensagem está à vista")
+	var faixa_r: Rect2 = hud._faixa_fundo.get_global_rect()
+	_ok(faixa_r.encloses(hud._aviso.get_global_rect().grow(-1.0)) and faixa_r.encloses(hud._vez.get_global_rect()) and faixa_r.encloses(hud._barra.get_global_rect()),
+		"o indicador, a mensagem e a barra vivem na faixa de baixo (%s)" % faixa_r)
+	_rev += 1
+	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": 3, "revision": _rev, "tipo": "turno", "dados": {"vezId": "fB", "rodada": 3}})
+	_estado.vez_id = "fB"
+	_estado.rodada = 3
+	_opcoes([], [], [], 0.0)
+	await _quadros(2)
+	_ok(hud.indicador_vez() == ["VEZ DE", "Lobo", "R3"] and not hud._b_encerrar.visible, "a vez do Lobo: «VEZ DE · Lobo · R3», sem Encerrar")
+	_ok(hud._aviso.text == "O Mestre narra", "a frase de estado entra quando a vez muda: «%s»" % hud._aviso.text)
+	hud._process(30.0)
+	_ok(hud._aviso.visible and hud._aviso.text == "O Mestre narra", "e fica (30 s depois continua à vista)")
+	print("== 23. O chip da ficha: VIDA e ALMA só dela ==")
+	_ok(hud._b_ficha.is_visible_in_tree(), "o chip está à vista")
+	var cv: Dictionary = hud.chip_valores()
+	_ok(cv["nome"] == "Ong" and is_equal_approx(cv["vida"], 0.75) and is_equal_approx(cv["alma"], 20.0 / 30.0) and cv["pa"] == 20,
+		"os valores são os da propria (vida 30/40, alma 20/30, PA 20): %s" % [cv])
+	_ok(hud._chip_alma.text == "ALMA · PA 20", "«ALMA · PA 20»")
+	var chip_r: Rect2 = hud._b_ficha.get_global_rect()
+	_ok(not chip_r.intersects(faixa_r) and chip_r.position.x <= faixa_r.position.x + 60.0 and chip_r.end.y <= faixa_r.position.y,
+		"o chip fica no canto de baixo à esquerda, por cima da faixa (%s)" % chip_r)
+	var c_vd: Dictionary = hud.contador_mostrado()
+	_ok(not c_vd.get("visivel", false) or not (c_vd["rect"] as Rect2).intersects(chip_r), "a caixa V/D não tapa o chip")
+	var propria_antes: Dictionary = _estado.propria.duplicate(true)
+	_estado.propria = {"figuraId": "fA"}
+	cv = hud.chip_valores()
+	_ok(cv["vida"] == 0.0 and cv["pa"] == -1, "sem os valores dela, as barras ficam vazias — nada vem de outra figura: %s" % [cv])
+	_estado.propria = propria_antes
+	print("== 22. Os números de dano: o tipo junto de cada valor; o total depois, maior ==")
+	var antes: int = hud._numeros.get_child_count()
+	hud._ao_dano("fB", 6, "cortante", false)
+	hud._ao_dano("fB", 3, "fogo", false)
+	var novos: Array = hud._numeros.get_children().slice(antes)
+	_ok(novos.size() == 2 and (novos[0] as Label).text == "6" and (novos[1] as Label).text == "3", "uma parcela por tipo, com o valor")
+	_ok(novos.size() == 2 and (novos[0].get_node("Tipo") as Label).text == "CORTANTE" and (novos[1].get_node("Tipo") as Label).text == "FOGO",
+		"o rótulo do tipo junto de cada valor")
+	await _quadros(1)
+	var tot: Array = hud.totais_mostrados()
+	_ok(tot.size() >= 1 and tot.back()["texto"] == "9" and tot.back()["rotulo"] == "TOTAL"
+		and int(tot.back()["tamanho"]) > (novos[0] as Label).label_settings.font_size,
+		"o total (9) sai depois das parcelas, maior: %s" % [tot])
+	print("== 7. O fim da batalha ==")
+	_rev += 1
+	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": 4, "revision": _rev, "tipo": "fim", "dados": {"desfecho": "vitoria"}})
+	await _quadros(2)
+	_ok(hud.estado_faixa() == "fim" and hud.indicador_vez()[0] == "FIM" and hud.indicador_vez()[1] == "Ong" and not hud._barra.visible,
+		"no fim: «FIM · Ong · R3», sem a barra (estado %s, %s)" % [hud.estado_faixa(), hud.indicador_vez()])
+	_ok(hud._aviso.visible and hud._aviso.text.contains("vitória da Ong"), "e a frase do fim na linha (a do site, não tapada): «%s»" % hud._aviso.text)

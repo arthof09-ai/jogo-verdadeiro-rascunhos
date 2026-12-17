@@ -47,7 +47,7 @@ alignment = 1
 [node name="BotaoAtaque" type="Button" parent="Raiz/Seguro/Camadas/Barra"]
 focus_mode = 0
 toggle_mode = true
-text = "Ataque"
+text = "Atacar"
 
 [node name="BotaoMover" type="Button" parent="Raiz/Seguro/Camadas/Barra"]
 focus_mode = 0
