@@ -75,6 +75,23 @@ const PERFIS: Dictionary = {
 		"folhagem_densidade": 0.75,
 		"folhagem_sombra": true,
 	},
+	## HUD-MESA-PROTÓTIPO (item 13): o «Ultra Leve» do protótipo (cena.js aplicarPerfil 'ultraleve': resolução 0,75×,
+	## sem sombras, povoamento cortado). PROVISÓRIO como os outros: abaixo do Baixo em resolução, folhagem e LOD.
+	"ultraleve": {
+		"escala_3d": 0.4,
+		"msaa_3d": Viewport.MSAA_DISABLED,
+		"lod_limiar_px": 6.0,
+		"sombra_sol": false,
+		"sombra_modo": DirectionalLight3D.SHADOW_ORTHOGONAL,
+		"sombra_atlas": 1024,
+		"sombra_distancia": 30.0,
+		"sombra_filtro": RenderingServer.SHADOW_QUALITY_HARD,
+		"contorno": false,
+		"glow": false,
+		"ssao": false,
+		"folhagem_densidade": 0.3,
+		"folhagem_sombra": false,
+	},
 	"alto": {
 		"escala_3d": 1.0,
 		"msaa_3d": Viewport.MSAA_4X,

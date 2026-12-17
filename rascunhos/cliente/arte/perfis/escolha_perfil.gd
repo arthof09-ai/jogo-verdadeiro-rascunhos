@@ -12,14 +12,35 @@ extends RefCounted
 ## O que cada perfil FAZ é do AplicadorPerfil (arte/perfis/aplicar_perfil.gd, a tabela única). Isto é só a escolha.
 ## Não lê Estado, Rede nem nada do Mestre.
 
-const PERFIS: Array[String] = ["baixo", "medio", "alto"]
-const NOMES: Array[String] = ["Baixo", "Médio", "Alto"]
+## HUD-MESA-PROTÓTIPO (item 13): os CINCO perfis do protótipo (index.html, «Qualidade»), pela ordem dele: Automática,
+## Ultra Leve, Leve, Média, Alta. As chaves de antes ficam (baixo = Leve, medio = Média, alto = Alta: uma escolha já
+## guardada continua a valer); «auto» escolhe pelo aparelho e, na jogadora, desce sozinho se o jogo for lento.
+const PERFIS: Array[String] = ["auto", "ultraleve", "baixo", "medio", "alto"]
+const NOMES: Array[String] = ["Automática", "Ultra Leve", "Leve", "Média", "Alta"]
+## O degrau abaixo de cada perfil (o «Automática» desce por esta escada: cena.js, fpsBench < 42).
+const ABAIXO := {"alto": "medio", "medio": "baixo", "baixo": "ultraleve", "ultraleve": "ultraleve"}
+## O FPS abaixo do qual o «Automática» desce um degrau (o número do protótipo).
+const FPS_MINIMO_AUTO := 42.0
 const ARQ := "user://preferencias.cfg"
 const SECCAO := "pref"
 const CHAVE := "perfil"
 
 
-## A linha «Gráficos» da ⚙: um OptionButton com os três perfis, por esta ordem, sem nenhum marcado (quem o monta
+## O perfil que o «Automática» escolhe ao nascer (cena.js detectarPerfilInicial): computador → Alta; aparelho de toque
+## → Média (a web num telemóvel não tem a etiqueta «mobile»: vê-se pelas etiquetas web_android/web_ios).
+static func automatico_inicial() -> String:
+	if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"):
+		return "medio"
+	return "alto"
+
+
+## O perfil que se APLICA para uma escolha: o próprio, ou o do aparelho se a escolha é «auto».
+static func resolver(nome: String) -> String:
+	var chave := AplicadorPerfil.normalizar(nome)
+	return automatico_inicial() if chave == "auto" else chave
+
+
+## A linha «Gráficos» da ⚙: um OptionButton com os cinco perfis, por esta ordem, sem nenhum marcado (quem o monta
 ## marca o que lhe cabe e liga o item_selected; o índice é o de PERFIS).
 static func seletor() -> OptionButton:
 	var op := OptionButton.new()

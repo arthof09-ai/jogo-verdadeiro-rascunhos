@@ -1828,11 +1828,12 @@ func _perfil_grafico(c) -> void:
 	cl.definir_por_nome("nenhum")
 	_ok(chuva_sem == 5000, "sem escolha: a chuva forte pede as 5000 gotas do Médio (%d)" % chuva_sem)
 	var op: OptionButton = c.find_child("Graficos", true, false)
-	_ok(op != null and op.item_count == 3 and op.selected == -1, "a aba Sala tem a linha «Gráficos», 3 perfis, nenhum marcado")
+	# HUD-MESA-PROTÓTIPO (item 13): os cinco perfis do protótipo.
+	_ok(op != null and op.item_count == 5 and op.selected == -1, "a aba Sala tem a linha «Gráficos», 5 perfis, nenhum marcado")
 	var nomes: Array = []
 	for i in (op.item_count if op != null else 0):
 		nomes.append(op.get_item_text(i))
-	_ok(nomes == Array(EscolhaPerfil.NOMES) and nomes == ["Baixo", "Médio", "Alto"], "os nomes da ⚙ da jogadora: %s" % [nomes])
+	_ok(nomes == Array(EscolhaPerfil.NOMES) and nomes == ["Automática", "Ultra Leve", "Leve", "Média", "Alta"], "os nomes da ⚙ da jogadora: %s" % [nomes])
 
 	# A escolha guardada: o mesmo ficheiro e a mesma chave da ⚙ (num ficheiro de prova, para não mexer no verdadeiro).
 	var arq := "user://prova-ordem52-perfil.cfg"
@@ -1852,13 +1853,14 @@ func _perfil_grafico(c) -> void:
 	_ok(EscolhaPerfil.escolhido(arq) == "" and not EscolhaPerfil.guardar("ultra", arq), "um nome que não é perfil não é escolha")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(arq))
 
-	# O Mestre escolhe «Baixo» na linha «Gráficos»: a arena obedece.
-	op.select(0)
-	op.item_selected.emit(0)
+	# O Mestre escolhe «Leve» (a chave «baixo») na linha «Gráficos»: a arena obedece.
+	var i_baixo: int = EscolhaPerfil.PERFIS.find("baixo")
+	op.select(i_baixo)
+	op.item_selected.emit(i_baixo)
 	await _quadros(1)
 	relva.atualizar_lod(a.camera.global_position)
 	var tufos_baixo: int = relva.tufos_ativos()
-	_ok(a.perfil_atual() == "baixo" and a.perfis.atual == "baixo" and op.selected == 0, "«Baixo» na linha «Gráficos» aplica o perfil baixo")
+	_ok(a.perfil_atual() == "baixo" and a.perfis.atual == "baixo" and op.selected == i_baixo, "«Leve» na linha «Gráficos» aplica o perfil baixo")
 	_ok(is_equal_approx(a.mapa.densidade_relva, float(AplicadorPerfil.PERFIS["baixo"]["folhagem_densidade"])) and tufos_baixo < tufos_sem,
 		"baixo: relva a %.2f, %d tufos desenhados (sem escolha: %d)" % [a.mapa.densidade_relva, tufos_baixo, tufos_sem])
 	var alvos := {}
@@ -1881,8 +1883,15 @@ func _perfil_grafico(c) -> void:
 	a.construir_grelha(w, h, casa)
 
 	# «Alto» e um nome estranho.
-	_ok(c.escolher_perfil("Alto", false) and is_equal_approx(a.mapa.densidade_relva, 1.0) and cl.perfil == "alto" and op.selected == 2,
-		"«Alto»: relva a 1,0 e clima no Alto")
+	_ok(c.escolher_perfil("Alto", false) and is_equal_approx(a.mapa.densidade_relva, 1.0) and cl.perfil == "alto" and op.selected == EscolhaPerfil.PERFIS.find("alto"),
+		"«Alta» (a chave «alto»): relva a 1,0 e clima no Alto")
+	# HUD-MESA-PROTÓTIPO (item 13): «Automática» aplica o perfil do aparelho; «Ultra Leve» é um perfil a sério.
+	_ok(c.escolher_perfil("auto", false) and a.perfil_atual() == EscolhaPerfil.automatico_inicial() and op.selected == EscolhaPerfil.PERFIS.find("auto"),
+		"«Automática» aplica o perfil do aparelho (%s)" % a.perfil_atual())
+	_ok(c.escolher_perfil("ultraleve", false) and a.perfil_atual() == "ultraleve" and cl.perfil == "baixo"
+		and is_equal_approx(a.mapa.densidade_relva, float(AplicadorPerfil.PERFIS["ultraleve"]["folhagem_densidade"])),
+		"«Ultra Leve»: a relva desce a %.2f e o clima usa as contagens do Baixo" % a.mapa.densidade_relva)
+	c.escolher_perfil("Alto", false)
 	_ok(not c.escolher_perfil("ultra", false) and a.perfil_atual() == "alto", "um nome que não é perfil não muda nada")
 
 

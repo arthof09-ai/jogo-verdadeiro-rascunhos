@@ -50,8 +50,24 @@ const OPACIDADE_PAINEL := Apresentacao.OPACIDADE_PAINEL
 const LIMIAR_TELA_VERMELHA := 0.25
 const PERFIS := EscolhaPerfil.PERFIS
 const NOMES_PERFIS := EscolhaPerfil.NOMES
-const CAMERAS := ["fixa", "360", "panorama"]
-const NOMES_CAMERAS := ["Fixa", "360°", "Panorama"]
+## HUD-MESA-PROTÓTIPO (item 16): a jogadora tem as câmaras do protótipo — Fixa e 360° (a livre é só do Mestre; o
+## Panorama saiu da ⚙ dela). Uma preferência antiga «panorama» abre na Fixa.
+const CAMERAS := ["fixa", "360"]
+const NOMES_CAMERAS := ["▦ Fixa", "⟳ 360°"]
+## Item 10: a tabela de Controles (jogo.js cfgTabelaTeclas), só com as teclas que este jogo tem (sem Inventário).
+const TECLAS := [
+	["A", "Atacar", "Atacar: escolha o alvo no mapa."],
+	["M", "Mover", "Mover: depois ande com as setas, casa a casa."],
+	["C", "Consumível", "Consumível: escolha o item para usar."],
+	["Espaço", "Encerrar vez", "Encerra a sua vez e passa ao próximo. Só na sua vez."],
+	["F", "Ficha", "Ficha: abre a ficha da sua personagem."],
+	["O", "Configurações", "Configurações: abre e fecha este painel."],
+	["V", "Câmera", "Vista: troca a câmera — Fixa, 360°."],
+	["+ / −", "Zoom", "Zoom: aproxima e afasta a câmera."],
+	["↑ ↓ ← →", "Andar", "Setas: andam casa a casa, só dentro do Mover, na sua vez, com nada aberto por cima."],
+	["Q / E", "Olhar à volta", "Olhar: Q roda a câmera para a esquerda, E para a direita. Pode olhar a qualquer momento, mesmo fora da sua vez. Olhar não vira a personagem."],
+	["Esc", "Fechar/cancelar", "Fecha o que está aberto e cancela o modo activo."],
+]
 ## PROVISÓRIO: a paleta final é da V1.2 (Plano B). As chaves "cortante" e "perfurante"
 ## são as das fichas de exemplo do servidor (campo `tipo`/`tipos` das técnicas).
 const CORES_DANO := Apresentacao.CORES_DANO
@@ -81,7 +97,11 @@ var arena = null  # a cena da arena (definida por ela)
 ## Ordem DEFINIÇÕES-INTERRUPTORES (auditoria mesa × protótipo, 12/12): «numeros_dano» e «ajuda_grid» nascem Ligados e
 ## guardam-se com as outras (user://preferencias.cfg, [pref]); são preferência de ecrã deste aparelho, nada vai ao servidor.
 var pref := {"perfil": "medio", "camera": "fixa", "tela_vermelha": true, "pulso": true, "contador_vd": true,
-	"numeros_dano": true, "ajuda_grid": true}
+	"numeros_dano": true, "ajuda_grid": true,
+	# HUD-MESA-PROTÓTIPO (bloco C): Dinâmica (nasce Ligada, como no protótipo), Mostrar FPS, a caixa da ordem neste
+	# ecrã, e o som.
+	"dinamica": true, "mostrar_fps": false, "caixa_ordem": true,
+	"vol_geral": 1.0, "vol_musica": 0.8, "vol_efeitos": 0.9, "mudo": false}
 
 @onready var _raiz: Control = $Raiz
 @onready var _tela_vermelha: ColorRect = $Raiz/TelaVermelha
@@ -115,6 +135,24 @@ var _chk_pulso: CheckButton
 var _chk_contador: CheckButton
 var _chk_numeros: CheckButton
 var _chk_ajuda_grid: CheckButton
+var _chk_dinamica: CheckButton
+var _chk_fps: CheckButton
+var _chk_caixa: CheckButton
+var _chk_mudo: CheckButton
+var _sl_geral: HSlider
+var _sl_musica: HSlider
+var _sl_efeitos: HSlider
+var _abas_config: TabContainer
+var _zoom_valor: Label
+var _b_zoom_menos: Button
+var _b_zoom_mais: Button
+var _escala_valor: Label
+var _rotulo_fps: Label
+var _b_cheia: Button
+## Item 13: o perfil que o «Automática» está a aplicar agora, e a medida de FPS que o faz descer.
+var _auto_perfil := ""
+var _auto_tempo := 0.0
+var _auto_quadros := 0
 var _placa_aviso: Panel
 var _contador: ContadorVD
 ## Plano 2, F3 (§4.2): a caixa em DECLARAÇÃO contra o alvo marcado (a `vd` da opção de ataque); vazio = repouso.
@@ -221,6 +259,7 @@ func _ready() -> void:
 
 	_botao_config.pressed.connect(_alternar_config)
 	_botao_config.draw.connect(_desenhar_engrenagem)
+	_montar_tela_cheia()
 	_b_ataque.pressed.connect(_ao_botao.bind(Arena.Modo.ATAQUE))
 	_b_mover.pressed.connect(_ao_botao.bind(Arena.Modo.MOVER))
 	_b_consumivel.pressed.connect(_ao_botao_consumivel)
@@ -251,6 +290,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_tempo += delta
+	if _painel_config.visible:
+		_atualizar_leituras_config()
+	_medir_automatica(delta)
 	_atualizar_tela_vermelha()
 	if _aviso_restante > 0.0:
 		_aviso_restante -= delta  # item 9: a linha não se apaga por tempo
@@ -261,7 +303,7 @@ func _process(delta: float) -> void:
 
 func aplicar_preferencias_iniciais() -> void:
 	for k in pref:
-		preferencia_mudou.emit(k, pref[k])
+		preferencia_mudou.emit(k, _perfil_a_aplicar() if k == "perfil" else pref[k])
 
 
 func ao_modo_mudou(m: int) -> void:
@@ -391,74 +433,128 @@ func _montar_layout() -> void:
 	_aviso.remove_theme_constant_override("outline_size")
 	_aviso.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
 	_botao_config.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	# Os painéis que se abrem (⚙, ficha, escolha) ficam por cima do chip, da caixa V/D e da faixa.
+	for painel in [_painel_config, _painel_escolha]:
+		(painel as Control).z_index = 5
 	_coluna.add_theme_constant_override("separation", 10)
 	_barra.add_theme_constant_override("separation", 14)
 
 
+## HUD-MESA-PROTÓTIPO, bloco C (itens 4, 5, 10, 12 e 13): a ⚙ do protótipo (jogo.js «CONFIGURAÇÕES EM ABAS», :13422) —
+## uma fileira de abas só com os nomes (Jogo · Gráficos · Som · Controles), a explicação no topo de cada aba, o conteúdo a
+## rolar por dentro, «Mostrar FPS» no fundo e «Fechar». As preferências são deste aparelho (user://preferencias.cfg);
+## nada vai ao servidor.
 func _montar_config() -> void:
 	var caixa := VBoxContainer.new()
-	caixa.add_theme_constant_override("separation", 12)
+	caixa.add_theme_constant_override("separation", 10)
 	_painel_config.add_child(caixa)
 	var titulo := Label.new()
 	titulo.text = "Configurações"
+	titulo.add_theme_color_override("font_color", Apresentacao.COR_OURO_CLARO)
 	caixa.add_child(titulo)
+	_abas_config = TabContainer.new()
+	_abas_config.name = "Abas"
+	_abas_config.clip_tabs = false
+	caixa.add_child(_abas_config)
 
-	_op_perfil = EscolhaPerfil.seletor()
-	_op_perfil.select(maxi(0, PERFIS.find(pref["perfil"])))
-	_op_perfil.item_selected.connect(_ao_perfil)
-	caixa.add_child(_linha("Gráficos", _op_perfil))
-
+	# ---- Jogo: a vista da batalha (câmara, Dinâmica, zoom, ajuda do grid, escala) e sair da mesa.
+	var jogo := _aba_config("Jogo", "Câmera, zoom e ajuda do grid")
 	_op_camera = OptionButton.new()
+	_op_camera.name = "Camera"
 	for i in NOMES_CAMERAS.size():
 		_op_camera.add_item(NOMES_CAMERAS[i], i)
 	_op_camera.select(maxi(0, CAMERAS.find(pref["camera"])))
 	_op_camera.item_selected.connect(_ao_camera)
-	caixa.add_child(_linha("Câmera", _op_camera))
-
-	var repor := Button.new()
-	repor.text = "Repor o zoom"
-	repor.pressed.connect(_ao_repor_zoom)
-	caixa.add_child(repor)
-
-	# Ordem DEFINIÇÕES-INTERRUPTORES: os interruptores de apresentação em duas colunas — com os dois novos, numa coluna
-	# só o «Fechar» saía do ecrã a 780×360 (REF_20, testes/medir_painel_config.gd); ao alto há largura de sobra.
-	var interruptores := GridContainer.new()
-	interruptores.name = "Interruptores"
-	interruptores.columns = 2
-	interruptores.add_theme_constant_override("h_separation", 18)
-	interruptores.add_theme_constant_override("v_separation", 12)
-	caixa.add_child(interruptores)
-
-	_chk_vermelha = CheckButton.new()
-	_chk_vermelha.text = "Tela vermelha"
-	_chk_vermelha.set_pressed_no_signal(bool(pref["tela_vermelha"]))
-	_chk_vermelha.toggled.connect(_ao_chk_vermelha)
-	interruptores.add_child(_chk_vermelha)
-
-	_chk_pulso = CheckButton.new()
-	_chk_pulso.text = "Pulso da tela vermelha"
-	_chk_pulso.set_pressed_no_signal(bool(pref["pulso"]))
-	_chk_pulso.toggled.connect(_ao_chk_pulso)
-	interruptores.add_child(_chk_pulso)
-
-	# Ordem DEFINIÇÕES-INTERRUPTORES: os dois interruptores de apresentação do protótipo (DESENHO-CONTADOR-VD-v2 §8:
-	# «ajuda do grid, números de dano»). Ligado = como sempre; Desligado = a ajuda/os números não se desenham aqui.
+	jogo.add_child(_linha("Câmera", _op_camera))
+	_chk_dinamica = CheckButton.new()
+	_chk_dinamica.name = "Dinamica"
+	_chk_dinamica.text = "Dinâmica — vira sozinha ao mover e ao atacar (só na 360°)"
+	_chk_dinamica.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_chk_dinamica.set_pressed_no_signal(bool(pref["dinamica"]))
+	_chk_dinamica.disabled = str(pref["camera"]) != "360"  # só na 360° (jogo.js sincronizarCamera)
+	_chk_dinamica.toggled.connect(func(v: bool): _mudar_pref("dinamica", v); dizer("Dinâmica ligada — na câmera 360°, a vista vira sozinha para o melhor ângulo quando uma figura anda ou ataca. Se você arrastar, a vista volta a ser sua na hora." if v else "Dinâmica desligada — a câmera 360° só gira quando você arrasta."))
+	jogo.add_child(_chk_dinamica)
+	var zoom := HBoxContainer.new()
+	zoom.name = "Zoom"
+	zoom.add_theme_constant_override("separation", 10)
+	var lz := Label.new()
+	lz.text = "Zoom"
+	lz.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_b_zoom_menos = Button.new()
+	_b_zoom_menos.name = "ZoomMenos"
+	_b_zoom_menos.text = "−"
+	_b_zoom_menos.pressed.connect(_ao_zoom.bind(-1))
+	_zoom_valor = Label.new()
+	_zoom_valor.name = "ZoomValor"
+	_zoom_valor.text = "1,5×"
+	_zoom_valor.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_b_zoom_mais = Button.new()
+	_b_zoom_mais.name = "ZoomMais"
+	_b_zoom_mais.text = "+"
+	_b_zoom_mais.pressed.connect(_ao_zoom.bind(1))
+	for n in [lz, _b_zoom_menos, _zoom_valor, _b_zoom_mais]:
+		zoom.add_child(n)
+	jogo.add_child(zoom)
+	# Ordem DEFINIÇÕES-INTERRUPTORES: «Ajuda do grid» (casas acesas ao mover) — na aba Jogo, como no protótipo.
 	_chk_ajuda_grid = CheckButton.new()
 	_chk_ajuda_grid.name = "AjudaGrid"
 	_chk_ajuda_grid.text = "Ajuda do grid"
 	_chk_ajuda_grid.set_pressed_no_signal(bool(pref["ajuda_grid"]))
 	_chk_ajuda_grid.toggled.connect(_ao_chk_ajuda_grid)
-	interruptores.add_child(_chk_ajuda_grid)
+	jogo.add_child(_chk_ajuda_grid)
+	# Item 20 (a parte da jogadora): a escala que vale, só de leitura (a escolha é do Mestre).
+	_escala_valor = Label.new()
+	_escala_valor.name = "Escala"
+	jogo.add_child(_linha("Escala — quanto vale cada casa", _escala_valor))
+	var sair := Button.new()
+	sair.text = "Sair da mesa"
+	sair.pressed.connect(_pedir_sair)
+	jogo.add_child(sair)
 
+	# ---- Gráficos: a qualidade e os interruptores de apresentação deste ecrã.
+	var graficos := _aba_config("Gráficos", "Qualidade, números e tela vermelha")
+	_op_perfil = EscolhaPerfil.seletor()
+	_op_perfil.name = "Qualidade"
+	_op_perfil.select(maxi(0, PERFIS.find(pref["perfil"])))
+	_op_perfil.item_selected.connect(_ao_perfil)
+	graficos.add_child(_linha("Qualidade", _op_perfil))
+	var interruptores := GridContainer.new()
+	interruptores.name = "Interruptores"
+	interruptores.columns = 2
+	interruptores.add_theme_constant_override("h_separation", 18)
+	interruptores.add_theme_constant_override("v_separation", 12)
+	graficos.add_child(interruptores)
 	_chk_numeros = CheckButton.new()
 	_chk_numeros.name = "NumerosDano"
 	_chk_numeros.text = "Números de dano"
 	_chk_numeros.set_pressed_no_signal(bool(pref["numeros_dano"]))
 	_chk_numeros.toggled.connect(_ao_chk_numeros)
 	interruptores.add_child(_chk_numeros)
-
-	# Plano 2, F3 (desenho §8): um interruptor só, junto aos de apresentação. Nasce Ligado; Desligado esconde a caixa e
-	# o painel (a fórmula continua no recibo de cada rolagem).
+	_chk_fps = CheckButton.new()
+	_chk_fps.name = "MostrarFps"
+	_chk_fps.text = "Mostrar FPS"
+	_chk_fps.set_pressed_no_signal(bool(pref["mostrar_fps"]))
+	_chk_fps.toggled.connect(func(v: bool): _mudar_pref("mostrar_fps", v); _rotulo_fps.visible = v; dizer("Mostrar FPS ligado — os quadros por segundo aparecem no fundo das configurações." if v else "Mostrar FPS desligado — os quadros por segundo não aparecem."))
+	interruptores.add_child(_chk_fps)
+	_chk_caixa = CheckButton.new()
+	_chk_caixa.name = "CaixaOrdem"
+	_chk_caixa.text = "Caixa da ordem de turnos"
+	_chk_caixa.set_pressed_no_signal(bool(pref["caixa_ordem"]))
+	_chk_caixa.toggled.connect(func(v: bool): _mudar_pref("caixa_ordem", v); _pedir_desenho_caixa(); dizer("Caixa da ordem ligada — a ordem de quem age aparece no canto da tela." if v else "Caixa da ordem desligada — a ordem de quem age não aparece."))
+	interruptores.add_child(_chk_caixa)
+	_chk_vermelha = CheckButton.new()
+	_chk_vermelha.name = "TelaVermelha"
+	_chk_vermelha.text = "Tela vermelha"
+	_chk_vermelha.set_pressed_no_signal(bool(pref["tela_vermelha"]))
+	_chk_vermelha.toggled.connect(_ao_chk_vermelha)
+	interruptores.add_child(_chk_vermelha)
+	_chk_pulso = CheckButton.new()
+	_chk_pulso.name = "Pulso"
+	_chk_pulso.text = "Pulso da tela vermelha"
+	_chk_pulso.set_pressed_no_signal(bool(pref["pulso"]))
+	_chk_pulso.toggled.connect(_ao_chk_pulso)
+	interruptores.add_child(_chk_pulso)
+	# Plano 2, F3 (desenho §8): o interruptor do contador, junto aos de apresentação.
 	_chk_contador = CheckButton.new()
 	_chk_contador.name = "ContadorVantagem"
 	_chk_contador.text = "Contador de Vantagem"
@@ -466,15 +562,103 @@ func _montar_config() -> void:
 	_chk_contador.toggled.connect(_ao_chk_contador)
 	interruptores.add_child(_chk_contador)
 
-	var sair := Button.new()
-	sair.text = "Sair da mesa"
-	sair.pressed.connect(_pedir_sair)
-	caixa.add_child(sair)
+	# ---- Som: volume geral, música, efeitos e mudo (barramentos do AudioServer; ficam guardados neste aparelho).
+	var som := _aba_config("Som", "Volumes, música, efeitos e mudo")
+	_sl_geral = _deslizador(som, "VolumeGeral", "Volume geral", "vol_geral")
+	_sl_musica = _deslizador(som, "Musica", "Música", "vol_musica")
+	_sl_efeitos = _deslizador(som, "Efeitos", "Efeitos", "vol_efeitos")
+	_chk_mudo = CheckButton.new()
+	_chk_mudo.name = "Mudo"
+	_chk_mudo.text = "Mudo"
+	_chk_mudo.set_pressed_no_signal(bool(pref["mudo"]))
+	_chk_mudo.toggled.connect(func(v: bool): _mudar_pref("mudo", v); _aplicar_som())
+	som.add_child(_chk_mudo)
+	var nota := Label.new()
+	nota.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota.text = "Os volumes valem só neste aparelho e ficam guardados para todos os sons do jogo."
+	nota.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+	som.add_child(nota)
 
+	# ---- Controles: a tabela fixa das teclas (jogo.js cfgTabelaTeclas), só com as que este jogo tem.
+	var controles := _aba_config("Controles", "As teclas para jogar no computador")
+	var nota_c := Label.new()
+	nota_c.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	nota_c.text = "Esquema fixo do computador — igual para todos. As teclas não se mudam aqui."
+	controles.add_child(nota_c)
+	var tabela := GridContainer.new()
+	tabela.name = "Teclas"
+	tabela.columns = 3
+	tabela.add_theme_constant_override("h_separation", 14)
+	tabela.add_theme_constant_override("v_separation", 8)
+	for linha in TECLAS:
+		var chip := Label.new()
+		chip.text = linha[0]
+		chip.add_theme_color_override("font_color", Apresentacao.COR_OURO_CLARO)
+		var acao := Label.new()
+		acao.text = linha[1]
+		var tut := Label.new()
+		tut.text = linha[2]
+		tut.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		tut.custom_minimum_size = Vector2(float(_fonte) * 14.0, 0.0)
+		tut.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tut.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+		for n in [chip, acao, tut]:
+			tabela.add_child(n)
+	controles.add_child(tabela)
+
+	# O FPS no fundo das configurações (jogo.js #stats), só com «Mostrar FPS» ligado.
+	_rotulo_fps = Label.new()
+	_rotulo_fps.name = "Fps"
+	_rotulo_fps.text = "— FPS"
+	_rotulo_fps.visible = bool(pref["mostrar_fps"])
+	_rotulo_fps.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+	caixa.add_child(_rotulo_fps)
 	var fechar := Button.new()
 	fechar.text = "Fechar"
 	fechar.pressed.connect(_fechar_config)
 	caixa.add_child(fechar)
+	_aplicar_som()
+
+
+## Uma aba da ⚙: rola por dentro; a explicação dela no topo (REF_88: a fileira só com os nomes).
+func _aba_config(nome: String, explicacao: String) -> VBoxContainer:
+	var rolar := ScrollContainer.new()
+	rolar.name = nome
+	rolar.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_abas_config.add_child(rolar)
+	var v := VBoxContainer.new()
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 12)
+	rolar.add_child(v)
+	var p := Label.new()
+	p.text = explicacao
+	p.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	p.add_theme_color_override("font_color", Apresentacao.COR_PERGAMINHO_FRACO)
+	v.add_child(p)
+	return v
+
+
+func _deslizador(pai: Control, nome: String, texto: String, chave: String) -> HSlider:
+	var s := HSlider.new()
+	s.name = nome
+	s.min_value = 0.0
+	s.max_value = 1.0
+	s.step = 0.05
+	s.custom_minimum_size = Vector2(float(_fonte) * 8.0, float(_fonte) * 1.4)
+	s.set_value_no_signal(float(pref[chave]))
+	s.value_changed.connect(func(v: float): _mudar_pref(chave, v); _aplicar_som())
+	pai.add_child(_linha(texto, s))
+	return s
+
+
+## Para os testes e as fotos: abre uma aba da ⚙ pelo nome («jogo», «graficos», «som», «controles»).
+func abrir_aba_config(nome: String) -> void:
+	var alvo := str({"jogo": "Jogo", "graficos": "Gráficos", "som": "Som", "controles": "Controles"}.get(nome, nome))
+	for i in _abas_config.get_tab_count():
+		if _abas_config.get_tab_control(i).name == alvo:
+			_abas_config.current_tab = i
+	if not _painel_config.visible:
+		_alternar_config()
 
 
 func _linha(texto: String, controle: Control) -> HBoxContainer:
@@ -521,7 +705,15 @@ func _ao_redimensionar() -> void:
 	_botao_config.custom_minimum_size = Vector2(lado, lado)
 	for b in [_b_ataque, _b_mover, _b_consumivel, _b_encerrar]:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 7.5, _fonte * 2.8)
-	_painel_config.custom_minimum_size = Vector2(_fonte * 17.0, 0.0)
+	_painel_config.custom_minimum_size = Vector2(minf(_fonte * 26.0, maxf(_fonte * 17.0, janela.x / _escala * 0.62)), 0.0)
+	if _b_cheia != null:
+		_b_cheia.custom_minimum_size = Vector2(lado, lado)
+	if _abas_config != null:
+		# As abas rolam por dentro: a altura delas é o que sobra no ecrã depois da ⚙, da tela cheia, do título, da fileira
+		# das abas, do FPS e do «Fechar» (o «Fechar» fica sempre à vista: medir_painel_config.gd).
+		var altura := janela.y / _escala - MARGEM_BASE * 2.0 - lado * 2.0 - float(_fonte) * 11.0
+		for i in _abas_config.get_tab_count():
+			(_abas_config.get_tab_control(i) as Control).custom_minimum_size = Vector2(0.0, clampf(altura, float(_fonte) * 4.0, float(_fonte) * 20.0))
 	_painel_escolha.custom_minimum_size = Vector2(_fonte * 12.0, 0.0)
 	for b in [_g_seguranca, _g_correr, _g_apagar, _g_transformar]:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 9.0, _fonte * 2.8)
@@ -646,6 +838,145 @@ func _desenhar_engrenagem() -> void:
 	b.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	b.draw_circle(c, r, cor)
 	b.draw_circle(c, r * 0.42, Apresentacao.COR_BOTAO_OPACO)
+
+
+## Item 12 (index.html #cantos: «canto superior esquerdo = engrenagem; abaixo dela, tela cheia»): o botão de tela cheia
+## logo por baixo da ⚙. Desenhado à mão (os quatro cantos do ⛶), como a engrenagem: não depende da letra ter o símbolo.
+func _montar_tela_cheia() -> void:
+	_b_cheia = Button.new()
+	_b_cheia.name = "BotaoTelaCheia"
+	_b_cheia.tooltip_text = "Tela cheia"
+	_b_cheia.focus_mode = Control.FOCUS_NONE
+	_b_cheia.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_b_cheia.pressed.connect(alternar_tela_cheia)
+	_b_cheia.draw.connect(_desenhar_tela_cheia)
+	_coluna.add_child(_b_cheia)
+	_coluna.move_child(_b_cheia, _botao_config.get_index() + 1)
+
+
+func _desenhar_tela_cheia() -> void:
+	var b := _b_cheia
+	var c := b.size * 0.5
+	var r := minf(b.size.x, b.size.y) * 0.24
+	var t := maxf(2.0, r * 0.22)
+	var cor := Apresentacao.COR_TEXTO
+	for sx in [-1.0, 1.0]:
+		for sy in [-1.0, 1.0]:
+			var canto := c + Vector2(sx, sy) * r
+			b.draw_line(canto, canto - Vector2(sx * r * 0.7, 0.0), cor, t)
+			b.draw_line(canto, canto - Vector2(0.0, sy * r * 0.7), cor, t)
+
+
+## Tela cheia liga e desliga (na web, o navegador pode recusar: a frase diz isso, como no protótipo).
+func alternar_tela_cheia() -> void:
+	var cheia := DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if cheia else DisplayServer.WINDOW_MODE_FULLSCREEN)
+	if not cheia and OS.has_feature("web") and DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
+		dizer("O navegador não permitiu a tela cheia.")
+
+
+## Item 10: o zoom com leitura do valor (jogo.js zoom-menos/zoom-mais: passo 0,25; a frase «Zoom a 1,5×»).
+func _ao_zoom(d: int) -> void:
+	if arena == null or not ("camera" in arena):
+		return
+	var cam = arena.camera
+	cam.definir_zoom(float(cam.zoom) + float(d) * Apresentacao.ZOOM_PASSO)
+	_atualizar_leituras_config()
+	dizer("Zoom a %s×." % _metros(float(cam.zoom)))
+
+
+func zoom_lido() -> String:
+	return _zoom_valor.text if _zoom_valor != null else ""
+
+
+## As leituras vivas da ⚙: o zoom, os limites dele, a escala que vale e o FPS.
+func _atualizar_leituras_config() -> void:
+	if _zoom_valor != null and arena != null and "camera" in arena:
+		var cam = arena.camera
+		_zoom_valor.text = "%s×" % _metros(float(cam.zoom))
+		_b_zoom_menos.disabled = float(cam.zoom) <= float(cam.zoom_min) + 0.001
+		_b_zoom_mais.disabled = float(cam.zoom) >= float(cam.zoom_max) - 0.001
+	if _escala_valor != null:
+		_escala_valor.text = "%s m" % _metros(escala_vigente())
+	if _rotulo_fps != null and _rotulo_fps.visible:
+		_rotulo_fps.text = "%d FPS" % roundi(Engine.get_frames_per_second())
+
+
+## Item 20 (a jogadora lê): a escala que vale agora — a do mapa do servidor (casaM), ou a pré-definida da tabela.
+func escala_vigente() -> float:
+	var c = Estado.mapa.get("casaM")
+	return float(c) if (c is float or c is int) and float(c) > 0.0 else Apresentacao.CASA_M
+
+
+## O som: o geral no barramento Master; música e efeitos em barramentos próprios (criam-se se faltarem). Mudo cala tudo.
+func _aplicar_som() -> void:
+	var pares := [["Master", "vol_geral"], ["Musica", "vol_musica"], ["Efeitos", "vol_efeitos"]]
+	for par in pares:
+		var i := AudioServer.get_bus_index(par[0])
+		if i < 0:
+			AudioServer.add_bus()
+			i = AudioServer.bus_count - 1
+			AudioServer.set_bus_name(i, par[0])
+			AudioServer.set_bus_send(i, "Master")
+		var v := clampf(float(pref.get(par[1], 1.0)), 0.0, 1.0)
+		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v, 0.0001)))
+		AudioServer.set_bus_mute(i, v <= 0.0)
+	AudioServer.set_bus_mute(0, bool(pref.get("mudo", false)) or float(pref.get("vol_geral", 1.0)) <= 0.0)
+
+
+## Item 10: as teclas da tabela de Controles (as setas e o Esc do Mover são da arena).
+func _unhandled_key_input(event: InputEvent) -> void:
+	var k := event as InputEventKey
+	if k == null or not k.pressed or k.echo:
+		return
+	if _painel_escolha.visible and k.keycode != KEY_ESCAPE:
+		return
+	var feito := true
+	match k.keycode:
+		KEY_A:
+			if not _b_ataque.disabled and estado_faixa() == "base":
+				_ao_botao(Arena.Modo.ATAQUE)
+		KEY_M:
+			if not _b_mover.disabled and estado_faixa() == "base":
+				_ao_botao(Arena.Modo.MOVER)
+		KEY_C:
+			if not _b_consumivel.disabled and estado_faixa() == "base":
+				_ao_botao_consumivel()
+		KEY_SPACE:
+			if _b_encerrar.visible and not _b_encerrar.disabled:
+				if estado_faixa() == "confirmar-fim":
+					_ao_e_sim()
+				else:
+					_pedir_encerrar()
+		KEY_F:
+			if _b_ficha.visible:
+				_alternar_ficha()
+		KEY_O:
+			_alternar_config()
+		KEY_V:
+			var i := (CAMERAS.find(str(pref["camera"])) + 1) % CAMERAS.size()
+			_op_camera.select(i)
+			_ao_camera(i)
+		KEY_PLUS, KEY_EQUAL, KEY_KP_ADD:
+			_ao_zoom(1)
+		KEY_MINUS, KEY_KP_SUBTRACT:
+			_ao_zoom(-1)
+		KEY_Q, KEY_E:
+			if arena != null and "camera" in arena and arena.camera.has_method("olhar"):
+				arena.camera.olhar(-1 if k.keycode == KEY_Q else 1)
+		KEY_ESCAPE:
+			if _painel_escolha.visible:
+				_ao_escolha(Callable())
+			elif _painel_config.visible:
+				_fechar_config()
+			elif estado_faixa() in ["previa", "confirmar-fim"]:
+				_ao_e_voltar()
+			else:
+				feito = false
+		_:
+			feito = false
+	if feito:
+		get_viewport().set_input_as_handled()
 
 
 # ---------------------------------------------------------------- estado da tela
@@ -1144,6 +1475,7 @@ func _montar_ficha() -> void:
 	$Raiz/Seguro/Camadas.add_child(_b_ficha)
 	_painel_ficha = PanelContainer.new()
 	_painel_ficha.name = "PainelFicha"
+	_painel_ficha.z_index = 5
 	_painel_ficha.visible = false
 	var caixa := VBoxContainer.new()
 	caixa.add_theme_constant_override("separation", 10)
@@ -1319,10 +1651,14 @@ func _fechar_config() -> void:
 
 func _ao_perfil(i: int) -> void:
 	_mudar_pref("perfil", PERFIS[i])
+	dizer("Qualidade %s." % EscolhaPerfil.NOMES[i])
 
 
 func _ao_camera(i: int) -> void:
 	_mudar_pref("camera", CAMERAS[i])
+	_chk_dinamica.disabled = CAMERAS[i] != "360"
+	# As frases do protótipo (jogo.js cam-fixa / cam-360).
+	dizer("Câmera Fixa — você vê o campo todo." if CAMERAS[i] == "fixa" else "Câmera 360° — arraste no mapa para girar à volta da figura.")
 
 
 func _ao_repor_zoom() -> void:
@@ -1361,7 +1697,39 @@ func _ao_chk_ajuda_grid(v: bool) -> void:
 func _mudar_pref(chave: String, valor) -> void:
 	pref[chave] = valor
 	_guardar_preferencias()
+	if chave == "perfil":
+		_auto_perfil = ""
+		_auto_tempo = 0.0
+		_auto_quadros = 0
+		valor = _perfil_a_aplicar()
 	preferencia_mudou.emit(chave, valor)
+
+
+## Item 13: o perfil que vai à arena — o escolhido, ou, no «Automática», o do aparelho (e o degrau a que já desceu).
+func _perfil_a_aplicar() -> String:
+	if str(pref["perfil"]) != "auto":
+		return str(pref["perfil"])
+	if _auto_perfil == "":
+		_auto_perfil = EscolhaPerfil.automatico_inicial()
+	return _auto_perfil
+
+
+## Item 13 (cena.js, fpsBench < 42): no «Automática», a cada 4 s de jogo mede-se o FPS; abaixo de 42, desce um degrau
+## (Alta → Média → Leve → Ultra Leve). Nunca sobe sozinho (o protótipo também não).
+func _medir_automatica(delta: float) -> void:
+	if str(pref.get("perfil", "")) != "auto" or arena == null:
+		return
+	_auto_tempo += delta
+	_auto_quadros += 1
+	if _auto_tempo < 4.0:
+		return
+	var fps := float(_auto_quadros) / _auto_tempo
+	_auto_tempo = 0.0
+	_auto_quadros = 0
+	var atual := _perfil_a_aplicar()
+	if fps < EscolhaPerfil.FPS_MINIMO_AUTO and atual != "ultraleve":
+		_auto_perfil = EscolhaPerfil.ABAIXO.get(atual, "ultraleve")
+		preferencia_mudou.emit("perfil", _auto_perfil)
 
 
 func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
@@ -1665,6 +2033,8 @@ func _carregar_preferencias() -> void:
 		return
 	for k in pref.keys():
 		pref[k] = cfg.get_value("pref", k, pref[k])
+	if not CAMERAS.has(str(pref["camera"])):
+		pref["camera"] = "fixa"  # item 16: o Panorama já não é câmara da jogadora
 
 
 func _guardar_preferencias() -> void:
@@ -1724,7 +2094,8 @@ func _desenhar_caixa() -> void:
 	_caixa_pendente = false
 	if _caixa == null:
 		return
-	var mostrar := caixa_ligada and Rede.na_mesa() and Estado.fase == "combate"  # em pausa a fase continua «combate»
+	# Item 10: o interruptor «Caixa da ordem de turnos» deste ecrã esconde-a, mesmo que o Mestre a tenha ligada.
+	var mostrar := caixa_ligada and bool(pref.get("caixa_ordem", true)) and Rede.na_mesa() and Estado.fase == "combate"  # em pausa a fase continua «combate»
 	if mostrar != _caixa.visible:
 		_caixa.visible = mostrar
 		_posicionar_caixa()

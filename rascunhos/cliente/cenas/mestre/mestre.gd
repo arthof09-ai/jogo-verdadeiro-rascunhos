@@ -1565,7 +1565,8 @@ func _aplicar_perfil_escolhido() -> void:
 ## do jogador) e a escolha fica guardada na mesma chave da ⚙ da jogadora. Devolve false se o nome não é um perfil.
 func escolher_perfil(nome: String, guardar := true) -> bool:
 	var chave := AplicadorPerfil.normalizar(nome)
-	if not EscolhaPerfil.PERFIS.has(chave) or not _arena.aplicar_perfil(chave):
+	# HUD-MESA-PROTÓTIPO (item 13): «Automática» aplica o perfil do aparelho (no ecrã do Mestre não desce sozinho).
+	if not EscolhaPerfil.PERFIS.has(chave) or not _arena.aplicar_perfil(EscolhaPerfil.resolver(chave)):
 		return false
 	_graficos.select(EscolhaPerfil.PERFIS.find(chave))
 	if guardar and Rede.persistir:

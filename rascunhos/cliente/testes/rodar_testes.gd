@@ -315,7 +315,8 @@ func _teste_uma_tabela_de_perfis() -> void:
 	print("Uma só tabela de perfis gráficos:")
 	var chaves: Array = Perfis.PERFIS.keys()
 	chaves.sort()
-	_ok(chaves == ["alto", "baixo", "medio"], "o AplicadorPerfil tem baixo, medio e alto")
+	# HUD-MESA-PROTÓTIPO (item 13): mais o «Ultra Leve» do protótipo («Automática» escolhe um destes; não é tabela).
+	_ok(chaves == ["alto", "baixo", "medio", "ultraleve"], "o AplicadorPerfil tem ultraleve, baixo, medio e alto")
 	_ok(Perfis.normalizar(" Médio ") == "medio", "«Médio» da ⚙ chega como «medio»")
 	var cena := FileAccess.get_file_as_string("res://cenas/arena/arena.tscn")
 	_ok(cena.contains("res://arte/perfis/aplicar_perfil.gd") and cena.contains('[node name="Perfis"'),
@@ -328,7 +329,8 @@ func _teste_uma_tabela_de_perfis() -> void:
 	# Ordem 52: a lista da ⚙ vive em arte/perfis/escolha_perfil.gd (partilhada com o ecrã do Mestre); o HUD usa-a.
 	var escolha := FileAccess.get_file_as_string("res://arte/perfis/escolha_perfil.gd")
 	_ok(hud.contains("const PERFIS := EscolhaPerfil.PERFIS")
-			and escolha.contains('const PERFIS: Array[String] = ["baixo", "medio", "alto"]'), "a ⚙ do HUD oferece as mesmas três chaves")
+			and escolha.contains('const PERFIS: Array[String] = ["auto", "ultraleve", "baixo", "medio", "alto"]'),
+			"a ⚙ do HUD oferece as cinco chaves do protótipo (Automática, Ultra Leve, Leve, Média, Alta)")
 
 
 ## I0004 (08/11): frases IGUAIS às do site vivo (jogo.js REF_25: vlabFraseDesgraca, relógio de morte, fim).
@@ -2115,15 +2117,23 @@ func _teste_interruptores_definicoes() -> void:
 		hud.free()
 		return
 	var chk_n: CheckButton = caixa.get_node_or_null("NumerosDano")
-	var chk_g: CheckButton = caixa.get_node_or_null("AjudaGrid")
+	# HUD-MESA-PROTÓTIPO (bloco C): a ⚙ tem abas como o protótipo — «Ajuda do grid» mora na aba Jogo (com a câmara e o
+	# zoom) e «Números de dano» na aba Gráficos (com os outros interruptores de apresentação).
+	var chk_g: CheckButton = hud._painel_config.find_child("AjudaGrid", true, false)
 	_ok(chk_n != null and chk_n.text == "Números de dano" and chk_g != null and chk_g.text == "Ajuda do grid",
 		"os dois interruptores estão no painel ⚙, com os nomes do protótipo")
 	if chk_n == null or chk_g == null:
 		hud.free()
 		return
 	var contador: Node = caixa.get_node("ContadorVantagem")
-	_ok(absi(chk_n.get_index() - contador.get_index()) <= 2 and absi(chk_g.get_index() - contador.get_index()) <= 2,
-		"ao lado dos interruptores de apresentação que já lá vivem (Contador de Vantagem)")
+	var aba_n: Node = chk_n.get_parent()
+	while aba_n != null and not (aba_n is ScrollContainer):
+		aba_n = aba_n.get_parent()
+	var aba_g: Node = chk_g.get_parent()
+	while aba_g != null and not (aba_g is ScrollContainer):
+		aba_g = aba_g.get_parent()
+	_ok(contador.get_parent() == chk_n.get_parent() and aba_n != null and aba_n.name == "Gráficos" and aba_g != null and aba_g.name == "Jogo",
+		"«Números de dano» com os interruptores de apresentação (aba Gráficos); «Ajuda do grid» na aba Jogo, como no protótipo")
 	_ok(chk_n.button_pressed and chk_g.button_pressed and hud.pref["numeros_dano"] == true and hud.pref["ajuda_grid"] == true,
 		"sem preferências guardadas, os dois nascem Ligados")
 	# Ligado: o comportamento de sempre — um número por parcela/tipo.
@@ -2151,7 +2161,7 @@ func _teste_interruptores_definicoes() -> void:
 	root.add_child(hud2)
 	await process_frame
 	var c2: Node = hud2._painel_config.find_child("Interruptores", true, false)
-	_ok(not (c2.get_node("NumerosDano") as CheckButton).button_pressed and not (c2.get_node("AjudaGrid") as CheckButton).button_pressed
+	_ok(not (c2.get_node("NumerosDano") as CheckButton).button_pressed and not (hud2._painel_config.find_child("AjudaGrid", true, false) as CheckButton).button_pressed
 		and hud2.pref["numeros_dano"] == false and hud2.pref["ajuda_grid"] == false,
 		"ao reabrir a mesa, os dois voltam Desligados (persistem)")
 	var iniciais := {}
@@ -2161,7 +2171,7 @@ func _teste_interruptores_definicoes() -> void:
 	hud2._ao_dano("fB", 4, "perfurante", false)
 	_ok(_numeros_vivos(hud2) == 0, "reaberta Desligada: continua sem números")
 	(c2.get_node("NumerosDano") as CheckButton).button_pressed = true
-	(c2.get_node("AjudaGrid") as CheckButton).button_pressed = true
+	(hud2._painel_config.find_child("AjudaGrid", true, false) as CheckButton).button_pressed = true
 	hud2._ao_dano("fB", 4, "perfurante", false)
 	_ok(_numeros_vivos(hud2) == 1, "religado: os números voltam")
 	cfg = ConfigFile.new()

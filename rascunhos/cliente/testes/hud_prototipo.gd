@@ -15,6 +15,11 @@ extends SceneTree
 ##   9. A linha de mensagem permanente: a frase de estado entra quando muda; não se apaga por tempo.
 ##  22. Os números de dano: o rótulo do tipo junto de cada valor; o total, maior, depois das parcelas.
 ##  23. O chip da ficha: VIDA e ALMA só com os valores dela (Estado.propria).
+## Bloco C — as definições (a ⚙):
+##  4, 5. «Números de dano» e «Ajuda do grid».
+##  10. Abas Jogo · Gráficos · Som · Controles; Mostrar FPS; a caixa da ordem; a Escala (só leitura); o zoom com o valor.
+##  12. O botão de tela cheia logo por baixo da ⚙.
+##  13. Os cinco perfis do protótipo, e o «Automática» que desce sozinho abaixo de 42 FPS.
 ##
 ##   godot --headless --path cliente -s res://testes/hud_prototipo.gd
 ##
@@ -102,7 +107,29 @@ func _aplicar_passo(arena, para: Vector2i, resta_casas: int) -> void:
 	await _quadros(2)
 
 
+const ARQ_PREF := "user://preferencias.cfg"
+
+
 func _correr() -> void:
+	# As preferências deste aparelho não se perdem nem se sujam: guardam-se, a suite corre com as predefinições, e
+	# repõem-se no fim (como em rodar_testes `_teste_interruptores_definicoes`).
+	var pref_existia := FileAccess.file_exists(ARQ_PREF)
+	var pref_antes := FileAccess.get_file_as_bytes(ARQ_PREF) if pref_existia else PackedByteArray()
+	if pref_existia:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ_PREF))
+	await _suite()
+	if pref_existia:
+		var f := FileAccess.open(ARQ_PREF, FileAccess.WRITE)
+		f.store_buffer(pref_antes)
+		f.close()
+	elif FileAccess.file_exists(ARQ_PREF):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ_PREF))
+	print("")
+	print("%d de %d verificações passaram." % [_total - _falhas, _total])
+	quit(1 if _falhas > 0 else 0)
+
+
+func _suite() -> void:
 	_rede = root.get_node("Rede")
 	_estado = root.get_node("Estado")
 	_rede.persistir = false
@@ -135,14 +162,12 @@ func _correr() -> void:
 	await _validacao_do_alvo(arena, hud, Modo)
 	await _confirmar_fim(arena, hud)
 	await _faixa_e_hud(arena, hud)
+	await _definicoes(arena, hud)
 
 	_rede.fila._itens.clear()
 	_rede._ws = null
 	arena.queue_free()
 	await _quadros(2)
-	print("")
-	print("%d de %d verificações passaram." % [_total - _falhas, _total])
-	quit(1 if _falhas > 0 else 0)
 
 
 # ---------------------------------------------------------------- 1. mover casa a casa
@@ -435,3 +460,110 @@ func _faixa_e_hud(arena, hud) -> void:
 	_ok(hud.estado_faixa() == "fim" and hud.indicador_vez()[0] == "FIM" and hud.indicador_vez()[1] == "Ong" and not hud._barra.visible,
 		"no fim: «FIM · Ong · R3», sem a barra (estado %s, %s)" % [hud.estado_faixa(), hud.indicador_vez()])
 	_ok(hud._aviso.visible and hud._aviso.text.contains("vitória da Ong"), "e a frase do fim na linha (a do site, não tapada): «%s»" % hud._aviso.text)
+
+
+# ---------------------------------------------------------------- bloco C: a ⚙
+
+func _definicoes(arena, hud) -> void:
+	print("== 10. A ⚙ em abas, como no protótipo ==")
+	_estado.fase = "combate"  # o bloco B acabou a batalha; a ⚙ mede-se com ela a decorrer
+	_estado.desfecho = ""
+	hud._alternar_config()
+	await _quadros(2)
+	var abas: TabContainer = hud._abas_config
+	var nomes: Array = []
+	for i in abas.get_tab_count():
+		nomes.append(str(abas.get_tab_control(i).name))
+	_ok(nomes == ["Jogo", "Gráficos", "Som", "Controles"], "as abas: %s" % [nomes])
+	var op: OptionButton = hud._op_camera
+	var cams: Array = []
+	for i in op.item_count:
+		cams.append(op.get_item_text(i))
+	_ok(cams == ["▦ Fixa", "⟳ 360°"], "item 16: as câmaras da jogadora são Fixa e 360° (sem Panorama): %s" % [cams])
+	print("== 4, 5. «Números de dano» e «Ajuda do grid» ==")
+	var ng: Node = hud._painel_config.find_child("NumerosDano", true, false)
+	var ag: Node = hud._painel_config.find_child("AjudaGrid", true, false)
+	_ok(ng is CheckButton and ag is CheckButton and (ng as CheckButton).text == "Números de dano" and (ag as CheckButton).text == "Ajuda do grid",
+		"os dois interruptores do protótipo estão na ⚙")
+	print("== 10. O zoom com a leitura do valor ==")
+	var cam = arena.camera
+	cam.definir_zoom(1.5)
+	hud._atualizar_leituras_config()
+	_ok(hud.zoom_lido() == "1,5×", "a leitura do zoom: «%s»" % hud.zoom_lido())
+	hud._b_zoom_mais.pressed.emit()
+	_ok(is_equal_approx(cam.zoom, 1.75) and hud.zoom_lido() == "1,8×" and hud._aviso.text == "Zoom a 1,8×.",
+		"«+» aproxima 0,25 (%.2f) e a leitura acompanha («%s», «%s»)" % [cam.zoom, hud.zoom_lido(), hud._aviso.text])
+	hud._b_zoom_menos.pressed.emit()
+	_ok(is_equal_approx(cam.zoom, 1.5), "«−» afasta 0,25")
+	print("== 10 e 20. A Escala, só de leitura ==")
+	_ok(hud._escala_valor.text == "1,5 m", "a escala que vale (sem casaM: a pré-definida): «%s»" % hud._escala_valor.text)
+	var mapa_antes: Dictionary = _estado.mapa.duplicate()
+	_estado.mapa["casaM"] = 2.0
+	hud._atualizar_leituras_config()
+	_ok(hud._escala_valor.text == "2,0 m", "a escala que o Mestre pôs (casaM 2): «%s»" % hud._escala_valor.text)
+	_estado.mapa = mapa_antes
+	_ok(hud._escala_valor.get_parent() is HBoxContainer and not (hud._escala_valor.get_parent().get_children().any(func(n): return n is Button or n is OptionButton)),
+		"a jogadora só lê a escala (nenhum botão para a mudar)")
+	print("== 10. Mostrar FPS e a caixa da ordem ==")
+	var fps: CheckButton = hud._chk_fps
+	_ok(not fps.button_pressed and not hud._rotulo_fps.visible, "Mostrar FPS nasce desligado")
+	fps.button_pressed = true
+	await _quadros(2)
+	_ok(hud._rotulo_fps.visible and hud._rotulo_fps.text.ends_with("FPS"), "ligado: «%s» no fundo das configurações" % hud._rotulo_fps.text)
+	fps.button_pressed = false
+	hud.caixa_ligada = true
+	hud._desenhar_caixa()
+	var caixa_antes: bool = hud.caixa_mostrada()["visivel"]
+	hud._chk_caixa.button_pressed = false
+	await _quadros(2)
+	_ok(caixa_antes and not hud.caixa_mostrada()["visivel"], "a caixa da ordem esconde-se neste ecrã com o interruptor (estava %s)" % caixa_antes)
+	hud._chk_caixa.button_pressed = true
+	await _quadros(2)
+	_ok(hud.caixa_mostrada()["visivel"], "e volta")
+	print("== 10. Som ==")
+	_ok(hud._sl_geral != null and hud._sl_musica != null and hud._sl_efeitos != null and hud._chk_mudo != null, "volume geral, música, efeitos e mudo")
+	hud._sl_musica.value = 0.5
+	var im := AudioServer.get_bus_index("Musica")
+	_ok(im >= 0 and absf(AudioServer.get_bus_volume_db(im) - linear_to_db(0.5)) < 0.01, "a música vai ao barramento «Musica» (%.1f dB)" % AudioServer.get_bus_volume_db(im))
+	hud._chk_mudo.button_pressed = true
+	_ok(AudioServer.is_bus_mute(0), "Mudo cala o geral")
+	hud._chk_mudo.button_pressed = false
+	print("== 10. Controles ==")
+	var teclas: GridContainer = hud._painel_config.find_child("Teclas", true, false)
+	_ok(teclas != null and teclas.get_child_count() == hud.TECLAS.size() * 3, "a tabela das teclas (%d linhas)" % hud.TECLAS.size())
+	print("== 12. Tela cheia por baixo da ⚙ ==")
+	var b: Button = hud._b_cheia
+	_ok(b != null and b.get_parent() == hud._coluna and b.get_index() == hud._botao_config.get_index() + 1,
+		"o botão de tela cheia está logo a seguir à engrenagem, na coluna do canto")
+	_ok(b.get_global_rect().position.y > hud._botao_config.get_global_rect().end.y - 0.5, "por baixo dela")
+	print("== 13. Os cinco perfis e o «Automática» ==")
+	var qn: Array = []
+	for i in hud._op_perfil.item_count:
+		qn.append(hud._op_perfil.get_item_text(i))
+	_ok(qn == ["Automática", "Ultra Leve", "Leve", "Média", "Alta"], "a Qualidade tem os cinco do protótipo: %s" % [qn])
+	var pedidos: Array = []
+	hud.preferencia_mudou.connect(func(k, v): if k == "perfil": pedidos.append(v))
+	hud._ao_perfil(0)  # Automática
+	_ok(pedidos.back() == hud.EscolhaPerfil.automatico_inicial() and hud.pref["perfil"] == "auto",
+		"«Automática» guarda «auto» e aplica o do aparelho (%s)" % [pedidos])
+	hud._auto_tempo = 3.9
+	hud._auto_quadros = 40  # ~10 FPS
+	hud._medir_automatica(0.2)
+	var esperado: String = hud.EscolhaPerfil.ABAIXO[hud.EscolhaPerfil.automatico_inicial()]
+	_ok(pedidos.back() == esperado, "abaixo de 42 FPS desce um degrau (%s → %s)" % [hud.EscolhaPerfil.automatico_inicial(), pedidos.back()])
+	hud._auto_tempo = 3.9
+	hud._auto_quadros = 400  # ~100 FPS
+	var n := pedidos.size()
+	hud._medir_automatica(0.2)
+	_ok(pedidos.size() == n, "com FPS bom não mexe")
+	hud._ao_perfil(3)  # Média
+	_ok(pedidos.back() == "medio", "«Média» aplica medio")
+	print("== 10. As teclas: O abre e fecha a ⚙ ==")
+	var ev := InputEventKey.new()
+	ev.keycode = KEY_O
+	ev.pressed = true
+	var aberto: bool = hud._painel_config.visible
+	hud._unhandled_key_input(ev)
+	_ok(hud._painel_config.visible != aberto, "«O» alterna as configurações")
+	if hud._painel_config.visible:
+		hud._fechar_config()

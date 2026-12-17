@@ -305,6 +305,8 @@ func segue_fonte(para_tipo: String = "") -> bool:
 ## Liga-se ao sinal do AplicadorPerfil: perfis.perfil_aplicado.connect(clima.definir_perfil).
 func definir_perfil(nome: String) -> void:
 	var p := nome.strip_edges().to_lower().replace("é", "e")
+	if p == "ultraleve":
+		p = "baixo"  # HUD-MESA-PROTÓTIPO: o Ultra Leve usa as contagens do Baixo (as mais leves do clima)
 	if PERFIS.has(p):
 		perfil = p
 
