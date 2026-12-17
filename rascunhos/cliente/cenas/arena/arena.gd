@@ -136,6 +136,26 @@ var _id_seguranca := ""  # o intentId do Desvincular desse movimento (ordem 33: 
 var _ultimo_id := ""  # o intentId da última intenção que saiu
 var clima: Clima  # ordem 40
 
+## HUD-MESA-PROTÓTIPO, item 1 — andar CASA A CASA, como no protótipo (jogo.js tratarToque :7341, setas :13566). O
+## servidor aplica cada movimento inteiro de uma vez; para a figura andar de verdade, parar a meio e a reserva
+## descontar casa a casa, o cliente manda passos de UMA casa, um de cada vez: cada passo só sai depois do recibo do
+## anterior e das opções novas (a revisão nova), e só para uma casa que o servidor acendeu a uma casa de distância
+## (custoM = a escala). O servidor valida e desconta cada passo; o cliente não calcula custo nem regra. O caminho até a
+## casa tocada procura-se SÓ entre as casas acesas (as que o servidor mandou), em 4 vizinhos (sem diagonais, REF_7 §3).
+var andando := false
+var _andar_caminho: Array = []  # Vector2i ainda por andar (a próxima é a [0])
+var _andar_id := ""  # o intentId do passo em voo
+var _andar_rev_envio = null  # a revisão com que o passo saiu (o seguinte espera uma revisão nova)
+var _andar_espera := false  # o passo foi aplicado: espera as opções novas
+var _andar_parou := false  # «Parar» carregado a meio
+## Itens 3 e 21 — o ataque em dois passos com PRÉVIA (jogo.js ataquePreviaDesenhar :8942, validarAlvoAtaqueOng :9232):
+## tocar no inimigo só o MARCA e abre a prévia (anel no alvo, o caminho, os obstáculos e a casa do alvo); o Confirmar
+## da faixa manda o ataque (o servidor rola); o HUD mostra a rolagem e o Confirmar seguinte resolve-a no ecrã dela.
+var alvo_marcado := ""
+var previa_aberta := false
+var _previa_op: Dictionary = {}
+var _previa: MeshInstance3D
+
 
 ## Ordem 15 (parte F): a cada quadro, os nomes arrumam-se para a câmara.
 func _process(_delta: float) -> void:
@@ -189,6 +209,8 @@ func _ready() -> void:
 	Rede.precisa_entrar.connect(_ao_precisa_entrar)
 	Rede.recibo_recebido.connect(_ao_recibo_seguranca)
 	Rede.recusa_recebida.connect(_ao_recusa_seguranca)
+	Rede.recibo_recebido.connect(_ao_recibo_passo)
+	Rede.recusa_recebida.connect(_ao_recusa_passo)
 	Rede.iniciar()  # não faz nada se o lobby já ligou
 	# O snapshot pode ter chegado antes de a cena abrir (veio do lobby): desenha já.
 	if Estado.tem_snapshot:
@@ -245,6 +267,7 @@ func _construir_grelha(w: int, h: int, c: float) -> void:
 	_destaques = _nova_camada("Destaques", 2)
 	_marcador = _nova_camada("Cursor", 3)
 	_marcador.visible = false
+	_previa = _nova_camada("Previa", 3)  # item 3: o caminho, os obstáculos e a casa do alvo
 
 	_rotulo_custo = Label3D.new()
 	_rotulo_custo.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -386,6 +409,13 @@ func modelo_da_figura(id: String) -> Node3D:
 # ---------------------------------------------------------------- modos e intenções
 
 func definir_modo(m: int, extra: Dictionary = {}) -> void:
+	if m != Modo.ATAQUE or modo != Modo.ATAQUE:
+		_fechar_previa()
+		alvo_marcado = ""
+	if m != Modo.MOVER and andando:
+		parar_andar()
+	if m == Modo.NENHUM and hud != null and hud.has_method("fechar_gaveta"):
+		hud.fechar_gaveta()  # fechar o modo por aqui (Esc, fim do andar) fecha também a gaveta do botão da barra
 	modo = m
 	_item = extra
 	_casas.clear()
@@ -440,7 +470,9 @@ func _preencher_do_servidor() -> void:
 			for o in Estado.lista_opcao("mover"):
 				if o is Dictionary and o.get("x") != null and o.get("y") != null:
 					_casas[Vector2i(int(o["x"]), int(o["y"]))] = o.get("custoM")
-			if _casas.is_empty():
+			# Item 1: a meio do andar, entre um passo e as opções novas, a lista vem vazia — o Mover não fecha por isso
+			# (o fim do andar decide, em `_acabar_andar`).
+			if _casas.is_empty() and not andando:
 				modo = Modo.NENHUM
 		Modo.ATAQUE:
 			for o in Estado.lista_opcao("ataques"):
@@ -465,6 +497,8 @@ func enviar_acao(acao: Dictionary) -> bool:
 	modo = Modo.NENHUM
 	_casas.clear()
 	_alvos.clear()
+	_fechar_previa()
+	alvo_marcado = ""
 	_mostrar_destaques()
 	_atualizar_cursor()
 	hud.fechar_gaveta()
@@ -484,32 +518,58 @@ func _ao_toque(p: Vector2) -> void:
 func _escolher_casa(c: Vector2i) -> void:
 	match modo:
 		Modo.MOVER:
-			if _casas.has(c):
-				var destino := {"tipo": "mover", "destino": {"x": c.x, "y": c.y}}
-				if hud.sair_com_seguranca and Estado.tem_acao("desvincular"):
-					# Como no site: a intenção «Sair c/ segurança» gasta-se na partida. O servidor recebe primeiro
-					# o Desvincular e, aceite esse, o movimento (uma intenção de cada vez).
-					_mover_depois = destino
-					if enviar_acao({"tipo": "desvincular"}):
-						_id_seguranca = _ultimo_id
-						hud.consumir_seguranca()
-					else:
-						_mover_depois = {}
+			if andando:
+				hud.dizer("Espere — ainda está a andar.")
+				return
+			var minha: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
+			if c == minha:
+				hud.dizer("%s já está aqui — toque numa casa acesa para andar." % _nome_dela())
+				return
+			if not _casas.has(c):
+				# As frases do protótipo (jogo.js :7349): com a ajuda do grid, aponta as casas acesas; sem ela, a reserva.
+				hud.dizer("Essa casa está longe demais — escolha uma das casas acesas." if ajuda_grid
+					else "Longe demais — você ainda tem %s m nesta vez." % _metros(maxf(0.0, Estado.orcamento_m())))
+				return
+			if hud.sair_com_seguranca and Estado.tem_acao("desvincular"):
+				# Como no site: a intenção «Sair c/ segurança» gasta-se na partida. O servidor recebe primeiro
+				# o Desvincular e, aceite esse, o movimento (uma intenção de cada vez).
+				_mover_depois = {"tipo": "mover", "destino": {"x": c.x, "y": c.y}}
+				_caminho_seguranca = caminho_ate(c)
+				if enviar_acao({"tipo": "desvincular"}):
+					_id_seguranca = _ultimo_id
+					hud.consumir_seguranca()
 				else:
-					enviar_acao(destino)
+					_mover_depois = {}
+			else:
+				andar_ate(c)
 		Modo.ATAQUE:
 			var fid: String = Estado.figura_na_casa(c)
-			if fid == "" or not _alvos.has(fid):
+			if fid == "":
+				# jogo.js validarAlvoAtaqueOng (sem alvo): a frase do protótipo.
+				hud.dizer("Primeiro toque no inimigo que você quer atacar — ele fica marcado como alvo.")
+				return
+			if fid == Estado.minha_figura_id:
+				hud.dizer("Essa é %s — toque no inimigo que você quer atacar." % _nome_dela())
+				return
+			if not _alvos.has(fid):
+				# jogo.js fraseForaDeAlcance (ao marcar). O cliente não sabe se é longe ou tapado (o servidor não o diz):
+				# fica a frase de «longe demais», a que vale nos dois casos para ela agir (aproximar-se).
+				var f = Estado.figuras.get(fid)
+				if f is Dictionary and str(f.get("visivel", "")) == "morta":
+					hud.dizer("%s já não está na batalha — escolha outro inimigo." % Estado.nome_de(fid))
+				else:
+					hud.dizer("%s está longe demais — aproxime-se com Mover antes de atacar." % Estado.nome_de(fid))
 				return
 			_marcar_alvo(fid)  # Plano 2, F3: «Com o quê?» aberto contra este alvo = declaração (§4.2)
+			alvo_marcado = fid
 			var ops: Array = _alvos[fid]
 			if ops.size() == 1:
-				_enviar_ataque(ops[0])
+				abrir_previa(ops[0])
 				return
 			var itens: Array = []
 			for i in ops.size():
 				var o: Dictionary = ops[i]
-				itens.append([hud.nome_legivel(o.get("arma"), o.get("nome"), "Opção %d" % (i + 1)), _enviar_ataque.bind(o)])
+				itens.append([hud.nome_legivel(o.get("arma"), o.get("nome"), "Opção %d" % (i + 1)), abrir_previa.bind(o)])
 			hud.escolher("Com o quê?", itens)
 		Modo.CONSUMIVEL:
 			var fid: String = Estado.figura_na_casa(c)
@@ -530,7 +590,11 @@ func _ao_recibo_seguranca(intent_id: String, estado: String, _msg: Dictionary) -
 	_mover_depois = {}
 	_id_seguranca = ""
 	if estado == "APLICADA":
-		(func(): enviar_acao(m)).call_deferred()
+		# Item 1: depois do Desvincular aceite, ela anda casa a casa até ao destino (a 1.ª casa sai já, com a revisão
+		# nova que o recibo trouxe; as seguintes esperam as opções novas, como todos os passos).
+		var d: Dictionary = m.get("destino", {})
+		var alvo_casa := Vector2i(int(d.get("x", -1)), int(d.get("y", -1)))
+		(func(): _andar_depois_de_desvincular(alvo_casa, m)).call_deferred()
 
 
 ## Ordem 33 (V33): o Desvincular recusado (ROOM_REJECT) — o movimento não sai.
@@ -542,6 +606,309 @@ func _ao_recusa_seguranca(intent_id: String, _motivo: String, _texto: String) ->
 
 func _enviar_ataque(o: Dictionary) -> void:
 	enviar_acao({"tipo": "atacar", "alvoId": o.get("alvoId"), "arma": o.get("arma")})
+
+
+# ---------------------------------------------------------------- item 1: andar casa a casa
+
+func _nome_dela() -> String:
+	var n := Estado.nome_de(Estado.minha_figura_id)
+	return n if n != "" else "Você"
+
+
+static func _metros(m: float) -> String:
+	return ("%.1f" % m).replace(".", ",")
+
+
+## O servidor acendeu esta casa a UMA casa de distância dela (custoM = a escala)? Sem custo, basta estar acesa.
+func _casa_a_um_passo(c: Vector2i) -> bool:
+	if not _casas.has(c):
+		return false
+	var custo = _casas[c]
+	if custo is float or custo is int:
+		return float(custo) <= casa_m + 0.01
+	return true
+
+
+## O caminho (sem a casa dela) até `destino`, só pelas casas acesas, em 4 vizinhos. [] se não há.
+func caminho_ate(destino: Vector2i) -> Array:
+	var inicio: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
+	if not _casas.has(destino) or not dentro(inicio):
+		return []
+	var pai := {inicio: inicio}
+	var fila: Array = [inicio]
+	var i := 0
+	while i < fila.size():
+		var c: Vector2i = fila[i]
+		i += 1
+		if c == destino:
+			break
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if not pai.has(n) and _casas.has(n):
+				pai[n] = c
+				fila.append(n)
+	if not pai.has(destino):
+		return []
+	var caminho: Array = []
+	var c: Vector2i = destino
+	while c != inicio:
+		caminho.push_front(c)
+		c = pai[c]
+	return caminho
+
+
+## Toque numa casa acesa: anda até lá, casa a casa.
+func andar_ate(destino: Vector2i) -> bool:
+	var caminho := caminho_ate(destino)
+	if caminho.is_empty():
+		hud.dizer("Essa casa está longe demais — escolha uma das casas acesas.")
+		return false
+	_comecar_andar(caminho)
+	return true
+
+
+func _comecar_andar(caminho: Array, sem_opcoes := false) -> void:
+	andando = true
+	_andar_parou = false
+	_andar_espera = false
+	_andar_caminho = caminho.duplicate()
+	hud.ao_andar(true, false)
+	_dar_passo(sem_opcoes)
+
+
+## `sem_opcoes`: o 1.º passo depois do Desvincular aceite sai sem opções novas (a casa foi vista nas de antes).
+func _dar_passo(sem_opcoes := false) -> void:
+	if _andar_parou or _andar_caminho.is_empty() or not Estado.e_minha_vez():
+		_acabar_andar()
+		return
+	var prox: Vector2i = _andar_caminho[0]
+	# As opções de agora mandam: a casa seguinte tem de estar acesa a uma casa.
+	if not sem_opcoes and not _casa_a_um_passo(prox):
+		_acabar_andar()
+		return
+	var id: String = Rede.enviar_intencao({"tipo": "mover", "destino": {"x": prox.x, "y": prox.y}}, Estado.revisao)
+	if id == "":
+		_acabar_andar()
+		return
+	_andar_caminho.pop_front()
+	_andar_id = id
+	_ultimo_id = id
+	_andar_rev_envio = Estado.revisao
+	# Até chegarem as opções novas, as casas de antes já não valem: apagam-se (o modo Mover continua aberto).
+	_casas.clear()
+	_mostrar_destaques()
+	_atualizar_cursor()
+
+
+func _ao_recibo_passo(intent_id: String, estado: String, _msg: Dictionary) -> void:
+	if not andando or intent_id != _andar_id:
+		return
+	_andar_id = ""
+	if estado == "APLICADA":
+		_andar_espera = true
+		_talvez_continuar.call_deferred()
+	else:
+		_acabar_andar()
+
+
+func _ao_recusa_passo(intent_id: String, _motivo: String, _texto: String) -> void:
+	if andando and intent_id != "" and intent_id == _andar_id:
+		_andar_id = ""
+		_acabar_andar()
+
+
+## O passo seguinte sai quando o anterior foi aplicado E chegaram as opções da revisão nova.
+func _talvez_continuar() -> void:
+	if not andando or not _andar_espera or Rede.ha_intencao_em_voo():
+		return
+	if not Estado.e_minha_vez():
+		_acabar_andar()
+		return
+	if _andar_rev_envio != null and Estado.revisao != null and float(Estado.revisao) <= float(_andar_rev_envio):
+		return
+	if Estado.opcoes_validas().is_empty():
+		return
+	_andar_espera = false
+	_dar_passo()
+
+
+## «Parar» (faixa, estado «a andar»): não sai mais nenhum passo; o que está em voo acaba e ela fica onde chegou.
+func parar_andar() -> void:
+	if not andando:
+		return
+	_andar_parou = true
+	_andar_caminho.clear()
+	if _andar_id == "":
+		_acabar_andar()
+
+
+func _acabar_andar() -> void:
+	if not andando:
+		return
+	var parou := _andar_parou
+	andando = false
+	if modo == Modo.MOVER and Estado.lista_opcao("mover").is_empty():
+		modo = Modo.NENHUM  # a reserva acabou: o Mover fecha, como sem casas
+		hud.fechar_gaveta()
+	_andar_id = ""
+	_andar_espera = false
+	_andar_parou = false
+	_andar_caminho.clear()
+	if modo == Modo.MOVER:
+		_casas.clear()
+		_preencher_do_servidor()  # fica no Mover com as casas que a reserva ainda paga (sem casas, o modo fecha)
+		_mostrar_destaques()
+		_atualizar_cursor()
+		hud.ao_modo_mudou(modo)
+	hud.ao_andar(false, parou)
+
+
+## Depois do «Sair c/ segurança» aceite: ela anda até ao destino guardado (o caminho foi visto com as casas de então).
+func _andar_depois_de_desvincular(destino: Vector2i, intencao: Dictionary) -> void:
+	if _caminho_seguranca.is_empty() or _caminho_seguranca.back() != destino:
+		enviar_acao(intencao)  # sem caminho guardado: o movimento inteiro, como antes
+		return
+	modo = Modo.MOVER
+	_casas.clear()
+	var caminho := _caminho_seguranca
+	_caminho_seguranca = []
+	_comecar_andar(caminho, true)
+
+
+var _caminho_seguranca: Array = []
+## Item 1: figuraId -> o caminho (Vector2i) do último `movimento`, gasto pelo desenho da figura.
+var _caminhos: Dictionary = {}
+
+
+# ---------------------------------------------------------------- itens 3 e 21: a prévia do ataque
+
+## A arma escolhida contra o alvo marcado: abre a prévia (ainda não lançou). Nada vai ao servidor.
+func abrir_previa(op: Dictionary) -> void:
+	if modo != Modo.ATAQUE:
+		return
+	_previa_op = op
+	alvo_marcado = _id_de(op.get("alvoId"))
+	previa_aberta = true
+	_marcar_alvo(alvo_marcado)
+	_desenhar_previa()
+	mostrar_alvos()
+	hud.ao_previa(texto_previa())
+
+
+func _fechar_previa() -> void:
+	previa_aberta = false
+	_previa_op = {}
+	if _previa != null:
+		_previa.mesh = null
+
+
+## As casas da recta centro-a-centro dela ao alvo (a «travessia» do protótipo, jogo.js ataquePreviaTravessia). Desenho.
+func travessia(de: Vector2i, para: Vector2i) -> Array:
+	var casas: Array = []
+	var passos := maxi(absi(para.x - de.x), absi(para.y - de.y))
+	if passos == 0:
+		return [de]
+	for i in passos + 1:
+		var t := float(i) / float(passos)
+		var c := Vector2i(roundi(lerpf(de.x, para.x, t)), roundi(lerpf(de.y, para.y, t)))
+		if casas.is_empty() or casas.back() != c:
+			casas.append(c)
+	return casas
+
+
+## Os obstáculos da prévia: as figuras (sem ela e sem o alvo) nas casas do meio da travessia.
+func obstaculos_previa() -> Array:
+	var eu: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
+	var ele: Vector2i = Estado.casa_de(Estado.figuras.get(alvo_marcado))
+	var t := travessia(eu, ele)
+	var obs: Array = []
+	for i in range(1, t.size() - 1):
+		var fid: String = Estado.figura_na_casa(t[i])
+		if fid != "" and fid != Estado.minha_figura_id and fid != alvo_marcado:
+			obs.append({"casa": t[i], "figuraId": fid})
+	return obs
+
+
+func _desenhar_previa() -> void:
+	if _previa == null:
+		return
+	var eu: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
+	var ele: Vector2i = Estado.casa_de(Estado.figuras.get(alvo_marcado))
+	if not dentro(eu) or not dentro(ele):
+		_previa.mesh = null
+		return
+	var obst := {}
+	for o in obstaculos_previa():
+		obst[o["casa"]] = true
+	var lista: Array = []
+	for c in travessia(eu, ele):
+		if c == eu:
+			continue
+		if c == ele:
+			lista.append([c, Apresentacao.COR_PREVIA_ALVO])
+		elif obst.has(c):
+			lista.append([c, Apresentacao.COR_PREVIA_OBSTACULO])
+		else:
+			lista.append([c, Apresentacao.COR_PREVIA_CAMINHO])
+	_previa.mesh = _malha_casas(lista, 0.7, LEVANTA_M + 0.03)
+
+
+## A frase da prévia (jogo.js ataquePreviaFraseLivro): a arma, o alvo, os obstáculos e a Vantagem que o servidor mandou.
+func texto_previa() -> String:
+	var arma: String = hud.nome_legivel(_previa_op.get("arma"), _previa_op.get("nome"), "Ataque")
+	var partes: Array = ["Prévia — ainda não lançou · %s contra %s" % [arma, Estado.nome_de(alvo_marcado)]]
+	var n := obstaculos_previa().size()
+	if n == 1:
+		partes.append("uma figura no caminho")
+	elif n > 1:
+		partes.append("%d figuras no caminho" % n)
+	var vd = _previa_op.get("vd")
+	var estado_vd := str(vd.get("estado", "")) if vd is Dictionary else ""
+	var numero = vd.get("numero") if vd is Dictionary else null
+	if (estado_vd == "vantagem" or estado_vd == "desvantagem") and (numero is int or numero is float) and int(numero) > 0:
+		partes.append("%s %d" % ["Vantagem" if estado_vd == "vantagem" else "Desvantagem", int(numero)])
+	elif vd is Dictionary:
+		partes.append("sem Vantagem nem Desvantagem")
+	return " · ".join(partes) + " — aperte Confirmar para lançar ou Voltar para desistir."
+
+
+## «Voltar» da prévia: desiste, sem gastar nada; o Ataque continua aberto para escolher outro alvo.
+func voltar_da_previa() -> void:
+	_fechar_previa()
+	alvo_marcado = ""
+	_marcar_alvo("")
+	mostrar_alvos()
+	hud.dizer("Escolha o alvo: toque no inimigo que você quer atacar.")
+
+
+## «Confirmar» da prévia: valida o alvo outra vez (as opções podem ter mudado) e só então manda o ataque. Devolve o
+## que fez: "enviado", ou a razão da recusa (com a frase do protótipo, validarAlvoAtaqueOng contexto «confirmar»).
+func confirmar_previa() -> String:
+	if not previa_aberta:
+		return ""
+	var arma = _previa_op.get("arma")
+	var ainda := false
+	for o in Estado.lista_opcao("ataques"):
+		if o is Dictionary and _id_de(o.get("alvoId")) == alvo_marcado and o.get("arma") == arma:
+			ainda = true
+	if not ainda:
+		var f = Estado.figuras.get(alvo_marcado)
+		var fora := not (f is Dictionary) or str(f.get("visivel", "")) == "morta" or not dentro(Estado.casa_de(f))
+		var frase := "O alvo já não está na batalha — escolha outro inimigo." if fora \
+			else "O alvo está longe demais — aproxime-se com Mover e tente outra vez."
+		var razao := "fora_da_batalha" if fora else "fora_de_alcance"
+		_fechar_previa()
+		alvo_marcado = ""
+		_marcar_alvo("")
+		mostrar_alvos()
+		hud.recusar_previa(frase)
+		return razao
+	var op := _previa_op
+	var alvo := alvo_marcado
+	if enviar_acao({"tipo": "atacar", "alvoId": op.get("alvoId"), "arma": arma}):
+		hud.aguardar_rolagem(alvo)
+		return "enviado"
+	return "nao_saiu"
 
 
 func _id_de(v) -> String:
@@ -584,17 +951,33 @@ func _unhandled_input(event: InputEvent) -> void:
 			d = _direcao_tela(Vector2(-1, 0))
 		KEY_RIGHT:
 			d = _direcao_tela(Vector2(1, 0))
-		KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+		KEY_ENTER, KEY_KP_ENTER:
 			_escolher_casa(_cursor)
 			get_viewport().set_input_as_handled()
 			return
 		_:
 			return
-	var novo := _cursor + d
-	if dentro(novo):
-		_cursor = novo
-		_atualizar_cursor()
 	get_viewport().set_input_as_handled()
+	passo_seta(d)
+
+
+## Item 1 (jogo.js, tabela de Controles: «Setas: andam casa a casa, só dentro do Mover, na sua vez»): cada seta é UM
+## passo de verdade — a casa ao lado, se o servidor a acendeu a uma casa. Devolve true se o passo saiu.
+func passo_seta(d: Vector2i) -> bool:
+	if modo != Modo.MOVER or d == Vector2i.ZERO:
+		return false
+	if andando:
+		hud.dizer("Espere — ainda está a andar.")
+		return false
+	var minha: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
+	var prox := minha + d
+	if not _casa_a_um_passo(prox):
+		hud.dizer("Não dá para andar para esse lado — siga pelas casas acesas." if ajuda_grid
+			else "Não dá para andar para esse lado — você ainda tem %s m nesta vez." % _metros(maxf(0.0, Estado.orcamento_m())))
+		return false
+	_cursor = prox
+	_comecar_andar([prox])
+	return andando
 
 
 ## Converte "cima/baixo/esquerda/direita da tela" num passo de casa, conforme a câmera.
@@ -633,6 +1016,8 @@ func mostrar_alvos() -> int:
 	var ids: Array = []
 	if ajuda_grid and (modo == Modo.ATAQUE or modo == Modo.CONSUMIVEL):
 		for fid in _alvos:
+			if previa_aberta and str(fid) != alvo_marcado:
+				continue  # item 3: na prévia, o anel só no alvo marcado
 			if dentro(Estado.casa_de(Estado.figuras.get(fid))):
 				ids.append(str(fid))
 	if _marcas_alvo == null or not is_instance_valid(_marcas_alvo):
@@ -791,8 +1176,22 @@ func _assentar_corpo(no: Node3D, c: Vector2i, deitada: bool, viva: bool) -> void
 func _atualizar_figura(no: Node3D, id: String, f: Dictionary, c: Vector2i) -> void:
 	var destino := pe_figura(c)
 	if no.position.distance_to(destino) > 0.01:
+		# Item 1: a figura ANDA o caminho do evento `movimento`, casa a casa (o ritmo do protótipo: 140 ms por casa,
+		# entre 220 e 1200 ms no total), em vez de deslizar em recta por cima de tudo.
+		var caminho: Array = _caminhos.get(id, [])
+		_caminhos.erase(id)
+		if no.has_meta("andar_tw"):
+			var velho = no.get_meta("andar_tw")
+			if velho is Tween and (velho as Tween).is_valid():
+				(velho as Tween).kill()
 		var tw := no.create_tween()
-		tw.tween_property(no, "position", destino, 0.25)
+		no.set_meta("andar_tw", tw)
+		if caminho.size() > 2 and caminho.back() == c:
+			var por_casa := clampf(0.14 * float(caminho.size() - 1), 0.22, 1.2) / float(caminho.size() - 1)
+			for i in range(1, caminho.size()):
+				tw.tween_property(no, "position", pe_figura(caminho[i]), por_casa)
+		else:
+			tw.tween_property(no, "position", destino, 0.25)
 	# `visivel` (projecao.js visivelDe): de_pe | caida | morta | transformada.
 	var visivel = f.get("visivel")
 	var cor := COR_CRIATURA
@@ -838,6 +1237,14 @@ func _ao_snapshot() -> void:
 
 
 func _ao_evento(evento: Dictionary) -> void:
+	# Item 1: o caminho que o servidor mandou no `movimento` (casas), para a figura o andar.
+	var dm = evento.get("dados")
+	if evento.get("tipo") == "movimento" and dm is Dictionary and dm.get("caminho") is Array:
+		var cam: Array = []
+		for k in dm["caminho"]:
+			if k is Dictionary and k.get("x") != null and k.get("y") != null:
+				cam.append(Vector2i(int(k["x"]), int(k["y"])))
+		_caminhos[str(dm.get("figuraId", ""))] = cam
 	_sincronizar_figuras()
 	_mostrar_destaques()
 	mostrar_fogo()
@@ -895,7 +1302,7 @@ func _ao_opcoes() -> void:
 		_casas.clear()
 		_alvos.clear()
 		_preencher_do_servidor()
-		if modo == Modo.MOVER and not _casas.has(_cursor) and not dentro(_cursor):
+		if modo == Modo.MOVER and not _casas.has(_cursor) and not dentro(_cursor) and not _casas.is_empty():
 			_cursor = Vector2i(_casas.keys()[0])
 	elif modo == Modo.CONSUMIVEL:
 		var ainda := false
@@ -905,10 +1312,17 @@ func _ao_opcoes() -> void:
 		if not ainda:
 			modo = Modo.NENHUM
 			_alvos.clear()
+	if previa_aberta:
+		if modo == Modo.ATAQUE and _alvos.has(alvo_marcado):
+			_desenhar_previa()  # a geometria da prévia segue o mundo de agora (as figuras andam)
+		elif modo != Modo.ATAQUE:
+			_fechar_previa()
 	_mostrar_destaques()
 	_atualizar_cursor()
 	hud.ao_modo_mudou(modo)
 	_marcar_alvo_unico()
+	if andando:
+		_talvez_continuar()
 
 
 func _ao_preferencia(chave: String, valor) -> void:

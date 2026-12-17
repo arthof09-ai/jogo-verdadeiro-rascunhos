@@ -150,6 +150,23 @@ var _painel_ficha: PanelContainer
 var _b_defender: Button
 var _texto_defender: Label
 
+## HUD-MESA-PROTÓTIPO (itens 1, 3, 7 e 21): os estados da faixa de baixo que faltavam (jogo.js renderAcoes): a prévia
+## (← Voltar · ✓ Confirmar), a rolagem (✓ Confirmar), a andar (■ Parar), confirmar o fim da vez (← Voltar · ✓ Sim,
+## encerrar) e o fim da batalha. No estado de base a barra é a de sempre (as quatro); nos outros, a barra dá lugar às
+## acções do estado, no mesmo sítio — a faixa nunca muda de tamanho.
+var _acoes_estado: HBoxContainer
+var _e_voltar: Button
+var _e_confirmar: Button
+var _e_parar: Button
+var _e_sim: Button
+var _andando := false
+var _em_previa := false
+var _confirmar_fim := false
+## Item 3: o ataque dela que saiu do Confirmar da prévia, à espera do evento (o alvo), e a rolagem que chegou, à espera do
+## 2.º Confirmar: {frase, formula, danos: [[alvo, valor, tipo, em_mim], ...]}.
+var _rolagem_alvo := ""
+var _rolagem: Dictionary = {}
+
 ## Ordem CAIXA-HUD-JOGADORA: a caixa da ordem de turnos (o que o Mestre escolheu, do servidor).
 var ordem_turnos := OrdemTurnos.new()
 ## A escolha do Mestre: a caixa aparece? (false até o servidor dizer: sala de espera ou servidor de antes desta ordem.)
@@ -166,6 +183,7 @@ func _ready() -> void:
 	_montar_config()
 	_montar_escolha()
 	_montar_gaveta()
+	_montar_acoes_estado()
 	_montar_ficha()
 	_montar_caixa()
 	_montar_contador()
@@ -207,9 +225,7 @@ func _process(delta: float) -> void:
 	_tempo += delta
 	_atualizar_tela_vermelha()
 	if _aviso_restante > 0.0:
-		_aviso_restante -= delta
-		if _aviso_restante <= 0.0:
-			_aviso.visible = false
+		_aviso_restante -= delta  # item 9: a linha não se apaga por tempo
 	_ajustar_placa_aviso()
 
 
@@ -222,6 +238,8 @@ func aplicar_preferencias_iniciais() -> void:
 
 func ao_modo_mudou(m: int) -> void:
 	_modo_atual = m
+	if arena != null and not bool(arena.get("previa_aberta")):
+		_em_previa = false  # a arena fechou a prévia (o modo mudou, ou o alvo saiu das opções)
 	_b_ataque.set_pressed_no_signal(m == Arena.Modo.ATAQUE)
 	_b_mover.set_pressed_no_signal(m == Arena.Modo.MOVER)
 	_b_consumivel.set_pressed_no_signal(m == Arena.Modo.CONSUMIVEL)
@@ -457,6 +475,8 @@ func _ao_redimensionar() -> void:
 	_painel_escolha.custom_minimum_size = Vector2(_fonte * 12.0, 0.0)
 	for b in [_g_seguranca, _g_correr, _g_apagar, _g_transformar]:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 9.0, _fonte * 2.8)
+	for b in [_e_voltar, _e_confirmar, _e_parar, _e_sim]:
+		(b as Button).custom_minimum_size = Vector2(_fonte * 7.5, _fonte * 2.8)
 	_b_ficha.custom_minimum_size = Vector2(_fonte * 6.0, _fonte * 2.4)
 	_painel_ficha.custom_minimum_size = Vector2(_fonte * 17.0, 0.0)
 	_caixa.ajustar(_fonte)
@@ -503,8 +523,17 @@ func _reposicionar() -> void:
 	_gaveta.offset_top -= subir
 	_gaveta.offset_bottom -= subir
 	_ancorar(_painel_escolha, Control.PRESET_CENTER)
+	if _acoes_estado != null:
+		_ancorar(_acoes_estado, Control.PRESET_CENTER_BOTTOM)
+		_acoes_estado.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_posicionar_faixa_baixo()
 	_posicionar_caixa()
 	_posicionar_contador()
+
+
+## A faixa de baixo (bloco B): por agora, nada a pôr no sítio além da barra e das acções do estado.
+func _posicionar_faixa_baixo() -> void:
+	pass
 
 
 func _ancorar(c: Control, preset: int) -> void:
@@ -540,7 +569,12 @@ func _atualizar() -> void:
 	# Encerrar só aparece quando a vez é dela e o servidor o pôs em `acoes`.
 	_b_encerrar.visible = Estado.e_minha_vez() and Estado.tem_acao("encerrar")
 	_b_encerrar.disabled = not livre
-	_barra.visible = na_mesa and Estado.fase == "combate"
+	if not Estado.e_minha_vez():
+		_em_previa = false
+		_confirmar_fim = false
+	var ef := estado_faixa()
+	_barra.visible = na_mesa and Estado.fase == "combate" and ef == "base"
+	_atualizar_acoes_estado(ef, livre)
 	_pedir_desenho_caixa()
 	_atualizar_gaveta(livre)
 	_atualizar_ficha(livre)
@@ -680,9 +714,15 @@ func _ao_escolha(cb: Callable) -> void:
 		cb.call()
 
 
+## Item 7 (jogo.js confirmar-fim, M-014): a confirmação do fim vive na faixa — «← Voltar · ✓ Sim, encerrar» —, não numa
+## janela por cima do campo. Um toque errado não fecha a vez.
 func _pedir_encerrar() -> void:
 	_painel_config.visible = false
-	escolher("Encerrar a sua vez?", [["Sim, encerrar", _emitir_acao.bind({"tipo": "encerrar"})]])
+	if not (Estado.e_minha_vez() and Estado.tem_acao("encerrar")):
+		return
+	_confirmar_fim = true
+	dizer("Encerrar a sua vez? Aperte Sim, encerrar — ou Voltar para continuar a jogar.")
+	_atualizar()
 
 
 func _pedir_sair() -> void:
@@ -719,6 +759,141 @@ func _montar_gaveta() -> void:
 	for b in [_g_seguranca, _g_correr, _g_apagar, _g_transformar]:
 		_gaveta.add_child(b)
 	_gaveta.visible = false
+
+
+## Itens 1, 3 e 7: as acções dos estados da faixa (jogo.js renderAcoes), no sítio da barra.
+func _montar_acoes_estado() -> void:
+	_acoes_estado = HBoxContainer.new()
+	_acoes_estado.name = "AcoesEstado"
+	_acoes_estado.add_theme_constant_override("separation", 14)
+	_acoes_estado.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_acoes_estado.alignment = BoxContainer.ALIGNMENT_CENTER
+	$Raiz/Seguro/Camadas.add_child(_acoes_estado)
+	_e_voltar = _botao_estado("Voltar", "← Voltar", _ao_e_voltar)
+	_e_parar = _botao_estado("Parar", "■ Parar", _ao_e_parar)
+	_e_sim = _botao_estado("SimEncerrar", "✓ Sim, encerrar", _ao_e_sim)
+	_e_confirmar = _botao_estado("Confirmar", "✓ Confirmar", _ao_e_confirmar)
+	_acoes_estado.visible = false
+
+
+func _botao_estado(nome: String, texto: String, cb: Callable) -> Button:
+	var b := Button.new()
+	b.name = nome
+	b.text = texto
+	b.focus_mode = Control.FOCUS_NONE
+	b.pressed.connect(cb)
+	_acoes_estado.add_child(b)
+	return b
+
+
+## O estado da faixa agora (os nomes do protótipo): "" (fora da batalha), "base", "previa", "rolagem", "movendo",
+## "confirmar-fim" ou "fim".
+func estado_faixa() -> String:
+	if not Rede.na_mesa():
+		return ""
+	if Estado.fase == "fim":
+		return "fim"
+	if Estado.fase != "combate":
+		return ""
+	if not _rolagem.is_empty():
+		return "rolagem"
+	if _em_previa and (arena == null or bool(arena.get("previa_aberta"))):
+		return "previa"
+	if _andando and (arena == null or bool(arena.get("andando"))):
+		return "movendo"
+	if _confirmar_fim:
+		return "confirmar-fim"
+	return "base"
+
+
+func _atualizar_acoes_estado(ef: String, livre: bool) -> void:
+	if _acoes_estado == null:
+		return
+	_e_voltar.visible = ef == "previa" or ef == "confirmar-fim"
+	_e_confirmar.visible = ef == "previa" or ef == "rolagem"
+	_e_confirmar.disabled = ef == "previa" and not livre
+	_e_parar.visible = ef == "movendo"
+	_e_sim.visible = ef == "confirmar-fim"
+	_e_sim.disabled = not livre
+	var antes := _acoes_estado.visible
+	_acoes_estado.visible = ef in ["previa", "rolagem", "movendo", "confirmar-fim"]
+	if _acoes_estado.visible != antes or _acoes_estado.visible:
+		_ancorar_acoes_estado.call_deferred()
+
+
+func _ancorar_acoes_estado() -> void:
+	if _acoes_estado == null:
+		return
+	_ancorar(_acoes_estado, Control.PRESET_CENTER_BOTTOM)
+	_acoes_estado.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_posicionar_faixa_baixo()
+
+
+func _ao_e_voltar() -> void:
+	var ef := estado_faixa()
+	if ef == "previa":
+		_em_previa = false
+		if arena != null and arena.has_method("voltar_da_previa"):
+			arena.voltar_da_previa()
+	elif ef == "confirmar-fim":
+		_confirmar_fim = false
+		dizer("A sua vez continua.")
+	_atualizar()
+
+
+func _ao_e_confirmar() -> void:
+	if not _rolagem.is_empty():
+		resolver_rolagem()
+		return
+	if _em_previa and arena != null and arena.has_method("confirmar_previa"):
+		_em_previa = false
+		arena.confirmar_previa()
+		_atualizar()
+
+
+func _ao_e_parar() -> void:
+	if arena != null and arena.has_method("parar_andar"):
+		arena.parar_andar()
+
+
+func _ao_e_sim() -> void:
+	_confirmar_fim = false
+	_emitir_acao({"tipo": "encerrar"})
+	_atualizar()
+
+
+## Item 1: a arena começou (true) ou acabou (false) de andar. `parou`: foi o «Parar» a meio.
+func ao_andar(ativo: bool, parou: bool) -> void:
+	_andando = ativo
+	var nome := Estado.nome_de(Estado.minha_figura_id)
+	if nome == "":
+		nome = "Você"
+	if ativo:
+		dizer("%s está a andar…" % nome)
+	else:
+		var resta := maxf(0.0, Estado.orcamento_m())
+		dizer(("Parou. " if parou else "") + "Resta-lhe andar %s m nesta vez — toque numa casa acesa ou ande pelas setas do teclado, casa a casa." % _metros(resta)
+			if resta > 0.0 else ("Parou. " if parou else "") + "Já não pode andar mais nesta vez.")
+	_atualizar()
+
+
+## Item 3: a arena abriu a prévia (a frase é dela: arma, alvo, obstáculos, Vantagem).
+func ao_previa(texto: String) -> void:
+	_em_previa = true
+	dizer(texto)
+	_atualizar()
+
+
+## Item 21: o Confirmar da prévia recusou o alvo (a frase do protótipo); a faixa volta à escolha do alvo.
+func recusar_previa(frase: String) -> void:
+	_em_previa = false
+	dizer(frase)
+	_atualizar()
+
+
+## Item 3: o ataque saiu contra `alvo`; o evento que chegar dele é a rolagem (espera o 2.º Confirmar).
+func aguardar_rolagem(alvo: String) -> void:
+	_rolagem_alvo = alvo
 
 
 func _montar_ficha() -> void:
@@ -906,6 +1081,9 @@ func _mudar_pref(chave: String, valor) -> void:
 
 
 func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
+	if not _rolagem.is_empty() and not em_mim:
+		(_rolagem["danos"] as Array).append([alvo_id, valor, tipo_dano, em_mim])  # item 3: saem no 2.º Confirmar
+		return
 	if not bool(pref.get("numeros_dano", true)):
 		return  # Ordem DEFINIÇÕES-INTERRUPTORES: Desligado = nenhum número flutuante neste aparelho
 	var p = null
@@ -979,13 +1157,33 @@ func _ao_ataque(dados: Dictionary) -> void:
 	if frase == "":
 		return
 	var formula := FormulaDado.texto(dados.get("formula"))
-	if formula != "":
-		_mostrar_aviso("%s %s" % [frase, formula], SEGUNDOS_FORMULA)
+	var completa := "%s %s" % [frase, formula] if formula != "" else frase
+	if formula == "":
+		var total = dados.get("total")
+		if total is int or total is float:
+			completa += " Total %s." % _texto_numero(total)
+	# Item 3: o ataque que ela confirmou na prévia chega como ROLAGEM — os dados à vista, o resultado ainda não; o
+	# Confirmar seguinte resolve-o no ecrã dela (o servidor já o resolveu; o que espera é só a apresentação).
+	if _rolagem_alvo != "" and str(dados.get("alvoId", "")) == _rolagem_alvo and not bool(dados.get("ataqueDeOportunidade", false)):
+		_rolagem_alvo = ""
+		_rolagem = {"frase": completa, "danos": []}
+		var dados_txt := formula if formula != "" else ("Total %s." % _texto_numero(dados.get("total")) if dados.get("total") != null else "")
+		_mostrar_aviso("A rolagem saiu: %s — aperte Confirmar para resolver o golpe." % dados_txt.trim_suffix(".") if dados_txt != "" 			else "A rolagem saiu — aperte Confirmar para resolver o golpe.")
+		_atualizar()
 		return
-	var total = dados.get("total")
-	if total is int or total is float:
-		frase += " Total %s." % _texto_numero(total)
-	_mostrar_aviso(frase)
+	_mostrar_aviso(completa, SEGUNDOS_FORMULA)
+
+
+## Item 3: o 2.º Confirmar — o golpe resolve-se no ecrã dela: a frase do resultado (com a fórmula inteira) e os números.
+func resolver_rolagem() -> void:
+	if _rolagem.is_empty():
+		return
+	var r := _rolagem
+	_rolagem = {}
+	_mostrar_aviso(str(r.get("frase", "")), SEGUNDOS_FORMULA)
+	for d in r.get("danos", []):
+		_ao_dano(d[0], d[1], d[2], d[3])
+	_atualizar()
 
 
 ## Desgraça, relógio de morte e fim: a frase do site, um pouco mais tempo no ecrã.
@@ -1030,6 +1228,7 @@ func _ao_recusa(_intent_id: String, _motivo: String, texto: String) -> void:
 	# pendurado e o recibo da acção seguinte marcava «A correr ✓» e dizia «Você corre…». Só há uma intenção em voo
 	# de cada vez (o botão só liga sem nenhuma), por isso a recusa que chega é a dele.
 	_correr_pedido = false
+	_rolagem_alvo = ""  # item 3: o ataque não saiu — não há rolagem a esperar
 	# O servidor manda uma frase simples, sem números do Mestre (sala.js TEXTOS_RECUSA).
 	_mostrar_aviso(texto if texto != "" else "Não deu certo. Escolha outra vez.")
 	_atualizar()
@@ -1046,10 +1245,17 @@ func mostrar_aviso(texto: String, segundos: float = 3.5) -> void:
 	_mostrar_aviso(texto, segundos)
 
 
+## Item 9 (jogo.js `say`, #mensagem): a linha de mensagem é PERMANENTE — a frase fica até à frase seguinte do jogo. O
+## tempo que se pede (`segundos`) já não a apaga; fica em `_aviso_restante` só como registo da intenção de quem a disse.
 func _mostrar_aviso(texto: String, segundos: float = 3.5) -> void:
 	_aviso.text = texto
 	_aviso.visible = true
-	_aviso_restante = segundos
+	_aviso_restante = maxf(segundos, 3600.0)
+
+
+## A frase do jogo na linha de mensagem (a arena usa-a para as frases do Mover e do Ataque).
+func dizer(texto: String) -> void:
+	_mostrar_aviso(texto)
 
 
 # ---------------------------------------------------------------- preferências

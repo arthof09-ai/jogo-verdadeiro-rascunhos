@@ -272,6 +272,12 @@ jobs:
           set -o pipefail
           timeout 120 "$GODOT" --headless --path . -s res://testes/hud_acoes.gd 2>&1 | tee "$RUNNER_TEMP/hud_acoes.gd.log"
           ! grep -E "SCRIPT ERROR|Parse Error|Compile Error" "$RUNNER_TEMP/hud_acoes.gd.log"
+      - name: A mesa com a cara do protótipo (HUD-MESA-PROTÓTIPO — mover casa a casa, prévia do ataque, faixa, ⚙, câmara)
+        if: always()
+        run: |
+          set -o pipefail
+          timeout 180 "$GODOT" --headless --path . -s res://testes/hud_prototipo.gd 2>&1 | tee "$RUNNER_TEMP/hud_prototipo.gd.log"
+          ! grep -E "SCRIPT ERROR|Parse Error|Compile Error" "$RUNNER_TEMP/hud_prototipo.gd.log"
       - name: A caixa da ordem de turnos no HUD da jogadora (Ordem CAIXA-HUD-JOGADORA)
         if: always()
         run: |

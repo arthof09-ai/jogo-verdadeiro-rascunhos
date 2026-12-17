@@ -123,6 +123,52 @@ const COR_CAMARA_LIVRE_FUNDO := Color(30.0 / 255.0, 40.0 / 255.0, 48.0 / 255.0, 
 const COR_CAMARA_LIVRE_BORDA := Color(1.0, 1.0, 1.0, 0.55)
 const COR_CAMARA_LIVRE_NUB := Color(1.0, 1.0, 1.0, 0.85)
 
+# ================================================================ HUD-MESA-PROTÓTIPO (a cara do protótipo, 17/12/2026)
+# Os valores são os do protótipo de referência (jogo-t1, gh-pages 410dd02: jogo.css :root e as regras citadas), tal e
+# qual; nada inventado. A faixa de baixo (#faixa), o indicador da vez (.turn), o chip da ficha (#fichachip), os números
+# de dano (.dano) e a prévia do ataque.
+
+## `--ouro-claro` #ffe9a8: o nome de quem tem a vez (.turn .tn) e o nome no chip (#fichachip .fname); o total do dano.
+const COR_OURO_CLARO := Color("ffe9a8")
+## `--ouro` #c9a227: o distintivo da rodada (.turn .rd) e a linha de separação do indicador.
+const COR_OURO_PROTOTIPO := Color("c9a227")
+## `--ouro-vivo` #ffd94d: a parcela de bónus do dano (.dano.t-bonus) e a borda do botão principal.
+const COR_OURO_VIVO := Color("ffd94d")
+## Letra escura do distintivo da rodada (#1c1508).
+const COR_RODADA_TEXTO := Color("1c1508")
+## `--pergaminho-fraco` #cbbd93: «VEZ DE», a linha de mensagem e os rótulos do chip.
+const COR_PERGAMINHO_FRACO := Color("cbbd93")
+## `#mensagem b` #fff3d0: a letra clara da mensagem e do botão principal.
+const COR_PERGAMINHO_CLARO := Color("fff3d0")
+## `--painel` rgba(16,12,8,.55): o fundo da faixa e do chip.
+const COR_FAIXA_FUNDO := Color(Color8(16, 12, 8), 0.55)
+## `--linha` rgba(201,162,39,.85): a borda de cima da faixa e a do chip.
+const COR_FAIXA_LINHA := Color(Color8(201, 162, 39), 0.85)
+## `.btn.primary`: linear-gradient(#8a6a1c,#6d5313) — o meio do gradiente, num só tom (o Confirmar, o Atacar).
+const COR_BOTAO_PRINCIPAL := Color("7c5f18")
+## `.bar` (o fundo das barras do chip): rgba(255,255,255,.16).
+const COR_BARRA_FUNDO := Color(1.0, 1.0, 1.0, 0.16)
+## `.bar.vida i`: linear-gradient(90deg,#a83226,#d05545) — as duas pontas.
+const COR_BARRA_VIDA_A := Color("a83226")
+const COR_BARRA_VIDA_B := Color("d05545")
+## `.bar.alma i`: linear-gradient(90deg,#5b4a9e,#8a76c9) — as duas pontas.
+const COR_BARRA_ALMA_A := Color("5b4a9e")
+const COR_BARRA_ALMA_B := Color("8a76c9")
+## `.dano.t-total` (o total maior, depois das parcelas): 26 px as parcelas, 34 px o total — a razão 34/26.
+const RAZAO_TOTAL_DANO := 34.0 / 26.0
+## A prévia do ataque (cena.js showPrevia: caminho aceso, contorno do obstáculo, marca do alvo). PROVISÓRIO: estes três
+## tons são escolha desta ordem (o protótipo desenha-os em three.js, sem uma cor única copiável); o alvo usa o vermelho
+## do alvo da mesa. A palavra é do Mestre.
+const COR_PREVIA_CAMINHO := Color(1.0, 0.93, 0.60, 0.45)
+const COR_PREVIA_OBSTACULO := Color(1.0, 0.55, 0.15, 0.70)
+const COR_PREVIA_ALVO := Color(1.0, 0.30, 0.25, 0.70)
+## Zoom do protótipo (jogo.js zoom-mais/menos e cena.js zoomRange): passo 0,25; o mais aberto 0,45×; o mais fechado é
+## a largura visível de 3 m. A largura de base (zoom 1) é a do campo × 1,25 (cena.js baseWidthPadrao).
+const ZOOM_PASSO := 0.25
+const ZOOM_MIN_PROTOTIPO := 0.45
+const LARGURA_VISIVEL_MIN_M := 3.0
+const LARGURA_BASE_FATOR := 1.25
+
 # ================================================================ paleta da mesa (arena da jogadora)
 
 const COR_MESA_CHAO := Color(0.30, 0.42, 0.26)

@@ -558,12 +558,20 @@ func _mover_aberto() -> void:
 			var acao := {}
 			if novas.size() == 1:
 				acao = (JSON.parse_string(_rede.fila._itens[novas[0]]["texto"]) as Dictionary).get("acao", {})
-			var certa: bool = acao.get("tipo") == "mover" and acao.get("destino") is Dictionary \
-				and int(acao["destino"].get("x", -1)) == casa.x and int(acao["destino"].get("y", -1)) == casa.y
-			print("  MEDIDA CONTROLO-MOVER %s: caixa fechada · o mesmo toque em %s u: «toque» %d · intenções novas %d %s · modo %d → %d" % [
-				rot, sitio, toques.size() - n0, novas.size(), JSON.stringify(acao), t1["modo"], t2["modo"]])
-			_ok(toques.size() - n0 == 1 and novas.size() == 1 and certa and t2["ultima_intencao"] == novas[0] and t2["modo"] != MOVER,
-				"%s: [D1 controlo] com a caixa fechada o mesmo toque chega ao tabuleiro e escolhe a casa %s (sai «mover» para ela: %s)" % [rot, casa, JSON.stringify(acao)])
+			# HUD-MESA-PROTÓTIPO (item 1): o toque numa casa acesa ANDA até lá casa a casa — sai o 1.º passo (uma casa ao
+			# lado dela, no caminho para a casa tocada) e o Mover fica aberto, a andar; os passos seguintes esperam o servidor.
+			# Antes saía o movimento inteiro e o Mover fechava.
+			var minha: Vector2i = _estado.casa_de(_estado.figuras.get(_estado.minha_figura_id))
+			var passo := Vector2i(int(acao["destino"].get("x", -1)), int(acao["destino"].get("y", -1))) if acao.get("destino") is Dictionary else Vector2i(-1, -1)
+			var resto: Array = arena._andar_caminho
+			var certa: bool = acao.get("tipo") == "mover" and absi(passo.x - minha.x) + absi(passo.y - minha.y) == 1 				and (passo == casa or (not resto.is_empty() and resto.back() == casa))
+			print("  MEDIDA CONTROLO-MOVER %s: caixa fechada · o mesmo toque em %s u: «toque» %d · intenções novas %d %s · modo %d → %d · a andar %s, faltam %d casas" % [
+				rot, sitio, toques.size() - n0, novas.size(), JSON.stringify(acao), t1["modo"], t2["modo"], arena.andando, resto.size()])
+			_ok(toques.size() - n0 == 1 and novas.size() == 1 and certa and t2["ultima_intencao"] == novas[0] and t2["modo"] == MOVER and arena.andando,
+				"%s: [D1 controlo] com a caixa fechada o mesmo toque chega ao tabuleiro e anda para a casa %s, casa a casa (1.º passo: %s)" % [rot, casa, JSON.stringify(acao)])
+			arena._acabar_andar()  # sem servidor, o passo nunca é aplicado: o andar acaba aqui para a medida seguinte
+			arena.definir_modo(MOVER)  # e o Mover fecha (o botão da barra volta a abri-lo na medida seguinte, como antes)
+			arena.definir_modo(arena.Modo.NENHUM)
 	_rede.fila._itens.clear()
 	_rede._ws = null
 	_rede.estado_ligacao = ligacao_antes

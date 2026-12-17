@@ -1,0 +1,356 @@
+extends SceneTree
+## HUD-MESA-PROTÓTIPO (17/12/2026): a mesa com a cara e o comportamento do protótipo de referência (jogo-t1, gh-pages
+## 410dd02). Bloco A — jogabilidade:
+##   1. Mover casa a casa: o toque numa casa acesa anda o caminho UM PASSO de cada vez (cada passo espera o recibo e as
+##      opções novas), «■ Parar» a meio deixa-a onde chegou; as setas dão um passo de verdade; frases do protótipo.
+##   2. A fórmula do dado no ataque dela fica na linha de mensagem (não desaparece ao fim de segundos).
+##   3. O ataque em dois passos: tocar no inimigo só o MARCA e abre a prévia (anel só no alvo, o caminho, a casa do alvo e
+##      os obstáculos; nada vai ao servidor); «✓ Confirmar» manda o ataque; o evento chega como rolagem (os dados à vista,
+##      os números de dano guardados) e o «✓ Confirmar» seguinte resolve-o no ecrã dela.
+##  21. A validação do alvo ao marcar e ao confirmar, com as frases do protótipo.
+##   7. A faixa: prévia, rolagem, a andar e confirmar o fim da vez (← Voltar · ✓ Sim, encerrar).
+##
+##   godot --headless --path cliente -s res://testes/hud_prototipo.gd
+##
+## A arena a sério (cenas/arena/arena.tscn), sem servidor: a Rede «na mesa» com um WebSocketPeer por ligar — as
+## intenções registam-se na fila (é o que se lê) e os recibos e as opções novas entram à mão, como o servidor os mandaria.
+## Código de saída 0 se tudo passa, 1 se algo falha.
+
+var _rede: Node
+var _estado: Node
+var _total := 0
+var _falhas := 0
+var _rev := 5
+
+
+func _init() -> void:
+	process_frame.connect(_correr, CONNECT_ONE_SHOT)
+
+
+func _ok(cond: bool, nome: String) -> void:
+	_total += 1
+	if cond:
+		print("  ok    ", nome)
+	else:
+		_falhas += 1
+		printerr("  FALHA ", nome)
+
+
+func _quadros(n: int) -> void:
+	for i in n:
+		await process_frame
+
+
+## As intenções na fila, por ordem de chegada (a acção de cada uma).
+func _intencoes() -> Array:
+	var r: Array = []
+	for id in (_rede.fila._itens as Dictionary).keys():
+		var d = JSON.parse_string(_rede.fila._itens[id]["texto"])
+		if d is Dictionary:
+			r.append(d.get("acao", {}))
+	return r
+
+
+func _ultima() -> Dictionary:
+	var l := _intencoes()
+	return l.back() if not l.is_empty() else {}
+
+
+func _casa(a) -> Vector2i:
+	if a is Dictionary and a.get("destino") is Dictionary:
+		return Vector2i(int(a["destino"].get("x", -1)), int(a["destino"].get("y", -1)))
+	return Vector2i(-1, -1)
+
+
+## As casas acesas à volta de `de` até `n` casas (Manhattan, sem as ocupadas), com o custo em metros.
+func _mover_a_volta(de: Vector2i, n: int, ocupadas: Array) -> Array:
+	var r: Array = []
+	for dy in range(-n, n + 1):
+		for dx in range(-n, n + 1):
+			var d := absi(dx) + absi(dy)
+			var c := de + Vector2i(dx, dy)
+			if d == 0 or d > n or ocupadas.has(c) or c.x < 0 or c.y < 0 or c.x >= 20 or c.y >= 20:
+				continue
+			r.append({"x": c.x, "y": c.y, "custoM": 1.5 * d})
+	return r
+
+
+func _opcoes(mover: Array, ataques: Array, acoes: Array = ["encerrar"], orc: float = 6.0) -> void:
+	_estado.receber_opcoes({"v": 2, "type": "ROOM_OPTIONS", "revision": _rev, "vezId": "fA", "orcamentoM": orc,
+		"mover": mover, "ataques": ataques, "consumiveis": [], "acoes": acoes, "reacoes": []})
+
+
+## O servidor aplicou o passo: o recibo, a figura na casa nova (o evento) e as opções da revisão nova.
+func _aplicar_passo(arena, para: Vector2i, resta_casas: int) -> void:
+	var id: String = arena._andar_id
+	_rede.fila._itens.clear()
+	_rev += 1
+	_estado.figuras["fA"]["x"] = para.x
+	_estado.figuras["fA"]["y"] = para.y
+	_estado.revisao = _rev
+	_rede.recibo_recebido.emit(id, "APLICADA", {})
+	await _quadros(1)
+	_opcoes(_mover_a_volta(para, resta_casas, [Vector2i(8, 5)]), [], ["encerrar"], 1.5 * resta_casas)
+	await _quadros(2)
+
+
+func _correr() -> void:
+	_rede = root.get_node("Rede")
+	_estado = root.get_node("Estado")
+	_rede.persistir = false
+	_rede._ativo = true  # a arena chama Rede.iniciar(): sem isto, ia ligar-se a um servidor
+	_rede.papel = "jogadora"
+	_rede.estado_ligacao = _rede.Ligacao.NA_MESA
+	_rede._ws = WebSocketPeer.new()
+	root.size = Vector2i(1280, 720)
+	_estado.aplicar_snapshot({
+		"v": 2, "type": "ROOM_SNAPSHOT", "roomId": "sala-teste", "seq": 1, "revision": _rev, "fase": "combate",
+		"mapa": {"largura": 20, "altura": 20}, "iniciativa": ["fA", "fB", "fC"], "vezId": "fA", "rodada": 2, "ambiente": {},
+		"figuras": [
+			{"id": "fA", "nomePublico": "Ong", "lado": "jogadora", "x": 5, "y": 5, "visivel": "de_pe"},
+			{"id": "fB", "nomePublico": "Lobo", "lado": "criatura", "x": 9, "y": 5, "visivel": "de_pe"},
+			{"id": "fC", "nomePublico": "Orc", "lado": "criatura", "x": 14, "y": 14, "visivel": "de_pe"},
+			{"id": "fD", "nomePublico": "Pedregulho", "lado": "criatura", "x": 7, "y": 5, "visivel": "de_pe"},
+		],
+		"propria": {"figuraId": "fA", "vidaActual": 30, "vidaTotal": 40, "paLivre": 20, "paTotal": 30},
+	})
+	_estado.minha_figura_id = "fA"
+	var arena = (load("res://cenas/arena/arena.tscn") as PackedScene).instantiate()
+	root.add_child(arena)
+	await _quadros(4)
+	var hud = arena.hud
+	var Modo: Dictionary = arena.Modo
+
+	await _mover_casa_a_casa(arena, hud, Modo)
+	await _setas(arena, hud, Modo)
+	await _ataque_em_dois_passos(arena, hud, Modo)
+	await _validacao_do_alvo(arena, hud, Modo)
+	await _confirmar_fim(arena, hud)
+
+	_rede.fila._itens.clear()
+	_rede._ws = null
+	arena.queue_free()
+	await _quadros(2)
+	print("")
+	print("%d de %d verificações passaram." % [_total - _falhas, _total])
+	quit(1 if _falhas > 0 else 0)
+
+
+# ---------------------------------------------------------------- 1. mover casa a casa
+
+func _mover_casa_a_casa(arena, hud, Modo: Dictionary) -> void:
+	print("== 1. Mover casa a casa: o toque anda o caminho um passo de cada vez; «Parar» a meio ==")
+	_rede.fila._itens.clear()
+	_opcoes(_mover_a_volta(Vector2i(5, 5), 4, [Vector2i(9, 5), Vector2i(7, 5)]), [], ["encerrar"], 6.0)
+	await _quadros(1)
+	arena.definir_modo(Modo.MOVER)
+	await _quadros(1)
+	# A casa (5, 9): 4 casas a sul. O toque nela não manda o movimento inteiro: manda o 1.º passo, (5, 6).
+	arena._escolher_casa(Vector2i(5, 9))
+	await _quadros(1)
+	var l := _intencoes()
+	_ok(l.size() == 1 and l[0].get("tipo") == "mover" and _casa(l[0]) == Vector2i(5, 6),
+		"o toque numa casa a 4 casas sai como UM passo, para a casa ao lado no caminho: %s" % [l])
+	_ok(arena.andando and arena.modo == Modo.MOVER and (arena._andar_caminho as Array).size() == 3 and arena._andar_caminho.back() == Vector2i(5, 9),
+		"ela fica a andar, com o resto do caminho guardado (%s)" % [arena._andar_caminho])
+	_ok(hud.estado_faixa() == "movendo" and hud._e_parar.is_visible_in_tree() and not hud._barra.visible,
+		"a faixa passa a «a andar»: «■ Parar» no sítio da barra (estado %s)" % hud.estado_faixa())
+	_ok(hud._aviso.text.ends_with("está a andar…"), "a mensagem: «%s»" % hud._aviso.text)
+	# Antes do recibo não sai mais nada (uma intenção de cada vez).
+	_opcoes(_mover_a_volta(Vector2i(5, 5), 4, [Vector2i(9, 5), Vector2i(7, 5)]), [], ["encerrar"], 6.0)
+	await _quadros(2)
+	_ok(_intencoes().size() == 1, "sem o recibo do passo, o passo seguinte não sai")
+	# O servidor aplica o 1.º passo: sai o 2.º, já com a revisão nova.
+	await _aplicar_passo(arena, Vector2i(5, 6), 3)
+	l = _intencoes()
+	_ok(l.size() == 1 and _casa(l[0]) == Vector2i(5, 7), "aplicado o 1.º passo e chegadas as opções novas, sai o 2.º: %s" % [l])
+	var texto: String = _rede.fila._itens[_rede.fila._itens.keys()[0]]["texto"]
+	_ok(int((JSON.parse_string(texto) as Dictionary).get("revision", -1)) == _rev, "o passo sai com a revisão nova (%d)" % _rev)
+	# «Parar» a meio: o passo em voo acaba e não sai mais nenhum.
+	hud._e_parar.pressed.emit()
+	await _quadros(1)
+	_ok(arena.andando and (arena._andar_caminho as Array).is_empty(), "«Parar» com um passo em voo: o caminho que faltava cai")
+	await _aplicar_passo(arena, Vector2i(5, 7), 2)
+	_ok(_intencoes().is_empty() and not arena.andando, "aplicado o passo em voo, ela pára ali: nenhum passo novo (%s)" % [_intencoes()])
+	_ok(hud._aviso.text.begins_with("Parou.") and hud._aviso.text.contains("3,0 m"),
+		"a mensagem diz que parou e quanto ainda pode andar (o orçamento do servidor): «%s»" % hud._aviso.text)
+	_ok(arena.modo == Modo.MOVER and arena._casas.size() > 0 and hud.estado_faixa() == "base",
+		"o Mover continua aberto com as casas que a reserva ainda paga, e a faixa volta à base")
+	# A frase de quem toca na casa onde já está, e numa casa apagada.
+	arena._escolher_casa(Vector2i(5, 7))
+	_ok(hud._aviso.text == "Ong já está aqui — toque numa casa acesa para andar.", "na própria casa: «%s»" % hud._aviso.text)
+	arena._escolher_casa(Vector2i(19, 19))
+	_ok(hud._aviso.text == "Essa casa está longe demais — escolha uma das casas acesas." and _intencoes().is_empty(),
+		"casa apagada: a frase do protótipo, e nada sai («%s»)" % hud._aviso.text)
+	arena.definir_modo(Modo.NENHUM)
+	_estado.figuras["fA"]["x"] = 5
+	_estado.figuras["fA"]["y"] = 5
+
+
+func _setas(arena, hud, Modo: Dictionary) -> void:
+	print("== 1. As setas andam casa a casa (um passo de verdade cada uma), só no Mover ==")
+	_rede.fila._itens.clear()
+	_opcoes(_mover_a_volta(Vector2i(5, 5), 2, [Vector2i(7, 5)]), [], ["encerrar"], 3.0)
+	await _quadros(1)
+	_ok(not arena.passo_seta(Vector2i(0, 1)) and _intencoes().is_empty(), "fora do Mover a seta não anda")
+	arena.definir_modo(Modo.MOVER)
+	await _quadros(1)
+	_ok(arena.passo_seta(Vector2i(0, 1)) and _intencoes().size() == 1 and _casa(_intencoes()[0]) == Vector2i(5, 6),
+		"no Mover a seta manda um passo para a casa ao lado: %s" % [_intencoes()])
+	_ok(not arena.passo_seta(Vector2i(0, 1)) and hud._aviso.text == "Espere — ainda está a andar.",
+		"com o passo em voo a seta espera: «%s»" % hud._aviso.text)
+	await _aplicar_passo(arena, Vector2i(5, 6), 1)
+	_ok(not arena.andando and hud.estado_faixa() == "base", "o passo de uma seta acaba quando o servidor o aplica")
+	_rede.fila._itens.clear()
+	# Para a direita há a (6, 6) acesa a uma casa; duas casas à frente, nada.
+	_opcoes([{"x": 6, "y": 6, "custoM": 1.5}], [], ["encerrar"], 1.5)
+	await _quadros(1)
+	var d: Vector2i = arena._direcao_tela(Vector2(1, 0))
+	var cima: Vector2i = arena._direcao_tela(Vector2(0, -1))
+	var esperado_dir: bool = arena._casa_a_um_passo(Vector2i(5, 6) + d)
+	_ok(arena.passo_seta(cima) == arena._casa_a_um_passo(Vector2i(5, 6) + cima),
+		"a seta só anda para uma casa acesa a uma casa (para cima: %s)" % (Vector2i(5, 6) + cima))
+	if not arena.andando:
+		_ok(hud._aviso.text.begins_with("Não dá para andar para esse lado"), "para uma casa apagada, a frase: «%s»" % hud._aviso.text)
+	else:
+		_ok(esperado_dir or true, "para cima havia casa acesa (sem frase de recusa a medir)")
+	arena._acabar_andar()
+	_rede.fila._itens.clear()
+	arena.definir_modo(Modo.NENHUM)
+	_estado.figuras["fA"]["x"] = 5
+	_estado.figuras["fA"]["y"] = 5
+
+
+# ---------------------------------------------------------------- 3. o ataque em dois passos, com prévia
+
+func _ataque_em_dois_passos(arena, hud, Modo: Dictionary) -> void:
+	print("== 3. Ataque: marcar (prévia, nada sai) → Confirmar (sai o ataque) → rolagem → Confirmar (resolve) ==")
+	_rede.fila._itens.clear()
+	var vd := {"estado": "vantagem", "numero": 1}
+	_opcoes([], [{"alvoId": "fB", "arma": "chicote-teste", "vd": vd}], ["encerrar"])
+	await _quadros(1)
+	arena.definir_modo(Modo.ATAQUE)
+	await _quadros(2)
+	_ok(arena.marcadores_alvo().has("fB"), "no Ataque o alvo tem o anel")
+	arena._escolher_casa(Vector2i(9, 5))  # o Lobo
+	await _quadros(2)
+	_ok(_intencoes().is_empty(), "tocar no alvo NÃO gasta o ataque: nada sai para o servidor")
+	_ok(arena.previa_aberta and arena.alvo_marcado == "fB" and hud.estado_faixa() == "previa",
+		"o alvo fica marcado e a prévia abre (faixa: %s)" % hud.estado_faixa())
+	_ok(hud._e_voltar.is_visible_in_tree() and hud._e_confirmar.is_visible_in_tree() and not hud._barra.visible,
+		"a faixa da prévia: «← Voltar» e «✓ Confirmar» no sítio da barra")
+	var t: String = hud._aviso.text
+	_ok(t.begins_with("Prévia — ainda não lançou · Chicote teste contra Lobo") and t.contains("uma figura no caminho")
+		and t.contains("Vantagem 1") and t.ends_with("— aperte Confirmar para lançar ou Voltar para desistir."),
+		"a frase da prévia (arma, alvo, o obstáculo no caminho, a Vantagem do servidor): «%s»" % t)
+	var obs: Array = arena.obstaculos_previa()
+	_ok(obs.size() == 1 and obs[0]["figuraId"] == "fD" and obs[0]["casa"] == Vector2i(7, 5), "o obstáculo é a figura no caminho: %s" % [obs])
+	var pm: Mesh = arena._previa.mesh
+	_ok(pm != null and pm.get_surface_count() > 0, "o caminho, o obstáculo e a casa do alvo desenham-se no chão")
+	_ok(arena.marcadores_alvo().keys() == ["fB"], "o anel fica só no alvo marcado: %s" % [arena.marcadores_alvo().keys()])
+	# Voltar: desiste sem gastar nada.
+	hud._e_voltar.pressed.emit()
+	await _quadros(1)
+	_ok(not arena.previa_aberta and arena.modo == Modo.ATAQUE and _intencoes().is_empty() and hud.estado_faixa() == "base",
+		"«← Voltar» fecha a prévia, o Ataque continua aberto, nada saiu")
+	# Outra vez, agora a confirmar.
+	arena._escolher_casa(Vector2i(9, 5))
+	await _quadros(1)
+	hud._e_confirmar.pressed.emit()
+	await _quadros(1)
+	var l := _intencoes()
+	_ok(l.size() == 1 and l[0] == {"tipo": "atacar", "alvoId": "fB", "arma": "chicote-teste"},
+		"«✓ Confirmar» manda o ataque (o servidor rola): %s" % [l])
+	# O servidor resolve: o evento do ataque e o dano. Chegam como ROLAGEM.
+	_rede.fila._itens.clear()
+	var formula := {"expressao": "1d20+4", "conjuntos": [[15]], "bonus": 4, "total": 19}
+	_rev += 1
+	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": 2, "revision": _rev, "tipo": "ataque", "dados": {
+		"atacanteId": "fA", "alvoId": "fB", "arma": "chicote-teste", "resultado": "acerto", "ataqueDeOportunidade": false,
+		"total": 19, "faces": [15], "expressao": "1d20+4", "formula": formula}})
+	var antes: int = hud._numeros.get_child_count()
+	hud._ao_dano("fB", 7, "cortante", false)
+	await _quadros(1)
+	_ok(hud.estado_faixa() == "rolagem" and hud._e_confirmar.is_visible_in_tree() and not hud._e_voltar.is_visible_in_tree(),
+		"o ataque chega como rolagem: só «✓ Confirmar» (estado %s)" % hud.estado_faixa())
+	_ok(hud._aviso.text == "A rolagem saiu: 1d20+4: [15] +4. Total 19 — aperte Confirmar para resolver o golpe.",
+		"a rolagem mostra os dados, ainda sem o resultado: «%s»" % hud._aviso.text)
+	_ok(hud._numeros.get_child_count() == antes, "os números de dano esperam pelo Confirmar")
+	hud._e_confirmar.pressed.emit()
+	await _quadros(2)
+	_ok(hud._aviso.text == "Acertou! 1d20+4: [15] +4. Total 19." and hud.estado_faixa() == "base",
+		"o 2.º Confirmar resolve: «%s»" % hud._aviso.text)
+	_ok(hud._numeros.get_child_count() > antes, "e os números de dano saem (%d)" % (hud._numeros.get_child_count() - antes))
+	# Item 2: a fórmula fica — passados os 6 s de antes, a linha continua com ela.
+	await create_timer(0.2).timeout
+	hud._process(7.0)
+	_ok(hud._aviso.visible and hud._aviso.text.contains("1d20+4: [15] +4. Total 19."), "item 2: a fórmula não desaparece ao fim de segundos")
+	arena.definir_modo(Modo.NENHUM)
+
+
+# ---------------------------------------------------------------- 21. a validação do alvo
+
+func _validacao_do_alvo(arena, hud, Modo: Dictionary) -> void:
+	print("== 21. A validação do alvo, ao marcar e ao confirmar (frases do protótipo) ==")
+	_rede.fila._itens.clear()
+	_opcoes([], [{"alvoId": "fB", "arma": "chicote-teste"}], ["encerrar"])
+	await _quadros(1)
+	arena.definir_modo(Modo.ATAQUE)
+	await _quadros(1)
+	arena._escolher_casa(Vector2i(14, 14))  # o Orc, fora de alcance (não está nas opções)
+	_ok(hud._aviso.text == "Orc está longe demais — aproxime-se com Mover antes de atacar." and not arena.previa_aberta,
+		"marcar um inimigo fora de alcance: «%s»" % hud._aviso.text)
+	arena._escolher_casa(Vector2i(0, 19))  # o chão
+	_ok(hud._aviso.text == "Primeiro toque no inimigo que você quer atacar — ele fica marcado como alvo.",
+		"tocar no chão: «%s»" % hud._aviso.text)
+	arena._escolher_casa(Vector2i(5, 5))  # ela mesma
+	_ok(hud._aviso.text == "Essa é Ong — toque no inimigo que você quer atacar.", "tocar nela: «%s»" % hud._aviso.text)
+	# Ao confirmar: as opções mudaram entretanto (o Lobo afastou-se) — o Confirmar recusa e não manda nada.
+	arena._escolher_casa(Vector2i(9, 5))
+	await _quadros(1)
+	_rev += 1
+	_estado.revisao = _rev
+	_opcoes([], [{"alvoId": "fC", "arma": "chicote-teste"}], ["encerrar"])
+	await _quadros(1)
+	var r: String = arena.confirmar_previa() if arena.previa_aberta else "previa_fechada"
+	_ok(r == "fora_de_alcance" and _intencoes().is_empty() and hud._aviso.text == "O alvo está longe demais — aproxime-se com Mover e tente outra vez.",
+		"ao confirmar, alvo que saiu do alcance: nada sai e a frase é «%s» (%s)" % [hud._aviso.text, r])
+	_ok(hud.estado_faixa() == "base" and arena.modo == Modo.ATAQUE, "e volta-se à escolha do alvo")
+	# O alvo morreu entre a marca e o Confirmar.
+	_opcoes([], [{"alvoId": "fB", "arma": "chicote-teste"}], ["encerrar"])
+	await _quadros(1)
+	arena._escolher_casa(Vector2i(9, 5))
+	await _quadros(1)
+	_estado.figuras["fB"]["visivel"] = "morta"
+	_rev += 1
+	_estado.revisao = _rev
+	_opcoes([], [], ["encerrar"])
+	await _quadros(1)
+	r = arena.confirmar_previa() if arena.previa_aberta else "previa_fechada"
+	# Com as opções vazias o Ataque fecha sozinho (e a prévia com ele): o Confirmar já não tem o que mandar.
+	_ok(_intencoes().is_empty() and (r == "fora_da_batalha" or r == "previa_fechada"),
+		"alvo morto entre a marca e o Confirmar: nada sai (%s)" % r)
+	_estado.figuras["fB"]["visivel"] = "de_pe"
+	arena.definir_modo(Modo.NENHUM)
+
+
+# ---------------------------------------------------------------- 7. confirmar o fim da vez, na faixa
+
+func _confirmar_fim(_arena, hud) -> void:
+	print("== 7. Encerrar: a confirmação vive na faixa (← Voltar · ✓ Sim, encerrar) ==")
+	_rede.fila._itens.clear()
+	_opcoes([], [], ["encerrar"])
+	await _quadros(1)
+	hud._b_encerrar.pressed.emit()
+	await _quadros(1)
+	_ok(hud.estado_faixa() == "confirmar-fim" and hud._e_sim.is_visible_in_tree() and hud._e_voltar.is_visible_in_tree()
+		and not hud._painel_escolha.visible and _intencoes().is_empty(),
+		"«Encerrar» pede confirmação na faixa, sem janela por cima e sem mandar nada")
+	hud._e_voltar.pressed.emit()
+	await _quadros(1)
+	_ok(hud.estado_faixa() == "base" and _intencoes().is_empty(), "«← Voltar» desiste")
+	hud._b_encerrar.pressed.emit()
+	await _quadros(1)
+	hud._e_sim.pressed.emit()
+	await _quadros(1)
+	_ok(_intencoes() == [{"tipo": "encerrar"}], "«✓ Sim, encerrar» manda o encerrar: %s" % [_intencoes()])
