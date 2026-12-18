@@ -5,7 +5,8 @@ extends SceneTree
 ##   CAPTURAS=<pasta> [RESOLUCOES=1920x1080,844x390] godot --path cliente -s res://testes/fotos_hud_prototipo.gd
 ##
 ## Fotos: base (a vez dela), mover, a andar, prévia, rolagem, resultado (com os números), vez de outro, ⚙ aberta
-## (cada aba), confirmar o fim, fim da batalha. Código de saída 0 se tirou todas.
+## (cada aba), confirmar o fim, fim da batalha (com o «↻ Recomeçar») e a batalha recomeçada. Código de saída 0 se tirou
+## todas E se cada estado tinha à vista o que a foto prova (volta 2: as fotos 07 e 10 da entrega não o tinham).
 
 var _rede: Node
 var _estado: Node
@@ -35,6 +36,15 @@ func _foto(nome: String) -> void:
 		printerr("FOTO FALHOU ", arq)
 	else:
 		print("foto ", arq)
+
+
+## Volta 2: a foto só vale se o estado estiver mesmo no ecrã.
+func _exigir(cond: bool, o_que: String) -> void:
+	if cond:
+		print("estado ok: ", o_que)
+	else:
+		_falhas += 1
+		printerr("ESTADO EM FALTA: ", o_que)
 
 
 func _opcoes(mover: Array, ataques: Array, acoes: Array = ["encerrar"], orc: float = 6.0, vez := "fA") -> void:
@@ -113,6 +123,7 @@ func _serie(tam: Vector2i) -> void:
 		["encerrar", "correr"])
 	await _quadros(4)
 	await create_timer(1.0).timeout
+	_exigir(hud._chip_vida.text == "VIDA 31/40" and hud._chip_alma.text == "ALMA · PA 19", "chip «VIDA 31/40» · «ALMA · PA 19»")
 	await _foto("base-vez-dela")
 	hud._ao_botao(M.MOVER)
 	await _foto("mover")
@@ -140,7 +151,16 @@ func _serie(tam: Vector2i) -> void:
 	await create_timer(0.5).timeout
 	await _foto("resultado-numeros")
 	await create_timer(1.5).timeout
+	# Volta 2 (FALHA 1): o servidor manda as opções da revisão nova depois do ataque — sem elas, o Encerrar não estava
+	# na barra e o «confirmar o fim» nunca abria (as fotos 07 da entrega eram o resultado outra vez).
+	_rev += 1
+	_opcoes(_mover_a_volta(Vector2i(25, 25), 4), [], ["encerrar", "correr"])
+	await _quadros(2)
+	_exigir(hud._b_encerrar.is_visible_in_tree(), "Encerrar na barra")
 	hud._b_encerrar.pressed.emit()
+	await _quadros(3)
+	_exigir(hud.estado_faixa() == "confirmar-fim" and hud._e_voltar.is_visible_in_tree() and hud._e_sim.is_visible_in_tree(),
+		"confirmar-fim com «← Voltar» e «✓ Sim, encerrar»")
 	await _foto("confirmar-fim")
 	hud._e_voltar.pressed.emit()
 	hud._alternar_config()
@@ -160,7 +180,39 @@ func _serie(tam: Vector2i) -> void:
 	# Fim da batalha.
 	_rev += 1
 	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": 5, "revision": _rev, "tipo": "fim", "dados": {"desfecho": "vitoria"}})
-	await _quadros(2)
+	await _quadros(3)
+	_exigir(hud.estado_faixa() == "fim" and hud._e_recomecar.is_visible_in_tree() and hud._aviso.text.contains("Recomeçar"),
+		"fim com «↻ Recomeçar» e a frase que o manda apertar")
 	await _foto("fim")
+	# Volta 2 (FALHA 2): apertá-lo manda o recomeçar; o servidor responde com o snapshot da mesma batalha do zero.
+	_rede.fila._itens.clear()
+	hud._e_recomecar.pressed.emit()
+	await _quadros(1)
+	var saiu := false
+	for id in (_rede.fila._itens as Dictionary).keys():
+		var d = JSON.parse_string(_rede.fila._itens[id]["texto"])
+		saiu = saiu or (d is Dictionary and d.get("acao", {}) == {"tipo": "recomecar"})
+	_exigir(saiu, "o Recomeçar manda {tipo: recomecar}")
+	_rede.fila._itens.clear()
+	_rev += 1
+	_estado.aplicar_snapshot({
+		"v": 2, "type": "ROOM_SNAPSHOT", "roomId": "sala-teste", "seq": int(_estado.ultimo_seq) + 1, "revision": _rev,
+		"fase": "combate", "mapa": {"largura": 50, "altura": 50, "casaM": 1.5}, "iniciativa": ["fA", "fB", "fC", "fD"],
+		"vezId": "fA", "rodada": 1, "ambiente": {},
+		"caixa": {"ligada": true, "ordemPor": "dinamico", "ordemDinamica": {"ordem": ["fA", "fB", "fC", "fD"], "fechada": false, "ultimo": "fA"}},
+		"figuras": [
+			{"id": "fA", "nomePublico": "Ong", "lado": "jogadora", "x": 25, "y": 25, "visivel": "de_pe", "orientacao": "N"},
+			{"id": "fB", "nomePublico": "Lobo", "lado": "criatura", "x": 29, "y": 25, "visivel": "de_pe"},
+			{"id": "fC", "nomePublico": "Orc", "lado": "criatura", "x": 30, "y": 30, "visivel": "de_pe"},
+			{"id": "fD", "nomePublico": "Bandido", "lado": "criatura", "x": 27, "y": 25, "visivel": "de_pe"},
+		],
+		"propria": {"figuraId": "fA", "vidaActual": 40, "vidaTotal": 40, "paLivre": 30, "paTotal": 30,
+			"vd": {"estado": "neutro", "numero": 0}},
+	})
+	_estado.minha_figura_id = "fA"
+	_opcoes(_mover_a_volta(Vector2i(25, 25), 4), [], ["encerrar", "correr"])
+	await _quadros(4)
+	_exigir(hud.estado_faixa() == "base" and hud._chip_vida.text == "VIDA 40/40", "recomeçada: faixa na base, «VIDA 40/40»")
+	await _foto("recomecou")
 	arena.queue_free()
 	await _quadros(3)

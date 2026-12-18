@@ -172,3 +172,7 @@ Pedidas pela revisão do Muse (CM-000009) ao desenho JV3.1 (Notion: «JV3.1 — 
 - `MASTER_ALERTAS` (novo, servidor → Mestre): o bloco dos alertas por confirmar, por ordem (`alertas`, até 100) e os `perdidos` por limite desde o último bloco confirmado. Sai logo a seguir a cada `MASTER_VIEW` do Mestre enquanto houver o que entregar.
 - `MASTER_ALERTA_ACK` (novo, Mestre → servidor): a confirmação por `ids` (e os `perdidos` do bloco); só com ela o alerta sai da fila. Sem resposta; mal formada = `ERRO formato`.
 
+
+## HUD-MESA-PROTÓTIPO volta 2: o «↻ Recomeçar» da jogadora no fim (18/12/2026)
+
+- `ROOM_INTENT.acao.tipo` ganha `recomecar` (sem parâmetros; `comum.schema.json` `tipoAcao` e `acaoSemParametros`). O servidor só o aceita **na fase `fim`** e de um lugar de jogadora com figura; noutra fase é `acao_invalida`. Faz o mesmo que o `MASTER_SUPERVISOR recomecar` (N4): evento `recomeco` e snapshot novo para todos. A meio da batalha o recomeçar continua só do Mestre; o `terminar` não muda. Porquê: a frase do fim do site manda «Aperte Recomeçar» e o estado FIM da faixa dela mostra o botão (jogo.js `renderAcoes`, estado `fim`). **Por confirmar pelo Mestre** (a N4 punha o botão só no ecrã dele).

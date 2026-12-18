@@ -200,6 +200,7 @@ var _e_sim: Button
 var _andando := false
 var _em_previa := false
 var _confirmar_fim := false
+var _e_recomecar: Button
 ## Item 3: o ataque dela que saiu do Confirmar da prévia, à espera do evento (o alvo), e a rolagem que chegou, à espera do
 ## 2.º Confirmar: {frase, formula, danos: [[alvo, valor, tipo, em_mim], ...]}.
 var _rolagem_alvo := ""
@@ -215,6 +216,7 @@ var _vez_nome: Label
 var _vez_rodada: Label
 var _chip_nome: Label
 var _chip_alma: Label
+var _chip_vida: Label
 var _chip_vida_barra: Control
 var _chip_caixa: VBoxContainer
 var _chip_alma_barra: Control
@@ -717,7 +719,7 @@ func _ao_redimensionar() -> void:
 	_painel_escolha.custom_minimum_size = Vector2(_fonte * 12.0, 0.0)
 	for b in [_g_seguranca, _g_correr, _g_apagar, _g_transformar]:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 9.0, _fonte * 2.8)
-	for b in [_e_voltar, _e_confirmar, _e_parar, _e_sim]:
+	for b in [_e_voltar, _e_confirmar, _e_parar, _e_sim, _e_recomecar]:
 		(b as Button).custom_minimum_size = Vector2(_fonte * 7.5, _fonte * 2.8)
 	_vez_nome.add_theme_font_size_override("font_size", roundi(_fonte * 1.3))
 	# Item 9: a mensagem quebra em até 3 linhas dentro da faixa (#mensagem); a letra nunca fica abaixo dos 13 px reais.
@@ -1232,6 +1234,7 @@ func _montar_acoes_estado() -> void:
 	_e_parar = _botao_estado("Parar", "■ Parar", _ao_e_parar)
 	_e_sim = _botao_estado("SimEncerrar", "✓ Sim, encerrar", _ao_e_sim)
 	_e_confirmar = _botao_estado("Confirmar", "✓ Confirmar", _ao_e_confirmar)
+	_e_recomecar = _botao_estado("Recomecar", "↻ Recomeçar", _ao_e_recomecar)
 	_acoes_estado.visible = false
 
 
@@ -1274,8 +1277,11 @@ func _atualizar_acoes_estado(ef: String, livre: bool) -> void:
 	_e_parar.visible = ef == "movendo"
 	_e_sim.visible = ef == "confirmar-fim"
 	_e_sim.disabled = not livre
+	# Volta 2 (FALHA 2): o estado FIM mostra o «↻ Recomeçar» que a frase do fim manda apertar (a jogadora com figura).
+	_e_recomecar.visible = ef == "fim" and Estado.minha_figura_id != ""
+	_e_recomecar.disabled = not (Rede.na_mesa() and not Rede.ha_intencao_em_voo())
 	var antes := _acoes_estado.visible
-	_acoes_estado.visible = ef in ["previa", "rolagem", "movendo", "confirmar-fim"]
+	_acoes_estado.visible = ef in ["previa", "rolagem", "movendo", "confirmar-fim"] or _e_recomecar.visible
 	if _acoes_estado.visible != antes or _acoes_estado.visible:
 		_ancorar_acoes_estado.call_deferred()
 
@@ -1314,6 +1320,16 @@ func _ao_e_confirmar() -> void:
 func _ao_e_parar() -> void:
 	if arena != null and arena.has_method("parar_andar"):
 		arena.parar_andar()
+
+
+## Volta 2 (FALHA 2): «↻ Recomeçar» no fim — a mesma batalha do zero (jogo.js). O servidor só o aceita da jogadora
+## depois do fim (sala.js tratarIntencao, `recomecar`); o snapshot novo traz a batalha de volta e a faixa volta à base.
+func _ao_e_recomecar() -> void:
+	if estado_faixa() != "fim":
+		return
+	dizer("A recomeçar a batalha…")
+	_emitir_acao({"tipo": "recomecar"})
+	_atualizar()
 
 
 func _ao_e_sim() -> void:
@@ -1456,9 +1472,12 @@ func _montar_ficha() -> void:
 	cab.add_child(abrir)
 	var rotulos := HBoxContainer.new()
 	rotulos.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rotulos.add_theme_constant_override("separation", 14)  # volta 2: «VIDA 31/40» não se cola à «ALMA · PA»
 	var lv := Label.new()
+	lv.name = "VidaChip"
 	lv.text = "VIDA"
 	lv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_chip_vida = lv
 	_chip_alma = Label.new()
 	_chip_alma.name = "AlmaChip"
 	_chip_alma.text = "ALMA"
@@ -1538,6 +1557,7 @@ func _atualizar_ficha(livre: bool) -> void:
 	var cv := chip_valores()
 	_chip_nome.text = str(cv["nome"]).to_upper() if str(cv["nome"]) != "" else "FICHA"
 	_chip_alma.text = "ALMA · PA %d" % int(cv["pa"]) if int(cv["pa"]) >= 0 else "ALMA"
+	_chip_vida.text = texto_chip_vida(cv)
 	for par in [[_chip_vida_barra, cv["vida"]], [_chip_alma_barra, cv["alma"]]]:
 		var barra: Control = par[0]
 		if not is_equal_approx(float(barra.get_meta("fracao", -1.0)), float(par[1])):
@@ -1584,7 +1604,19 @@ func chip_valores() -> Dictionary:
 		"vida": clampf(float(v) / float(vt), 0.0, 1.0) if num.call(v) and num.call(vt) and float(vt) > 0.0 else 0.0,
 		"alma": clampf(float(a) / float(at), 0.0, 1.0) if num.call(a) and num.call(at) and float(at) > 0.0 else (1.0 if num.call(a) else 0.0),
 		"pa": int(a) if num.call(a) else -1,
+		"vida_atual": int(v) if num.call(v) else -1,
+		"vida_total": int(vt) if num.call(vt) and float(vt) > 0.0 else -1,
 	}
+
+
+## Volta 2 (FALHA 3 da conferência): o número da VIDA dela junto à barra, como a ALMA tem o PA — «VIDA 31/40».
+## Só os valores DELA (chip_valores lê só Estado.propria); sem eles, só «VIDA».
+static func texto_chip_vida(cv: Dictionary) -> String:
+	var va := int(cv.get("vida_atual", -1))
+	var vt := int(cv.get("vida_total", -1))
+	if va < 0:
+		return "VIDA"
+	return "VIDA %d/%d" % [va, vt] if vt > 0 else "VIDA %d" % va
 
 
 func _custo_transformacao() -> int:

@@ -43,7 +43,7 @@ const VIZ4 = Object.freeze([[1, 0], [-1, 0], [0, 1], [0, -1]]); // sem diagonais
 // §3.1 + `correr` e `apanhar_arma` (ERRATA v0.2.2 do protocolo; REF_7 §2 e §4).
 export const TIPOS_ACAO = Object.freeze([
   'mover', 'atacar', 'consumivel', 'defender', 'desvincular', 'transformar', 'reacao', 'encerrar', 'correr',
-  'apanhar_arma', 'curar', 'apagar_fogo',
+  'apanhar_arma', 'curar', 'apagar_fogo', 'recomecar',
 ]);
 // P3: todo o laço de rejeição tem teto. Passar dele é rng avariado: lança (a transação desfaz tudo).
 export const MAX_TENTATIVAS_LACO = 1000;
@@ -2562,6 +2562,14 @@ export function criarSala({
       if (m.fase === 'pausa') throw new ErroRecusa('sala_pausada');
       if (cartaoAtivo(m)) throw new ErroRecusa('aguardando_mestre');
       if (revision !== s.revision) throw new ErroRecusa('revisao_antiga'); // invariante 5
+      // HUD-MESA-PROTÓTIPO volta 2: a frase do fim do site manda «Aperte Recomeçar» e o estado FIM da faixa dela tem
+      // o botão (jogo.js: Recomeçar = a mesma batalha do zero). Da jogadora, SÓ depois do fim e só quem tem figura na
+      // batalha; a meio da batalha continua a ser só do Mestre (MASTER_SUPERVISOR recomecar, N4). O «Terminar» fica
+      // só do Mestre.
+      if (acao.tipo === 'recomecar') {
+        if (m.fase !== 'fim' || !s.figuraId) throw new ErroRecusa('acao_invalida');
+        return recomecarBatalha(tx);
+      }
       if (m.fase !== 'combate' || !m.vez || m.vez.figuraId !== s.figuraId) throw new ErroRecusa('fora_da_vez');
       return aplicarIntencao(tx, s.figuraId, acao, { seatId: seat.seatId, id: intentId, idCampo: 'intentId', chave, dadosFisicos });
     });

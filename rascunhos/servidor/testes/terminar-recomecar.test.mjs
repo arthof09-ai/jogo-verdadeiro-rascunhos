@@ -76,3 +76,21 @@ test('recomeçar depois do fim (terminar → recomeçar) volta a pôr a batalha 
   assert.equal(estado(m).fase, 'combate');
   assert.equal(estado(m).desfecho, null);
 });
+
+// HUD-MESA-PROTÓTIPO volta 2: a frase do fim manda «Aperte Recomeçar»; o estado FIM da faixa dela tem o botão.
+test('recomeçar da jogadora: só depois do fim (a meio continua só do Mestre); o terminar continua só do Mestre', () => {
+  const m = emCombate();
+  assert.ok(recusado(m.intencao('heroina', { tipo: 'recomecar' })), 'a meio da batalha, a jogadora não recomeça');
+  assert.equal(estado(m).fase, 'combate');
+  exigirAplicada(m.mestre('MASTER_SUPERVISOR', { op: 'terminar' }));
+  assert.equal(estado(m).fase, 'fim');
+  assert.ok(recusado(m.intencao('heroina', { tipo: 'recomecar', x: 1 })), 'a acção leva só o tipo');
+  exigirAplicada(m.intencao('heroina', { tipo: 'recomecar' }), 'depois do fim, o Recomeçar dela recomeça');
+  const e = estado(m);
+  assert.equal(e.fase, 'combate');
+  assert.equal(e.rodada, 1);
+  assert.equal(e.desfecho, null);
+  assert.equal(e.vez?.figuraId, m.clientes.heroina.figuraId, 'começa na vez dela');
+  assert.equal(m.clientes.heroina.eventos('recomeco').length, 1, 'a jogadora recebe o recomeço');
+  assert.ok(recusado(m.intencao('heroina', { tipo: 'recomecar' })), 'já em combate outra vez: recusado');
+});

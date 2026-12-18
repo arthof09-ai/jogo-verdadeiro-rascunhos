@@ -20,6 +20,12 @@ extends SceneTree
 ##  10. Abas Jogo · Gráficos · Som · Controles; Mostrar FPS; a caixa da ordem; a Escala (só leitura); o zoom com o valor.
 ##  12. O botão de tela cheia logo por baixo da ⚙.
 ##  13. Os cinco perfis do protótipo, e o «Automática» que desce sozinho abaixo de 42 FPS.
+## Volta 2 (as 3 FALHAs da conferência das fotos):
+##   V2-1. Confirmar o fim DEPOIS de um ataque (o caso das fotos 07): a faixa mostra a pergunta e «← Voltar · ✓ Sim,
+##         encerrar», dentro do ecrã e da faixa, no lugar da barra.
+##   V2-2. O estado FIM mostra o «↻ Recomeçar» que a frase manda apertar; apertá-lo manda o recomeçar; o snapshot
+##         novo devolve a faixa à base.
+##   V2-3. O chip mostra o número da VIDA dela («VIDA 31/40»), só dos valores dela.
 ##
 ##   godot --headless --path cliente -s res://testes/hud_prototipo.gd
 ##
@@ -34,6 +40,8 @@ var _estado: Node
 var _total := 0
 var _falhas := 0
 var _rev := 5
+## Volta 2: a suite só passa se chegar ao fim. Um SCRIPT ERROR a meio aborta a secção e, sem isto, o resumo saía verde.
+var _chegou_ao_fim := false
 
 
 func _init() -> void:
@@ -118,6 +126,7 @@ func _correr() -> void:
 	if pref_existia:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ_PREF))
 	await _suite()
+	_ok(_chegou_ao_fim, "a suite correu até ao fim (nenhuma secção abortada por erro de script)")
 	if pref_existia:
 		var f := FileAccess.open(ARQ_PREF, FileAccess.WRITE)
 		f.store_buffer(pref_antes)
@@ -163,6 +172,8 @@ func _suite() -> void:
 	await _confirmar_fim(arena, hud)
 	await _faixa_e_hud(arena, hud)
 	await _definicoes(arena, hud)
+	await _correcao_volta2(arena, hud)
+	_chegou_ao_fim = true
 
 	_rede.fila._itens.clear()
 	_rede._ws = null
@@ -567,3 +578,103 @@ func _definicoes(arena, hud) -> void:
 	_ok(hud._painel_config.visible != aberto, "«O» alterna as configurações")
 	if hud._painel_config.visible:
 		hud._fechar_config()
+
+
+# ---------------------------------------------------------------- volta 2: as 3 FALHAs da conferência das fotos
+
+## Um membro da HUD sem rebentar a suite se faltar (um Button/Label vazio: as verificações falham, não abortam).
+func _m(hud, nome: String):
+	var v = hud.get(nome)
+	if v == null:
+		v = Button.new()
+		v.visible = false
+	return v
+
+
+func _dentro_do_ecra(c: Control) -> bool:
+	var r := c.get_global_rect()
+	return r.size.x > 4.0 and r.size.y > 4.0 and c.get_viewport().get_visible_rect().grow(0.5).encloses(r)
+
+
+func _correcao_volta2(arena, hud) -> void:
+	print("== V2-3. O chip mostra o número da VIDA dela ==")
+	_estado.fase = "combate"
+	_estado.desfecho = ""
+	_estado.vez_id = "fA"
+	_estado.minha_figura_id = "fA"
+	_estado.propria = {"figuraId": "fA", "vidaActual": 31, "vidaTotal": 40, "paLivre": 19, "paTotal": 30}
+	_rede.fila._itens.clear()
+	_opcoes([], [{"alvoId": "fB", "arma": "chicote-teste"}], ["encerrar"])
+	await _quadros(3)
+	var cv: Dictionary = hud.chip_valores()
+	_ok(cv.get("vida_atual") == 31 and cv.get("vida_total") == 40, "chip_valores expõe a vida dela em número (31 de 40): %s" % [cv])
+	_ok(_m(hud, "_chip_vida").text == "VIDA 31/40" and hud._chip_alma.text == "ALMA · PA 19",
+		"o chip escreve «VIDA 31/40» junto à barra, como a «ALMA · PA 19»: «%s» · «%s»" % [_m(hud, "_chip_vida").text, hud._chip_alma.text])
+	_ok(_m(hud, "_chip_vida").is_visible_in_tree() and hud._b_ficha.get_global_rect().encloses(_m(hud, "_chip_vida").get_global_rect()),
+		"o número da VIDA está à vista, dentro do chip")
+	_estado.propria = {"figuraId": "fA"}
+	hud._atualizar()
+	_ok(_m(hud, "_chip_vida").text == "VIDA", "sem os valores dela, só «VIDA» — nada vem de outra figura («%s»)" % _m(hud, "_chip_vida").text)
+	_estado.propria = {"figuraId": "fA", "vidaActual": 31, "vidaTotal": 40, "paLivre": 19, "paTotal": 30}
+
+	print("== V2-1. Confirmar o fim depois de um ataque (o caso das fotos 07): pergunta e dois botões à vista ==")
+	_rev += 1
+	_estado.revisao = _rev
+	_opcoes([], [], ["encerrar"])
+	await _quadros(2)
+	_ok(hud._b_encerrar.is_visible_in_tree() and not hud._b_encerrar.disabled, "com as opções da revisão nova, Encerrar à vista na barra")
+	hud._b_encerrar.pressed.emit()
+	await _quadros(3)
+	var faixa_r: Rect2 = hud._faixa_fundo.get_global_rect()
+	_ok(hud.estado_faixa() == "confirmar-fim", "a faixa entra em confirmar-fim (%s)" % hud.estado_faixa())
+	_ok(hud._e_voltar.is_visible_in_tree() and hud._e_voltar.text == "← Voltar" and _dentro_do_ecra(hud._e_voltar),
+		"«← Voltar» desenhado dentro do ecrã (%s)" % hud._e_voltar.get_global_rect())
+	_ok(hud._e_sim.is_visible_in_tree() and hud._e_sim.text == "✓ Sim, encerrar" and not hud._e_sim.disabled and _dentro_do_ecra(hud._e_sim),
+		"«✓ Sim, encerrar» desenhado dentro do ecrã e activo (%s)" % hud._e_sim.get_global_rect())
+	_ok(faixa_r.encloses(hud._e_voltar.get_global_rect()) and faixa_r.encloses(hud._e_sim.get_global_rect()) and not hud._barra.visible,
+		"os dois vivem na faixa de baixo, no lugar da barra")
+	_ok(hud._aviso.is_visible_in_tree() and hud._aviso.text.begins_with("Encerrar a sua vez?"), "a pergunta na linha: «%s»" % hud._aviso.text)
+	hud._e_voltar.pressed.emit()
+	await _quadros(2)
+	_ok(hud.estado_faixa() == "base" and not hud._e_sim.is_visible_in_tree() and hud._barra.visible and _intencoes().is_empty(),
+		"«← Voltar» devolve a barra, sem mandar nada")
+
+	print("== V2-2. O FIM mostra o «↻ Recomeçar»; apertá-lo recomeça ==")
+	_rev += 1
+	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": int(_estado.ultimo_seq) + 1, "revision": _rev, "tipo": "fim", "dados": {"desfecho": "vitoria"}})
+	_estado.revisao = _rev
+	await _quadros(3)
+	_ok(hud.estado_faixa() == "fim" and hud._aviso.text.contains("Aperte Recomeçar"), "no fim, a frase manda apertar Recomeçar: «%s»" % hud._aviso.text)
+	_ok(_m(hud, "_e_recomecar").is_visible_in_tree() and _m(hud, "_e_recomecar").text == "↻ Recomeçar" and not _m(hud, "_e_recomecar").disabled
+		and _dentro_do_ecra(_m(hud, "_e_recomecar")), "«↻ Recomeçar» desenhado dentro do ecrã e activo (%s)" % _m(hud, "_e_recomecar").get_global_rect())
+	_ok(hud._faixa_fundo.get_global_rect().encloses(_m(hud, "_e_recomecar").get_global_rect()) and not hud._e_voltar.is_visible_in_tree()
+		and not hud._e_sim.is_visible_in_tree(), "o Recomeçar vive na faixa, sozinho (como o renderAcoes do fim)")
+	_estado.minha_figura_id = ""
+	hud._atualizar()
+	_ok(not _m(hud, "_e_recomecar").is_visible_in_tree(), "quem não tem figura na batalha (espectador) não tem o Recomeçar")
+	_estado.minha_figura_id = "fA"
+	hud._atualizar()
+	_rede.fila._itens.clear()
+	_m(hud, "_e_recomecar").pressed.emit()
+	await _quadros(1)
+	_ok(_intencoes() == [{"tipo": "recomecar"}], "apertá-lo manda o recomeçar ao servidor: %s" % [_intencoes()])
+	_ok(_m(hud, "_e_recomecar").disabled, "com o pedido em voo, o botão espera (não sai duas vezes)")
+	_rede.fila._itens.clear()
+	_rev += 1
+	_estado.aplicar_snapshot({
+		"v": 2, "type": "ROOM_SNAPSHOT", "roomId": "sala-teste", "seq": int(_estado.ultimo_seq) + 1, "revision": _rev, "fase": "combate",
+		"mapa": {"largura": 20, "altura": 20}, "iniciativa": ["fA", "fB", "fC"], "vezId": "fA", "rodada": 1, "ambiente": {},
+		"figuras": [
+			{"id": "fA", "nomePublico": "Ong", "lado": "jogadora", "x": 5, "y": 5, "visivel": "de_pe"},
+			{"id": "fB", "nomePublico": "Lobo", "lado": "criatura", "x": 9, "y": 5, "visivel": "de_pe"},
+			{"id": "fC", "nomePublico": "Orc", "lado": "criatura", "x": 14, "y": 14, "visivel": "de_pe"},
+		],
+		"propria": {"figuraId": "fA", "vidaActual": 40, "vidaTotal": 40, "paLivre": 30, "paTotal": 30},
+	})
+	_estado.minha_figura_id = "fA"
+	_opcoes([], [], ["encerrar"])
+	await _quadros(3)
+	_ok(hud.estado_faixa() == "base" and not _m(hud, "_e_recomecar").is_visible_in_tree() and hud._barra.visible
+		and hud.indicador_vez() == ["VEZ DE", "Ong", "R1"] and _m(hud, "_chip_vida").text == "VIDA 40/40",
+		"com o snapshot do recomeço, a batalha volta: faixa na base, «VEZ DE · Ong · R1», «VIDA 40/40» (%s, %s)" % [
+			hud.estado_faixa(), hud.indicador_vez()])
