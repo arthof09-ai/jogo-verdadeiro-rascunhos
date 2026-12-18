@@ -17,6 +17,7 @@ var _n := 0
 var _rev := 5
 var _falhas := 0
 
+const ARQ_PREF := "user://preferencias.cfg"
 const ITENS_FICHA := [
 	{"itemId": "pocao-cura", "nome": "Poção de cura", "quantidade": 2, "local": "mochila"},
 	{"itemId": "racao-viagem", "nome": "Ração de viagem", "quantidade": 1, "local": "anel-dimensao"},
@@ -97,8 +98,18 @@ func _correr() -> void:
 	_rede.papel = "jogadora"
 	_rede.estado_ligacao = _rede.Ligacao.NA_MESA
 	_rede._ws = WebSocketPeer.new()
+	# As preferências deste aparelho não se sujam: a 360° e o zoom das fotos mudam-nas (hud._ao_camera grava-as);
+	# guardam-se antes e repõem-se no fim, como em hud_prototipo.gd (sem isto, camera_segue corria depois na 360°).
+	var pref_existia := FileAccess.file_exists(ARQ_PREF)
+	var pref_antes := FileAccess.get_file_as_bytes(ARQ_PREF) if pref_existia else PackedByteArray()
 	for tam in resolucoes:
 		await _serie(tam)
+	if pref_existia:
+		var f := FileAccess.open(ARQ_PREF, FileAccess.WRITE)
+		f.store_buffer(pref_antes)
+		f.close()
+	elif FileAccess.file_exists(ARQ_PREF):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(ARQ_PREF))
 	_rede._ws = null
 	print("%d fotos, %d falhas" % [_n, _falhas])
 	quit(1 if _falhas > 0 else 0)
