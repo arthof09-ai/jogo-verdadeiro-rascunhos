@@ -192,6 +192,10 @@ func _ready() -> void:
 	CampoDaMesa.ligar_perfil(_perfis, clima, func() -> Node3D: return mapa)
 	_construir_grelha(largura_padrao, altura_padrao, casa_m_padrao)
 	camera.toque.connect(_ao_toque)
+	# HUD-MESA-PROTÓTIPO (bloco D): a câmara da jogadora com as regras do protótipo — a Fixa no centro do campo, a 360° à
+	# volta da figura dela, a Dinâmica, o zoom do protótipo e o arrasto na Fixa que só avisa (camera_mesa.gd).
+	camera.usar_regras_prototipo(_posicao_dela)
+	camera.arrasto_na_fixa.connect(func(): hud.dizer("O arrasto só gira na câmera 360° — mude em ⚙ → Câmera → 360°."))
 	Estado.snapshot_aplicado.connect(_ao_snapshot)
 	Estado.evento_aplicado.connect(_ao_evento)
 	# V1.2: o feedback do golpe ouve SÓ os eventos do servidor (nunca a intenção que sai): feedback_golpe.gd.
@@ -1253,8 +1257,38 @@ func _ao_evento(evento: Dictionary) -> void:
 		return
 	var tipo = evento.get("tipo")
 	var dados = evento.get("dados")
+	_dinamica_do_evento(tipo, dados)
+	# Item 15 (HUD-MESA-PROTÓTIPO): com as regras do protótipo acabou o seguimento automático (D-AUD-05) — a Fixa olha
+	# para o campo todo e a 360° já anda com ela (é o pivô dela).
+	if camera.regras_prototipo:
+		return
 	if (tipo == "movimento" or tipo == "colocacao") and dados is Dictionary 			and Estado.minha_figura_id != "" and str(dados.get("figuraId", "")) == Estado.minha_figura_id:
 		_seguir_minha()
+
+
+## Bloco D: onde está a figura dela agora (o nó, que anda casa a casa), ou null — o pivô da câmara 360°.
+func _posicao_dela():
+	var no = _nos.get(Estado.minha_figura_id)
+	if no is Node3D and is_instance_valid(no):
+		return (no as Node3D).global_position
+	return null
+
+
+## Item 14: a Dinâmica ouve as acções que se vêem (andar, atacar) — de quem quer que seja, como no protótipo.
+func _dinamica_do_evento(tipo, dados) -> void:
+	if not (dados is Dictionary):
+		return
+	if tipo == "movimento":
+		var de = dados.get("de")
+		var para = dados.get("para")
+		if de is Dictionary and para is Dictionary:
+			camera.dinamica_evento(centro_casa(Vector2i(int(de.get("x", 0)), int(de.get("y", 0)))),
+				centro_casa(Vector2i(int(para.get("x", 0)), int(para.get("y", 0)))))
+	elif tipo == "ataque":
+		var a: Vector2i = Estado.casa_de(Estado.figuras.get(str(dados.get("atacanteId", ""))))
+		var b: Vector2i = Estado.casa_de(Estado.figuras.get(str(dados.get("alvoId", ""))))
+		if dentro(a) and dentro(b):
+			camera.dinamica_evento(centro_casa(a), centro_casa(b))
 
 
 ## D-AUD-05: a primeira vez que a figura dela existe dentro da grelha, a câmara vai lá. Chamado pelo snapshot e pelo
@@ -1335,6 +1369,8 @@ func _ao_preferencia(chave: String, valor) -> void:
 			camera.repor_zoom()
 		"ajuda_grid":
 			definir_ajuda_grid(bool(valor))
+		"dinamica":
+			camera.dinamica = bool(valor)
 		"clima":
 			# Ordem 40: parâmetro de apresentação ("nenhum", "chuva-fraca", "chuva-forte", "neve-fraca", "neve-forte").
 			clima.definir_por_nome(str(valor))

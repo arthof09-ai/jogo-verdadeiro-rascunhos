@@ -1745,6 +1745,9 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 		p = _numeros.size * Vector2(0.5, 0.4)
 	# Plano 2, F3 item 1: o número nasce acima do nome da figura (antes nascia em cima dele e o nome lia-se através).
 	p = Vector2(p) - Vector2(0.0, float(_fonte) * 2.4)
+	# HUD-MESA-PROTÓTIPO (jogo.js tickFlutuantes, aceite A9: «nenhum flutuante nasce fora do ecrã»): junto às bordas, o
+	# número (e o rótulo e o total por cima dele, e a subida de 4 letras) prende-se à parte visível do ecrã.
+	p = prender_ao_ecra(Vector2(p))
 	var rotulo := Label.new()
 	rotulo.text = _texto_numero(valor)
 	rotulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1754,6 +1757,7 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 	ls.font_color = _cor_dano(tipo_dano)
 	ls.outline_size = maxi(6, int(_fonte * 0.6))  # F3-LEGIBILIDADE: o contorno era maxi(4, _fonte × 0,35)
 	ls.outline_color = Apresentacao.COR_CONTORNO_DANO_EM_MIM if em_mim else Apresentacao.COR_CONTORNO_DANO
+	_sombra_dano(ls)
 	rotulo.label_settings = ls
 	_numeros.add_child(rotulo)
 	rotulo.reset_size()
@@ -1798,6 +1802,25 @@ func _ao_dano(alvo_id: String, valor, tipo_dano: String, em_mim: bool) -> void:
 	tw.tween_property(rotulo, "modulate:a", 0.0, 0.6).set_delay(0.8)
 	tw.chain().tween_callback(rotulo.queue_free)
 
+
+## A9 do protótipo: o ponto onde nasce o grupo de números de dano, preso para que ele, os rótulos por cima, o total e a
+## subida caibam no ecrã (o canto de baixo fica livre para a faixa).
+func prender_ao_ecra(p: Vector2) -> Vector2:
+	var area := _numeros.size
+	if area.x <= 0.0 or area.y <= 0.0:
+		return p
+	var f := float(_fonte)
+	var topo := f * 4.0 + f * 1.4 * 3.0 + f * 5.0  # a subida, três degraus de rótulo e o total
+	return Vector2(clampf(p.x, f * 3.0, maxf(f * 3.0, area.x - f * 8.0)), clampf(p.y, topo, maxf(topo, area.y - f * 7.0)))
+
+
+## HUD-MESA-PROTÓTIPO, bloco D: com a Fixa do protótipo (o campo todo à vista) as figuras ficam pequenas e o número cai
+## muitas vezes sobre o que brilha (a ponte branca do lago). Um halo escuro e difuso por trás do contorno separa-o do fundo
+## (bateria canónica: sem ele, 17/20 na captura inteira; registo no ESTADO.md da sede).
+func _sombra_dano(ls: LabelSettings) -> void:
+	ls.shadow_color = Apresentacao.COR_HALO_DANO
+	ls.shadow_size = maxi(10, int(_fonte * 1.2))
+	ls.shadow_offset = Vector2.ZERO
 
 ## Item 22: a letra do rótulo do tipo — pequena ao lado do número, como no protótipo (`.dano small` 8,5 px para 26 px), mas
 ## nunca abaixo dos 13 px reais da casa.
@@ -1848,6 +1871,7 @@ func _mostrar_total() -> void:
 	ls.font_color = Apresentacao.COR_OURO_CLARO
 	ls.outline_size = maxi(6, int(_fonte * 0.6))
 	ls.outline_color = Apresentacao.COR_CONTORNO_DANO_EM_MIM if _dano_total_em_mim else Apresentacao.COR_CONTORNO_DANO
+	_sombra_dano(ls)
 	t.label_settings = ls
 	var tl := Label.new()
 	tl.name = "Tipo"

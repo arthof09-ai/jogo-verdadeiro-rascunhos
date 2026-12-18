@@ -69,6 +69,7 @@ const COR_FUNDO_FORA := Color(0.20, 0.09, 0.08, 0.9)
 ## Contorno dos números de dano: quando o golpe é em mim (vermelho escuro) e quando não é (preto).
 const COR_CONTORNO_DANO_EM_MIM := Color(0.55, 0.0, 0.0)
 const COR_CONTORNO_DANO := Color(0.0, 0.0, 0.0)
+const COR_HALO_DANO := Color(0.0, 0.0, 0.0, 0.75)  # HUD-MESA-PROTÓTIPO bloco D: o halo por trás do número de dano
 ## F3-LEGIBILIDADE (opção A do Mestre, 2026-12-14): o traço dos números de dano engrossa (FontVariation.variation_embolden
 ## sobre a mesma letra). Medido na bateria canónica (CONFIG-OCR v2, captura inteira 1920×1080): sem negrito o detector do
 ## leitor perde números de dois algarismos sobre água e sombra.
@@ -168,6 +169,8 @@ const ZOOM_PASSO := 0.25
 const ZOOM_MIN_PROTOTIPO := 0.45
 const LARGURA_VISIVEL_MIN_M := 3.0
 const LARGURA_BASE_FATOR := 1.25
+const INCLINACAO_BASE_RAD := 1.12  # cena.js baseWidthPadrao: o termo das linhas usa sin(1,12)
+const FAIXA_BASE_PX := 110.0  # cena.js baseWidthPadrao: a altura útil é a do ecrã menos 110 px (a faixa)
 
 # ================================================================ paleta da mesa (arena da jogadora)
 

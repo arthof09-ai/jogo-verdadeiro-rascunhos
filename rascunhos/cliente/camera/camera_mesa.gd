@@ -11,6 +11,8 @@ extends Camera3D
 ## PROVISÓRIO: os ângulos da FIXA saem da Régua R0 (aceite ±2°, ±0,05 no zoom).
 
 signal toque(posicao: Vector2)
+## HUD-MESA-PROTÓTIPO (item 18): um arrasto na Fixa (que não roda nem desloca, como no protótipo) — a HUD diz porquê.
+signal arrasto_na_fixa
 
 enum Modo { FIXA, LIVRE_360, PANORAMA }
 
@@ -63,6 +65,31 @@ var _s_rumo := 0.0
 var _s_incl := 55.0
 var _s_dist := 18.0
 
+## HUD-MESA-PROTÓTIPO (bloco D, itens 14–18): as REGRAS DO PROTÓTIPO (cena.js, ciclo da câmara :3458; zoomRange :2828;
+## a Dinâmica :1860). Só a arena da jogadora as liga; o ecrã do Mestre fica com a câmara de sempre.
+##   - Fixa: olha para o CENTRO do campo («você vê o campo todo»), não segue ninguém, e o arrasto não a mexe;
+##   - 360°: olha para a figura dela (+0,8 m), que é o pivô da órbita; o arrasto roda;
+##   - zoom: a largura visível no foco é a largura de base (o campo × 1,25) a dividir pelo zoom; de 0,45× até à largura de
+##     3 m; um zoom por câmara (Fixa nasce a 1,5×, 360° a 1×), como o protótipo;
+##   - Dinâmica (só na 360°): ao mover e ao atacar, vira o rumo para o lado da acção, com o arrasto a mandar sempre.
+var regras_prototipo := false
+## A figura que a 360° segue (a dela): devolve a posição (Vector3) ou null.
+var alvo_seguido: Callable = Callable()
+var dinamica := true
+## Q/E: olhar à volta (graus somados ao rumo de qualquer câmara; não vira a personagem).
+var olhar_graus := 0.0
+var _zoom_por_modo := {}
+var _arrasto_avisado := false
+var _din_ativa := false
+var _din_de := 0.0
+var _din_delta := 0.0
+var _din_t := 0.0
+var _din_dur := 0.0
+var _din_arrasto_s := -1000.0
+var _relogio := 0.0
+## Para os testes: o último motivo da Dinâmica («virou», «parada-*», «cancelada-arrasto»).
+var dinamica_motivo := ""
+
 var _toques: Dictionary = {}
 var _pinca_dist := 0.0
 var _pinca_meio := Vector2.ZERO
@@ -82,6 +109,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_relogio += delta
+	_dinamica_passo(delta)
 	var k := 1.0 - exp(-suavidade * delta)
 	_s_foco = _s_foco.lerp(_foco_alvo(), k)
 	_s_rumo = rad_to_deg(lerp_angle(deg_to_rad(_s_rumo), deg_to_rad(_rumo_alvo()), k))
@@ -95,6 +124,8 @@ func _process(delta: float) -> void:
 func configurar_arena(centro: Vector3, tamanho: Vector2) -> void:
 	_centro = centro
 	_tamanho = tamanho
+	if regras_prototipo:
+		_limites_prototipo()
 	if foco == Vector3.ZERO:
 		foco = centro
 	_limitar()
@@ -108,6 +139,12 @@ func focar(p: Vector3) -> void:
 
 
 func definir_modo(m: int) -> void:
+	if regras_prototipo:
+		_zoom_por_modo[modo] = zoom
+		if m == Modo.PANORAMA:
+			m = Modo.FIXA  # item 16: a jogadora não tem Panorama
+		zoom = clampf(float(_zoom_por_modo.get(m, ZOOM_PADRAO if m == Modo.FIXA else 1.0)), zoom_min, zoom_max)
+		_din_ativa = false
 	modo = m
 	mexida = false
 	match m:
@@ -140,10 +177,18 @@ func repor_zoom() -> void:
 # ---------------------------------------------------------------- alvos
 
 func _foco_alvo() -> Vector3:
+	if regras_prototipo:
+		if modo == Modo.LIVRE_360 and alvo_seguido.is_valid():
+			var p = alvo_seguido.call()
+			if p is Vector3:
+				return p + Vector3(0.0, 0.8, 0.0)
+		return _centro if modo != Modo.LIVRE_360 else foco
 	return _centro if modo == Modo.PANORAMA else foco
 
 
 func _rumo_alvo() -> float:
+	if regras_prototipo and modo == Modo.FIXA:
+		return rumo_fixa_graus + olhar_graus
 	return rumo_fixa_graus if modo == Modo.PANORAMA else rumo
 
 
@@ -154,7 +199,144 @@ func _incl_alvo() -> float:
 func _dist_alvo() -> float:
 	if modo == Modo.PANORAMA:
 		return _dist_panorama
+	if regras_prototipo:
+		return distancia_para_largura(largura_base() / zoom)
 	return distancia_no_zoom_1 / zoom * maxf(1.0, afastar_ecra)
+
+
+## Item 17: a largura de base do protótipo (cena.js baseWidthPadrao): a maior de duas — as colunas do campo × 1,25, e as
+## linhas × sin(1,12) × 1,25 × largura / max(150, altura − 110) (para que, na altura do ecrã sem a faixa, caibam as linhas).
+func largura_base() -> float:
+	var vp := get_viewport().get_visible_rect().size if get_viewport() != null else Vector2(1920.0, 1080.0)
+	var f := Apresentacao.LARGURA_BASE_FATOR
+	var por_linhas := _tamanho.y * sin(Apresentacao.INCLINACAO_BASE_RAD) * f * vp.x / maxf(150.0, vp.y - Apresentacao.FAIXA_BASE_PX)
+	return maxf(_tamanho.x * f, por_linhas)
+
+
+## A distância ao foco a que a largura visível no plano do foco é `largura` (a câmara é de perspectiva; o protótipo é
+## ortográfico — a largura do protótipo mede-se aqui no foco).
+func distancia_para_largura(largura: float) -> float:
+	var vp := get_viewport().get_visible_rect().size if get_viewport() != null else Vector2(16.0, 9.0)
+	var aspecto := vp.x / maxf(1.0, vp.y)
+	var meia_h := tan(deg_to_rad(fov) * 0.5) * aspecto
+	return largura / (2.0 * maxf(0.01, meia_h))
+
+
+## A largura visível no plano do foco, agora (para a ⚙ e os testes).
+func largura_visivel() -> float:
+	var vp := get_viewport().get_visible_rect().size if get_viewport() != null else Vector2(16.0, 9.0)
+	return 2.0 * _dist_alvo() * tan(deg_to_rad(fov) * 0.5) * vp.x / maxf(1.0, vp.y)
+
+
+## Item 17: os limites do zoom do protótipo — de 0,45× até à largura visível de 3 m.
+func _limites_prototipo() -> void:
+	zoom_min = Apresentacao.ZOOM_MIN_PROTOTIPO
+	zoom_max = maxf(zoom_min, largura_base() / Apresentacao.LARGURA_VISIVEL_MIN_M)
+	zoom = clampf(zoom, zoom_min, zoom_max)
+
+
+## Liga as regras do protótipo (a arena da jogadora chama isto uma vez).
+func usar_regras_prototipo(seguir: Callable) -> void:
+	regras_prototipo = true
+	alvo_seguido = seguir
+	near = 0.05
+	_limites_prototipo()
+
+
+## Q/E (tabela de Controles): olhar à volta — roda a vista 15° de cada vez, em qualquer câmara. Na 360° é o rumo.
+func olhar(sentido: int) -> void:
+	if modo == Modo.LIVRE_360:
+		rumo = fmod(rumo - 15.0 * float(sentido), 360.0)
+		_din_cancelar("cancelada-olhar")
+		_din_arrasto_s = _relogio
+	else:
+		olhar_graus = fmod(olhar_graus - 15.0 * float(sentido), 360.0)
+
+
+# ---------------------------------------------------------------- item 14: a Dinâmica (só na 360°)
+
+## Uma acção visível (mover ou atacar) de `de` para `para` (mundo). Se a Dinâmica está ligada, na 360°, e não houve
+## arrasto há menos de 1,5 s (a imunidade do protótipo), vira o rumo para o lado da acção: escolhe, entre o rumo de agora,
+## os 16 rumos de 22,5° e os quatro à volta da perpendicular da acção, o que melhor a mostra de lado (lat) sem virar
+## demais (prox), com o bónus cardinal do protótipo; só vira se ganhar. A duração e a curva são as do protótipo
+## (clamp(1,875 × |Δ°| / 150, 0,35, 1,2) s; smootherstep quíntico). Simplificação declarada: sem a conta das oclusões.
+func dinamica_evento(de: Vector3, para: Vector3) -> bool:
+	if not regras_prototipo or not dinamica or modo != Modo.LIVRE_360:
+		dinamica_motivo = "parada-modo"
+		return false
+	if _relogio - _din_arrasto_s < 1.5:
+		dinamica_motivo = "parada-imunidade-arrasto"
+		return false
+	var u := Vector2(para.x - de.x, para.z - de.z)
+	if u.length() < 0.01:
+		dinamica_motivo = "parada-sem-direcao"
+		return false
+	u = u.normalized()
+	var theta := rad_to_deg(atan2(u.x, u.y))
+	var candidatos: Array = [rumo]
+	for k in 16:
+		candidatos.append(22.5 * float(k))
+	for d in [90.0, -90.0, 45.0, -45.0]:
+		candidatos.append(theta + d)
+	var melhor := rumo
+	var melhor_s := -INF
+	var atual_s := 0.0
+	for i in candidatos.size():
+		var a := float(candidatos[i])
+		var s := _din_pontuar(a, u)
+		if i == 0:
+			atual_s = s
+		if s > melhor_s + 0.005 or (absf(s - melhor_s) <= 0.005 and absf(_dif(rumo, a)) < absf(_dif(rumo, melhor))):
+			melhor_s = s
+			melhor = a
+	if melhor_s <= atual_s + 0.05:
+		dinamica_motivo = "parada-ja-bom"
+		return false
+	_din_de = rumo
+	_din_delta = _dif(rumo, melhor)
+	_din_t = 0.0
+	_din_dur = clampf(1.875 * absf(_din_delta) / 150.0, 0.35, 1.2)
+	_din_ativa = true
+	dinamica_motivo = "virou"
+	return true
+
+
+func dinamica_a_virar() -> bool:
+	return _din_ativa
+
+
+func _din_pontuar(a: float, u: Vector2) -> float:
+	var r := deg_to_rad(a)
+	var v := Vector2(-sin(r), -cos(r))  # para onde a câmara olha (x, z)
+	var lat := absf(v.x * u.y - v.y * u.x)
+	var prox := 1.0 - absf(_dif(rumo, a)) / 180.0
+	var s := 0.6 * lat + 0.25 * prox
+	var k := roundf(a / 45.0)
+	if absf(_dif(a, k * 45.0)) <= 5.0:
+		s += 0.02  # bónus cardinal (§2.3)
+	return s
+
+
+static func _dif(de: float, para: float) -> float:
+	return wrapf(para - de, -180.0, 180.0)
+
+
+func _dinamica_passo(delta: float) -> void:
+	if not _din_ativa:
+		return
+	_din_t += delta
+	var u := clampf(_din_t / maxf(0.01, _din_dur), 0.0, 1.0)
+	var sq := u * u * u * (u * (u * 6.0 - 15.0) + 10.0)
+	rumo = _din_de + _din_delta * sq
+	if _din_t >= _din_dur:
+		rumo = fmod(_din_de + _din_delta, 360.0)
+		_din_ativa = false
+
+
+func _din_cancelar(motivo: String) -> void:
+	if _din_ativa:
+		_din_ativa = false
+		dinamica_motivo = motivo
 
 
 func _saltar() -> void:
@@ -267,6 +449,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					_esq = true
 					_arrastando = _toques.size() >= 2
 					_inicio = event.position
+					_arrasto_avisado = false
 				else:
 					var foi_toque := _esq and not _arrastando and _toques.size() < 2 \
 						and Time.get_ticks_msec() - _fim_multitoque_ms > 250
@@ -320,6 +503,13 @@ func _atualizar_pinca() -> void:
 func _deslocar(rel: Vector2) -> void:
 	if modo == Modo.PANORAMA:
 		return
+	if regras_prototipo:
+		# Item 18 (jogo.js fraseArrasto): na Fixa o arrasto não mexe a vista — avisa-se uma vez por gesto. Na 360° o foco
+		# é a figura dela (o arrasto roda, em `_orbitar`).
+		if modo == Modo.FIXA and not rel.is_zero_approx() and not _arrasto_avisado:
+			_arrasto_avisado = true
+			arrasto_na_fixa.emit()
+		return
 	var b := global_transform.basis
 	var direita := Vector3(b.x.x, 0.0, b.x.z).normalized()
 	var frente := Vector3(-b.z.x, 0.0, -b.z.z).normalized()
@@ -334,5 +524,8 @@ func _orbitar(rel: Vector2) -> void:
 	if modo != Modo.LIVRE_360:
 		return
 	mexida = true
+	# Item 14: o arrasto manda sempre — cancela a Dinâmica e abre 1,5 s de imunidade.
+	_din_cancelar("cancelada-arrasto")
+	_din_arrasto_s = _relogio
 	rumo = fmod(rumo - rel.x * sensibilidade_orbita, 360.0)
 	inclinacao = clampf(inclinacao + rel.y * sensibilidade_orbita * 0.6, inclinacao_min_graus, inclinacao_max_graus)
