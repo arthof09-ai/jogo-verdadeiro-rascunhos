@@ -13,6 +13,8 @@ export const FORMATO_FICHAS = 'fichas/1';
 export const CLASSIFICACAO_FICHA = Object.freeze(['bronze', 'prata', 'ouro', 'ouroNegro', 'lendario']);
 // E2: a classificação DA TÉCNICA usa os nomes do BANDAS_DME.
 export const CLASSIFICACAO_TECNICA = Object.freeze(['Bronze', 'Prata', 'Ouro', 'Ouro Negro', 'Lendario']);
+// F4: onde o consumível está guardado (palavra do Mestre: «na mochila ou no anel de dimensão»).
+export const LOCAIS_CONSUMIVEL = Object.freeze(['mochila', 'anel-dimensao']);
 export const POSICAO_FIP = Object.freeze(['Entrada', 'Baixa', 'Media', 'Alta', 'Apice']);
 
 // ---------------------------------------------------------------------------
@@ -26,6 +28,7 @@ export const LIMITES_DO_PROTOCOLO = Object.freeze({
   nomePublico: 80, // comum.nomePublico: entrada, colocacao, snapshot da Party
   tecnicaId: 64, // arma / tecnica: ROOM_OPTIONS, comum.acao, eventos ataque e cura
   itemId: 64, // itemId: ROOM_OPTIONS.consumiveis, comum.acao, evento consumivel
+  nomeItem: 80, // F4: nome do consumível (ROOM_OPTIONS.consumiveis, evento consumivel, propria.consumiveis)
   tipoDano: 32, // tipos: eventos dano / dano_ambiente
   expressao: 64, // expressao: eventos ataque/cura próprios da jogadora
 });
@@ -124,7 +127,16 @@ export const SCHEMA_FICHAS_1 = Object.freeze({
       items: {
         type: 'object',
         required: ['itemId', 'quantidade'],
-        properties: { itemId: { type: 'string', minLength: 1, maxLength: L.itemId }, quantidade: { type: 'integer', minimum: 0 } },
+        // F4 (palavra do Mestre, 2026-12-14, item 4): consumível é o item de uso único que a personagem tem NA FICHA,
+        // guardado na mochila ou no anel de dimensão. `nome` (o que a mesa mostra; sem ele, o itemId) e `local` (onde
+        // está guardado) são só texto: a ficha NÃO tem campo de efeito, por isso usar só regista o consumo (sala.js).
+        properties: {
+          itemId: { type: 'string', minLength: 1, maxLength: L.itemId },
+          quantidade: { type: 'integer', minimum: 0 },
+          nome: { type: 'string', minLength: 1, maxLength: L.nomeItem },
+          local: { enum: LOCAIS_CONSUMIVEL },
+        },
+        additionalProperties: false,
       },
     },
     transformacao: { type: ['object', 'null'] },
@@ -326,6 +338,16 @@ function regrasExtraDaFicha(f, erros, avisos, verificarExpressao) {
     if (vistos.has(t.id)) erros.push({ campo: `tecnicas[${i}].id`, motivo: `id repetido: ${t.id}` });
     vistos.add(t.id);
   });
+
+  // F4: o itemId é a chave da acção `consumivel` — um só por ficha.
+  if (Array.isArray(f.consumiveis)) {
+    const itens = new Set();
+    f.consumiveis.forEach((c, i) => {
+      if (!c || typeof c.itemId !== 'string') return;
+      if (itens.has(c.itemId)) erros.push({ campo: `consumiveis[${i}].itemId`, motivo: `itemId repetido: ${c.itemId}` });
+      itens.add(c.itemId);
+    });
+  }
 
   tecnicas.forEach((t, i) => {
     const base = `tecnicas[${i}]`;

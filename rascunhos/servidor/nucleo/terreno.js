@@ -39,7 +39,8 @@ const FORMATO = 'terreno/2';
  * motivos do pacote que são ÁGUA. O pacote (gerado pelo cliente, preso por SHA) continua a marcar o lago como casas
  * bloqueadas por «água funda» — não se refaz aqui (outra ordem). O servidor lê-as como CASAS DE ÁGUA: entram-se,
  * ocupam-se e atravessam-se; `bloqueada` deixa de as contar e `agua(x, y)` diz que são de água.
- * O custo de entrar na água é o MESMO que em seco (o cânone não tem regra de água: [FALTA] na Passagem da ordem).
+ * O custo de entrar na água era o MESMO que em seco (provisório). F4 (palavra do Mestre, 2026-12-14): passou a ser o
+ * DOBRO do seco — sala.js CUSTO_AGUA_CASAS / custoEntrada (a prévia do cliente lê o custoM das opções).
  * O cliente tem a mesma lista (campo_da_mesa.gd MOTIVOS_DE_AGUA), amarrada a esta por teste.
  */
 export const MOTIVOS_DE_AGUA = Object.freeze(['água funda']);

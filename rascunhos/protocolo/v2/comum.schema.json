@@ -4,6 +4,18 @@
   "title": "Protocolo v2 — definições comuns",
   "description": "Peças partilhadas pelos schemas das mensagens. Fonte: JV0.4 Protocolo v2 (Notion 410c2b32…) + ERRATA v0.2, v0.2.1, v0.2.2. Onde uma regra vem só do servidor (sala.js/projecao.js) e é proposta como errata, a descrição diz 'errata proposta D-xx' (ver ../DIVERGENCIAS.md).",
   "$defs": {
+    "consumivelDaFicha": {
+      "type": "object",
+      "description": "F4 (palavra do Mestre, 2026-12-14): um consumível da FICHA da figura (mochila ou anel de dimensão), com a quantidade que ainda resta. Só a própria (ROOM_SNAPSHOT.propria, ROOM_OPTIONS) e o Mestre (bloco mestre) o recebem. Sem campo de efeito: a ficha não o define.",
+      "required": ["itemId", "nome", "quantidade"],
+      "properties": {
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "nome": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "quantidade": { "type": "integer", "minimum": 0 },
+        "local": { "enum": ["mochila", "anel-dimensao"] }
+      },
+      "additionalProperties": false
+    },
     "caixaVD": {
       "type": "object",
       "description": "Plano 2, F3 (DESENHO-CONTADOR-VD-v2): o contador de Vantagem/Desvantagem DELA — só a própria o recebe (§3). `estado` e `numero` são o que a caixa mostra (a palavra e o número sem sinal); `liquido` = vantagem − desvantagem, sem tecto (§6 MOSTRA; P-VD-1 «usam-se todas»); `anula` = min(vantagem, desvantagem) para a linha da anulação (§5.2); `fontes` = as fontes com níveis e lado, da MESMA função que dá os níveis ao motor (sala.js camposVD; §7.1). Nunca CA, RD, Vida nem níveis de outra figura.",

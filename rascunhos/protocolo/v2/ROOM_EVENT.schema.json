@@ -242,12 +242,22 @@
     },
     "dados_consumivel": {
       "type": "object",
-      "description": "REF_7 §9.10: ainda sem conteúdo; o servidor ainda não emite este tipo. Campos de projecao.js.",
-      "required": ["figuraId", "itemId"],
+      "description": "F4 (palavra do Mestre, 2026-12-14): a figura usou um consumível da ficha dela. A Party vê só QUEM (o inventário é da régua da Vida); o item, o nome e o que resta só a própria (dados_consumivel_propria) e o Mestre. A ficha não define efeito: o soMestre diz-o.",
+      "required": ["figuraId"],
+      "properties": {
+        "figuraId": { "$ref": "comum.schema.json#/$defs/idOpaco" }
+      },
+      "additionalProperties": false
+    },
+    "dados_consumivel_propria": {
+      "type": "object",
+      "description": "F4: só a própria vê o item que usou, o nome e quantos restam.",
+      "required": ["figuraId"],
       "properties": {
         "figuraId": { "$ref": "comum.schema.json#/$defs/idOpaco" },
         "itemId": { "type": "string", "minLength": 1, "maxLength": 64 },
-        "alvoId": { "$ref": "comum.schema.json#/$defs/idOpaco" }
+        "nome": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "restante": { "type": "integer", "minimum": 0 }
       },
       "additionalProperties": false
     },
@@ -398,7 +408,7 @@
             { "properties": { "tipo": { "const": "desgraca" }, "dados": { "$ref": "#/$defs/dados_desgraca_propria" } } },
             { "properties": { "tipo": { "const": "teste_morte" }, "dados": { "$ref": "#/$defs/dados_teste_morte" } } },
             { "properties": { "tipo": { "const": "reacao" }, "dados": { "$ref": "#/$defs/dados_reacao" } } },
-            { "properties": { "tipo": { "const": "consumivel" }, "dados": { "$ref": "#/$defs/dados_consumivel" } } },
+            { "properties": { "tipo": { "const": "consumivel" }, "dados": { "$ref": "#/$defs/dados_consumivel_propria" } } },
             { "properties": { "tipo": { "const": "ambiente" }, "dados": { "$ref": "#/$defs/dados_ambiente" } } },
             { "properties": { "tipo": { "const": "revertido" }, "dados": { "$ref": "#/$defs/dados_revertido" } } },
             { "properties": { "tipo": { "const": "recomeco" }, "dados": { "$ref": "#/$defs/dados_recomeco" } } },

@@ -41,7 +41,9 @@ export const CAMPOS_PERMITIDOS = Object.freeze({
   desgraca: Object.freeze({ todos: ['figuraId', 'efeito'], propria: ['perdeQuarto'] }), // só a desgraça APLICADA; REF_19
   teste_morte: Object.freeze({ todos: ['figuraId'], propria: [] }), // só que houve teste; a CD e a saída ficam no soMestre
   reacao: Object.freeze({ todos: ['figuraId', 'reacao'], propria: [] }),
-  consumivel: Object.freeze({ todos: ['figuraId', 'itemId', 'alvoId'], propria: [] }),
+  // F4 (palavra do Mestre, 2026-12-14): o inventário é da ficha — a régua da Vida. A Party vê só QUEM usou um
+  // consumível; o item, o nome e quantos restam só a própria (e o Mestre, que vê tudo).
+  consumivel: Object.freeze({ todos: ['figuraId'], propria: ['itemId', 'nome', 'restante'] }),
   ambiente: Object.freeze({ todos: ['efeito'], propria: [] }), // E-P12: só o efeito presente
   revertido: Object.freeze({ todos: [], propria: [] }), // nada de journalSeq
   fim: Object.freeze({ todos: ['desfecho'], propria: [] }),
@@ -65,6 +67,7 @@ const EH_PROPRIO = Object.freeze({
   dano: (d, f) => d.alvoId === f || d.autorId === f,
   estado: (d, f) => d.figuraId === f,
   desgraca: (d, f) => d.figuraId === f,
+  consumivel: (d, f) => d.figuraId === f,
   dano_ambiente: (d, f) => d.alvoId === f,
 });
 
@@ -162,6 +165,21 @@ export function visualDaFigura(ficha) {
   };
 }
 
+/**
+ * F4 (palavra do Mestre, 2026-12-14, item 4): os consumíveis da figura, lidos da FICHA dela (mochila e anel de
+ * dimensão), com a quantidade que ainda resta (a da ficha menos o que já usou nesta batalha, `fig.consumidos`).
+ * Só a própria (snapshot `propria`) e o Mestre (bloco `mestre`) recebem esta lista. Sem itens na ficha: [].
+ */
+export function consumiveisDaFigura(fig, ficha) {
+  const lista = Array.isArray(ficha?.consumiveis) ? ficha.consumiveis : [];
+  const usados = fig?.consumidos && typeof fig.consumidos === 'object' ? fig.consumidos : {};
+  return lista.map((c) => {
+    const item = { itemId: c.itemId, nome: typeof c.nome === 'string' ? c.nome : c.itemId, quantidade: Math.max(0, c.quantidade - (Number.isInteger(usados[c.itemId]) ? usados[c.itemId] : 0)) };
+    if (typeof c.local === 'string') item.local = c.local;
+    return item;
+  });
+}
+
 /** Figura vista pela Party: posição, orientação, estado visível e o desenho (visualDaFigura). Mais nada. */
 export function figuraPublica(fig, fichas) {
   return {
@@ -195,6 +213,8 @@ export function figuraDoMestre(fig, fichas) {
     visual: visualDaFigura(ficha),
     // Ordem 13 (parte C; site FRASES_IA): os verbos do golpe de cada monstro, da ficha. null = o cliente diz «acerta».
     verbos: ficha?.verbos ? clonarJson(ficha.verbos) : null,
+    // F4: o Mestre vê o inventário de consumíveis de todas as figuras (o que resta de cada item).
+    consumiveis: consumiveisDaFigura(fig, ficha),
   };
 }
 
@@ -260,6 +280,8 @@ export function projetarSnapshot(mundo, fichas, dest) {
         armaQuebrada: f.armaQuebrada,
         corpoPartido: f.corpoPartido,
         ficha: clonarJson(ficha),
+        // F4: os consumíveis DELA, com o que resta de cada um (só ela; o Mestre vê-os no bloco dele).
+        consumiveis: consumiveisDaFigura(f, ficha),
       };
     }
   }

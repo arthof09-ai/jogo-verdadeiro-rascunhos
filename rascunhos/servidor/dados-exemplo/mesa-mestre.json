@@ -138,7 +138,8 @@
        "alturaM": 2.625,
        "marcador": "marcador"
       },
-      "verbos": null
+      "verbos": null,
+      "consumiveis": []
      },
      {
       "id": "f0c1870b843e1465f",
@@ -181,7 +182,8 @@
        "alturaM": 2.625,
        "marcador": "marcador"
       },
-      "verbos": null
+      "verbos": null,
+      "consumiveis": []
      },
      {
       "id": "f1c8fc87e558f2d7e",
@@ -225,7 +227,8 @@
       "verbos": {
        "acerto": "desferiu o machado",
        "falha": "tentou desferir o machado"
-      }
+      },
+      "consumiveis": []
      },
      {
       "id": "fb43618ae935f84df",
@@ -269,7 +272,8 @@
       "verbos": {
        "acerto": "deu uma patada",
        "falha": "tentou dar uma patada"
-      }
+      },
+      "consumiveis": []
      }
     ],
     "lobby": {
@@ -530,7 +534,8 @@
        "alturaM": 2.625,
        "marcador": "marcador"
       },
-      "verbos": null
+      "verbos": null,
+      "consumiveis": []
      },
      {
       "id": "f0c1870b843e1465f",
@@ -567,7 +572,8 @@
        "alturaM": 2.625,
        "marcador": "marcador"
       },
-      "verbos": null
+      "verbos": null,
+      "consumiveis": []
      }
     ],
     "lobby": null,
@@ -713,7 +719,8 @@
        "alturaM": 2.625,
        "marcador": "marcador"
       },
-      "verbos": null
+      "verbos": null,
+      "consumiveis": []
      }
     ],
     "lobby": {
@@ -917,7 +924,8 @@
        "alturaM": 2.625,
        "marcador": "marcador"
       },
-      "verbos": null
+      "verbos": null,
+      "consumiveis": []
      },
      {
       "id": "f0eca9c7df5e7493f",
@@ -961,7 +969,8 @@
       "verbos": {
        "acerto": "desferiu o machado",
        "falha": "tentou desferir o machado"
-      }
+      },
+      "consumiveis": []
      }
     ],
     "lobby": {
@@ -1377,6 +1386,7 @@
        "data": "2026-11-06"
       }
      },
+     "consumiveis": [],
      "vd": {
       "estado": "neutro",
       "numero": 0,

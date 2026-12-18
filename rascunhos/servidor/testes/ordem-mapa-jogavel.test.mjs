@@ -4,14 +4,15 @@
 // casa) e 37 × 37 de 2 m (74 m: fica uma faixa de 0,5 m em cada borda, menos do que uma casa). Cada casa da batalha
 // leva o terreno da casa da malha debaixo do seu centro (a regra de sempre do pacote); a malha e o pacote não mudam.
 // O lago: as casas que o pacote bloqueia por «água funda» são CASAS DE ÁGUA — entram-se, ocupam-se, atravessam-se, com
-// o MESMO custo de uma casa seca (o cânone não tem regra de água: [FALTA] na Passagem).
+// o MESMO custo de uma casa seca (o cânone não tem regra de água: [FALTA] na Passagem). F4 (palavra do Mestre,
+// 2026-12-14): esse provisório caiu — andar na água custa o DOBRO do seco (prova (c), e f4-consumiveis-agua.test.mjs).
 // Provas:
 //  (a) a sala com terreno nasce com a grelha = o mapa inteiro, e o Mestre muda a escala para 1 m e 2 m com a grelha a
 //      seguir o mapa (75 / 50 / 37), sem ninguém mudar de sítio no mapa;
 //  (b) em cada escala, UMA FIGURA ATRAVESSA O MAPA INTEIRO E ENTRA NO LAGO: com reserva para o mapa todo, as opções de
 //      mover cobrem TODAS as casas que se pisam (nenhuma inalcançável por desenho) — as de água incluídas — e a
 //      heroína anda do canto NO ao canto SE e daí para dentro do lago (intenções aplicadas);
-//  (c) a prova dos 6 m da ESCALA (6 / 4 / 3 casas) sobre a água: do meio do lago, 6 m cobrem N casas e N + 1 não; uma
+//  (c) a prova dos 6 m da ESCALA (6 / 4 / 3 casas) sobre a água: do meio do lago, 6 m cobrem N/2 casas de água (F4: o dobro); uma
 //      técnica de 6 m chega a N casas e não a N + 1;
 //  (d) o ataque de oportunidade passa pela grelha nova: sair de ao pé do orc, dentro da água, em cada escala;
 //  (e) as recusas da mudança de escala na grelha-mapa (figuras juntas numa casa; casa bloqueada) deixam a sala igual;
@@ -21,7 +22,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { carregarFichas } from '../nucleo/carregar-fichas.js';
 import { prepararTerreno, MOTIVOS_DE_AGUA } from '../nucleo/terreno.js';
-import { CASA_M } from '../nucleo/sala.js';
+import { CASA_M, CUSTO_AGUA_CASAS } from '../nucleo/sala.js';
 import { montarMesa, exigirAplicada, recibo, listaDeFichas, procurarCanarios, FIXTURE } from './ajudantes.mjs';
 
 const PACOTE = JSON.parse(readFileSync(new URL('../dados/terreno-floresta.json', import.meta.url), 'utf8'));
@@ -227,7 +228,7 @@ for (const { casaM, lado } of MAPA_POR_ESCALA) {
     assert.equal(m.sala.depuracao.juizoTerreno().casas[eu.y * lado + eu.x].agua, true, 'e a casa é de água');
   });
 
-  test(`MAPA-JOGÁVEL (c): a ${casaM} m, 6 m sobre a água cobrem ${MAPA_POR_ESCALA.find((e) => e.casaM === casaM).casas6m} casas — mover e alcance`, () => {
+  test(`MAPA-JOGÁVEL (c): a ${casaM} m, 6 m são ${MAPA_POR_ESCALA.find((e) => e.casaM === casaM).casas6m} casas, na água metade (F4: o dobro) — mover e alcance`, () => {
     const n = MAPA_POR_ESCALA.find((e) => e.casaM === casaM).casas6m;
     const lago = meioDoLago(casaM);
     const { g } = grelhaMapa(casaM);
@@ -236,18 +237,22 @@ for (const { casaM, lado } of MAPA_POR_ESCALA) {
     const h = m.clientes.heroina;
     assert.equal(g.agua(lago.x, lago.y), true, 'parte da água');
     assert.equal(h.opcoes.orcamentoM, 6);
-    assert.equal(Math.max(...h.opcoes.mover.map((o) => o.custoM)), n * casaM, `a casa mais longe custa ${n} × ${casaM} m`);
-    const nAgua = Math.min(n, lago.corrida);
+    // F4 (palavra do Mestre, 2026-12-14): na água cada casa custa o DOBRO — 6 m pagam metade das casas de água.
+    const nAguaMax = Math.floor(n / CUSTO_AGUA_CASAS);
+    assert.ok(Math.max(...h.opcoes.mover.map((o) => o.custoM)) <= 6 + 1e-9, 'nenhuma opção passa dos 6 m');
+    const nAgua = Math.min(nAguaMax, lago.corrida);
     assert.ok(nAgua >= 1, 'pelo menos uma casa de água para sul');
     for (let k = 1; k <= nAgua; k++) {
       const o = h.opcoes.mover.find((c) => c.x === lago.x && c.y === lago.y + k);
-      assert.equal(o?.custoM, Math.round(k * casaM * 100) / 100, `${k} casa(s) de água = ${k} × ${casaM} m (o custo de sempre)`);
+      assert.equal(o?.custoM, Math.round(CUSTO_AGUA_CASAS * k * casaM * 100) / 100, `${k} casa(s) de água = ${CUSTO_AGUA_CASAS * k} × ${casaM} m (o dobro)`);
     }
-    assert.ok(h.opcoes.mover.some((o) => o.x === lago.x && o.y === lago.y + n), `${n} casas: nas opções`);
-    assert.ok(!h.opcoes.mover.some((o) => o.x === lago.x && o.y === lago.y + n + 1), `${n + 1} casas: fora`);
-    assert.notEqual(recibo(m.intencao('heroina', { tipo: 'mover', destino: { x: lago.x, y: lago.y + n + 1 } }))?.estado, 'APLICADA');
-    exigirAplicada(m.intencao('heroina', { tipo: 'mover', destino: { x: lago.x, y: lago.y + n } }), `${n} casas pela água`);
-    assert.equal(estado(m).vez.andouM, 6, 'andou 6 m');
+    if (lago.corrida >= n) {
+      // as N casas que em seco custariam 6 m, na água custam 12 m: fora das opções e recusadas
+      assert.ok(!h.opcoes.mover.some((o) => o.x === lago.x && o.y === lago.y + n), `${n} casas de água: fora`);
+      assert.notEqual(recibo(m.intencao('heroina', { tipo: 'mover', destino: { x: lago.x, y: lago.y + n } }))?.estado, 'APLICADA');
+    }
+    exigirAplicada(m.intencao('heroina', { tipo: 'mover', destino: { x: lago.x, y: lago.y + nAgua } }), `${nAgua} casas pela água`);
+    assert.equal(estado(m).vez.andouM, Math.round(CUSTO_AGUA_CASAS * nAgua * casaM * 1000) / 1000, 'pagou o dobro');
     // alcance: técnica de 6 m, a heroína dentro de água, o lobo a N casas (ao alcance) e a N + 1 (fora)
     for (const [dist, ao] of [[n, true], [n + 1, false]]) {
       const a = mesaMapa(casaM, { casaHeroina: { x: lago.x, y: lago.y }, alcanceM: 6, criaturas: [['lobo-teste', { x: lago.x, y: lago.y + dist }]] });

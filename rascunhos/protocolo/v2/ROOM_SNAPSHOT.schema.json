@@ -28,6 +28,7 @@
         "armaQuebrada": { "type": "boolean" },
         "corpoPartido": { "type": "boolean" },
         "ficha": { "type": "object", "description": "A ficha dela, inteira (§6 ✔ para a própria)." },
+        "consumiveis": { "type": "array", "description": "F4: os consumíveis DELA (da ficha), com o que resta de cada um.", "items": { "$ref": "comum.schema.json#/$defs/consumivelDaFicha" } },
         "vd": { "$ref": "comum.schema.json#/$defs/caixaVD" }
       },
       "additionalProperties": false
@@ -70,6 +71,8 @@
         "nomePublico": { "type": "string" },
         "alturaM": { "type": ["number", "null"], "description": "Plano B (08/11): altura do marcador em metros, da ficha (visual.alturaM). null = o cliente usa 2,25 m (humano 1,80 × 1,25)." },
         "marcador": { "enum": ["marcador", "marcador-lobo", null], "description": "Plano B (08/11): a forma do marcador do site (cena.js addMarker), da ficha (visual.marcador). null = 'marcador'." },
+        "consumidos": { "type": "object", "description": "F4: quantas unidades de cada item (itemId → n) a figura já usou nesta batalha.", "additionalProperties": { "type": "integer", "minimum": 1 } },
+        "consumiveis": { "type": "array", "description": "F4: o inventário de consumíveis da figura (da ficha), com o que resta. O Mestre vê o de todas.", "items": { "$ref": "comum.schema.json#/$defs/consumivelDaFicha" } },
         "verbos": {
           "type": ["object", "null"],
           "description": "Ordem 13 (parte C; site jogo.js FRASES_IA): os verbos do golpe do monstro, da ficha, para a narração do Mestre. null = «acerta».",

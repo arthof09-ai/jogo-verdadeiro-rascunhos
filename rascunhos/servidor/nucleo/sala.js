@@ -14,7 +14,7 @@ import { jsonCanonico, clonarJson, hex8, iguaisTempoConstante } from './util.js'
 import { sha256Hex } from './sha256.js';
 import { criarJournal, restaurarJournal, ErroJournal } from './journal.js';
 import { conferirEstadoProfundo, conferirRegistoProfundo } from './conferir-estado.js';
-import { projetarEvento, projetarSnapshot, efeitoAmbiente, nomePublicoDe, nomePublicoDaFigura, visivelDe, visualDaFigura } from './projecao.js';
+import { projetarEvento, projetarSnapshot, efeitoAmbiente, nomePublicoDe, nomePublicoDaFigura, visivelDe, visualDaFigura, consumiveisDaFigura } from './projecao.js';
 import * as Amb from './ambiente.js';
 import { criarFilaAlertas } from './fila-alertas.js';
 import { prepararTerreno } from './terreno.js';
@@ -39,6 +39,8 @@ const MAX_TRAVAO_PODA = Math.floor(MAX_TRAVAO * 0.9);
 const MAX_PONTOS_VISTA = 50;
 const EPS = 1e-9;
 const VIZ4 = Object.freeze([[1, 0], [-1, 0], [0, 1], [0, -1]]); // sem diagonais (REF_7 §3)
+/** F4 (palavra do Mestre, 2026-12-14): entrar numa casa de água custa o DOBRO de uma casa seca. */
+export const CUSTO_AGUA_CASAS = 2;
 
 // §3.1 + `correr` e `apanhar_arma` (ERRATA v0.2.2 do protocolo; REF_7 §2 e §4).
 export const TIPOS_ACAO = Object.freeze([
@@ -819,7 +821,19 @@ export function criarSala({
     return Number.isFinite(iniciativa[fichaId]) ? iniciativa[fichaId] : 0;
   }
 
-  /** BFS de 4 vizinhos. Figuras vivas bloqueiam; cadáveres NÃO (IBX-212 J12/J13). */
+  /**
+   * F4 (palavra do Mestre, 2026-12-14, guia de pendências item 5): andar na água custa o DOBRO do seco. O custo de
+   * ENTRAR numa casa, em casas: 1 no seco, CUSTO_AGUA_CASAS numa casa de água (terreno.js `agua`). Sem terreno, 1.
+   */
+  function custoEntrada(t, x, y) {
+    return t && typeof t.agua === 'function' && t.agua(x, y) ? CUSTO_AGUA_CASAS : 1;
+  }
+
+  /**
+   * Caminho de custo mínimo de 4 vizinhos (Dijkstra por baldes; custos 1 e 2). Figuras vivas bloqueiam; cadáveres NÃO
+   * (IBX-212 J12/J13). `maxCasas` e `dist` contam-se em CASAS DE CUSTO (uma casa de água vale 2; F4). Só com casas de
+   * custo 1 (sem água) é o BFS de antes, passo a passo: os baldes saem pela ordem de chegada e o primeiro pai fica.
+   */
   function bfs(m, origem, maxCasas, proprioId) {
     const bloqueia = new Set();
     const ocupadas = new Set();
@@ -829,26 +843,33 @@ export function criarSala({
       ocupadas.add(k);
       if (f.vivo) bloqueia.add(k);
     }
+    const t = terrenoDe(m);
     const k0 = chaveCasa(origem.x, origem.y);
     const dist = new Map([[k0, 0]]);
     const pai = new Map();
     const casas = new Map([[k0, { x: origem.x, y: origem.y }]]);
-    const filaBfs = [{ x: origem.x, y: origem.y }];
-    for (let i = 0; i < filaBfs.length; i++) {
-      const c = filaBfs[i];
-      const kc = chaveCasa(c.x, c.y);
-      const d = dist.get(kc);
-      if (d >= maxCasas) continue;
-      for (const [dx, dy] of VIZ4) {
-        const x = c.x + dx;
-        const y = c.y + dy;
-        if (!passavel(m, x, y)) continue;
-        const k = chaveCasa(x, y);
-        if (dist.has(k) || bloqueia.has(k)) continue;
-        dist.set(k, d + 1);
-        pai.set(k, kc);
-        casas.set(k, { x, y });
-        filaBfs.push({ x, y });
+    const baldes = [[{ x: origem.x, y: origem.y, d: 0 }]];
+    for (let d = 0; d < baldes.length; d++) {
+      const balde = baldes[d];
+      if (!balde) continue;
+      for (let i = 0; i < balde.length; i++) {
+        const c = balde[i];
+        const kc = chaveCasa(c.x, c.y);
+        if (dist.get(kc) !== c.d) continue; // entrada velha (a casa já saiu mais barata)
+        for (const [dx, dy] of VIZ4) {
+          const x = c.x + dx;
+          const y = c.y + dy;
+          if (!passavel(m, x, y)) continue;
+          const k = chaveCasa(x, y);
+          if (bloqueia.has(k)) continue;
+          const nd = d + custoEntrada(t, x, y);
+          if (nd > maxCasas) continue;
+          if (dist.has(k) && dist.get(k) <= nd) continue;
+          dist.set(k, nd);
+          pai.set(k, kc);
+          casas.set(k, { x, y });
+          (baldes[nd] ??= []).push({ x, y, d: nd });
+        }
       }
     }
     return { dist, pai, casas, ocupadas, k0 };
@@ -1021,8 +1042,19 @@ export function criarSala({
       const custoTr = Number.isInteger(tr?.custo) ? tr.custo : 0;
       if (!v.atacou && tr && !f.transformada && custoTr <= paLivre(f)) acoes.push('transformar');
     }
-    // TODO(JV1.x): consumíveis (REF_7 §9.10: ainda sem conteúdo) e reações (A-4: janela de reação).
-    return { vezId: figuraId, orcamentoM: arred(v.reservaM), mover, ataques, curas, consumiveis: [], acoes, reacoes: [] };
+    // F4 (palavra do Mestre, 2026-12-14, item 4): sem lista fixa do jogo — os consumíveis são os itens da FICHA dela
+    // (mochila e anel de dimensão) que ainda restam. O código não tinha regra de custo para o botão (só o TODO): usar um
+    // consumível conta como a ACÇÃO do turno (`atacou`), por isso só aparecem com a acção por gastar. A ficha não
+    // define efeito nenhum: sem alvos (o uso é sobre ela própria e só regista o consumo).
+    // TODO(JV1.x): reações (A-4: janela de reação).
+    const consumiveis = [];
+    if (!v.atacou) {
+      for (const c of consumiveisDaFigura(f, fichaDe(f))) {
+        if (c.quantidade < 1) continue;
+        consumiveis.push({ ...c, alvos: [] });
+      }
+    }
+    return { vezId: figuraId, orcamentoM: arred(v.reservaM), mover, ataques, curas, consumiveis, acoes, reacoes: [] };
   }
 
   function destinatario(s) {
@@ -2381,8 +2413,20 @@ export function criarSala({
         aplicarCuraAcao(tx, f, alvo, t);
         return 'APLICADA';
       }
+      case 'consumivel': {
+        // F4: consome 1 unidade do item da ficha dela (acaoNasOpcoes já garantiu que resta e que a acção está livre).
+        // A ficha não define efeito: o uso regista o consumo e a linha da mesa, nada mais (sem efeito inventado).
+        const item = consumiveisDaFigura(f, fichaDe(f)).find((c) => c.itemId === acao.itemId);
+        if (!item || item.quantidade < 1) throw new ErroRecusa('acao_invalida'); // defensivo
+        const antes = f.consumidos && typeof f.consumidos === 'object' ? f.consumidos : {};
+        f.consumidos = { ...antes, [item.itemId]: (Number.isInteger(antes[item.itemId]) ? antes[item.itemId] : 0) + 1 };
+        v.atacou = true; // a acção do turno
+        tx.emitir('consumivel', { figuraId: f.id, itemId: item.itemId, nome: item.nome, restante: item.quantidade - 1 },
+          { efeito: null, nota: 'a ficha não define efeito para este item: só o consumo fica registado' });
+        return 'APLICADA';
+      }
       default:
-        // TODO(JV1.x): consumivel e reacao (A-4).
+        // TODO(JV1.x): reacao (A-4).
         throw new ErroRecusa('acao_invalida');
     }
   }
@@ -3072,6 +3116,7 @@ export function criarSala({
       const novo = novaFigura(f.id, fichas[f.fichaId], null);
       const c = casaColocacaoDe(f);
       const d = destinos.get(f.id);
+      delete f.consumidos; // F4: a batalha do zero começa com o inventário da ficha (o assign não apaga o que lá está)
       // D-AUD-12: o `ordinal` fica com a figura (o `novo` não o tem, e o assign não apaga o que lá está).
       Object.assign(f, novo, {
         colocada: true, x: d.x, y: d.y, orientacao: c.orientacao ?? 'S', casaInicial: f.casaInicial,

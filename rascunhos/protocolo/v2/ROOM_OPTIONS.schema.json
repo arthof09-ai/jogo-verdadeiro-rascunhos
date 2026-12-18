@@ -55,9 +55,13 @@
       "type": "array",
       "items": {
         "type": "object",
+        "description": "F4 (palavra do Mestre, 2026-12-14): os itens da ficha da figura da vez que ainda restam (quantidade ≥ 1), só com a acção do turno por gastar. `nome`, `quantidade` e `local` como em comum consumivelDaFicha.",
         "required": ["itemId", "alvos"],
         "properties": {
           "itemId": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "nome": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "quantidade": { "type": "integer", "minimum": 1 },
+          "local": { "enum": ["mochila", "anel-dimensao"] },
           "alvos": { "type": "array", "items": { "$ref": "comum.schema.json#/$defs/idOpaco" } }
         },
         "additionalProperties": false
