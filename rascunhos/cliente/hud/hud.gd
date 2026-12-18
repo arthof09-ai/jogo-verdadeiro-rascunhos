@@ -115,6 +115,8 @@ var pref := {"perfil": "medio", "camera": "fixa", "tela_vermelha": true, "pulso"
 @onready var _barra: HBoxContainer = $Raiz/Seguro/Camadas/Barra
 @onready var _b_ataque: Button = $Raiz/Seguro/Camadas/Barra/BotaoAtaque
 @onready var _b_mover: Button = $Raiz/Seguro/Camadas/Barra/BotaoMover
+## F4: onde o consumível está guardado (ficha `local`).
+const LOCAL_CONSUMIVEL := {"mochila": "mochila", "anel-dimensao": "anel de dimensão"}
 @onready var _b_consumivel: Button = $Raiz/Seguro/Camadas/Barra/BotaoConsumivel
 @onready var _b_encerrar: Button = $Raiz/Seguro/Camadas/Barra/BotaoEncerrar
 @onready var _painel_escolha: PanelContainer = $Raiz/Seguro/Camadas/PainelEscolha
@@ -991,7 +993,8 @@ func _atualizar() -> void:
 		and not Estado.tem_acao("transformar"))
 	# Ordem 15: a arder sem chuva, o Mover abre mesmo sem casas (a gaveta tem «Apagar o fogo»).
 	_b_mover.disabled = not livre or (Estado.lista_opcao("mover").is_empty() and not Estado.tem_acao("apagar_fogo"))
-	_b_consumivel.disabled = not livre or Estado.lista_opcao("consumiveis").is_empty()
+	# F4: o Consumível abre na vez dela mesmo sem itens (a lista diz então que ela não tem consumíveis).
+	_b_consumivel.disabled = not livre or not Estado.e_minha_vez()
 	# Encerrar só aparece quando a vez é dela e o servidor o pôs em `acoes`.
 	_b_encerrar.visible = Estado.e_minha_vez() and Estado.tem_acao("encerrar")
 	_b_encerrar.disabled = not livre
@@ -1144,25 +1147,46 @@ func _ao_botao(m: int) -> void:
 	_atualizar()
 
 
+## F4 (palavra do Mestre, 2026-12-14, item 4): não há lista fixa do jogo — o Consumível abre a lista dos itens que a
+## personagem DELA tem na ficha (mochila e anel de dimensão), como o servidor os oferece na vez dela (ROOM_OPTIONS).
+## Escolher um item manda o uso (o servidor consome 1 unidade e gasta a acção do turno). A lista abre sempre, mesmo
+## com um só item (usar um item não é reversível: nunca sai sem ela o escolher).
 func _ao_botao_consumivel() -> void:
 	_painel_config.visible = false
 	if _modo_atual == Arena.Modo.CONSUMIVEL:
 		modo_pedido.emit(Arena.Modo.NENHUM, {})
 		return
 	ao_modo_mudou(_modo_atual)  # o botão só fica marcado quando o modo entra mesmo
+	var nome := Estado.nome_de(Estado.minha_figura_id)
+	if nome == "":
+		nome = "Você"
 	var itens: Array = []
 	var lista := Estado.lista_opcao("consumiveis")
 	for i in lista.size():
 		var o = lista[i]
 		if o is Dictionary:
 			var item: Dictionary = o
-			itens.append([nome_legivel(item.get("itemId"), item.get("nome"), "Item %d" % (i + 1)),
-				_emitir_modo.bind(Arena.Modo.CONSUMIVEL, item)])
-	if itens.size() == 1:
-		var unico: Callable = itens[0][1]
-		unico.call()
-	elif not itens.is_empty():
-		escolher("Usar o quê?", itens)
+			itens.append([texto_consumivel(item, "Item %d" % (i + 1)), _emitir_modo.bind(Arena.Modo.CONSUMIVEL, item)])
+	if not itens.is_empty():
+		escolher("Consumíveis de %s — usar o quê?" % nome, itens)
+		return
+	if Estado.consumiveis_meus().is_empty():
+		dizer("%s não tem consumíveis na ficha." % nome)
+	else:
+		dizer("%s já gastou a acção desta vez — os consumíveis ficam para a próxima." % nome)
+
+
+## F4: «Poção de cura ×2 · mochila» — o nome da ficha, quantos restam e onde está guardado.
+static func texto_consumivel(item: Dictionary, padrao: String) -> String:
+	var nome: String = item.get("nome") if item.get("nome") is String and item.get("nome") != "" else padrao
+	var partes: Array[String] = [nome]
+	var q = item.get("quantidade")
+	if q is int or q is float:
+		partes[0] = "%s ×%d" % [nome, int(q)]
+	var local := str(item.get("local", ""))
+	if LOCAL_CONSUMIVEL.has(local):
+		partes.append(LOCAL_CONSUMIVEL[local])
+	return " · ".join(PackedStringArray(partes))
 
 
 func _emitir_modo(m: int, extra: Dictionary) -> void:

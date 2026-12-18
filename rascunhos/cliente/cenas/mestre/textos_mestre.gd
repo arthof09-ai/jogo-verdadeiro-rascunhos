@@ -268,6 +268,7 @@ const LADO := {"jogadora": "jogadora", "criatura": "criatura", "npc": "NPC"}
 const MODO := {"manual": "À mão", "semi": "Com o meu Confirmar", "auto": "Automático"}
 const VIDA := "vida %s/%s"
 const PA := "PA %s/%s"
+const CONSUMIVEIS := "consumíveis: %s"  # F4
 const NAO_COLOCADA := "não colocada"
 const OCULTA := "oculta"
 const CAIDA := "caída"

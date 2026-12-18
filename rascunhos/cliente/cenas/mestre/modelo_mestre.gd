@@ -74,6 +74,14 @@ static func linha_figura(vista: Dictionary, f: Dictionary) -> String:
 		partes.append(Textos.ARMA_QUEBRADA)
 	if f.get("corpoPartido") == true:
 		partes.append(Textos.CORPO)
+	# F4 (palavra do Mestre, 2026-12-14): o Mestre vê o inventário de consumíveis de todas (o que resta, da ficha).
+	var consumiveis = f.get("consumiveis")
+	if consumiveis is Array and not consumiveis.is_empty():
+		var itens: Array[String] = []
+		for c in consumiveis:
+			if c is Dictionary:
+				itens.append("%s ×%s" % [_texto(c.get("nome")) if _texto(c.get("nome")) != "" else _texto(c.get("itemId")), _num_txt(c.get("quantidade"))])
+		partes.append(Textos.CONSUMIVEIS % ", ".join(PackedStringArray(itens)))
 	return " · ".join(PackedStringArray(partes))
 
 

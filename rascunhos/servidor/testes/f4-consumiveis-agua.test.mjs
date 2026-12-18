@@ -7,7 +7,7 @@
 // água custava 1 casa como o seco.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { carregarFichas } from '../nucleo/carregar-fichas.js';
 import { prepararTerreno } from '../nucleo/terreno.js';
 import * as Sala from '../nucleo/sala.js'; // (namespace: contra o código antigo cada teste falha pela regra, não pelo import)
@@ -238,4 +238,82 @@ test('F4 água: a reserva corta a água no dobro — 3 m pagam 2 casas secas mas
   const s = trechoSeco();
   const ms = mesaTerreno(s, 3);
   assert.equal(custoDe(ms, s.x, s.y + 2), 3, 'em seco, 3 m pagam 2 casas');
+});
+
+// ------------------------------------------------------------------------------------------------ prévia = servidor
+// A fixture do cliente (testes/hud_prototipo.gd, secção F4): as opções de mover que o servidor de verdade manda à
+// heroína na margem do lago (12 m), e quais dessas casas são de água. O cliente prova com elas que o caminho que anda
+// casa a casa paga, passo a passo, exactamente o custoM que o rótulo mostrou. Gerar: ESCREVER_FIXTURE=1.
+const CAMINHO_FIXTURE_AGUA = new URL('../dados-exemplo/f4-agua-opcoes.json', import.meta.url);
+
+/**
+ * O caminho que o cliente ANTIGO andava (arena.gd até f64b1cd): o de menos passos pelas casas acesas (BFS, 4 vizinhos
+ * por esta ordem), e o que ele pagaria passo a passo com a água ao dobro. Só para escolher uma fixture que morde.
+ */
+function custoDoCaminhoAntigo(ops, ini) {
+  const lit = new Map(ops.mover.map((o) => [`${o.x},${o.y}`, o]));
+  const k0 = `${ini.x},${ini.y}`;
+  const pai = new Map([[k0, null]]);
+  const fila = [ini];
+  for (let i = 0; i < fila.length; i++) {
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const n = { x: fila[i].x + dx, y: fila[i].y + dy };
+      const k = `${n.x},${n.y}`;
+      if (pai.has(k) || !lit.has(k)) continue;
+      pai.set(k, `${fila[i].x},${fila[i].y}`);
+      fila.push(n);
+    }
+  }
+  const pago = new Map();
+  for (const o of ops.mover) {
+    let k = `${o.x},${o.y}`;
+    let soma = 0;
+    while (k !== k0) {
+      const [x, y] = k.split(',').map(Number);
+      soma += (G.agua(x, y) ? Sala.CUSTO_AGUA_CASAS : 1) * 1.5;
+      k = pai.get(k);
+    }
+    pago.set(`${o.x},${o.y}`, soma);
+  }
+  return pago;
+}
+
+/** A primeira casa seca à beira de água (por ordem de leitura) onde o caminho antigo paga mais do que o custoM. */
+function margemQueMorde() {
+  for (let y = 0; y < LADO; y++) {
+    for (let x = 0; x < LADO; x++) {
+      if (!seco(x, y) || ![[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => agua(x + dx, y + dy))) continue;
+      const m = mesaTerreno({ x, y }, 12);
+      const ops = m.clientes.heroina.opcoes;
+      const pago = custoDoCaminhoAntigo(ops, { x, y });
+      if (ops.mover.some((o) => pago.get(`${o.x},${o.y}`) > o.custoM + 1e-9)) return { d: { x, y }, ops };
+    }
+  }
+  throw new Error('nenhuma margem onde o caminho de menos passos saia mais caro');
+}
+
+function fixtureAgua() {
+  const { d, ops } = margemQueMorde();
+  return {
+    nota: 'F4: gerado por servidor/testes/f4-consumiveis-agua.test.mjs (ESCREVER_FIXTURE=1); não editar à mão.',
+    casaM: 1.5,
+    custoAguaCasas: Sala.CUSTO_AGUA_CASAS,
+    heroina: d,
+    orcamentoM: ops.orcamentoM,
+    mover: ops.mover,
+    agua: ops.mover.filter((o) => G.agua(o.x, o.y)).map((o) => [o.x, o.y]),
+  };
+}
+
+test('F4 água: a fixture do cliente (opções reais na margem do lago) é a que o servidor gera hoje', () => {
+  const atual = JSON.stringify(fixtureAgua(), null, 1) + '\n';
+  if (process.env.ESCREVER_FIXTURE) writeFileSync(CAMINHO_FIXTURE_AGUA, atual);
+  assert.equal(readFileSync(CAMINHO_FIXTURE_AGUA, 'utf8'), atual, 'f4-agua-opcoes.json desactualizado: ESCREVER_FIXTURE=1 node --test testes/f4-consumiveis-agua.test.mjs');
+  const f = JSON.parse(atual);
+  assert.ok(f.agua.length >= 4, 'há casas de água nas opções');
+  // A fixture tem destinos em que o caminho de MENOS PASSOS (o do cliente antigo) passa pela água e paga mais do que o
+  // custoM do servidor — senão não provava nada.
+  const pago = custoDoCaminhoAntigo(f, f.heroina);
+  const mordem = f.mover.filter((o) => pago.get(`${o.x},${o.y}`) > o.custoM + 1e-9);
+  assert.ok(mordem.length >= 1, 'há destinos onde o caminho antigo diverge do servidor');
 });

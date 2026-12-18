@@ -280,6 +280,17 @@ func orcamento_m() -> float:
 	return float(o) if _e_numero(o) else -1.0
 
 
+## F4 (palavra do Mestre, 2026-12-14): os consumíveis DA FICHA dela que ainda restam (quantidade ≥ 1), como o
+## servidor os mandou no snapshot dela (`propria.consumiveis`) e os eventos `consumivel` dela os baixaram.
+## Só o dela: o servidor não manda o de mais ninguém a uma jogadora.
+func consumiveis_meus() -> Array:
+	var saida: Array = []
+	for c in _lista(propria.get("consumiveis")):
+		if c is Dictionary and _e_numero(c.get("quantidade")) and _int(c.get("quantidade")) >= 1:
+			saida.append(c)
+	return saida
+
+
 func e_minha_vez() -> bool:
 	return minha_figura_id != "" and vez_id == minha_figura_id
 
@@ -496,8 +507,21 @@ func _aplicar_evento(msg: Dictionary) -> void:
 			# estadoMorte novo, e é aí que se escolhe «aguenta-se» ou «piora».
 			if fid != "" and fid == minha_figura_id:
 				_teste_morte_pendente = true
+		"consumivel":
+			# F4: {figuraId} a todos (+ itemId, nome, restante só à própria). A contagem dela baixa já aqui.
+			var item_nome := ""
+			var restante := -1
+			if fid != "" and fid == minha_figura_id and dados.get("itemId") is String:
+				item_nome = _texto(dados.get("nome")) if _texto(dados.get("nome")) != "" else _texto(dados.get("itemId"))
+				restante = _int(dados.get("restante")) if _e_numero(dados.get("restante")) else -1
+				var lista_c := _lista(propria.get("consumiveis"))
+				for c in lista_c:
+					if c is Dictionary and _texto(c.get("itemId")) == _texto(dados.get("itemId")) and restante >= 0:
+						c["quantidade"] = restante
+				propria["consumiveis"] = lista_c
+			frase_batalha.emit(Frases.usou_consumivel(nome_de(fid), item_nome, restante))
 		_:
-			pass  # entrada, reacao, consumivel, revertido (o snapshot vem a seguir)
+			pass  # entrada, reacao, revertido (o snapshot vem a seguir)
 
 	eventos_desde_snapshot.append(msg)  # Ordem CAIXA-JANELA
 	if eventos_desde_snapshot.size() > MAX_DESDE_SNAPSHOT:

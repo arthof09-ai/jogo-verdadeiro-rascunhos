@@ -26,6 +26,12 @@ extends SceneTree
 ##   V2-2. O estado FIM mostra o «↻ Recomeçar» que a frase manda apertar; apertá-lo manda o recomeçar; o snapshot
 ##         novo devolve a faixa à base.
 ##   V2-3. O chip mostra o número da VIDA dela («VIDA 31/40»), só dos valores dela.
+## F4 (palavra do Mestre, 2026-12-14, guia de pendências itens 4 e 5):
+##   F4-A. Água ao dobro: com as opções REAIS do servidor na margem do lago (servidor/dados-exemplo/f4-agua-opcoes.json),
+##         o caminho que ela anda casa a casa paga, passo a passo, o custoM que o rótulo mostrou (prévia = servidor);
+##         a casa de água vizinha é um passo.
+##   F4-B. O Consumível abre a lista dos itens DA FICHA dela (nome ×quantidade · mochila/anel), usar manda o item, o
+##         evento baixa a contagem e escreve a linha; sem itens diz que ela não tem consumíveis.
 ##
 ##   godot --headless --path cliente -s res://testes/hud_prototipo.gd
 ##
@@ -173,6 +179,8 @@ func _suite() -> void:
 	await _faixa_e_hud(arena, hud)
 	await _definicoes(arena, hud)
 	await _correcao_volta2(arena, hud)
+	await _f4_agua(arena, hud, Modo)
+	await _f4_consumiveis(arena, hud)
 	_chegou_ao_fim = true
 
 	_rede.fila._itens.clear()
@@ -678,3 +686,181 @@ func _correcao_volta2(arena, hud) -> void:
 		and hud.indicador_vez() == ["VEZ DE", "Ong", "R1"] and _m(hud, "_chip_vida").text == "VIDA 40/40",
 		"com o snapshot do recomeço, a batalha volta: faixa na base, «VEZ DE · Ong · R1», «VIDA 40/40» (%s, %s)" % [
 			hud.estado_faixa(), hud.indicador_vez()])
+
+
+# ---------------------------------------------------------------- F4: água ao dobro e consumíveis da ficha
+
+func _opcoes_f4(mover: Array, consumiveis: Array, orc: float = 0.0) -> void:
+	_estado.receber_opcoes({"v": 2, "type": "ROOM_OPTIONS", "revision": _rev, "vezId": "fA", "orcamentoM": orc,
+		"mover": mover, "ataques": [], "consumiveis": consumiveis, "acoes": ["encerrar"], "reacoes": []})
+
+
+func _f4_agua(arena, hud, Modo: Dictionary) -> void:
+	print("== F4-A. Água ao dobro: o caminho casa a casa paga o custoM do servidor (prévia = servidor) ==")
+	var p := ProjectSettings.globalize_path("res://").path_join("../servidor/dados-exemplo/f4-agua-opcoes.json")
+	var fx = JSON.parse_string(FileAccess.get_file_as_string(p))
+	_ok(fx is Dictionary and (fx.get("mover") as Array).size() > 10, "a fixture do servidor (f4-agua-opcoes.json) carregou")
+	if not (fx is Dictionary):
+		return
+	var casa_m: float = float(fx["casaM"])
+	# A mesa do teste tem 20 × 20 casas: as coordenadas do mapa desviam-se para caber (só translação).
+	var minimo := Vector2i(1000, 1000)
+	for o in fx["mover"]:
+		minimo = Vector2i(mini(minimo.x, int(o["x"])), mini(minimo.y, int(o["y"])))
+	var desvio := minimo - Vector2i(1, 1)
+	var her := Vector2i(int(fx["heroina"]["x"]), int(fx["heroina"]["y"])) - desvio
+	var agua := {}
+	for a in fx["agua"]:
+		agua[Vector2i(int(a[0]), int(a[1])) - desvio] = true
+	var mover: Array = []
+	for o in fx["mover"]:
+		mover.append({"x": int(o["x"]) - desvio.x, "y": int(o["y"]) - desvio.y, "custoM": float(o["custoM"])})
+	_estado.figuras["fA"]["x"] = her.x
+	_estado.figuras["fA"]["y"] = her.y
+	for outra in ["fB", "fC"]:
+		_estado.figuras[outra]["x"] = 0
+		_estado.figuras[outra]["y"] = 19
+	_rede.fila._itens.clear()
+	_rev += 1
+	_estado.revisao = _rev
+	_opcoes_f4(mover, [], float(fx["orcamentoM"]))
+	await _quadros(1)
+	arena.definir_modo(Modo.MOVER)
+	await _quadros(1)
+	var certos := 0
+	var errados: Array = []
+	for o in mover:
+		var destino := Vector2i(o["x"], o["y"])
+		var caminho: Array = arena.caminho_ate(destino)
+		var antes := her
+		var soma := 0.0
+		var ok: bool = not caminho.is_empty() and caminho.back() == destino
+		for c in caminho:
+			ok = ok and absi(c.x - antes.x) + absi(c.y - antes.y) == 1 and arena._casas.has(c)
+			soma += casa_m * (float(fx["custoAguaCasas"]) if agua.has(c) else 1.0)
+			antes = c
+		if ok and absf(soma - float(o["custoM"])) < 0.001:
+			certos += 1
+		else:
+			errados.append([destino + desvio, soma, o["custoM"]])
+	_ok(errados.is_empty(), "em todas as %d casas acesas, o caminho casa a casa paga o custoM do servidor (%d certas; erradas: %s)" % [mover.size(), certos, errados])
+	var vizinha_agua := Vector2i(-1, -1)
+	for c in agua.keys():
+		if absi(c.x - her.x) + absi(c.y - her.y) == 1:
+			vizinha_agua = c
+	_ok(vizinha_agua != Vector2i(-1, -1) and arena._casa_a_um_passo(vizinha_agua),
+		"a casa de água vizinha (custo %s m = 2 casas) é UM passo" % [arena._casas.get(vizinha_agua)])
+	arena._cursor = vizinha_agua
+	arena._atualizar_cursor()
+	_ok(arena._rotulo_custo.visible and arena._rotulo_custo.text == "3,0 m", "a prévia da casa de água mostra o custo do servidor: «%s»" % arena._rotulo_custo.text)
+	# A casa onde o caminho de menos passos passava pela água: ela anda pelo seco (o 1.º passo é o do caminho barato).
+	var alvo_div := Vector2i(41, 2) - desvio
+	var barato: Array = arena.caminho_ate(alvo_div)
+	arena._escolher_casa(alvo_div)
+	await _quadros(1)
+	var l := _intencoes()
+	_ok(l.size() == 1 and not barato.is_empty() and _casa(l[0]) == barato[0] and not agua.has(barato[0]),
+		"para (41,2) o 1.º passo sai pelo seco (%s), não pela água: %s" % [barato, l])
+	arena.parar_andar()
+	_rede.fila._itens.clear()
+	arena.definir_modo(Modo.NENHUM)
+	await _quadros(1)
+	_estado.figuras["fA"]["x"] = 5
+	_estado.figuras["fA"]["y"] = 5
+	_estado.figuras["fB"]["x"] = 9
+	_estado.figuras["fB"]["y"] = 5
+	_estado.figuras["fC"]["x"] = 14
+	_estado.figuras["fC"]["y"] = 14
+
+
+const ITENS_FICHA := [
+	{"itemId": "pocao-cura", "nome": "Poção de cura", "quantidade": 2, "local": "mochila"},
+	{"itemId": "racao-viagem", "nome": "Ração de viagem", "quantidade": 1, "local": "anel-dimensao"},
+]
+
+
+func _botoes_escolha(hud) -> Array:
+	var r: Array = []
+	for n in hud._caixa_escolha.get_children():
+		if n is Button:
+			r.append(n)
+	return r
+
+
+func _f4_consumiveis(arena, hud) -> void:
+	print("== F4-B. Consumível: a lista dos itens da ficha dela; usar consome e escreve a linha ==")
+	_estado.fase = "combate"
+	_estado.vez_id = "fA"
+	_estado.minha_figura_id = "fA"
+	_estado.propria = {"figuraId": "fA", "vidaActual": 40, "vidaTotal": 40, "paLivre": 30, "paTotal": 30,
+		"consumiveis": ITENS_FICHA.duplicate(true)}
+	_rede.fila._itens.clear()
+	_rev += 1
+	_estado.revisao = _rev
+	var ops: Array = []
+	for c in ITENS_FICHA:
+		var o: Dictionary = c.duplicate()
+		o["alvos"] = []
+		ops.append(o)
+	_opcoes_f4([], ops)
+	await _quadros(2)
+	_ok(not hud._b_consumivel.disabled, "na vez dela, com itens, o Consumível está activo")
+	hud._b_consumivel.pressed.emit()
+	await _quadros(2)
+	var botoes := _botoes_escolha(hud)
+	var textos: Array = botoes.map(func(b): return b.text)
+	_ok(hud._painel_escolha.visible and hud._titulo_escolha.text == "Consumíveis de Ong — usar o quê?",
+		"abre a lista: «%s»" % hud._titulo_escolha.text)
+	_ok(textos.has("Poção de cura ×2 · mochila") and textos.has("Ração de viagem ×1 · anel de dimensão") and textos.has("Cancelar"),
+		"os itens DA FICHA dela, com quantos restam e onde estão: %s" % [textos])
+	_ok(_intencoes().is_empty(), "abrir a lista não usa nada")
+	for b in botoes:
+		if b.text.begins_with("Poção de cura"):
+			b.pressed.emit()
+	await _quadros(2)
+	_ok(_intencoes() == [{"tipo": "consumivel", "itemId": "pocao-cura"}], "escolher a poção manda o uso dela: %s" % [_intencoes()])
+	_rede.fila._itens.clear()
+	_rev += 1
+	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": int(_estado.ultimo_seq) + 1, "revision": _rev, "tipo": "consumivel",
+		"dados": {"figuraId": "fA", "itemId": "pocao-cura", "nome": "Poção de cura", "restante": 1}})
+	_estado.revisao = _rev
+	await _quadros(2)
+	var restam: Array = _estado.consumiveis_meus().map(func(c): return [c["itemId"], int(c["quantidade"])])
+	_ok(restam == [["pocao-cura", 1], ["racao-viagem", 1]], "o evento dela baixa a contagem: %s" % [restam])
+	_ok(hud._aviso.text == "Ong usou Poção de cura — resta 1.", "a linha de mensagem: «%s»" % hud._aviso.text)
+	# Com a acção gasta: as opções vêm sem consumíveis, mas ela ainda os tem.
+	_opcoes_f4([], [])
+	await _quadros(1)
+	_ok(not hud._b_consumivel.disabled, "o botão continua a abrir na vez dela")
+	hud._b_consumivel.pressed.emit()
+	await _quadros(1)
+	_ok(hud._aviso.text == "Ong já gastou a acção desta vez — os consumíveis ficam para a próxima." and _intencoes().is_empty(),
+		"acção gasta: diz porquê e não manda nada («%s»)" % hud._aviso.text)
+	# Outra figura usa: a Party só sabe QUEM.
+	_rev += 1
+	_estado.receber_evento({"v": 2, "type": "ROOM_EVENT", "seq": int(_estado.ultimo_seq) + 1, "revision": _rev, "tipo": "consumivel",
+		"dados": {"figuraId": "fB"}})
+	_estado.revisao = _rev
+	await _quadros(2)
+	_ok(hud._aviso.text == "Lobo usou um consumível.", "de outra figura só se sabe quem: «%s»" % hud._aviso.text)
+	# Sem itens na ficha.
+	_estado.propria["consumiveis"] = []
+	_opcoes_f4([], [])
+	await _quadros(1)
+	hud._b_consumivel.pressed.emit()
+	await _quadros(1)
+	_ok(hud._aviso.text == "Ong não tem consumíveis na ficha." and not hud._painel_escolha.visible,
+		"sem itens: o botão abre e diz que ela não tem consumíveis («%s»)" % hud._aviso.text)
+	# Fora da vez dela.
+	_estado.vez_id = "fB"
+	hud._atualizar()
+	_ok(hud._b_consumivel.disabled, "fora da vez dela o Consumível não abre")
+	_estado.vez_id = "fA"
+	_estado.propria["consumiveis"] = ITENS_FICHA.duplicate(true)
+	hud._atualizar()
+	# O Mestre vê o inventário de todas: a linha de cada figura no ecrã dele (MASTER_VIEW, bloco mestre).
+	var Modelo = load("res://cenas/mestre/modelo_mestre.gd")
+	var fm := {"id": "fA", "nome": "Ong", "nomePublico": "Ong", "lado": "jogadora", "vidaActual": 40, "vidaTotal": 40, "paGasto": 0,
+		"paTotal": 30, "colocada": true, "consumiveis": [{"itemId": "pocao-cura", "nome": "Poção de cura", "quantidade": 1}]}
+	var linha: String = Modelo.linha_figura({"figuras": [{"id": "fA"}]}, fm)
+	_ok(linha.ends_with("consumíveis: Poção de cura ×1"), "a linha da figura no ecrã do Mestre traz o inventário: «%s»" % linha)

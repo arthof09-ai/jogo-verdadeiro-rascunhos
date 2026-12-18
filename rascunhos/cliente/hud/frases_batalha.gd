@@ -55,6 +55,16 @@ static func apanhou_arma(nome: String, arma: String) -> String:
 	return "A %s apanha o %s do chão — isso gasta o movimento desta vez." % [nome, arma]
 
 
+## F4 (palavra do Mestre, 2026-12-14): usou um consumível da ficha. A própria vê o item e quantos restam; as outras
+## vêem só que foi um consumível (o inventário é da régua da Vida). A ficha não define efeito: a frase não promete nenhum.
+static func usou_consumivel(nome: String, item: String, restante: int) -> String:
+	if item == "":
+		return "%s usou um consumível." % nome
+	if restante < 0:
+		return "%s usou %s." % [nome, item]
+	return "%s usou %s — %s." % [nome, item, "não resta nenhum" if restante == 0 else ("resta 1" if restante == 1 else "restam %d" % restante)]
+
+
 static func com_cabecalho(frase: String) -> String:
 	return CABECALHO_DESGRACA + frase
 

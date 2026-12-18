@@ -139,9 +139,10 @@ var clima: Clima  # ordem 40
 ## HUD-MESA-PROTÓTIPO, item 1 — andar CASA A CASA, como no protótipo (jogo.js tratarToque :7341, setas :13566). O
 ## servidor aplica cada movimento inteiro de uma vez; para a figura andar de verdade, parar a meio e a reserva
 ## descontar casa a casa, o cliente manda passos de UMA casa, um de cada vez: cada passo só sai depois do recibo do
-## anterior e das opções novas (a revisão nova), e só para uma casa que o servidor acendeu a uma casa de distância
-## (custoM = a escala). O servidor valida e desconta cada passo; o cliente não calcula custo nem regra. O caminho até a
-## casa tocada procura-se SÓ entre as casas acesas (as que o servidor mandou), em 4 vizinhos (sem diagonais, REF_7 §3).
+## anterior e das opções novas (a revisão nova), e só para uma casa acesa VIZINHA da dela (F4: a de água custa o dobro,
+## custoM = 2 × a escala). O servidor valida e desconta cada passo; o cliente não calcula custo nem regra. O caminho até
+## a casa tocada procura-se SÓ entre as casas acesas (as que o servidor mandou), em 4 vizinhos (sem diagonais, REF_7 §3),
+## e é o mais barato pelos custoM do servidor (caminho_ate).
 var andando := false
 var _andar_caminho: Array = []  # Vector2i ainda por andar (a próxima é a [0])
 var _andar_id := ""  # o intentId do passo em voo
@@ -623,21 +624,56 @@ static func _metros(m: float) -> String:
 	return ("%.1f" % m).replace(".", ",")
 
 
-## O servidor acendeu esta casa a UMA casa de distância dela (custoM = a escala)? Sem custo, basta estar acesa.
+## O servidor acendeu esta casa e ela fica a UMA casa (vizinha, 4 vizinhos) da casa dela? F4 (palavra do Mestre,
+## 2026-12-14): a casa de água ao lado custa 2 casas (custoM = 2 × a escala) e continua a ser um passo — o custo é do
+## servidor; o passo é a vizinhança. (Antes: custoM ≤ 1 casa, que deixava a água ao lado de fora.)
 func _casa_a_um_passo(c: Vector2i) -> bool:
 	if not _casas.has(c):
 		return false
-	var custo = _casas[c]
-	if custo is float or custo is int:
-		return float(custo) <= casa_m + 0.01
-	return true
+	var minha: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
+	return absi(c.x - minha.x) + absi(c.y - minha.y) == 1
 
 
 ## O caminho (sem a casa dela) até `destino`, só pelas casas acesas, em 4 vizinhos. [] se não há.
+## F4: o caminho é o de CUSTO MÍNIMO segundo o custoM que o servidor mandou (a água custa o dobro): de trás para a
+## frente, cada casa vem da vizinha mais barata (a casa dela custa 0). Como o servidor calcula custoM(casa) = mínimo
+## dos vizinhos + o custo de entrar nela, a soma do que se paga passo a passo é o custoM do destino — o número que o
+## rótulo do cursor mostrou. O cliente não sabe regra nenhuma: só segue os números do servidor. Sem custos (opções
+## antigas) ou com custos que não formam caminho, o caminho de menos passos, como antes.
 func caminho_ate(destino: Vector2i) -> Array:
 	var inicio: Vector2i = Estado.casa_de(Estado.figuras.get(Estado.minha_figura_id))
 	if not _casas.has(destino) or not dentro(inicio):
 		return []
+	for v in _casas.values():
+		if not (v is float or v is int):
+			return _caminho_por_passos(inicio, destino)
+	var caminho: Array = []
+	var c: Vector2i = destino
+	while c != inicio:
+		caminho.push_front(c)
+		var melhor := Vector2i(-1, -1)
+		var melhor_custo: float = float(_casas[c]) - 0.0005
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			var custo_n: float
+			if n == inicio:
+				custo_n = 0.0
+			elif _casas.has(n):
+				custo_n = float(_casas[n])
+			else:
+				continue
+			if custo_n < melhor_custo:
+				melhor = n
+				melhor_custo = custo_n
+		if melhor == Vector2i(-1, -1):
+			# Custos que não vêm de um caminho de 4 vizinhos (nunca do servidor): o caminho de menos passos.
+			return _caminho_por_passos(inicio, destino)
+		c = melhor
+	return caminho
+
+
+## O caminho de menos passos pelas casas acesas (BFS) — só quando as opções não trazem custo.
+func _caminho_por_passos(inicio: Vector2i, destino: Vector2i) -> Array:
 	var pai := {inicio: inicio}
 	var fila: Array = [inicio]
 	var i := 0
